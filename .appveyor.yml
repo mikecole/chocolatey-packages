@@ -26,13 +26,18 @@ environment:
 
 
   # Mail credentials - for error notifications
+  # mail_user is the SMTP login (for SendGrid this is usually the literal 'apikey'), not an address
   mail_user:
     secure: f1b37qZCl2yPhKU+jImf1A== #https://ci.appveyor.com/tools/encrypt
   mail_pass:
     secure: O8BzskF+zqskmndGRJOIO0ranq3GvH9kWZYqRFXXYiiffr0z25VtQ2C1liG2/8Q9w+Kg08nYqPWzmLJomGN4lEMx8BOgI/pm3JBkGW3zrsk= #https://ci.appveyor.com/tools/encrypt
   mail_server: smtp.sendgrid.net
-  mail_port: 465
+  # .NET SmtpClient supports only STARTTLS (587), not implicit TLS (465)
+  mail_port: 587
   mail_enablessl: true
+  # Where to send notifications, and the sender (must be a verified sender in SendGrid)
+  mail_to: cole.mike@gmail.com
+  mail_from: cole.mike@gmail.com
 
   # ID of the gist used to save run results - create a gist under the github_user (secret or not) and grab the id - https://gist.github.com/name/id
   # Optional, leave empty to create anonymous gist
@@ -104,7 +109,7 @@ artifacts:
 
 notifications:
 - provider: Email
-  to: $(mail_user)
+  to: $(mail_to)
   on_build_success: true
   on_build_failure: true
   on_build_status_changed: true
