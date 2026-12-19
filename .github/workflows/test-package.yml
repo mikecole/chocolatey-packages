@@ -1,0 +1,58 @@
+# Test-installs a package from this repository on a fresh GitHub-hosted Windows machine,
+# roughly as the Chocolatey Community Repository's package verifier does: install, check
+# for hangs (an installer waiting on a dialog) and for the app opening itself, then uninstall.
+# Run it from the Actions tab. See .github/scripts/Test-Package.ps1 for the details.
+name: Test package
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: 'Package to test: the nuspec file name, e.g. line'
+        required: true
+        default: line
+      params:
+        description: 'Package parameters, optional, e.g. /NoDesktopShortcut'
+        required: false
+        default: ''
+      timeout_minutes:
+        description: 'Minutes to allow each of install and uninstall'
+        required: true
+        default: '10'
+      runner:
+        description: 'Windows image (the verifier itself uses Windows Server 2019)'
+        type: choice
+        options:
+          - windows-2025
+          - windows-2022
+        default: windows-2025
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test ${{ inputs.package }}
+        shell: powershell
+        env:
+          PACKAGE: ${{ inputs.package }}
+          PACKAGE_PARAMS: ${{ inputs.params }}
+          TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
+        run: |
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -OutputDir "$env:RUNNER_TEMP\test-package"
+
+      - name: Upload screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-${{ inputs.package }}
+          path: |
+            ${{ runner.temp }}/test-package/*.png
+            ${{ runner.temp }}/test-package/*.log
+          if-no-files-found: ignore
