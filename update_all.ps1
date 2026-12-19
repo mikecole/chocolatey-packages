@@ -68,9 +68,10 @@ $Options = [ordered]@{
         Path    = "$PSScriptRoot\update_info.xml"           #Path where to save the run info
     }
 
-    Mail = if ($Env:mail_user) {
+    Mail = if ($Env:mail_user -and $Env:mail_to) {
             @{
-                To         = $Env:mail_user
+                To         = $Env:mail_to
+                From       = $Env:mail_from
                 Server     = $Env:mail_server
                 UserName   = $Env:mail_user
                 Password   = $Env:mail_pass
