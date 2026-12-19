@@ -3,16 +3,15 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>ringcentral-classic</id>
-    <version>24.3.260.11854</version>
-    <title>RingCentral Classic</title>
+    <version>24.3.260.20261219</version>
+    <title>[Deprecated] RingCentral Classic</title>
     <authors>RingCentral</authors>
     <owners>Mike Cole</owners>
     <licenseUrl>https://www.ringcentral.com/legal/eulatos.html</licenseUrl>
     <projectUrl>https://www.ringcentral.com/teams/overview.html</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/ringcentral-classic.png</iconUrl>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
-    <description>**RingCentral Classic** gives you a more unified experience by allowing you to collaborate with your colleagues in one place, from anywhere and on any device. It is suitable for knowledge workers and for all Users alike, who want to maximize their productivity and minimize the number of open apps as they work.</description>
-    <summary>Free team messaging, video meetings, task management, and more—together in one app.</summary>
+    <description>This package is deprecated because RingCentral no longer offers RingCentral Classic as a separate download: its download link now serves the current RingCentral app. Please use the **ringcentral** package.</description>
+    <summary></summary>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/</packageSourceUrl>
     <copyright>Copyright 1999-2018 RingCentral, Inc.</copyright>
     <tags>chat communicator</tags>
@@ -20,8 +19,9 @@
     <docsUrl>https://support.ringcentral.com/app.html</docsUrl>
     <mailingListUrl>https://community.ringcentral.com</mailingListUrl>
     <releaseNotes>https://support.ringcentral.com/release-notes.html</releaseNotes>
+    <dependencies>
+      <dependency id="ringcentral" />
+    </dependencies>
   </metadata>
-  <files>
-    <file src="tools\**" target="tools" />
-  </files>
+  <files />
 </package>
