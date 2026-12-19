@@ -20,7 +20,7 @@ if ($pp['NoInstallIfRunning']) {
   }
 }
 if ($pp['SilentStart']) { $silentArgs += " zSilentStart=True" }
-if ($pp['SSOHost']) { $silentArgs += " zSSOHost=$(pp['SSOHost'])" }
+if ($pp['SSOHost']) { $silentArgs += " zSSOHost=$($pp['SSOHost'])" }
 
 if (-not [Environment]::Is64BitOperatingSystem) {
   throw "Zoom no longer supports 32-bit Windows. Last supported package version: 6.6.11.23272. Pin that version or migrate to a 64-bit OS."
