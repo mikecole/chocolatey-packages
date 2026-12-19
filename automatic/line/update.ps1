@@ -1,7 +1,10 @@
 ﻿$ErrorActionPreference = 'Stop'
 Import-Module Chocolatey-AU
 
-$url = 'https://desktop.line-scdn.net/win/new/LineInst.exe'
+# Full LINE installer (NSIS, supports /S). The old win/new/LineInst.exe URL now serves
+# an interactive downloader stub. This URL is listed in
+# https://desktop.line-scdn.net/win/bin/real/installer/installer.json
+$url = 'https://desktop.line-scdn.net/win/bin/real/installer/LineInst.exe'
 
 function global:au_SearchReplace {
     @{
@@ -12,13 +15,20 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $temp_file = $env:TEMP + '\LineInst.exe'
-    Invoke-WebRequest $url -OutFile $temp_file
+    $temp_file = Join-Path $env:TEMP 'LineInst.exe'
+    Invoke-WebRequest $url -OutFile $temp_file -UseBasicParsing
 
-    $version = (Get-Command $temp_file).Version
+    $info = (Get-Item $temp_file).VersionInfo
+    if ($info.FileDescription -ne 'LINE') {
+        throw "Expected the full LINE installer at $url but got '$($info.FileDescription)' $($info.FileVersion)"
+    }
+    $version = '{0}.{1}.{2}.{3}' -f $info.FileMajorPart, $info.FileMinorPart, $info.FileBuildPart, $info.FilePrivatePart
 
-    $Latest = @{ URL = $url; Version = $version }
-    return $Latest
+    # Checksum the file already downloaded, rather than downloading ~80 MB again
+    $checksum = (Get-FileHash $temp_file -Algorithm SHA256).Hash.ToLower()
+    Remove-Item $temp_file -Force
+
+    @{ URL = $url; Version = $version; Checksum32 = $checksum; ChecksumType32 = 'sha256' }
 }
 
-update -NoCheckUrl -ChecksumFor 32
+update -NoCheckUrl -ChecksumFor none

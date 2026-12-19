@@ -1,11 +1,11 @@
 ﻿$ErrorActionPreference = 'Stop'
-$checksum = 'b931c5686cc09b2183bba197dc151b8e95ca6151e39fb98954352340c0b31120'
+$checksum = '4257ff09e79983c4b96010b24c82c8b7280a56ddac57f05ebd2fe8797f2aad81'
 
 $packageArgs = @{
   packageName    = 'line'
   unzipLocation  = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
   fileType       = 'exe'
-  url            = 'https://desktop.line-scdn.net/win/new/LineInst.exe'
+  url            = 'https://desktop.line-scdn.net/win/bin/real/installer/LineInst.exe'
   silentArgs     = '/S'
   validExitCodes = @(0)
   softwareName   = 'Line*'
