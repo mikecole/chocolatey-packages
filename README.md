@@ -17,7 +17,7 @@ Source for packages I maintain on the [Chocolatey Community Repository](https://
 
 ## Automatic packages
 
-caffeine · gotomeeting · line · mRemoteNG · microsoftazurestorageexplorer · zoom
+caffeine · gotomeeting · line · mRemoteNG · microsoftazurestorageexplorer · whocrashed · zoom
 
 ### How updates work
 
