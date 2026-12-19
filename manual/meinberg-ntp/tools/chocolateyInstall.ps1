@@ -1,13 +1,14 @@
+$ErrorActionPreference = 'Stop'
+
 $packageArgs = @{
-  packageName   = 'meinberg-ntp'
-  unzipLocation = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-  fileType      = 'exe'
-  url           = 'https://www.meinbergglobal.com/download/ntp/windows/ntp-4.2.8p15-win32-setup.exe'
-  silentArgs    = '/S'
-  validExitCodes= @(0)
-  softwareName  = 'Network Time Protocol*'
-  checksum      = 'D8CC9BD0142792B5A53DF2C18FFA7A92E01081129C8B4AD2BC2BF4A6714951BF'
-  checksumType  = 'sha256'
+  packageName    = 'meinberg-ntp'
+  fileType       = 'exe'
+  url            = 'https://www.meinbergglobal.com/download/ntp/windows/ntp-4.2.8p18a2-win32-setup.exe'
+  checksum       = 'f933bc66ed987eb436f8345f6331de4ffad24e6ce5e5a6f5ce98109b7b29f164'
+  checksumType   = 'sha256'
+  silentArgs     = '/S'
+  validExitCodes = @(0)
+  softwareName   = 'Network Time Protocol*'
 }
 
 Install-ChocolateyPackage @packageArgs
