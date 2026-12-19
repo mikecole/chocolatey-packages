@@ -1,5 +1,5 @@
 ﻿$ErrorActionPreference = 'Stop'
-import-module au
+Import-Module Chocolatey-AU
 
 $download_page_url = 'https://www.zhornsoftware.co.uk/caffeine/index.html'
 $url32 = 'http://www.zhornsoftware.co.uk/caffeine/caffeine.zip'

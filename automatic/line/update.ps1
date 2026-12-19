@@ -1,5 +1,5 @@
 ﻿$ErrorActionPreference = 'Stop'
-import-module au
+Import-Module Chocolatey-AU
 
 $url = 'https://desktop.line-scdn.net/win/new/LineInst.exe'
 
