@@ -1,16 +1,14 @@
-$checksum = '3A73D19D4940B6308D07F1EB19A9B6DB007423F3D2EBBA1216F2DF224A8B01F5'
-$url = 'https://github.com/snowie2000/mactype/releases/download/2021.1-rc1/MacTypeInstaller_2021.1-rc1.exe'
+$ErrorActionPreference = 'Stop'
 
 $packageArgs = @{
-  packageName   = 'mactype'
-  unzipLocation = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-  fileType      = 'exe'
-  url           = $url
-  silentArgs    = '/quiet'
-  validExitCodes= @(0)
-  softwareName  = 'MacType*'
-  checksum      = $checksum
-  checksumType  = 'sha256'
+  packageName    = 'mactype'
+  fileType       = 'exe'
+  url            = 'https://github.com/snowie2000/mactype/releases/download/v1.2025.6.9/MacTypeInstaller_2025.6.9.exe'
+  checksum       = '66678f5535c2e2aa24d20d538612cf340acf9113b63579f722404e4ece9dd0de'
+  checksumType   = 'sha256'
+  silentArgs     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-'
+  validExitCodes = @(0)
+  softwareName   = 'MacType*'
 }
 
 Install-ChocolateyPackage @packageArgs
