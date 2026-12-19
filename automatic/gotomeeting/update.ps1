@@ -1,5 +1,5 @@
 ﻿$ErrorActionPreference = 'Stop'
-import-module au
+Import-Module Chocolatey-AU
 
 $download_url = 'https://link.gotomeeting.com/latest-msi'
 

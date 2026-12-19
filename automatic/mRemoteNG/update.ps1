@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-import-module au
+Import-Module Chocolatey-AU
 
 $latestRelease = 'https://api.github.com/repos/mRemoteNG/mRemoteNG/releases/latest'
 

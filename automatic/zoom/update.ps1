@@ -1,5 +1,5 @@
 ﻿$ErrorActionPreference = 'Stop'
-import-module au
+Import-Module Chocolatey-AU
 
 $download_page_url = 'https://zoom.us/rest/download?os=win'
 $url_part1 = 'https://cdn.zoom.us/prod/'

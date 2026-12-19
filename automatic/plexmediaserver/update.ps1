@@ -1,4 +1,4 @@
-import-module au
+Import-Module Chocolatey-AU
 
 $feed_url = 'https://plex.tv/downloads/details/1?build=windows-i386&distro=english'
 

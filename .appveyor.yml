@@ -1,4 +1,5 @@
 # AU template: https://github.com/majkinetor/au-packages-template
+# Uses Chocolatey-AU: https://github.com/chocolatey-community/chocolatey-au
 
 version: '{build}'
 max_jobs: 1
@@ -12,7 +13,7 @@ branches:
 #  verbosity: minimal
 
 environment:
-  # Set au version to use or omit to use the latest. Specify branch name to use development version from Github
+  # Set the chocolatey-au package version to install, or leave empty for the latest
   au_version:
   au_push: true
   # Force test: use 1 to test all, or N to split testing into N groups
@@ -53,9 +54,14 @@ install:
 - ps: 'Get-CimInstance win32_operatingsystem -Property Caption, OSArchitecture, Version | fl Caption, OSArchitecture, Version'
 - ps: $PSVersionTable
 - git --version
+- choco --version
 - ps: |
-    git clone -q https://github.com/majkinetor/au.git $Env:TEMP/au
-    . "$Env:TEMP/au/scripts/Install-AU.ps1" $Env:au_version
+    # Chocolatey-AU (successor to majkinetor/au): https://github.com/chocolatey-community/chocolatey-au
+    $chocoArgs = @('install', 'chocolatey-au', '-y', '--no-progress')
+    if ($Env:au_version) { $chocoArgs += @('--version', $Env:au_version) }
+    choco @chocoArgs
+    if ($LASTEXITCODE -ne 0) { throw "Installing chocolatey-au failed with exit code $LASTEXITCODE" }
+    Get-Module Chocolatey-AU -ListAvailable | Select-Object Name, Version
 
 - ps: |
     "Build info"

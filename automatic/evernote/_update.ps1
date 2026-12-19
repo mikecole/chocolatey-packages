@@ -1,5 +1,5 @@
 ﻿$ErrorActionPreference = 'Stop'
-import-module au
+Import-Module Chocolatey-AU
 
 $url = 'https://evernote.com/download/get.php?file=Win'
 
