@@ -2,19 +2,21 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>mactype</id>
-    <version>2021.1-rc1</version>
+    <version>2025.6.9</version>
     <title>MacType</title>
     <authors>Flying Snow</authors>
     <owners>cole.mike</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>http://www.apache.org/licenses/LICENSE-2.0</licenseUrl>
     <projectUrl>https://github.com/snowie2000/mactype</projectUrl>
-    <iconUrl>http://cdn.rawgit.com/mikecole/chocolatey-packages/master/icons/mactype.png</iconUrl>
+    <iconUrl>https://rawcdn.githack.com/mikecole/chocolatey-packages/364e0d8e39a322cf9446f705e5e3c58136b0fd05/icons/mactype.png</iconUrl>
     <description>A brand new program which turns your Windows machine into a Mac. With the power of freetype, it can render your Windows fonts smoothly and much more conveniently to read. This program is re-developed from GDI++, a Japanese project which is no longer being updated. MacType is now more powerful than GDI++. It supports Chrome 18+, GTK and even Safari.</description>
     <summary>The ultimate font rasterizer for Windows</summary>
     <releaseNotes>https://github.com/snowie2000/mactype/releases</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages</packageSourceUrl>
-    <copyright>2017 FlyingSnow</copyright>
+    <copyright>FlyingSnow</copyright>
+    <projectSourceUrl>https://github.com/snowie2000/mactype</projectSourceUrl>
+    <bugTrackerUrl>https://github.com/snowie2000/mactype/issues</bugTrackerUrl>
     <tags>font rasterizer admin</tags>
   </metadata>
 </package>
