@@ -98,9 +98,16 @@ jobs:
 
           ./update_all.ps1 -ForcedPackages $forced
 
-          $errors = $global:info.error_count.total
-          if ($errors) {
-              Write-Host "::error::AU reported $errors package error(s); see Update-AUPackages.md in the artifact"
+          # update_all.ps1 leaves updateall's AUPackage results in $global:au_Results
+          $results = @($global:au_Results)
+          if (!$results) {
+              Write-Host "::error::AU returned no package results"
+              exit 1
+          }
+          $failed = @($results | Where-Object { $_.Error })
+          if ($failed) {
+              $names = ($failed | ForEach-Object { $_.Name }) -join ', '
+              Write-Host "::error::AU reported $($failed.Count) package error(s): $names; see Update-AUPackages.md in the artifact"
               exit 1
           }
 
