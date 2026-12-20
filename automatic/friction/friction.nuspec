@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>friction</id>
+    <version>1.0.0</version>
+    <title>Friction</title>
+    <authors>Ole-André Rodlie and contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/friction2d/friction/blob/main/LICENSE.md</licenseUrl>
+    <projectUrl>https://friction.graphics</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/friction.png</iconUrl>
+    <description><![CDATA[Friction is a powerful and versatile motion graphics application that allows you to create vector and raster animations for web and video.
+
+Friction is free and open-source software, licensed under the GPL-3.0. It is based on [enve](https://github.com/MaurycyLiebner/enve).
+
+## Package notes
+
+* Installs for all users, without a desktop shortcut (the installer's default).
+* `.friction` project files are associated with Friction.
+]]></description>
+    <summary>Motion graphics application for vector and raster animations for web and video</summary>
+    <releaseNotes>https://github.com/friction2d/friction/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/friction</packageSourceUrl>
+    <copyright>Ole-André Rodlie and contributors</copyright>
+    <projectSourceUrl>https://github.com/friction2d/friction</projectSourceUrl>
+    <docsUrl>https://friction.graphics/documentation</docsUrl>
+    <bugTrackerUrl>https://github.com/friction2d/friction/issues</bugTrackerUrl>
+    <tags>friction animation motion-graphics vector svg video foss admin</tags>
+  </metadata>
+</package>
