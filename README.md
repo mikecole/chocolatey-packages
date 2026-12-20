@@ -1,5 +1,6 @@
 # Chocolatey Packages
 
+[![Update packages](https://github.com/mikecole/chocolatey-packages/actions/workflows/update.yml/badge.svg)](https://github.com/mikecole/chocolatey-packages/actions/workflows/update.yml)
 [![AppVeyor build status](https://ci.appveyor.com/api/projects/status/9ipva7kgjigug2rn?svg=true)](https://ci.appveyor.com/project/mikecole/chocolatey-packages)
 [Update report](https://gist.github.com/mikecole/fc383d2a7d15fa7825ca98990d04357a)
 
@@ -21,25 +22,35 @@ caffeine · gotomeeting · line · mRemoteNG · mactype · microsoftazurestorage
 
 ### How updates work
 
-[AppVeyor](https://ci.appveyor.com/project/mikecole/chocolatey-packages) runs `update_all.ps1` on a schedule and on every push to `master` (it doesn't build other branches or pull requests). See `.appveyor.yml`. For each package, AU:
+The **Update packages** workflow (`.github/workflows/update.yml`) runs `update_all.ps1` daily, on every push to `master`, and on demand (Actions → Update packages → Run workflow, where you can also force packages). For each package, AU:
 
 1. Runs the package's `au_GetLatest` to find the latest version and download URL.
 2. If the version is newer than the nuspec, updates the URLs and checksums, packs it and pushes it to the community repository.
 3. Commits the change back to `master` with an `AU: … [skip ci]` message.
 
-Each run publishes a report and the update history to the [update report gist](https://gist.github.com/mikecole/fc383d2a7d15fa7825ca98990d04357a). If a run has errors, AU sends a failure email through SendGrid (`mail_*` settings in `.appveyor.yml`; the sender has to be verified in SendGrid).
+Each run publishes a report and the update history to the [update report gist](https://gist.github.com/mikecole/fc383d2a7d15fa7825ca98990d04357a), and uploads them with AU's working files as the `au-output` artifact. A run fails if any package has an error, and GitHub emails you about the failed run.
+
+The workflow uses these repository settings (Settings → Secrets and variables → Actions):
+
+| Name | Kind | What it's for |
+|---|---|---|
+| `CHOCO_API_KEY` | secret | Chocolatey community repository API key, for pushing packages |
+| `GIST_TOKEN` | secret | GitHub personal access token with the `gist` scope, for the update report gist |
+| `AU_PUSH` | variable | `true` to push packages, commit updates and update the gist. Unset or anything else is a dry run that only reports; runs on other branches are always dry runs. |
+
+The older AppVeyor build (`.appveyor.yml`) does the same job and stays in place until the workflow has taken over.
 
 New versions then go through [moderation](https://docs.chocolatey.org/en-us/community-repository/moderation/) on the community repository before they're public.
 
 ### Commit message commands
 
-On a push to `master` (not a scheduled run), these in the commit message change what AppVeyor does:
+On a push to `master` (not a scheduled run), these in the commit message change what the update run does:
 
 | Command | Effect |
 |---|---|
 | `[AU pkg1 pkg2:ver]` | Force an update of the listed packages, optionally to a specific version |
 | `[PUSH pkg1 pkg2]` | Pack and push the listed packages as they are, without running AU |
-| `[skip ci]` | Don't build |
+| `[skip ci]` | Don't run |
 
 ### Running AU locally
 
