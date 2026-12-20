@@ -38,7 +38,7 @@ $Options = [ordered]@{
         Path = "$PSScriptRoot\Update-AUPackages.md"         #Path where to save the report
         Params= @{                                          #Report parameters:
             Github_UserRepo = $Env:github_user_repo         #  Markdown: shows user info in upper right corner
-            NoAppVeyor  = $false                            #  Markdown: do not show AppVeyor build shield
+            NoAppVeyor  = [bool]$Env:GITHUB_ACTIONS         #  Markdown: do not show AppVeyor build shield
             UserMessage = "[History](#update-history)"       #  Markdown, Text: Custom user message to show
             NoIcons     = $false                            #  Markdown: don't show icon
             IconSize    = 32                                #  Markdown: icon size
@@ -52,15 +52,18 @@ $Options = [ordered]@{
         Path = "$PSScriptRoot\Update-History.md"            #Path where to save history
     }
 
-    Gist = @{
-        Id     = $Env:gist_id                               #Your gist id; leave empty for new private or anonymous gist
-        ApiKey = $Env:github_api_key                        #Your github api key - if empty anoymous gist is created
-        Path   = "$PSScriptRoot\Update-AUPackages.md", "$PSScriptRoot\Update-History.md"       #List of files to add to the gist
-    }
+    Gist = if ($Env:gist_id) {                              #Skipped when gist_id is empty (GitHub Actions dry runs)
+        @{
+            Id     = $Env:gist_id                           #Your gist id
+            ApiKey = $Env:github_api_key                    #Your github api key, with the gist scope
+            Path   = "$PSScriptRoot\Update-AUPackages.md", "$PSScriptRoot\Update-History.md"       #List of files to add to the gist
+        }
+    } else {}
 
     Git = @{
         User     = ''                                       #Git username, leave empty if github api key is used
-        Password = $Env:github_api_key                      #Password if username is not empty, otherwise api key
+        #On GitHub Actions, push with the token actions/checkout set up instead of the gist token
+        Password = if ($Env:GITHUB_ACTIONS) { '' } else { $Env:github_api_key }
     }
 
     RunInfo = @{
