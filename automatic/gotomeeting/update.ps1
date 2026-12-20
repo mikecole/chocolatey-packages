@@ -13,7 +13,7 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $request = Invoke-WebRequest -Uri $download_url -MaximumRedirection 0 -ErrorAction Ignore
+    $request = Invoke-WebRequest -Uri $download_url -MaximumRedirection 0 -UseBasicParsing -ErrorAction Ignore
 
     $path = ([System.Uri]$request.Headers.Location).AbsolutePath
 

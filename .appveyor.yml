@@ -83,9 +83,9 @@ build_script:
     if ( ($Env:APPVEYOR_SCHEDULED_BUILD -ne 'true') -and ($Env:APPVEYOR_FORCED_BUILD -ne 'true') ) {
         switch -regex ($Env:APPVEYOR_REPO_COMMIT_MESSAGE)
         {
-            '\[AU (.+?)\]'   { $forced = $Matches[1] }
+            '\[AU ([A-Za-z0-9][^\]]*)\]'   { $forced = $Matches[1] }
 
-            '\[PUSH (.+?)\]' {
+            '\[PUSH ([A-Za-z0-9][^\]]*)\]' {
                 $packages = $Matches[1] -split ' '
                 Write-Host "PUSHING PACKAGES: $packages"
                 foreach ($package in $packages) {
