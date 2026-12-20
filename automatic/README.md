@@ -2,7 +2,7 @@
 
 Packages here are updated automatically by [Chocolatey-AU](https://github.com/chocolatey-community/chocolatey-au). Each package has an `update.ps1` that finds the latest version and download URL.
 
-Execute `update_all.ps1` in the repository root to run the updater with default options. AppVeyor runs it on a schedule and on every push to `master` (see `.appveyor.yml`).
+Execute `update_all.ps1` in the repository root to run the updater with default options. The **Update packages** workflow runs it daily, on every push to `master` and on demand (see `.github/workflows/update.yml`).
 
 To set up a local run, follow [setup/README.md](../setup/README.md).
 

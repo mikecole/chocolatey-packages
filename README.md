@@ -1,7 +1,6 @@
 # Chocolatey Packages
 
 [![Update packages](https://github.com/mikecole/chocolatey-packages/actions/workflows/update.yml/badge.svg)](https://github.com/mikecole/chocolatey-packages/actions/workflows/update.yml)
-[![AppVeyor build status](https://ci.appveyor.com/api/projects/status/9ipva7kgjigug2rn?svg=true)](https://ci.appveyor.com/project/mikecole/chocolatey-packages)
 [Update report](https://gist.github.com/mikecole/fc383d2a7d15fa7825ca98990d04357a)
 
 Source for packages I maintain on the [Chocolatey Community Repository](https://community.chocolatey.org/profiles/cole.mike).
@@ -37,8 +36,6 @@ The workflow uses these repository settings (Settings → Secrets and variables 
 | `CHOCO_API_KEY` | secret | Chocolatey community repository API key, for pushing packages |
 | `GIST_TOKEN` | secret | GitHub personal access token with the `gist` scope, for the update report gist |
 | `AU_PUSH` | variable | `true` to push packages, commit updates and update the gist. Unset or anything else is a dry run that only reports; runs on other branches are always dry runs. |
-
-The older AppVeyor build (`.appveyor.yml`) does the same job and stays in place until the workflow has taken over.
 
 New versions then go through [moderation](https://docs.chocolatey.org/en-us/community-repository/moderation/) on the community repository before they're public.
 

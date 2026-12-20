@@ -1,5 +1,5 @@
 # Runs Chocolatey-AU (update_all.ps1) on the automatic packages: daily, on every push to
-# master, and on demand. Replaces the AppVeyor build in .appveyor.yml.
+# master, and on demand.
 #
 # Repository settings it uses (Settings > Secrets and variables > Actions):
 #   secrets.CHOCO_API_KEY  Chocolatey community repository API key, for pushing packages
