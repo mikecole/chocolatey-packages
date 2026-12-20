@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>cadzinho</id>
+    <version>0.6.0</version>
+    <title>CadZinho</title>
+    <authors>Ezequiel Rabelo de Aguiar (zecruel)</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/zecruel/CadZinho/blob/opengl/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/zecruel/CadZinho</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/cadzinho.png</iconUrl>
+    <description><![CDATA[CadZinho is a minimalist Computer Aided Design (CAD) application for 2D technical drawings. It is free, portable and extensible, and can:
+
+* Natively open, view, create and modify DXF files ("modern" DXF standard, 2007 version)
+* Create print files (PDF, SVG, PS and image formats)
+* Export to G-code and HPGL formats
+* Use a scripting language to create macros, custom tools and a custom interface
+
+## Package notes
+
+* Installs for all users. The installer adds Start menu and desktop shortcuts.
+]]></description>
+    <summary>Minimalist computer aided design (CAD) software</summary>
+    <releaseNotes>https://github.com/zecruel/CadZinho/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/cadzinho</packageSourceUrl>
+    <copyright>Copyright (c) 2018 Ezequiel Rabelo de Aguiar</copyright>
+    <projectSourceUrl>https://github.com/zecruel/CadZinho</projectSourceUrl>
+    <docsUrl>https://github.com/zecruel/CadZinho/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/zecruel/CadZinho/issues</bugTrackerUrl>
+    <tags>cadzinho cad dxf 2d drawing foss</tags>
+  </metadata>
+</package>
