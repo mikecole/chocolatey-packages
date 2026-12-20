@@ -83,5 +83,7 @@ $Options = [ordered]@{
 
 if ($ForcedPackages) { Write-Host "FORCED PACKAGES: $ForcedPackages" }
 $global:au_Root = $Root                                    #Path to the AU packages
-$global:info = updateall -Name $Name -Options $Options
+# updateall returns the AUPackage results (one per package, failures have .Error set),
+# not AU's info object: that only goes to plugins and update_info.xml.
+$global:au_Results = updateall -Name $Name -Options $Options
 
