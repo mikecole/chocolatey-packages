@@ -70,9 +70,9 @@ jobs:
 
           # Commit message commands, on a push to master only
           if ($env:EVENT_NAME -eq 'push') {
-              if ($env:COMMIT_MESSAGE -match '\[AU (.+?)\]') { $forced = $Matches[1] }
+              if ($env:COMMIT_MESSAGE -match '\[AU ([A-Za-z0-9][^\]]*)\]') { $forced = $Matches[1] }
 
-              if ($env:COMMIT_MESSAGE -match '\[PUSH (.+?)\]') {
+              if ($env:COMMIT_MESSAGE -match '\[PUSH ([A-Za-z0-9][^\]]*)\]') {
                   $packages = $Matches[1] -split ' '
                   if ($env:au_push -ne 'true') { Write-Warning "AU_PUSH is not 'true': not pushing $packages"; exit 0 }
                   Write-Host "PUSHING PACKAGES: $packages"
