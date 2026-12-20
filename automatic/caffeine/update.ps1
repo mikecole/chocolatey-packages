@@ -15,7 +15,6 @@ function global:au_BeforeUpdate {
 }
 
 function global:au_GetLatest {
-    throw "Deliberately broken au_GetLatest (test, will be reverted)"
     $homepage_content = Invoke-WebRequest -UseBasicParsing -Uri $download_page_url
 
      # Get Version
