@@ -16,7 +16,8 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $asset = Invoke-RestMethod $releases |
+    # Parentheses make Windows PowerShell 5.1 unroll the JSON array into separate releases
+    $asset = (Invoke-RestMethod $releases) |
         Where-Object { -not $_.draft -and -not $_.prerelease } |
         ForEach-Object { $_.assets } |
         Where-Object { $_.name -match $assetPattern } |
