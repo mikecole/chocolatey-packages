@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>master-me</id>
+    <version>1.3.1</version>
+    <title>master_me</title>
+    <authors>Klaus Scheuermann and contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/trummerschlunk/master_me/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/trummerschlunk/master_me</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/master-me.png</iconUrl>
+    <description><![CDATA[master_me is a free and open source audio plug-in that optimizes sound in live streaming situations. Introducing no latency, it takes care of master levels and "polishes" the sound with a chain of effects, closely modeled after the audio chain of Klaus Scheuermann's mastering studio in Berlin.
+
+It is meant for live streamers and internet radio stations: load it on the master channel of your streaming software (such as OBS) or DAW. It is not intended to automatically master recorded music, though some of its modules can be useful in a music mastering chain.
+
+master_me's DSP is written in Faust, and its GUI and plugin wrapper are based on DPF (DISTRHO Plugin Framework).
+
+## Package notes
+
+The package copies the plugins into the standard Windows plugin folders, for all users:
+
+* VST3: `%CommonProgramFiles%\VST3\master_me.vst3`
+* CLAP: `%CommonProgramFiles%\CLAP\master_me.clap`
+* LV2: `%CommonProgramFiles%\LV2\master_me.lv2` and `master_me-easy-presets.lv2`
+* VST2: `%ProgramFiles%\VSTPlugins\master_me-vst.dll` (the folder OBS's VST filter scans)
+
+Uninstalling removes those files. The JACK standalone app in the release is not installed.
+]]></description>
+    <summary>Automatic mastering plugin for live streaming, podcasts and internet radio</summary>
+    <releaseNotes>https://github.com/trummerschlunk/master_me/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/master-me</packageSourceUrl>
+    <copyright>Klaus Scheuermann and contributors</copyright>
+    <projectSourceUrl>https://github.com/trummerschlunk/master_me</projectSourceUrl>
+    <bugTrackerUrl>https://github.com/trummerschlunk/master_me/issues</bugTrackerUrl>
+    <tags>master_me audio mastering plugin vst vst3 clap lv2 streaming obs foss</tags>
+  </metadata>
+</package>
