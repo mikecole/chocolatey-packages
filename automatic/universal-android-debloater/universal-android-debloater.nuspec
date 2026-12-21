@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>universal-android-debloater</id>
+    <version>1.3.1</version>
+    <title>Universal Android Debloater Next Generation (UAD-ng)</title>
+    <authors>Universal Debloater Alliance</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/universal-android-debloater.png</iconUrl>
+    <description><![CDATA[Universal Android Debloater Next Generation (UAD-ng) removes unnecessary and obscure system apps from Android devices over ADB, without root. This aims to improve privacy and efficiency (energy, speed, memory), and can improve security by reducing the attack surface.
+
+UAD-ng is a detached fork of the original [Universal Android Debloater](https://github.com/0x192/universal-android-debloater), which is no longer developed. See the [wiki](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/wiki) for a usage guide.
+
+**Use at your own risk.** Removing the wrong system app can break a device.
+
+## Package notes
+
+* Installs the UAD-ng GUI into the Chocolatey lib folder with an all-users Start menu shortcut.
+* Depends on the `adb` package, which puts `adb` on the PATH. You still need USB debugging enabled on the device, and on some devices the vendor's USB driver.
+* Upgrade with `choco upgrade universal-android-debloater` rather than the app's own Update button.
+]]></description>
+    <summary>Debloat non-rooted Android devices over ADB</summary>
+    <releaseNotes>https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/universal-android-debloater</packageSourceUrl>
+    <copyright>Universal Debloater Alliance and contributors</copyright>
+    <projectSourceUrl>https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation</projectSourceUrl>
+    <docsUrl>https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues</bugTrackerUrl>
+    <tags>android debloat adb privacy uad uad-ng portable foss</tags>
+    <dependencies>
+      <dependency id="adb" />
+    </dependencies>
+  </metadata>
+</package>
