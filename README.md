@@ -17,7 +17,7 @@ Source for packages I maintain on the [Chocolatey Community Repository](https://
 
 ## Automatic packages
 
-cadzinho · caffeine · friction · gotomeeting · line · mRemoteNG · mactype · microsoftazurestorageexplorer · whocrashed · zoom
+blender-launcher · cadzinho · caffeine · friction · gotomeeting · line · mRemoteNG · mactype · microsoftazurestorageexplorer · whocrashed · zoom
 
 ### How updates work
 
