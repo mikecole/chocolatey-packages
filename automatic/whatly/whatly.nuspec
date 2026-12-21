@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>whatly</id>
+    <version>7.8.0</version>
+    <title>Whatly</title>
+    <authors>Ángel Guzmán Maeso</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/shakaran/whatly/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/shakaran/whatly</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/whatly.png</iconUrl>
+    <description><![CDATA[Whatly is a feature-rich desktop client for WhatsApp Web, built with Qt: a native window, system tray, notifications, chat themes, privacy blur, multiple accounts, spell-check and more.
+
+Whatly is free and open-source software, licensed under the MIT license. It is an unofficial client and is not affiliated with or endorsed by WhatsApp or Meta.
+
+## Package notes
+
+* Installs the official 64-bit MSI for all users. Requires 64-bit Windows 10 or later.
+* The installer adds Start menu and desktop shortcuts and registers the `whatsapp://` and `whatly://` URL handlers.
+]]></description>
+    <summary>Feature-rich desktop client for WhatsApp Web</summary>
+    <releaseNotes>https://github.com/shakaran/whatly/blob/main/CHANGELOG.md</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/whatly</packageSourceUrl>
+    <copyright>Keshav Bhatt, Ángel Guzmán Maeso and contributors</copyright>
+    <projectSourceUrl>https://github.com/shakaran/whatly</projectSourceUrl>
+    <bugTrackerUrl>https://github.com/shakaran/whatly/issues</bugTrackerUrl>
+    <tags>whatly whatsapp messaging chat qt foss admin</tags>
+  </metadata>
+</package>
