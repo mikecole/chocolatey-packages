@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>universal-android-debloater</id>
-    <version>1.3.1</version>
+    <version>1.3.1.20261221</version>
     <title>Universal Android Debloater Next Generation (UAD-ng)</title>
     <authors>Universal Debloater Alliance</authors>
     <owners>cole.mike</owners>
@@ -19,7 +19,7 @@ UAD-ng is a detached fork of the original [Universal Android Debloater](https://
 ## Package notes
 
 * Installs the UAD-ng GUI into the Chocolatey lib folder with an all-users Start menu shortcut.
-* Depends on the `adb` package, which puts `adb` on the PATH. You still need USB debugging enabled on the device, and on some devices the vendor's USB driver.
+* Depends on the `adb` package. The Start menu shortcut starts UAD-ng with the `adb` package's folder first on its PATH (an App Paths entry), because through Chocolatey's `adb` shim UAD-ng hangs while the adb server starts. You still need USB debugging enabled on the device, and on some devices the vendor's USB driver.
 * Upgrade with `choco upgrade universal-android-debloater` rather than the app's own Update button.
 ]]></description>
     <summary>Debloat non-rooted Android devices over ADB</summary>
