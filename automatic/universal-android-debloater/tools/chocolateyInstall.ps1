@@ -4,7 +4,7 @@ $exe = Join-Path $toolsDir 'uad-ng.exe'
 
 $packageArgs = @{
   packageName    = 'universal-android-debloater'
-  fileFullPath64 = $exe
+  fileFullPath   = $exe
   url64bit       = 'https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/releases/download/v1.3.1/uad-ng-windows.exe'
   checksum64     = 'fd0a0cf3fa9b3b1c3b0bac8f93c4a6f79b7e53b2860fc6bb1dfc5a75cd3afb67'
   checksumType64 = 'sha256'
