@@ -1,6 +1,8 @@
 # Test-installs a package from this repository on a fresh GitHub-hosted Windows machine,
 # roughly as the Chocolatey Community Repository's package verifier does: install, check
-# for hangs (an installer waiting on a dialog) and for the app opening itself, then uninstall.
+# for hangs (an installer waiting on a dialog) and for the app opening itself, launch the app
+# and take a screenshot, then uninstall. Screenshots are uploaded as an artifact and also
+# printed to the log as base64 JPEGs.
 # Run it from the Actions tab. See .github/scripts/Test-Package.ps1 for the details.
 name: Test package
 
@@ -15,6 +17,14 @@ on:
         description: 'Package parameters, optional, e.g. /NoDesktopShortcut'
         required: false
         default: ''
+      launch:
+        description: 'Exe or command to launch after install, optional (default: the first new Start menu or desktop shortcut)'
+        required: false
+        default: ''
+      launch_wait_seconds:
+        description: 'Seconds to wait after launching before the screenshot'
+        required: true
+        default: '15'
       timeout_minutes:
         description: 'Minutes to allow each of install and uninstall'
         required: true
@@ -43,9 +53,12 @@ jobs:
           PACKAGE: ${{ inputs.package }}
           PACKAGE_PARAMS: ${{ inputs.params }}
           TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
+          LAUNCH: ${{ inputs.launch }}
+          LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
           ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -OutputDir "$env:RUNNER_TEMP\test-package"
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
 
       - name: Upload screenshots and logs
         if: always()
