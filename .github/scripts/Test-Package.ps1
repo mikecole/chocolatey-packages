@@ -101,16 +101,14 @@ function Start-InstalledApp([string[]] $ShortcutsBefore) {
     $newShortcuts = @(Get-Shortcuts | Where-Object { $_ -notin $ShortcutsBefore })
     $shell = New-Object -ComObject WScript.Shell
     foreach ($lnk in $newShortcuts) {
-        $shortcut = $shell.CreateShortcut($lnk)
-        $target = $shortcut.TargetPath
-        if (-not $target -or -not (Test-Path $target)) { continue }
-        if ((Split-Path $target -Leaf) -match 'uninst') { continue }
+        $target = $shell.CreateShortcut($lnk).TargetPath
+        if ("$(Split-Path $lnk -Leaf) $target" -match 'uninst') { continue }
 
-        $startArgs = @{ FilePath = $target }
-        if ($shortcut.Arguments) { $startArgs.ArgumentList = $shortcut.Arguments }
-        if ($shortcut.WorkingDirectory -and (Test-Path $shortcut.WorkingDirectory)) { $startArgs.WorkingDirectory = $shortcut.WorkingDirectory }
-        Start-Process @startArgs | Out-Null
-        return "the new shortcut ``$(Split-Path $lnk -Leaf)`` (``$target``)"
+        # Open the shortcut itself, as Explorer would: MSI "advertised" shortcuts report an icon
+        # or installer path as their target, and only the shell resolves them to the app.
+        Start-Process -FilePath $lnk | Out-Null
+        $shown = if ($target -like '*.exe') { " (``$target``)" } else { '' }
+        return "the new shortcut ``$(Split-Path $lnk -Leaf)``$shown"
     }
     return $null
 }
