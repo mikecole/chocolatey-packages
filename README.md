@@ -18,7 +18,7 @@ Source for packages I maintain on the [Chocolatey Community Repository](https://
 
 ## Automatic packages
 
-blender-launcher · cadzinho · caffeine · friction · gerbv · gotomeeting · line · mRemoteNG · mactype · master-me · microsoftazurestorageexplorer · shutterencoder · universal-android-debloater · whatly · whocrashed · zoom
+Each folder in [`automatic/`](automatic) is one package.
 
 ### How updates work
 
