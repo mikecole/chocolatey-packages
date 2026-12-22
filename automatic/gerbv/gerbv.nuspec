@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>gerbv</id>
+    <version>2.13.0</version>
+    <title>Gerbv</title>
+    <authors>Gerbv Project</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/gerbv/gerbv/blob/develop/COPYING</licenseUrl>
+    <projectUrl>https://gerbv.github.io/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/gerbv.png</iconUrl>
+    <description><![CDATA[Gerbv is a viewer for the files used to manufacture printed circuit boards (PCBs). It opens:
+
+* Gerber RS-274X files (RS-274D is not supported)
+* Excellon drill files
+* CSV pick-and-place files
+
+Gerbv is free and open-source software, licensed under the GPL-2.0. It was originally developed as part of the gEDA Project; this package installs the [maintained fork](https://github.com/gerbv/gerbv).
+
+## Package notes
+
+* Installs the official 64-bit build for all users, with a Start menu shortcut.
+* The installer associates `.gbr`, `.gbx`, `.cnc`, `.ncd`, `.xy` and `.gvp` files with Gerbv.
+]]></description>
+    <summary>Viewer for Gerber, Excellon drill and pick-and-place files</summary>
+    <releaseNotes>https://github.com/gerbv/gerbv/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/gerbv</packageSourceUrl>
+    <copyright>Gerbv Project contributors</copyright>
+    <projectSourceUrl>https://github.com/gerbv/gerbv</projectSourceUrl>
+    <bugTrackerUrl>https://github.com/gerbv/gerbv/issues</bugTrackerUrl>
+    <tags>gerbv gerber excellon pcb eda electronics viewer foss admin</tags>
+  </metadata>
+</package>
