@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>mtf-mapper</id>
+    <version>0.7.40</version>
+    <title>MTF Mapper</title>
+    <authors>Frans van den Bergh</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://sourceforge.net/p/mtfmapper/code/HEAD/tree/trunk/license.txt</licenseUrl>
+    <projectUrl>https://sourceforge.net/projects/mtfmapper/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/mtf-mapper.png</iconUrl>
+    <description><![CDATA[MTF Mapper measures the sharpness of lenses and cameras from photos of test charts. It finds dark rectangles on a light background and measures the Modulation Transfer Function (MTF) across their edges, using a slanted-edge method similar to ISO 12233.
+
+* Map the sharpness of a lens across the field of view
+* Measure front or back focus, for autofocus fine-tuning
+* Compare MTF/SFR curves between images, or between edges in the same image
+* Open JPEG, PNG, TIFF and many camera raw formats
+* Generate test charts to print
+
+MTF Mapper is free and open-source software, licensed under the BSD 2-Clause License. The installer also includes third-party tools and libraries under their own licenses, including gnuplot, dcraw, LibRaw, Exiv2, OpenCV and Qt.
+
+## Package notes
+
+* Installs the official 64-bit build for all users, with a Start menu shortcut.
+* The command-line tools `mtf_mapper`, `mtf_generate_test_chart` and `mtf_generate_rectangle` can be run from any prompt. The installation folder isn't added to `PATH`.
+* The graphical app finds its bundled gnuplot by itself. On the command line, plots such as `mtf_mapper --surface` need `--gnuplot-executable "C:\Program Files\MTF Mapper\bin\gnuplot\gnuplot.exe"`, or gnuplot on the `PATH`.
+* Upstream sometimes releases source code without a Windows build. This package follows the Windows builds.
+]]></description>
+    <summary>Measures lens and camera sharpness (MTF) from photos of test charts</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/mtf-mapper</packageSourceUrl>
+    <copyright>Copyright 2011 Frans van den Bergh</copyright>
+    <projectSourceUrl>https://sourceforge.net/p/mtfmapper/code/</projectSourceUrl>
+    <tags>mtf-mapper mtf sfr sharpness lens camera photography test-chart foss admin</tags>
+  </metadata>
+</package>
