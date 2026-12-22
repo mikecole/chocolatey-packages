@@ -12,12 +12,13 @@ Source for packages I maintain on the [Chocolatey Community Repository](https://
 | `automatic/` | Packages updated automatically by [Chocolatey-AU](https://github.com/chocolatey-community/chocolatey-au). Each one has an `update.ps1`. |
 | `manual/` | Packages updated by hand |
 | `icons/` | Package icons. They're kept here, not in the packages, so older gallery versions that link to them keep working. |
+| `screenshots/` | Each package's app after its last test install, cropped from the **Test package** workflow. Used in pull requests. Not every package has one. |
 | `setup/` | `au_setup.ps1`, for running AU on your own machine |
 | `.github/` | The **Test package** workflow and its script |
 
 ## Automatic packages
 
-blender-launcher · cadzinho · caffeine · friction · gotomeeting · line · mRemoteNG · mactype · master-me · microsoftazurestorageexplorer · shutterencoder · universal-android-debloater · whatly · whocrashed · zoom
+Each folder in [`automatic/`](automatic) is one package.
 
 ### How updates work
 
