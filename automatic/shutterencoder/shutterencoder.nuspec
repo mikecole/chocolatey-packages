@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>shutterencoder</id>
+    <version>20.6</version>
+    <title>Shutter Encoder</title>
+    <authors>Paul Pacifico</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/paulpacifico/shutter-encoder/blob/master/LICENSE.txt</licenseUrl>
+    <projectUrl>https://www.shutterencoder.com</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/shutterencoder.png</iconUrl>
+    <description><![CDATA[Shutter Encoder is a media transcoding, conversion and processing application built on FFmpeg, designed for video editors and post-production work. It offers:
+
+* Video, audio and image conversion, including H.264, H.265, ProRes, DNxHR, AV1 and VP9
+* Lossless cut and trim, remuxing, and audio track replacement or removal
+* Subtitle editing, embedding and burn-in
+* Loudness analysis and normalization
+* Cropping, scaling, LUTs, color adjustments, watermarks and overlays
+* Batch processing and presets
+
+Shutter Encoder is free and open-source software, licensed under the GPL-3.0. The installer includes its own Java runtime, FFmpeg and the other tools it needs.
+
+## Package notes
+
+* Installs the official 64-bit build for all users, with the installer's default shortcuts: Start menu, plus desktop and Send To menu shortcuts for Shutter Encoder and its OpenGL variant.
+* The optional Windows context menu entries are not added (the installer's default).
+* Shutter Encoder checks for new versions when it starts. To leave updates to Chocolatey, turn on "Disable updates" in its settings.
+* The vendor removes old installers when a new version is released, so an older version of this package may fail to download.
+]]></description>
+    <summary>Video, audio and image converter built on FFmpeg</summary>
+    <releaseNotes>https://www.shutterencoder.com/changelog.txt</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/shutterencoder</packageSourceUrl>
+    <copyright>Paul Pacifico 2013-2026</copyright>
+    <projectSourceUrl>https://github.com/paulpacifico/shutter-encoder</projectSourceUrl>
+    <docsUrl>https://www.shutterencoder.com/documentation/</docsUrl>
+    <bugTrackerUrl>https://github.com/paulpacifico/shutter-encoder/issues</bugTrackerUrl>
+    <tags>shutterencoder shutter-encoder video audio converter transcoder ffmpeg foss admin</tags>
+  </metadata>
+</package>
