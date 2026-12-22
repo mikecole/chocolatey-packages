@@ -17,7 +17,7 @@ Source for packages I maintain on the [Chocolatey Community Repository](https://
 
 ## Automatic packages
 
-blender-launcher · cadzinho · caffeine · desmume · friction · gotomeeting · line · mRemoteNG · mactype · master-me · microsoftazurestorageexplorer · shutterencoder · universal-android-debloater · whatly · whocrashed · zoom
+blender-launcher · cadzinho · caffeine · friction · gotomeeting · line · mRemoteNG · mactype · master-me · microsoftazurestorageexplorer · shutterencoder · universal-android-debloater · whatly · whocrashed · zoom
 
 ### How updates work
 
