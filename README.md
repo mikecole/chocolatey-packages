@@ -67,8 +67,11 @@ To avoid pushing anything, leave `$Env:au_Push` unset (`update_all.ps1` only pus
 The **Test package** workflow (Actions → Test package → Run workflow) installs a package from this repo on a fresh GitHub-hosted Windows machine, roughly the way the community repository's [package verifier](https://docs.chocolatey.org/en-us/community-repository/moderation/package-verifier) does:
 
 - packs the package and installs that exact version, with dependencies from the community repository
-- fails if install or uninstall doesn't finish within the timeout, which usually means an installer is waiting on a dialog, and saves a screenshot
+- fails if an install or the uninstall doesn't finish within the timeout, which usually means an installer is waiting on a dialog, and saves a screenshot
 - reports any app window that opens after the install
+- launches the app and takes a screenshot
+- installs it again over the existing install, as an upgrade would run the installer (it doesn't test upgrading from an older version)
+- fails if the uninstall leaves an uninstall entry, a shortcut, the package folder or program files behind, and warns about other left-over folders
 - uploads screenshots and `chocolatey.log` as an artifact
 
 GitHub's runners are Windows Server 2022/2025. The verifier uses Windows Server 2019 ([chocolatey-test-environment-box](https://github.com/chocolatey-community/chocolatey-test-environment-box)), so a pass here is strong evidence but not a guarantee.

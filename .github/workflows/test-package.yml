@@ -1,7 +1,8 @@
 # Test-installs a package from this repository on a fresh GitHub-hosted Windows machine,
 # roughly as the Chocolatey Community Repository's package verifier does: install, check
 # for hangs (an installer waiting on a dialog) and for the app opening itself, launch the app
-# and take a screenshot, then uninstall. Screenshots are uploaded as an artifact and also
+# and take a screenshot, install again over the top, then uninstall and check that nothing
+# is left behind. Screenshots are uploaded as an artifact and also
 # printed to the log as base64 JPEGs.
 # Run it from the Actions tab. See .github/scripts/Test-Package.ps1 for the details.
 name: Test package

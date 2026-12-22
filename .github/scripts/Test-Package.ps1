@@ -12,7 +12,14 @@
       4. Reports any new process with a window after the install (e.g. the app opening itself).
       5. Launches the app, waits, takes a screenshot and closes it again. It launches -Launch if
          given, otherwise the first Start menu or desktop shortcut the install added.
-      6. Uninstalls the package, with the same timeout.
+      6. Installs it again over the existing install (choco install --force), as an upgrade would run
+         the installer, with the same timeout. This doesn't test upgrading from an older version.
+      7. Uninstalls the package, with the same timeout.
+      8. Compares the machine with how it was before the install. Fails if an uninstall entry, a
+         shortcut, the package's lib folder or a folder with program files (.exe or .dll) is left.
+         Other left-over folders are only a warning, because some apps keep settings there on purpose.
+    The package's direct dependencies are installed before the comparison starts, because they
+    stay installed when the package is uninstalled.
     Screenshots and the Chocolatey log go to $OutputDir for upload as an artifact. Each screenshot
     is also printed to the log as a base64 JPEG between "BEGIN SCREENSHOT <name>" and
     "END SCREENSHOT <name>" lines, so it can be read from the job log without downloading the
@@ -90,6 +97,44 @@ function Get-Shortcuts {
         Select-Object -ExpandProperty FullName)
 }
 
+function Get-InstallState {
+    # What an install normally adds and an uninstall should remove. Keys are unique, values are for display.
+    $entries = @{}
+    $keys = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
+            'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
+            'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'
+    Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.PSObject.Properties['DisplayName'] -and $_.DisplayName } |
+        ForEach-Object { $entries[$_.PSPath] = $_.DisplayName }
+
+    $toolsLocation = if ($env:ChocolateyToolsLocation) { $env:ChocolateyToolsLocation } else { "$env:SystemDrive\tools" }
+    $parents = $env:ProgramFiles, ${env:ProgramFiles(x86)}, "$env:LOCALAPPDATA\Programs", $toolsLocation |
+        Where-Object { $_ -and (Test-Path $_) }
+    $folders = @(if ($parents) { Get-ChildItem -Path $parents -Directory -Force -ErrorAction SilentlyContinue |
+        Where-Object { $_.FullName -ne "$env:LOCALAPPDATA\Programs\Common" } |   # Windows creates this one itself
+        Select-Object -ExpandProperty FullName })
+
+    @{ Entries = $entries; Folders = $folders; Shortcuts = @(Get-Shortcuts) }
+}
+
+function Get-Leftovers($Before) {
+    # Problems fail the test; Warnings are only reported
+    $now = Get-InstallState
+    $problems = @(
+        $now.Entries.Keys | Where-Object { -not $Before.Entries.ContainsKey($_) } | ForEach-Object { "uninstall entry ``$($now.Entries[$_])``" }
+        $now.Shortcuts | Where-Object { $_ -notin $Before.Shortcuts } | ForEach-Object { "shortcut ``$_``" }
+        $libFolder = Join-Path $env:ChocolateyInstall "lib\$id"
+        if (Test-Path $libFolder) { "package folder ``$libFolder``" }
+    )
+    $warnings = @()
+    foreach ($folder in ($now.Folders | Where-Object { $_ -notin $Before.Folders })) {
+        $files = @(Get-ChildItem $folder -Recurse -File -Force -ErrorAction SilentlyContinue)
+        $programs = @($files | Where-Object { $_.Extension -in '.exe', '.dll' })
+        if ($programs) { $problems += "folder ``$folder`` with $($programs.Count) program file(s), e.g. $($programs[0].Name)" }
+        else { $warnings += "folder ``$folder`` ($($files.Count) files, no programs)" }
+    }
+    @{ Problems = $problems; Warnings = $warnings }
+}
+
 function Start-InstalledApp([string[]] $ShortcutsBefore) {
     # Returns a description of what was launched, or $null if there was nothing to launch
     if ($Launch) {
@@ -150,9 +195,16 @@ $source = "$packDir;https://community.chocolatey.org/api/v2/"
 $installArgs = "install $id --version $version --source=`"$source`" --yes --no-progress"
 if ($PackageParameters) { $installArgs += " --params=`"$PackageParameters`"" }
 
+# --- Dependencies -----------------------------------------------------------------------------
+# If one can't be installed here, carry on: the package's own install then reports the problem.
+foreach ($dependency in $xml.SelectNodes("//*[local-name()='dependency']")) {
+    $exitCode = Invoke-ChocoWithTimeout "install $($dependency.id) --yes --no-progress" 'dependency'
+    Write-Summary "- Dependency ``$($dependency.id)``: exit code $exitCode"
+}
+
 # --- Install ----------------------------------------------------------------------------------
 $before = (Get-Process).Id
-$shortcutsBefore = Get-Shortcuts
+$stateBefore = Get-InstallState
 $started = Get-Date
 $exitCode = Invoke-ChocoWithTimeout $installArgs 'install'
 $elapsed = [int]((Get-Date) - $started).TotalSeconds
@@ -183,7 +235,7 @@ if ($null -eq $exitCode) {
     $beforeLaunch = (Get-Process).Id
     $launchFailed = $false
     try {
-        $launched = Start-InstalledApp $shortcutsBefore
+        $launched = Start-InstalledApp $stateBefore.Shortcuts
     } catch {
         $launched = $null
         $launchFailed = $true
@@ -209,6 +261,18 @@ if ($null -eq $exitCode) {
         Write-Summary '- Nothing to launch: the install added no shortcut. Use the workflow''s launch input to name an exe.'
     }
 
+    # --- Reinstall --------------------------------------------------------------------------------
+    $started = Get-Date
+    $exitCode = Invoke-ChocoWithTimeout "$installArgs --force" 'reinstall'
+    $elapsed = [int]((Get-Date) - $started).TotalSeconds
+    if ($null -eq $exitCode) {
+        $failures.Add("Installing over the existing install did not finish within $TimeoutMinutes minutes, so upgrades may hang too; see reinstall-timeout.png in the artifact.")
+    } elseif ($exitCode -notin $validExitCodes) {
+        $failures.Add("Installing over the existing install failed with exit code $exitCode after $elapsed s, so upgrades may fail too.")
+    } else {
+        Write-Summary "- Install over the existing install: exit code $exitCode after $elapsed s"
+    }
+
     # --- Uninstall --------------------------------------------------------------------------------
     $started = Get-Date
     $exitCode = Invoke-ChocoWithTimeout "uninstall $id --yes --no-progress" 'uninstall'
@@ -219,6 +283,16 @@ if ($null -eq $exitCode) {
         $failures.Add("Uninstall failed with exit code $exitCode after $elapsed s.")
     } else {
         Write-Summary "- Uninstall: exit code $exitCode after $elapsed s"
+
+        # Some uninstallers finish in the background, so give them up to 30 seconds
+        $deadline = (Get-Date).AddSeconds(30)
+        do {
+            Start-Sleep -Seconds 3
+            $left = Get-Leftovers $stateBefore
+        } while (($left.Problems -or $left.Warnings) -and (Get-Date) -lt $deadline)
+        $left.Problems | ForEach-Object { $failures.Add("Left behind after the uninstall: $_") }
+        $left.Warnings | ForEach-Object { Write-Summary "- :warning: Left behind after the uninstall: $_" }
+        if (-not $left.Problems -and -not $left.Warnings) { Write-Summary '- Nothing left behind after the uninstall' }
     }
 }
 
