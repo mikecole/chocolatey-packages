@@ -1,9 +1,9 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$checksum64 = '8e81e0d7dc401880c4cdfd14db8bed51308608b7aa67fa1e2ca31ccaa71cad93'
+$checksum64 = '04b389e4f8bff57d3894878d12d380f41cdb31021e1c57e29403f2d0c5d2093b'
 
 
-$url64 = 'https://cdn.zoom.us/prod/7.2.5.51704/x64/ZoomInstallerFull.msi'
+$url64 = 'https://cdn.zoom.us/prod/7.3.0.55624/x64/ZoomInstallerFull.msi'
 
 $silentArgs = '/quiet /qn /norestart'
 
