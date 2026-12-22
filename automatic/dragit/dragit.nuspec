@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>dragit</id>
+    <version>1.0.0</version>
+    <title>Dragit</title>
+    <authors>Piotr Gołąb (sireliah)</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/sireliah/dragit/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/sireliah/dragit</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/dragit.png</iconUrl>
+    <description><![CDATA[Dragit shares files between computers on the same local network, by drag and drop. It:
+
+* Finds other devices running Dragit automatically, using mDNS, with nothing to configure
+* Sends files and folders when you drop them on a device
+* Asks the receiving device to accept each transfer
+* Encrypts transfers, and uses no external servers
+* Works on Windows and Linux
+
+Dragit is free and open-source software, licensed under the GPL-3.0. Its developer describes it as being in the development phase, to be used at your own risk.
+
+## Package notes
+
+* Installs the official portable 64-bit build into the Chocolatey lib folder, with an all-users Start menu shortcut.
+* Dragit listens on TCP port 36571, and on UDP port 5353 for mDNS discovery. The first time you start it, Windows Firewall normally asks whether to allow "Dragit, intuitive file sharing". Allow it, or other devices may not be able to find you or send you files. This package doesn't add firewall rules, and doesn't remove the ones Windows creates from your answer.
+* Received files go to your Downloads folder, which you can change in the app. A received file is written over an existing file with the same name.
+* Settings, including the port, are kept per user in `%APPDATA%\dragit` and stay there after an uninstall.
+* Version 1.0.0 can't exchange files with earlier versions of Dragit, so update it on every device.
+]]></description>
+    <summary>Drag-and-drop file sharing between computers on the same network</summary>
+    <releaseNotes>https://github.com/sireliah/dragit/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/dragit</packageSourceUrl>
+    <copyright>Piotr Gołąb and Dragit contributors</copyright>
+    <projectSourceUrl>https://github.com/sireliah/dragit</projectSourceUrl>
+    <docsUrl>https://github.com/sireliah/dragit#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/sireliah/dragit/issues</bugTrackerUrl>
+    <tags>dragit file-sharing file-transfer lan mdns p2p foss admin</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.44.35211" />
+    </dependencies>
+  </metadata>
+</package>
