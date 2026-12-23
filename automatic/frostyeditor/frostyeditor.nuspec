@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>frostyeditor</id>
+    <version>1.0.6.3</version>
+    <title>Frosty Editor</title>
+    <authors>CadeEvs, Frosty Tool Suite contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/CadeEvs/FrostyToolsuite/blob/v1.0.6.3/README.md#license</licenseUrl>
+    <projectUrl>https://github.com/CadeEvs/FrostyToolsuite</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/frostyeditor.png</iconUrl>
+    <description><![CDATA[Frosty Editor is a tool for making mods for games that run on DICE's Frostbite engine, such as Battlefield, Dragon Age: Inquisition, Mass Effect: Andromeda, Mirror's Edge Catalyst, Need for Speed and Star Wars Battlefront. It lets you browse a game's assets, change them and export the result as a mod.
+
+To apply mods and play with them, use Frosty Mod Manager, which is the separate package `frostymodmanager`.
+
+This version is free to use under the CC BY-NC-ND 4.0 license. The project has since moved its source code to the GPL-3.0.
+
+No games or mods are included. Using mods in online games may break the game's rules.
+
+## Package notes
+
+* Frosty Editor is a portable app that keeps caches and other files in its own folder. The package therefore installs it to `FrostyEditor` in the Chocolatey tools location (by default `C:\tools\FrostyEditor`), and gives users write access to that folder.
+* Upgrades replace only the program files. Plugins and other files you added stay in that folder, and are also left there when the package is uninstalled.
+* Adds a Start menu shortcut for all users.
+* Needs .NET Framework 4.8, which is part of Windows 10 1903 and later and Windows 11.
+* Some antivirus programs flag game modding tools.
+* Close Frosty Editor before upgrading.
+]]></description>
+    <summary>Mod editor for games on the Frostbite engine</summary>
+    <releaseNotes>https://github.com/CadeEvs/FrostyToolsuite/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/frostyeditor</packageSourceUrl>
+    <copyright>CadeEvs, Frosty Tool Suite contributors</copyright>
+    <projectSourceUrl>https://github.com/CadeEvs/FrostyToolsuite</projectSourceUrl>
+    <docsUrl>https://github.com/CadeEvs/FrostyToolsuite</docsUrl>
+    <bugTrackerUrl>https://github.com/CadeEvs/FrostyToolsuite/issues</bugTrackerUrl>
+    <tags>frosty frostyeditor frostbite game modding mod-editor portable admin</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
