@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>mongrel</id>
+    <version>5.78.6</version>
+    <title>Mongrel</title>
+    <authors>VisorCraft, LLC</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.visorcraft.com/pricing</licenseUrl>
+    <projectUrl>https://www.visorcraft.com/mongrel</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/mongrel.png</iconUrl>
+    <description><![CDATA[Mongrel is a workbench for databases. It connects to more than 30 kinds, such as PostgreSQL, MySQL, SQL Server, Oracle, SQLite, MongoDB and Redis, to run queries and to browse, edit, compare and migrate data. The same window also has terminals, file transfer over FTP and SFTP, Docker and Kubernetes tools, and an API client.
+
+Mongrel is commercial software, sold as a yearly subscription. A 7-day trial starts from the app, which also asks you to accept its license terms.
+
+## Package notes
+
+* Downloads and runs the official 64-bit installer without prompts, for all users.
+* If the Microsoft Edge WebView2 Runtime is missing, the installer downloads it from Microsoft.
+]]></description>
+    <summary>Database workbench with terminals, file transfer and an API client</summary>
+    <releaseNotes>https://www.visorcraft.com/mongrel</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/mongrel</packageSourceUrl>
+    <copyright>2014-2026 VisorCraft, LLC</copyright>
+    <docsUrl>https://www.visorcraft.com/installation-guide</docsUrl>
+    <bugTrackerUrl>https://www.visorcraft.com/portal/support</bugTrackerUrl>
+    <tags>mongrel database sql client postgresql mysql sqlite ssh docker api-client trial admin</tags>
+  </metadata>
+</package>
