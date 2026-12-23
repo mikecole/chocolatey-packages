@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>semeru8</id>
+    <version>8.0.514.0</version>
+    <title>IBM Semeru Runtime Open Edition 8 (JDK)</title>
+    <authors>IBM, Eclipse OpenJ9 contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://openjdk.org/legal/gplv2+ce.html</licenseUrl>
+    <projectUrl>https://developer.ibm.com/languages/semeru-runtimes/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/semeru8.png</iconUrl>
+    <description><![CDATA[IBM Semeru Runtime Open Edition is IBM's free build of Java. It combines the OpenJDK class libraries with the Eclipse OpenJ9 virtual machine, which is designed to start quickly and use little memory.
+
+This package installs the Java 8 development kit (JDK), which includes the runtime (JRE).
+
+Semeru Runtime Open Edition is free and open-source software, licensed under the GPL-2.0 with the Classpath Exception.
+
+## Package notes
+
+* Installs the official signed 64-bit build, or the 32-bit one on 32-bit Windows or with `--x86`.
+* Adds Java to the PATH, sets `JAVA_HOME` and opens `.jar` files with it, for all users. If you have another Java, this can change which one your programs use.
+* To choose the features yourself, use the installer's `ADDLOCAL` property. This example leaves out `JAVA_HOME`: `choco install semeru8 --install-arguments="ADDLOCAL=FeatureMain,FeatureEnvironment"`
+]]></description>
+    <summary>IBM's free Java 8 JDK, with the OpenJ9 virtual machine</summary>
+    <releaseNotes>https://github.com/ibmruntimes/semeru8-binaries/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/semeru8</packageSourceUrl>
+    <copyright>IBM Corporation and others</copyright>
+    <projectSourceUrl>https://github.com/ibmruntimes/semeru8-binaries</projectSourceUrl>
+    <docsUrl>https://www.ibm.com/support/pages/semeru-runtimes-support</docsUrl>
+    <bugTrackerUrl>https://github.com/ibmruntimes/Semeru-Runtimes/issues</bugTrackerUrl>
+    <tags>semeru8 semeru java jdk java8 openj9 openjdk ibm foss admin</tags>
+  </metadata>
+</package>
