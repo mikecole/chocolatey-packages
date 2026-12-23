@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>rocq-platform</id>
-    <version>2026.7.0</version>
+    <version>2026.7.0.20261223</version>
     <title>Rocq Platform</title>
     <authors>The Rocq Team</authors>
     <owners>cole.mike</owners>
