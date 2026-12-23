@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>rexuiz</id>
+    <version>2.5.5.260531</version>
+    <title>Rexuiz</title>
+    <authors>kasymovga, Rexuiz contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/kasymovga/DarkPlacesRM/blob/master/COPYING</licenseUrl>
+    <projectUrl>https://rexuiz.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/rexuiz.png</iconUrl>
+    <description><![CDATA[Rexuiz is a fast first-person shooter in the style of Quake, based on the open-source game Nexuiz. Play online or against bots, in modes such as deathmatch, capture the flag and race.
+
+Rexuiz is free and open-source software, licensed under the GPL.
+
+## Package notes
+
+* The download is about 700 MB.
+* Adds a Start menu shortcut for all users.
+* Settings, screenshots and downloaded maps are kept in each user's `Documents\My Games` folder, and are left there when the package is uninstalled.
+* The shortcut starts the game itself, not the Rexuiz launcher. The launcher updates the game files, which Chocolatey does instead.
+* The macOS and Linux programs, dedicated server scripts and map editor in the download are left out.
+]]></description>
+    <summary>Fast free first-person shooter based on Nexuiz</summary>
+    <releaseNotes>https://rexuiz.com/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/rexuiz</packageSourceUrl>
+    <copyright>id Software, Forest Hale, Alientrap, Rexuiz contributors</copyright>
+    <projectSourceUrl>https://github.com/kasymovga/rexuiz</projectSourceUrl>
+    <docsUrl>https://rexuiz.com/</docsUrl>
+    <bugTrackerUrl>https://github.com/kasymovga/rexuiz/issues</bugTrackerUrl>
+    <tags>rexuiz nexuiz game fps shooter quake multiplayer foss admin</tags>
+  </metadata>
+</package>
