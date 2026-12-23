@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>batteryhub</id>
+    <version>1.0.0</version>
+    <title>BatteryHub</title>
+    <authors>BigTiger</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/BigTiger12688/BatteryHub/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://bigtiger12688.github.io/BatteryHub/en/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/batteryhub.png</iconUrl>
+    <description><![CDATA[BatteryHub shows the battery levels of your Bluetooth devices, and of supported 2.4 GHz mice, keyboards and headsets, in the Windows tray. It also offers:
+
+* Low-battery alerts per device
+* Optional battery history, with an estimate of the time remaining
+* Custom profiles for devices it doesn't support yet
+* JSON output for scripts
+
+BatteryHub is free and open-source software, licensed under the GPL-3.0 or later.
+
+## Package notes
+
+* Installs the official 64-bit portable build for all users, with a Start menu shortcut.
+* Upgrading or uninstalling the package closes BatteryHub if it's running.
+* Settings and history are kept in `%LOCALAPPDATA%\BatteryHub-Rust`, and are left there when the package is uninstalled.
+* BatteryHub offers its own updates. Those install a second copy in your user profile, so upgrade with Chocolatey instead.
+]]></description>
+    <summary>Battery levels of Bluetooth and wireless devices in the tray</summary>
+    <releaseNotes>https://github.com/BigTiger12688/BatteryHub/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/batteryhub</packageSourceUrl>
+    <copyright>BatteryHub contributors</copyright>
+    <projectSourceUrl>https://github.com/BigTiger12688/BatteryHub</projectSourceUrl>
+    <docsUrl>https://github.com/BigTiger12688/BatteryHub/blob/main/docs/help.en.md</docsUrl>
+    <bugTrackerUrl>https://github.com/BigTiger12688/BatteryHub/issues</bugTrackerUrl>
+    <tags>batteryhub battery bluetooth headset mouse keyboard tray foss admin</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="100.0.1185.36" />
+    </dependencies>
+  </metadata>
+</package>
