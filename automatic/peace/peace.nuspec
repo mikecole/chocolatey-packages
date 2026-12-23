@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>peace</id>
+    <version>1.7.0.12</version>
+    <title>Peace Equalizer</title>
+    <authors>Peter Verbeek</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</licenseUrl>
+    <projectUrl>https://sourceforge.net/projects/peace-equalizer-apo-extension/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/peace.png</iconUrl>
+    <description><![CDATA[Peace is a graphical interface for Equalizer APO, the system-wide equalizer for Windows. It offers:
+
+* Sliders for up to 31 frequencies, per speaker if needed
+* Saved configurations, switched from the system tray, shortcuts or hotkeys
+* Ready-made headphone equalizations from the AutoEQ and OPRA projects
+* Bass, treble, balance and other effects, and a graph of the result
+
+Peace is free and open-source software, licensed under the GPL-2.0.
+
+## Package notes
+
+* Installs the official `Peace.exe` into Equalizer APO's `config` folder, which is the author's documented way to install it without the setup tool. Equalizer APO is installed as a dependency.
+* **After the first install**, run Equalizer APO's Device Selector (called Configurator in older versions) to choose your audio devices, then restart Windows. Peace has no effect on the sound until then.
+* Adds a Start menu shortcut for all users.
+* Close Peace before upgrading.
+* Your configurations are kept in the same `config` folder, and are left there when the package is uninstalled.
+* The author's download link always serves the newest version, so when a new version is released this package fails its checksum until the package is updated.
+]]></description>
+    <summary>Graphical interface for Equalizer APO</summary>
+    <releaseNotes>https://sourceforge.net/projects/peace-equalizer-apo-extension/files/Readme.txt/download</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/peace</packageSourceUrl>
+    <copyright>P.E. Verbeek</copyright>
+    <projectSourceUrl>https://sourceforge.net/projects/peace-equalizer-apo-extension/files/Source%20code/</projectSourceUrl>
+    <docsUrl>https://sourceforge.net/projects/peace-equalizer-apo-extension/files/</docsUrl>
+    <bugTrackerUrl>https://sourceforge.net/projects/peace-equalizer-apo-extension/support</bugTrackerUrl>
+    <tags>peace equalizer equalizer-apo audio headphones foss admin</tags>
+    <dependencies>
+      <dependency id="equalizerapo" version="1.4.2" />
+    </dependencies>
+  </metadata>
+</package>
