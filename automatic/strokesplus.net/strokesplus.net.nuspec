@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>strokesplus.net</id>
+    <version>0.5.8.0</version>
+    <title>StrokesPlus.net</title>
+    <authors>Rob Yapchanyk</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://strokesplus.net/</licenseUrl>
+    <projectUrl>https://strokesplus.net/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/strokesplus.net.png</iconUrl>
+    <description><![CDATA[StrokesPlus.net runs actions when you draw shapes with the mouse, a pen or your finger. It also has hotkeys, text expansion, and scripts in JavaScript for your own actions.
+
+StrokesPlus.net is freeware. The license is in `License.txt` in the program's folder.
+
+## Package notes
+
+* Installs the official build for all users.
+* Upgrading or uninstalling the package closes StrokesPlus.net if it's running.
+* Version 0.5.8.0 is the final release. Its developer now makes [Input.Observer](https://input.observer/) instead.
+* StrokesPlus.net is a different app from the older StrokesPlus, which has its own package: `strokesplus`.
+]]></description>
+    <summary>Mouse gestures and hotkeys for Windows</summary>
+    <releaseNotes>https://strokesplus.net/ChangeLog.txt</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/strokesplus.net</packageSourceUrl>
+    <copyright>Rob Yapchanyk</copyright>
+    <docsUrl>https://strokesplus.net/cindex.html</docsUrl>
+    <tags>strokesplus.net strokesplus mouse gestures hotkeys touch automation freeware admin</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="100.0.1185.36" />
+    </dependencies>
+  </metadata>
+</package>
