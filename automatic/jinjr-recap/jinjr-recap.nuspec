@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>jinjr-recap</id>
+    <version>1.2.0</version>
+    <title>Jinjr Recap</title>
+    <authors>Jinjr Studio</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/ItsRealDennis/jinjr-recap/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://jinjr.vercel.app/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/jinjr-recap.png</iconUrl>
+    <description><![CDATA[Jinjr Recap turns a YouTube video that has captions into a short summary, key points with clickable times, or a simple explanation. It can also show just the transcript.
+
+Jinjr Recap is free and open-source software, licensed under the MIT license.
+
+## Package notes
+
+* Installs the official 64-bit build for the user who installs the package, not for all users. That's the only choice its installer has.
+* Showing the transcript needs no account. For the other modes you need your own API key from Anthropic, OpenAI or a compatible service. That service charges you for it, and receives the video's title, channel and transcript.
+* The publisher doesn't sign the installer.
+* The package keeps your settings when you uninstall it. API keys stay in Windows Credential Manager.
+* Jinjr Recap also has its own updater.
+]]></description>
+    <summary>Turns YouTube videos with captions into short summaries</summary>
+    <releaseNotes>https://github.com/ItsRealDennis/jinjr-recap/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/jinjr-recap</packageSourceUrl>
+    <copyright>2026 Jinjr Studio</copyright>
+    <projectSourceUrl>https://github.com/ItsRealDennis/jinjr-recap</projectSourceUrl>
+    <docsUrl>https://github.com/ItsRealDennis/jinjr-recap#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/ItsRealDennis/jinjr-recap/issues</bugTrackerUrl>
+    <tags>jinjr-recap youtube summary transcript captions ai video foss</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="100.0.1185.36" />
+    </dependencies>
+  </metadata>
+</package>
