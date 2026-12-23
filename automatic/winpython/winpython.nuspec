@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>winpython</id>
+    <version>3.14.11</version>
+    <title>WinPython</title>
+    <authors>WinPython development team</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/winpython/winpython/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://winpython.github.io/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/winpython.png</iconUrl>
+    <description><![CDATA[WinPython is a portable Python distribution for Windows. It lives in one folder and doesn't register itself as the system's Python, so it can sit beside other Python installs.
+
+WinPython is free and open-source software, licensed under the MIT license. The packages it bundles have their own licenses.
+
+## Package notes
+
+* Installs the official 64-bit "dot" edition: Python, pip and WinPython's own tools, **without** the scientific packages, Jupyter, Spyder or VS Code. The launchers for those four are in the folder, but only work after you install the app they start.
+* Installs to the Chocolatey tools location, in the versioned folder WinPython uses, for example `C:\tools\WPy64-314110`. To add Python packages, use `pip install` in the WinPython Command Prompt.
+* Adds Start menu shortcuts for IDLE, the WinPython Command Prompt, PowerShell prompt and interpreter. `python` isn't added to the PATH.
+* **Upgrades install the new version beside the old one**, so the Python packages you added to the old version keep working there. The shortcuts then point to the new version. Delete the old folder when you no longer need it.
+* Uninstalling removes the current version, including Python packages you added to it. Your files in its `notebooks` and `settings` folders are left.
+* Follows the Python 3.14 series, which WinPython currently recommends.
+]]></description>
+    <summary>Portable Python distribution for Windows</summary>
+    <releaseNotes>https://github.com/winpython/winpython/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/winpython</packageSourceUrl>
+    <copyright>Pierre Raybaut 2009-2013, WinPython development team 2014-2026</copyright>
+    <projectSourceUrl>https://github.com/winpython/winpython</projectSourceUrl>
+    <docsUrl>https://winpython.github.io/</docsUrl>
+    <bugTrackerUrl>https://github.com/winpython/winpython/issues</bugTrackerUrl>
+    <tags>winpython python portable scientific foss admin</tags>
+  </metadata>
+</package>
