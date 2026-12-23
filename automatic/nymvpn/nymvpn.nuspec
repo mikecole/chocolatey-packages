@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>nymvpn</id>
+    <version>2026.18.0</version>
+    <title>NymVPN</title>
+    <authors>Nym Technologies</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/nymtech/nym-vpn-client/blob/develop/LICENSE</licenseUrl>
+    <projectUrl>https://nym.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/nymvpn.png</iconUrl>
+    <description><![CDATA[NymVPN is a VPN that sends your traffic through a decentralized network, so no single server knows both who you are and what you connect to. It has two modes:
+
+* **Fast**, through two servers, for everyday use
+* **Anonymous**, through a five-hop mixnet that also hides traffic patterns, for more privacy at a lower speed
+
+You need a NymVPN subscription to connect. The app is free and open-source software, licensed under the GPL-3.0 license.
+
+## Package notes
+
+* Installs the official 64-bit build for all users, including the NymVPN service and its network drivers.
+* Upgrading stops the VPN service, so an active VPN connection drops until the new version has started and you connect again.
+* The package keeps your settings and account data when you uninstall it.
+* NymVPN also has its own updater.
+]]></description>
+    <summary>Privacy-focused VPN with an optional five-hop mixnet</summary>
+    <releaseNotes>https://github.com/nymtech/nym-vpn-client/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/nymvpn</packageSourceUrl>
+    <copyright>2026 Nym Technologies SA</copyright>
+    <projectSourceUrl>https://github.com/nymtech/nym-vpn-client</projectSourceUrl>
+    <docsUrl>https://github.com/nymtech/nym-vpn-client#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/nymtech/nym-vpn-client/issues</bugTrackerUrl>
+    <tags>nymvpn nym vpn mixnet privacy wireguard network foss admin</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="100.0.1185.36" />
+    </dependencies>
+  </metadata>
+</package>
