@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>openfiles</id>
+    <version>3.2026.1129</version>
+    <title>OpenFiles</title>
+    <authors>leungwensen</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://openfiles.pansysoft.app/</licenseUrl>
+    <projectUrl>https://openfiles.pansysoft.app/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/openfiles.png</iconUrl>
+    <description><![CDATA[OpenFiles is a file manager that can also open more than 350 file formats: documents, spreadsheets, photos, videos, code, archives, CAD drawings and more. It has tabs, split view, a quick preview with the Space key, and workflows for batches of files. You can also use it with an AI assistant.
+
+OpenFiles is proprietary software. Browsing and viewing files on your computer needs no account. The built-in AI service needs an account and uses paid credits, or you can use your own AI provider.
+
+## Package notes
+
+* Installs the official 64-bit build for all users.
+* The publisher doesn't sign the installer.
+* The package keeps your settings when you uninstall it.
+* OpenFiles also has its own updater.
+]]></description>
+    <summary>File manager and viewer for more than 350 file formats</summary>
+    <releaseNotes>https://openfiles.pansysoft.app/changelog</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/openfiles</packageSourceUrl>
+    <copyright>2026 leungwensen</copyright>
+    <docsUrl>https://openfiles.pansysoft.app/docs/en</docsUrl>
+    <bugTrackerUrl>https://github.com/pansysoft/openfiles.desktop/issues</bugTrackerUrl>
+    <tags>openfiles file-manager file-viewer preview editor documents cad ai admin</tags>
+  </metadata>
+</package>
