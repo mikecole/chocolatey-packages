@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>gaiasky</id>
+    <version>4.0.2</version>
+    <title>Gaia Sky</title>
+    <authors>Toni Sagristà Sellés, ARI - ZAH, Universität Heidelberg</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://codeberg.org/gaiasky/gaiasky/src/branch/master/LICENSE.md</licenseUrl>
+    <projectUrl>https://gaiasky.space/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/gaiasky.png</iconUrl>
+    <description><![CDATA[Gaia Sky is a 3D map of the universe that you can fly through. It shows planets, moons, asteroids, galaxies and more than a billion stars measured by the European Space Agency's Gaia mission. It also supports virtual reality headsets, Python scripting and planetarium projection.
+
+Gaia Sky is free and open-source software, licensed under the MPL-2.0.
+
+## Package notes
+
+* Installs the official 64-bit build for all users. It includes its own Java.
+* **On first start, Gaia Sky asks you to download data**, at least a base pack. The larger star catalogs can take many gigabytes.
+* You need a graphics card that supports OpenGL 3.3 or later.
+* Data and settings are kept in each user's `.gaiasky` folder, and are left there when the package is uninstalled.
+]]></description>
+    <summary>3D universe explorer with data from the Gaia mission</summary>
+    <releaseNotes>https://codeberg.org/gaiasky/gaiasky/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/gaiasky</packageSourceUrl>
+    <copyright>Gaia Sky contributors</copyright>
+    <projectSourceUrl>https://codeberg.org/gaiasky/gaiasky</projectSourceUrl>
+    <docsUrl>https://gaia.ari.uni-heidelberg.de/gaiasky/docs/</docsUrl>
+    <bugTrackerUrl>https://codeberg.org/gaiasky/gaiasky/issues</bugTrackerUrl>
+    <tags>gaiasky gaia-sky gaia astronomy planetarium space 3d vr universe science foss admin</tags>
+  </metadata>
+</package>
