@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>qsynth</id>
+    <version>0.9.91</version>
+    <title>Qsynth</title>
+    <authors>Rui Nuno Capela</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/rncbc/qsynth/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://qsynth.sourceforge.io/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/qsynth.png</iconUrl>
+    <description><![CDATA[Qsynth is a graphical interface for FluidSynth, a software synthesizer that plays MIDI with SoundFont files. Use it to load SoundFonts, adjust reverb, chorus and gain, and run several synthesizer engines at once.
+
+Qsynth is free and open-source software, licensed under the GPL-2.0 or later.
+
+## Package notes
+
+* Installs the official 64-bit build for all users, which includes FluidSynth.
+* The Windows build is often behind the Linux one: the author published 0.9.91 for Windows, while Linux is at 1.0. This package follows the Windows builds.
+* **You need a SoundFont file (`.sf2`) to hear anything.** None is included.
+* To play from other programs, you also need a virtual MIDI cable, such as loopMIDI.
+* The publisher doesn't sign the installer.
+]]></description>
+    <summary>Graphical interface for the FluidSynth synthesizer</summary>
+    <releaseNotes>https://github.com/rncbc/qsynth/blob/main/ChangeLog</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/qsynth</packageSourceUrl>
+    <copyright>2003-2024 Rui Nuno Capela</copyright>
+    <projectSourceUrl>https://github.com/rncbc/qsynth</projectSourceUrl>
+    <docsUrl>https://qsynth.sourceforge.io/</docsUrl>
+    <bugTrackerUrl>https://sourceforge.net/p/qsynth/tickets/</bugTrackerUrl>
+    <tags>qsynth fluidsynth midi synthesizer soundfont sf2 audio music foss admin</tags>
+  </metadata>
+</package>
