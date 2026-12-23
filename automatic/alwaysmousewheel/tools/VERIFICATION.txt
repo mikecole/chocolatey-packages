@@ -1,0 +1,17 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+The two zip files are unmodified copies of the official downloads. To check them:
+
+1. Download the files. These links always give the newest version, so they only match while this is it.
+   32-bit: https://www.softwareok.com/Download/AlwaysMouseWheel.zip
+   64-bit: https://www.softwareok.com/Download/AlwaysMouseWheel_x64.zip
+2. Get their checksums with: Get-FileHash <file> -Algorithm SHA256
+3. Compare them with these:
+
+   Version: 6.66
+   checksum32: ff63520c91644964cf760eaa833a582a13d53340686790edd9a69779d1f3c14a
+   checksum64: fdfe3c39950296588744db935e6ca0c398c234a79efc3228f0255703d987425b
+
+LICENSE.txt was copied from https://www.softwareok.com/?seite=Microsoft/AlwaysMouseWheel/Eula
