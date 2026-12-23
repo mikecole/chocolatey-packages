@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>exist-db</id>
+    <version>6.4.2</version>
+    <title>eXist-db</title>
+    <authors>The eXist-db Authors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/eXist-db/exist/blob/develop/LICENSE</licenseUrl>
+    <projectUrl>https://exist-db.org/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/exist-db.png</iconUrl>
+    <description><![CDATA[eXist-db is a database for XML documents, and a platform for building applications with them. You query it with XQuery, and it includes a web dashboard, a browser-based editor (eXide) and REST and WebDAV access.
+
+eXist-db is free and open-source software, licensed under the LGPL-2.1.
+
+## Before you start
+
+* **You need Java 8 or later on the PATH.** The package doesn't install it, so that you can choose which Java to use. For example: `choco install temurin8`.
+* **The database administrator (`admin`) has no password until you set one**, and the web server listens on port 8080. Set a password before other computers can reach yours.
+
+## Package notes
+
+* Installs to `exist-db` in the Chocolatey tools location (by default `C:\tools\exist-db`), and gives users write access to that folder. Your databases are in its `data` folder.
+* Adds a Start menu shortcut for the eXist-db launcher, for all users. To start the server from the command line, run `bin\startup.bat`.
+* Upgrading or uninstalling stops with a message if eXist-db is running or set up as a Windows service, so shut it down first. **Back up your databases before upgrading.**
+* Upgrades keep configuration files that you changed. The new version's copy is saved beside each one, with `.new` added to its name.
+* Uninstalling keeps your databases and the configuration files you changed.
+]]></description>
+    <summary>Open-source native XML database</summary>
+    <releaseNotes>https://github.com/eXist-db/exist/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/exist-db</packageSourceUrl>
+    <copyright>2001 The eXist-db Authors</copyright>
+    <projectSourceUrl>https://github.com/eXist-db/exist</projectSourceUrl>
+    <docsUrl>https://exist-db.org/exist/apps/doc/</docsUrl>
+    <bugTrackerUrl>https://github.com/eXist-db/exist/issues</bugTrackerUrl>
+    <tags>exist-db existdb xml database xquery nosql java foss admin</tags>
+  </metadata>
+</package>
