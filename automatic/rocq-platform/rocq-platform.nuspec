@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>rocq-platform</id>
+    <version>2026.7.0</version>
+    <title>Rocq Platform</title>
+    <authors>The Rocq Team</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/rocq-prover/platform/blob/main/README.md</licenseUrl>
+    <projectUrl>https://rocq-prover.org/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/rocq-platform.png</iconUrl>
+    <description><![CDATA[Rocq, known as Coq until version 9, is an interactive proof assistant. You write definitions, programs and theorems in its language, and it checks the proofs.
+
+The Rocq Platform is the Rocq team's distribution of it: the Rocq prover, the RocqIDE editor, the language servers for VS Code, and a tested set of libraries and plugins such as Mathematical Components, Stdlib, Equations, Iris, Interval and Elpi.
+
+Rocq is free and open-source software, licensed under the LGPL-2.1. The other packages have their own licenses, which are in the installed files.
+
+The older `coq` package installs Coq 8.13 and is not related to this one.
+
+## Package notes
+
+* Installs the official signed 64-bit build to a folder for its version, such as `C:\Rocq-Platform-2026.07.0`, with Start menu shortcuts for RocqIDE and a Rocq shell. The commands aren't added to the PATH.
+* The download is about 540 MB.
+* **CompCert is not installed by default**, because it isn't open source: its license allows only non-commercial use of parts of it. If you accept [its license](https://github.com/AbsInt/CompCert/blob/master/LICENSE), use the parameter below.
+* Opens `.v` files with RocqIDE.
+* **Upgrades install the new version beside the old one**, as the Rocq Platform is designed to do. Uninstall the old one in Windows Settings when you no longer need it.
+
+## Package parameters
+
+* `/CompCert` - also install CompCert. Example: `choco install rocq-platform --params "/CompCert"`
+]]></description>
+    <summary>The Rocq proof assistant (formerly Coq) with a set of common libraries</summary>
+    <releaseNotes>https://github.com/rocq-prover/platform/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/rocq-platform</packageSourceUrl>
+    <copyright>The Rocq Team and the authors of the included packages</copyright>
+    <projectSourceUrl>https://github.com/rocq-prover/platform</projectSourceUrl>
+    <docsUrl>https://rocq-prover.org/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/rocq-prover/platform/issues</bugTrackerUrl>
+    <tags>rocq coq rocq-platform proof-assistant theorem-prover formal-verification ocaml foss admin</tags>
+  </metadata>
+</package>
