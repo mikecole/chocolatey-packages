@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>nixos-wsl</id>
+    <version>2611.7.3</version>
+    <title>NixOS-WSL</title>
+    <authors>NixOS-WSL contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/nix-community/NixOS-WSL/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/nix-community/NixOS-WSL</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/nixos-wsl.png</iconUrl>
+    <description><![CDATA[NixOS-WSL lets you run NixOS, the Linux distribution you set up through one configuration, on the Windows Subsystem for Linux (WSL).
+
+NixOS-WSL is free and open-source software, licensed under the Apache-2.0 license.
+
+## Before you install
+
+**You need WSL 2, version 2.4.4 or later, already working.** The package checks for it and stops if it's missing. If you don't have it, run `wsl --install --no-distribution` (or `choco install wsl2`), restart Windows, then install this package. It isn't a dependency because WSL needs that restart first.
+
+## Package notes
+
+* Adds a WSL distribution named `NixOS` for the current user. Start it with `wsl -d NixOS` or from the Start menu. Run `sudo nix-channel --update` once before using `nixos-rebuild`.
+* The download is about 600 MB.
+* **Upgrading or reinstalling the package doesn't change a `NixOS` distribution you already have.** NixOS is updated from inside, with `nixos-rebuild`.
+* **Uninstalling the package keeps the distribution and your files in it.** To delete them too, use the parameter below, or run `wsl --unregister NixOS`.
+
+## Package parameters
+
+* `/RemoveDistro` - for `choco uninstall` only: also deletes the `NixOS` distribution **and all files in it**. Example: `choco uninstall nixos-wsl --params "/RemoveDistro"`
+]]></description>
+    <summary>NixOS for the Windows Subsystem for Linux</summary>
+    <releaseNotes>https://github.com/nix-community/NixOS-WSL/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/nixos-wsl</packageSourceUrl>
+    <copyright>NixOS-WSL contributors</copyright>
+    <projectSourceUrl>https://github.com/nix-community/NixOS-WSL</projectSourceUrl>
+    <docsUrl>https://nix-community.github.io/NixOS-WSL/</docsUrl>
+    <bugTrackerUrl>https://github.com/nix-community/NixOS-WSL/issues</bugTrackerUrl>
+    <tags>nixos-wsl nixos nix wsl linux distro foss</tags>
+  </metadata>
+</package>
