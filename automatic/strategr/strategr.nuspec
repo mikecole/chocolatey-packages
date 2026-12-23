@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>strategr</id>
+    <version>0.1.0</version>
+    <title>Strategr</title>
+    <authors>Dmitry Khrykin</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/khrykin/StrategrDesktop/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://khrykin.github.io/strategr/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/strategr.png</iconUrl>
+    <description><![CDATA[Strategr is a small time-management app. You split your day into blocks, assign an activity to each, and it shows what you should be doing now and what comes next, with notifications when an activity starts or ends.
+
+Strategr is free and open-source software, licensed under the GPL-3.0.
+
+## Package notes
+
+* Installs the official 64-bit build for all users, with the installer's Start menu and desktop shortcuts, and associates `.stg` files with Strategr.
+* The installer opens Strategr when it finishes, even in a silent install. The package closes it again.
+* Version 0.1.0 dates from 2020 and is the latest release.
+* Close Strategr before upgrading or uninstalling.
+]]></description>
+    <summary>Time-boxing day planner</summary>
+    <releaseNotes>https://github.com/khrykin/StrategrDesktop/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/strategr</packageSourceUrl>
+    <copyright>Dmitry Khrykin</copyright>
+    <projectSourceUrl>https://github.com/khrykin/StrategrDesktop</projectSourceUrl>
+    <docsUrl>https://khrykin.github.io/strategr/</docsUrl>
+    <bugTrackerUrl>https://github.com/khrykin/StrategrDesktop/issues</bugTrackerUrl>
+    <tags>strategr time-management timeboxing planner productivity foss admin</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
