@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>zoc-terminal</id>
+    <version>9.5.1</version>
+    <title>ZOC Terminal</title>
+    <authors>EmTec, Markus Schmidt</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.emtec.com/order.html</licenseUrl>
+    <projectUrl>https://www.emtec.com/zoc/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/zoc-terminal.png</iconUrl>
+    <description><![CDATA[ZOC is a terminal emulator for connecting to servers, network devices and older systems over SSH, Telnet, a serial port and more. It has tabbed sessions with thumbnails, an address book, many emulations such as xterm, VT220 and TN3270, and scripting for repeated tasks.
+
+ZOC is commercial software. You can try it before you buy a license.
+
+## Package notes
+
+* Downloads and runs the official 64-bit setup program without prompts, with its default settings.
+* Close ZOC before you upgrade or uninstall it.
+* Uninstalling keeps your own files, such as the address book, in the "ZOC9 Files" folder in Documents.
+* Package version 9.5.1 is ZOC 9.05.1.
+]]></description>
+    <summary>SSH, Telnet and serial terminal emulator</summary>
+    <releaseNotes>https://www.emtec.com/zoc/versionhistory.html</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/zoc-terminal</packageSourceUrl>
+    <copyright>Markus Schmidt</copyright>
+    <docsUrl>https://www.emtec.com/zoc/</docsUrl>
+    <bugTrackerUrl>https://www.emtec.com/contact.html</bugTrackerUrl>
+    <tags>zoc-terminal zoc ssh telnet serial terminal-emulator trial admin</tags>
+  </metadata>
+</package>
