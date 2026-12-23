@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>quicktextpaste</id>
+    <version>9.66</version>
+    <title>QuickTextPaste</title>
+    <authors>Nenad Hrg</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.softwareok.com/?seite=Microsoft/QuickTextPaste/Eula</licenseUrl>
+    <projectUrl>https://www.softwareok.com/?seite=Microsoft/QuickTextPaste</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/quicktextpaste.png</iconUrl>
+    <description><![CDATA[QuickTextPaste types your often-used text for you. Give a snippet its own keyboard shortcut, then use it in any program: for greetings, addresses, standard replies or commands. It can also start programs and insert the date and time.
+
+QuickTextPaste is freeware by Nenad Hrg.
+
+## Package notes
+
+* Installs the official program for all users, with a Start menu shortcut. You get the 64-bit version on 64-bit Windows.
+* Upgrading or uninstalling the package closes QuickTextPaste if it's running.
+* The package keeps your settings when you uninstall it.
+* The program is included in this package, as its license allows. `tools\VERIFICATION.txt` tells you how to compare it with the official download.
+]]></description>
+    <summary>Pastes text snippets with keyboard shortcuts</summary>
+    <releaseNotes>https://www.softwareok.com/?seite=Microsoft/QuickTextPaste/History</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/quicktextpaste</packageSourceUrl>
+    <copyright>Nenad Hrg (SoftwareOK.com)</copyright>
+    <docsUrl>https://www.softwareok.com/?seite=Microsoft/QuickTextPaste/FAQ</docsUrl>
+    <tags>quicktextpaste text snippets paste hotkey shortcut productivity portable freeware embedded admin</tags>
+  </metadata>
+</package>
