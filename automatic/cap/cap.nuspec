@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>cap</id>
+    <version>0.7.1</version>
+    <title>Cap</title>
+    <authors>Cap Software, Inc.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/CapSoftware/Cap/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://cap.so/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/cap.png</iconUrl>
+    <description><![CDATA[Cap is a screen recorder, and an open-source alternative to Loom. Record your screen, a window or an area, with your camera and microphone if you like. You can then edit the recording and export it, or share it with a link.
+
+Recording and editing work on your own computer. Sharing links uses Cap's online service, which needs an account and has paid plans, or a server you host yourself.
+
+The Cap app is free and open-source software, licensed under the AGPL-3.0, with some parts under the MIT license.
+
+## Package notes
+
+* Installs the official signed 64-bit build **for the current user only**, because Cap has no all-users installer. If you run Chocolatey as a different administrator account, Cap is installed for that account.
+* Upgrading or uninstalling the package closes Cap, so finish any recording first.
+* Your recordings and settings are kept when the package is uninstalled.
+* Cap also has its own updater.
+]]></description>
+    <summary>Open-source screen recorder and Loom alternative</summary>
+    <releaseNotes>https://github.com/CapSoftware/Cap/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/cap</packageSourceUrl>
+    <copyright>2023 Cap Software, Inc.</copyright>
+    <projectSourceUrl>https://github.com/CapSoftware/Cap</projectSourceUrl>
+    <docsUrl>https://cap.so/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/CapSoftware/Cap/issues</bugTrackerUrl>
+    <tags>cap screen-recorder screen-capture recording video loom foss</tags>
+  </metadata>
+</package>
