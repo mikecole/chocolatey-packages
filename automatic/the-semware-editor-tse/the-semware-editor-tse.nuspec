@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>the-semware-editor-tse</id>
+    <version>4.50.32</version>
+    <title>The SemWare Editor (TSE)</title>
+    <authors>SemWare</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://semware.com/</licenseUrl>
+    <projectUrl>https://semware.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/the-semware-editor-tse.png</iconUrl>
+    <description><![CDATA[The SemWare Editor (TSE Pro) is a small, fast text editor. It has its own macro language (SAL), regular expression search and replace, keystroke recording, column blocks, spell checking, unlimited undo and key assignments you can change. It comes as a window (`g32`) and as a console program (`e32`).
+
+TSE is freeware.
+
+## Package notes
+
+* The official installer has no silent mode. This package uses AutoHotkey to answer its questions with the default choices, which takes about half a minute. Leave the installer window alone while it runs.
+* TSE is installed for the current user only, in the `TSEPro` folder of the user profile. That is the installer's default, and TSE keeps its settings there too.
+* Adds a Start Menu shortcut and the commands `g32` and `e32`.
+* Close TSE before you upgrade or uninstall it. An upgrade keeps your settings and moves replaced files to a `bak` folder.
+* Uninstalling keeps the files in the `TSEPro` folder that you made or changed.
+]]></description>
+    <summary>Fast text editor with macros, for the console and as a window</summary>
+    <releaseNotes>https://semware.com/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/the-semware-editor-tse</packageSourceUrl>
+    <copyright>Sammy and Bobbi Mitchell</copyright>
+    <docsUrl>https://semware.com/</docsUrl>
+    <bugTrackerUrl>https://groups.google.com/g/semware</bugTrackerUrl>
+    <tags>the-semware-editor-tse tse tse-pro semware text-editor macro freeware</tags>
+    <dependencies>
+      <dependency id="autohotkey.portable" version="[2.0.19,3.0)" />
+    </dependencies>
+  </metadata>
+</package>
