@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>notion-calendar</id>
+    <version>1.144.0</version>
+    <title>Notion Calendar</title>
+    <authors>Notion Labs, Inc.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.notion.com/notion/Terms-and-Privacy-28ffdd083dc3473e9c2da6ec011b58ac</licenseUrl>
+    <projectUrl>https://www.notion.com/product/calendar</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/notion-calendar.png</iconUrl>
+    <description><![CDATA[Notion Calendar shows your calendars in one place, together with the dates in your Notion workspace. Join meetings from the app, share your availability, and open the Notion pages that belong to an event.
+
+Notion Calendar is proprietary software, and free to use. You need an account to sign in.
+
+## Package notes
+
+* Installs the official 64-bit build for the user who installs the package, not for all users. That's the only choice its installer has.
+* The package keeps your settings when you uninstall it.
+* Notion Calendar also updates itself.
+]]></description>
+    <summary>Calendar app from Notion</summary>
+    <releaseNotes>https://www.notion.com/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/notion-calendar</packageSourceUrl>
+    <copyright>Notion Labs, Inc.</copyright>
+    <docsUrl>https://www.notion.com/help/category/notion-calendar</docsUrl>
+    <tags>notion-calendar notion calendar google-calendar meetings scheduling</tags>
+  </metadata>
+</package>
