@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>folge.me</id>
+    <version>1.42.0</version>
+    <title>Folge</title>
+    <authors>Oleksii Sribnyi</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://folge.me/eula</licenseUrl>
+    <projectUrl>https://folge.me/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/folge.me.png</iconUrl>
+    <description><![CDATA[Folge helps you make step-by-step guides. It takes a screenshot at every click while you do a task. You then edit the steps, annotate the pictures, and export the guide to a format like PDF, Word or HTML.
+
+Folge is proprietary software. The free version has limited features, and a one-time paid license unlocks the rest.
+
+## Package notes
+
+* Installs the official 64-bit build for all users.
+* The package keeps your guides and settings when you uninstall it.
+* Folge also has its own updater.
+]]></description>
+    <summary>Creates step-by-step guides with automatic screenshots</summary>
+    <releaseNotes>https://folge.me/changelog</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/folge.me</packageSourceUrl>
+    <copyright>Oleksii Sribnyi</copyright>
+    <tags>folge.me folge guide documentation screenshots tutorial sop process admin</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.30.30704" />
+    </dependencies>
+  </metadata>
+</package>
