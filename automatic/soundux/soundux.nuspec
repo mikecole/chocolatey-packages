@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>soundux</id>
+    <version>0.2.7</version>
+    <title>Soundux</title>
+    <authors>Soundux</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Soundux/Soundux/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://soundux.rocks/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/soundux.png</iconUrl>
+    <description><![CDATA[Soundux is a soundboard with a simple interface. Add folders of sounds, then play them with a click or a hotkey, to your own speakers and to the people you're talking to.
+
+Soundux is free and open-source software, licensed under the GPL-3.0 license.
+
+## Package notes
+
+* Installs the official 64-bit build for all users.
+* Soundux needs a recording device, such as a microphone. Without one, it closes right after it starts.
+* To let others hear your sounds, you also need [VB-CABLE](https://vb-audio.com/Cable/), a virtual audio device. Soundux's own installer can add it, but this package doesn't, because it's a separate audio driver.
+* This package also leaves out youtube-dl and ffmpeg, which Soundux only needs for its downloader.
+* Version 0.2.7 is from 2021. Its developers are working on a rewrite.
+* The publisher doesn't sign the installer.
+]]></description>
+    <summary>Cross-platform soundboard</summary>
+    <releaseNotes>https://github.com/Soundux/Soundux/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/soundux</packageSourceUrl>
+    <copyright>Soundux contributors</copyright>
+    <projectSourceUrl>https://github.com/Soundux/Soundux</projectSourceUrl>
+    <docsUrl>https://github.com/Soundux/Soundux#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/Soundux/Soundux/issues</bugTrackerUrl>
+    <tags>soundux soundboard audio sound voice-chat microphone foss admin</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="100.0.1185.36" />
+    </dependencies>
+  </metadata>
+</package>
