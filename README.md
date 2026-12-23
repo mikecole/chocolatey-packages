@@ -7,7 +7,7 @@ Source for packages I maintain on the [Chocolatey Community Repository](https://
 
 ## Layout
 
-| Folder | Contents |
+| Path | Contents |
 |---|---|
 | `automatic/` | Packages updated automatically by [Chocolatey-AU](https://github.com/chocolatey-community/chocolatey-au). Each one has an `update.ps1`. |
 | `manual/` | Packages updated by hand |
@@ -15,6 +15,7 @@ Source for packages I maintain on the [Chocolatey Community Repository](https://
 | `screenshots/` | Each package's app after its last test install, cropped from the **Test package** workflow. Used in pull requests. Not every package has one. |
 | `setup/` | `au_setup.ps1`, for running AU on your own machine |
 | `.github/` | The **Test package** workflow and its script |
+| `package-requests.json` | Which issue in [chocolatey-package-requests](https://github.com/chocolatey-community/chocolatey-package-requests/issues) asked for a package. A private repository reads it to comment there once the package is approved. |
 
 ## Automatic packages
 
@@ -82,6 +83,7 @@ GitHub's runners are Windows Server 2022/2025. The verifier uses Windows Server 
 2. Add an `update.ps1` that imports `Chocolatey-AU` and defines `au_GetLatest` and `au_SearchReplace` (see the existing packages and [AU's instructions](https://github.com/chocolatey-community/chocolatey-au#creating-the-package-updater-script)).
 3. Put the icon in `icons/` and reference it from the nuspec by a commit-pinned URL.
 4. Run the **Test package** workflow on it before merging.
+5. If it was requested in chocolatey-package-requests, add its issue number to `package-requests.json`.
 
 ## License
 
