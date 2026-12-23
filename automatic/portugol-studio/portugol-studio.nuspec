@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>portugol-studio</id>
+    <version>2.7.5</version>
+    <title>Portugol Studio</title>
+    <authors>UNIVALI - Laboratório de Inovação Tecnológica na Educação</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/UNIVALI-LITE/Portugol-Studio/blob/master/LICENSE.md</licenseUrl>
+    <projectUrl>https://univali-lite.github.io/Portugol-Studio/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/portugol-studio.png</iconUrl>
+    <description><![CDATA[Portugol Studio is an environment for learning to program, for Portuguese speakers. Programs are written in Portugol, a simple language with Portuguese keywords. It includes an editor, a debugger, examples and help. The program itself is in Portuguese.
+
+*Portugol Studio é um ambiente para aprender a programar em português, com editor, depurador, exemplos e ajuda.*
+
+Portugol Studio is free and open-source software, licensed under the LGPL-3.0.
+
+## Package notes
+
+* Installs the official build for all users, in `C:\ProgramData\UNIVALI\Portugol Studio`. It includes its own Java.
+* Opens `.por` files with Portugol Studio.
+* The publisher doesn't sign the installer.
+]]></description>
+    <summary>Learn programming in Portuguese</summary>
+    <releaseNotes>https://github.com/UNIVALI-LITE/Portugol-Studio/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/portugol-studio</packageSourceUrl>
+    <copyright>UNIVALI</copyright>
+    <projectSourceUrl>https://github.com/UNIVALI-LITE/Portugol-Studio</projectSourceUrl>
+    <docsUrl>https://github.com/UNIVALI-LITE/Portugol-Studio#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/UNIVALI-LITE/Portugol-Studio/issues</bugTrackerUrl>
+    <tags>portugol-studio portugol programming education portuguese ide foss admin</tags>
+  </metadata>
+</package>
