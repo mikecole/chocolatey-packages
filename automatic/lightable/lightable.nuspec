@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>lightable</id>
+    <version>0.8.8</version>
+    <title>Lightable</title>
+    <authors>Hi Daydream</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://hidaydream.cloud/lightable/en/</licenseUrl>
+    <projectUrl>https://hidaydream.cloud/lightable/en/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/lightable.png</iconUrl>
+    <description><![CDATA[Lightable is a photo viewer for going through many pictures quickly. It opens JPG, PNG, HEIC, WebP, TIFF and the raw files of many cameras. You can compare photos side by side with the same zoom, give them stars and color labels, and play a folder as a slideshow. Ratings are saved in XMP files next to the photos.
+
+Viewing and sorting photos is free of charge. The optional Lightable Pro is a one-time purchase. Lightable is not open source.
+
+## Package notes
+
+* Downloads and runs the official installer without prompts. Lightable always installs for the current user only.
+* Close Lightable before you uninstall it. Its uninstaller has no silent mode, so this package confirms its question for you.
+* Lightable needs 64-bit Windows 10 or 11, and it also updates itself.
+]]></description>
+    <summary>Fast photo viewer for sorting and rating pictures</summary>
+    <releaseNotes>https://github.com/hesay77-cmyk/lightable/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/lightable</packageSourceUrl>
+    <copyright>2026 Hi Daydream</copyright>
+    <docsUrl>https://hidaydream.cloud/lightable/en/</docsUrl>
+    <bugTrackerUrl>https://github.com/hesay77-cmyk/lightable/issues</bugTrackerUrl>
+    <tags>lightable photo-viewer image-viewer raw heic photography</tags>
+  </metadata>
+</package>
