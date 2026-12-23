@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>outline-client</id>
+    <version>1.23.0</version>
+    <title>Outline Client</title>
+    <authors>Outline Foundation</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/OutlineFoundation/outline-apps/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://getoutline.org/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/outline-client.png</iconUrl>
+    <description><![CDATA[Outline Client connects your computer to an Outline VPN server, using an access key you get from whoever runs the server. Outline is based on the Shadowsocks protocol and is designed to be hard to block.
+
+Outline Client is free and open-source software, licensed under the Apache-2.0 license.
+
+This package doesn't include a VPN service: you need an access key for an Outline server. It isn't related to the Outline wiki and knowledge base (getoutline.com).
+
+## Package notes
+
+* Installs the official build for all users, with the installer's Start menu and desktop shortcuts.
+* The installer also adds a Windows service (`OutlineService`) and a virtual network adapter (`outline-tap0`) with its driver.
+* Uninstalling removes the app and the service, but Outline's uninstaller leaves the network adapter and driver in place. You can remove the adapter in Device Manager.
+* Outline Client updates itself, so the installed version can be newer than the package's.
+* Installing or upgrading disconnects an active Outline connection.
+]]></description>
+    <summary>Client for Outline VPN servers</summary>
+    <releaseNotes>https://github.com/OutlineFoundation/outline-apps/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/outline-client</packageSourceUrl>
+    <copyright>Copyright © 2026 Outline</copyright>
+    <projectSourceUrl>https://github.com/OutlineFoundation/outline-apps</projectSourceUrl>
+    <docsUrl>https://support.getoutline.org/</docsUrl>
+    <bugTrackerUrl>https://github.com/OutlineFoundation/outline-apps/issues</bugTrackerUrl>
+    <tags>outline vpn shadowsocks proxy client foss admin</tags>
+  </metadata>
+</package>
