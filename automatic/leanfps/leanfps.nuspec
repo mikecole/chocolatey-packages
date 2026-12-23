@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>leanfps</id>
+    <version>0.5.0</version>
+    <title>LeanFPS</title>
+    <authors>LeanFPS contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Jamailar/leanfps/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://leanfps.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/leanfps.png</iconUrl>
+    <description><![CDATA[LeanFPS adjusts Windows while you play a game, with settings such as the power plan, processor core parking and process priority. It measures your frame rate in every session, so you can see whether a change helped. It saves each setting's previous value and can put it back.
+
+LeanFPS is free and open-source software, licensed under the MIT license. Some extra features need a paid Pro license.
+
+## Package notes
+
+* Installs the official 64-bit build for all users. It needs Windows 10 or later.
+* LeanFPS runs as administrator, because it changes Windows settings.
+* Uninstalling first puts back every Windows setting that LeanFPS changed.
+* The publisher doesn't sign the installer or the app, so Windows SmartScreen may show a warning.
+]]></description>
+    <summary>Lightweight game performance optimizer</summary>
+    <releaseNotes>https://github.com/Jamailar/leanfps/commits/main</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/leanfps</packageSourceUrl>
+    <copyright>2026 LeanFPS contributors</copyright>
+    <projectSourceUrl>https://github.com/Jamailar/leanfps</projectSourceUrl>
+    <docsUrl>https://github.com/Jamailar/leanfps#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/Jamailar/leanfps/issues</bugTrackerUrl>
+    <tags>leanfps game performance optimizer fps gaming tweaks foss admin</tags>
+  </metadata>
+</package>
