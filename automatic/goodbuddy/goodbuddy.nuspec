@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>goodbuddy</id>
+    <version>0.19.0</version>
+    <title>GoodBuddy</title>
+    <authors>MesaLogo</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/mesalogo/goodbuddy/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://mesalogo.github.io/goodbuddy/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/goodbuddy.png</iconUrl>
+    <description><![CDATA[GoodBuddy is a desktop workspace for working with AI: chat with models, run coding agents, keep notes and a knowledge base, and schedule tasks.
+
+Your workspace is stored on your computer, and no GoodBuddy account is needed. You connect the models yourself. An online model receives what you send it, and its provider may charge for it.
+
+GoodBuddy is free and open-source software, licensed under the 0BSD license.
+
+## Package notes
+
+* Installs the official 64-bit build for all users. The download is about 400 MB, and installing can take several minutes.
+* The publisher doesn't sign the installer.
+* Agents can run commands and change files on your computer. Check what you allow them to do.
+* Your data and settings are kept when the package is uninstalled.
+* GoodBuddy also has its own updater.
+]]></description>
+    <summary>Desktop AI workspace for chat, coding agents and notes</summary>
+    <releaseNotes>https://github.com/mesalogo/goodbuddy/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/goodbuddy</packageSourceUrl>
+    <copyright>2026 MesaLogo</copyright>
+    <projectSourceUrl>https://github.com/mesalogo/goodbuddy</projectSourceUrl>
+    <docsUrl>https://github.com/mesalogo/goodbuddy#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/mesalogo/goodbuddy/issues</bugTrackerUrl>
+    <tags>goodbuddy ai chat agent coding notes knowledge workspace foss admin</tags>
+  </metadata>
+</package>
