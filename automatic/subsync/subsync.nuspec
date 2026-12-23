@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>subsync</id>
+    <version>0.17.0</version>
+    <title>Subtitle Speech Synchronizer</title>
+    <authors>sc0ty</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/sc0ty/subsync/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://subsync.online/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/subsync.png</iconUrl>
+    <description><![CDATA[Subtitle Speech Synchronizer (subsync) fixes the timing of subtitles. It listens to the speech in a video, or compares with other subtitles that do have the right timing, and adjusts yours to match. It also handles subtitles and audio in different languages.
+
+subsync is free and open-source software, licensed under the GPL-3.0 license.
+
+## Package notes
+
+* Installs the official 64-bit build for all users, with Start menu and desktop shortcuts.
+* subsync downloads speech recognition models and dictionaries for your languages when it needs them.
+* Version 0.17 is from 2021, and is the last one: its developer no longer maintains it.
+]]></description>
+    <summary>Synchronizes subtitles with a video by listening to it</summary>
+    <releaseNotes>https://github.com/sc0ty/subsync/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/subsync</packageSourceUrl>
+    <copyright>sc0ty</copyright>
+    <projectSourceUrl>https://github.com/sc0ty/subsync</projectSourceUrl>
+    <docsUrl>https://github.com/sc0ty/subsync/blob/master/doc/index.md</docsUrl>
+    <bugTrackerUrl>https://github.com/sc0ty/subsync/issues</bugTrackerUrl>
+    <tags>subsync subtitle subtitles synchronization speech-recognition video foss admin</tags>
+  </metadata>
+</package>
