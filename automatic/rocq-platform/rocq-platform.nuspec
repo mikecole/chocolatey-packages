@@ -16,7 +16,7 @@ The Rocq Platform is the Rocq team's distribution of it: the Rocq prover, the Ro
 
 Rocq is free and open-source software, licensed under the LGPL-2.1. The other packages have their own licenses, which are in the installed files.
 
-The older `coq` package installs Coq 8.13 and is not related to this one.
+**The Rocq Platform is the renamed successor of the Coq Platform**, so choose this package for current versions. The separate `coq` package is older: it installs Coq 8.13 from 2021, and hasn't been updated since.
 
 ## Package notes
 
