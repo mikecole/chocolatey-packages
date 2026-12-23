@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>linkerd-cli</id>
+    <version>26.12.4</version>
+    <title>Linkerd CLI</title>
+    <authors>Linkerd Authors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/linkerd/linkerd2/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://linkerd.io/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/linkerd-cli.png</iconUrl>
+    <description><![CDATA[Linkerd is a service mesh for Kubernetes. It adds encryption between services, metrics and reliability features to your cluster without changes to your code. This package has its command-line tool, `linkerd`, which installs, checks and inspects Linkerd in a cluster.
+
+Linkerd is free and open-source software, licensed under the Apache-2.0 license.
+
+## Package notes
+
+* Downloads the official 64-bit program and adds the `linkerd` command.
+* This is the edge release, the only kind that the project itself still publishes. Package version 26.12.4 is release `edge-26.12.4`.
+* Use the same version of the tool and of Linkerd in your cluster. Upgrading this package doesn't upgrade your cluster.
+]]></description>
+    <summary>Command-line tool for the Linkerd service mesh</summary>
+    <releaseNotes>https://github.com/linkerd/linkerd2/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/linkerd-cli</packageSourceUrl>
+    <copyright>The Linkerd Authors</copyright>
+    <projectSourceUrl>https://github.com/linkerd/linkerd2</projectSourceUrl>
+    <docsUrl>https://linkerd.io/docs/</docsUrl>
+    <bugTrackerUrl>https://github.com/linkerd/linkerd2/issues</bugTrackerUrl>
+    <tags>linkerd-cli linkerd kubernetes service-mesh cncf cli foss</tags>
+  </metadata>
+</package>
