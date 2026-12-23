@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>unofficial-google-chat</id>
+    <version>5.39.29.2</version>
+    <title>Google Chat Linux (unofficial Google Chat app)</title>
+    <authors>squalou, Roberto Fasciolo</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/squalou/google-chat-linux/blob/master/package.json</licenseUrl>
+    <projectUrl>https://github.com/squalou/google-chat-linux</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/unofficial-google-chat.png</iconUrl>
+    <description><![CDATA[An unofficial desktop app for Google Chat. It opens the Google Chat website in its own window, and adds a tray icon, desktop notifications and custom styles. Despite its name, google-chat-linux, it also runs on Windows.
+
+It isn't made or endorsed by Google. It's free and open-source software, licensed under the WTFPL.
+
+## Package notes
+
+* Installs the official 64-bit build for the user who installs the package, not for all users. That's the only choice its installer has.
+* The publisher doesn't sign the installer.
+* The Start menu shortcut is called `google-chat-linux`.
+* The package keeps your settings when you uninstall it.
+* Version 5.39.29-2 of the app is version 5.39.29.2 of this package.
+]]></description>
+    <summary>Unofficial desktop app for Google Chat</summary>
+    <releaseNotes>https://github.com/squalou/google-chat-linux/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/unofficial-google-chat</packageSourceUrl>
+    <copyright>google-chat-linux contributors</copyright>
+    <projectSourceUrl>https://github.com/squalou/google-chat-linux</projectSourceUrl>
+    <docsUrl>https://github.com/squalou/google-chat-linux#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/squalou/google-chat-linux/issues</bugTrackerUrl>
+    <tags>unofficial-google-chat google-chat chat messaging electron foss</tags>
+  </metadata>
+</package>
