@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>alwaysmousewheel</id>
+    <version>6.66</version>
+    <title>AlwaysMouseWheel</title>
+    <authors>Nenad Hrg</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.softwareok.com/?seite=Microsoft/AlwaysMouseWheel/Eula</licenseUrl>
+    <projectUrl>https://www.softwareok.com/?seite=Microsoft/AlwaysMouseWheel</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/alwaysmousewheel.png</iconUrl>
+    <description><![CDATA[AlwaysMouseWheel makes the mouse wheel scroll the window that's under the pointer, even when you're working in another window. You don't have to click a window first to scroll it.
+
+AlwaysMouseWheel is freeware by Nenad Hrg.
+
+## Package notes
+
+* Installs the official program for all users, with a Start menu shortcut. You get the 64-bit version on 64-bit Windows.
+* Upgrading or uninstalling the package closes AlwaysMouseWheel if it's running.
+* The package keeps your settings when you uninstall it.
+* The program is included in this package, as its license allows. `tools\VERIFICATION.txt` tells you how to compare it with the official download.
+]]></description>
+    <summary>Scrolls the window under the mouse pointer</summary>
+    <releaseNotes>https://www.softwareok.com/?seite=Microsoft/AlwaysMouseWheel/History</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/alwaysmousewheel</packageSourceUrl>
+    <copyright>Nenad Hrg (SoftwareOK.com)</copyright>
+    <docsUrl>https://www.softwareok.com/?seite=Microsoft/AlwaysMouseWheel/FAQ</docsUrl>
+    <tags>alwaysmousewheel mouse wheel scroll window productivity portable freeware embedded admin</tags>
+  </metadata>
+</package>
