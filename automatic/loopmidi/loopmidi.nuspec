@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>loopmidi</id>
+    <version>1.0.16.27</version>
+    <title>loopMIDI</title>
+    <authors>Tobias Erichsen</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.tobias-erichsen.de/software/loopmidi.html</licenseUrl>
+    <projectUrl>https://www.tobias-erichsen.de/software/loopmidi.html</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/loopmidi.png</iconUrl>
+    <description><![CDATA[loopMIDI makes virtual MIDI ports, so that music programs on the same computer can send MIDI to each other without a cable or a MIDI interface. Create a port in loopMIDI, then choose it as the output in one program and as the input in another.
+
+The ports exist while loopMIDI is running, and only for your own user account. Closing its window leaves it running in the notification area.
+
+loopMIDI is free for private, non-commercial use. For anything else, ask its author.
+
+## Package notes
+
+* Downloads and runs the official setup program without prompts. Installing this package means that you accept [loopMIDI's license terms](https://www.tobias-erichsen.de/software/loopmidi.html).
+* It installs the virtualMIDI driver for all users. For that, the setup program adds its author's code-signing certificate to Windows' trusted publishers.
+* loopMIDI starts when you log on. You can turn that off by right-clicking its icon in the notification area.
+]]></description>
+    <summary>Virtual loopback MIDI cable</summary>
+    <releaseNotes>https://www.tobias-erichsen.de/software/loopmidi.html</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/loopmidi</packageSourceUrl>
+    <copyright>2010-2022 Tobias Erichsen</copyright>
+    <docsUrl>https://www.tobias-erichsen.de/software/loopmidi.html</docsUrl>
+    <tags>loopmidi midi virtual-midi loopback audio music driver admin</tags>
+  </metadata>
+</package>
