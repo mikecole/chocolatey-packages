@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>cpio</id>
+    <version>2.6.0.2</version>
+    <title>GNU cpio for Windows</title>
+    <authors>GNU, GnuWin32</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</licenseUrl>
+    <projectUrl>https://gnuwin32.sourceforge.net/packages/cpio.htm</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/cpio.png</iconUrl>
+    <description><![CDATA[GNU cpio copies files into and out of cpio and tar archives. It reads and writes the binary, old ASCII, new ASCII, crc, HPUX, old tar and POSIX.1 tar formats.
+
+For example, `cpio -t < archive.cpio` lists an archive, and `cpio -idm < archive.cpio` extracts it. In PowerShell, run such commands through `cmd /c`, because PowerShell has no `<`. This old version may print "Function not implemented" for each file that it extracts, but still extracts them.
+
+GNU cpio is free and open-source software, licensed under the GPL-2.0 license.
+
+## Package notes
+
+* This is the Windows version from the GnuWin32 project. Its newest release, 2.6-2, is from 2006, and package version 2.6.0.2 stands for it. Security fixes made in cpio since then aren't in it, so don't use it on archives that you don't trust.
+* Downloads the official program and its libraries, and adds the `cpio` command.
+]]></description>
+    <summary>Copies files into and out of cpio and tar archives</summary>
+    <releaseNotes>https://sourceforge.net/projects/gnuwin32/files/cpio/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/cpio</packageSourceUrl>
+    <copyright>Free Software Foundation</copyright>
+    <projectSourceUrl>https://sourceforge.net/projects/gnuwin32/files/cpio/</projectSourceUrl>
+    <docsUrl>https://www.gnu.org/software/cpio/manual/</docsUrl>
+    <tags>cpio gnu gnuwin32 archive tar initramfs rpm cli foss</tags>
+  </metadata>
+</package>
