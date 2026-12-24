@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>lando</id>
+    <version>3.27.0</version>
+    <title>Lando</title>
+    <authors>Lando</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/lando/core/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://lando.dev/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/lando.png</iconUrl>
+    <description><![CDATA[Lando sets up local development environments with Docker. Describe what a project needs, such as PHP, Node.js, a database or a whole Drupal or WordPress stack, in a `.lando.yml` file, and `lando start` runs it. Everyone on the team gets the same environment.
+
+Lando is free and open-source software, licensed under the MIT license.
+
+## Package notes
+
+* Downloads the official 64-bit program and adds the `lando` command.
+* Lando needs Docker Desktop. After installing this package, run `lando setup`, which installs what is missing.
+* Upgrade with Chocolatey rather than with `lando update`.
+]]></description>
+    <summary>Local development environments in containers</summary>
+    <releaseNotes>https://github.com/lando/core/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/lando</packageSourceUrl>
+    <copyright>Lando</copyright>
+    <projectSourceUrl>https://github.com/lando/core</projectSourceUrl>
+    <docsUrl>https://docs.lando.dev/</docsUrl>
+    <bugTrackerUrl>https://github.com/lando/core/issues</bugTrackerUrl>
+    <tags>lando docker containers development php drupal wordpress cli foss</tags>
+  </metadata>
+</package>
