@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>securesafe</id>
+    <version>1.1.3</version>
+    <title>SecureSafe Files</title>
+    <authors>DSwiss AG</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://securesafe.com/legal-definitions</licenseUrl>
+    <projectUrl>https://securesafe.com/files</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/securesafe.png</iconUrl>
+    <description><![CDATA[SecureSafe Files is the desktop app for SecureSafe, a Swiss service that stores your files with end-to-end encryption. You can organize and share confidential documents from your computer.
+
+You need a SecureSafe account.
+
+## Package notes
+
+* Installs the official 64-bit program without prompts. The installer only supports installing for the current user, so SecureSafe Files is only there for the user who runs Chocolatey.
+* This is the current Windows app. It replaces the older SecureSafe 2 program, which SecureSafe's website no longer offers.
+* SecureSafe's password manager, SecureSafe Pass, is a browser extension and isn't part of this package.
+]]></description>
+    <summary>Desktop app for the SecureSafe encrypted file storage</summary>
+    <releaseNotes>https://securesafe.com/files</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/securesafe</packageSourceUrl>
+    <copyright>DSwiss AG</copyright>
+    <docsUrl>https://help.securesafe.com/</docsUrl>
+    <tags>securesafe files cloud storage encryption vault documents sync</tags>
+  </metadata>
+</package>
