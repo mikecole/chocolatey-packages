@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>garmin-aviation-manager</id>
+    <version>26.11.17</version>
+    <title>Garmin Aviation Database Manager</title>
+    <authors>Garmin</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.garmin.com/en-US/legal/terms-of-use/</licenseUrl>
+    <projectUrl>https://fly.garmin.com/fly-garmin/garmin-aviation-database-manager/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/garmin-aviation-manager.png</iconUrl>
+    <description><![CDATA[Garmin Aviation Database Manager updates the databases of Garmin avionics and portable aviation devices. It downloads the updates that you've bought from flyGarmin and guides you through installing them. It also shows a calendar of update cycles and can handle a fleet of aircraft.
+
+You need a Garmin account and a supported device. The databases are sold by flyGarmin.
+
+## Package notes
+
+* Installs the official program for all users, without prompts.
+]]></description>
+    <summary>Updates the databases of Garmin avionics</summary>
+    <releaseNotes>https://fly.garmin.com/fly-garmin/garmin-aviation-database-manager/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/garmin-aviation-manager</packageSourceUrl>
+    <copyright>Garmin Ltd. or its subsidiaries</copyright>
+    <docsUrl>https://fly.garmin.com/fly-garmin/garmin-aviation-database-manager/</docsUrl>
+    <tags>garmin-aviation-manager garmin aviation database flygarmin avionics navigation pilot admin</tags>
+  </metadata>
+</package>
