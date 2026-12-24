@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>jump-desktop-connect</id>
+    <version>10.17.26</version>
+    <title>Jump Desktop Connect</title>
+    <authors>Phase Five Systems</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.jumpdesktop.com/terms.html</licenseUrl>
+    <projectUrl>https://www.jumpdesktop.com/connect/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/jump-desktop-connect.png</iconUrl>
+    <description><![CDATA[Jump Desktop Connect sets up a computer for remote access, so that you can reach it from another computer, a phone or a tablet with Jump Desktop.
+
+To control this computer from elsewhere, install this package on it. To control other computers from this one, install the `jump-desktop` package.
+
+## Package notes
+
+* Installs the official program for all users, without prompts.
+* Nobody can connect until you sign in or set up access in the program.
+]]></description>
+    <summary>Lets you reach this computer remotely with Jump Desktop</summary>
+    <releaseNotes>https://docs.jumpdesktop.com/whats-new/changelog/jump-desktop/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/jump-desktop-connect</packageSourceUrl>
+    <copyright>Phase Five Systems</copyright>
+    <docsUrl>https://docs.jumpdesktop.com/</docsUrl>
+    <tags>jump-desktop-connect jump-desktop remote-desktop remote-access host freeware admin</tags>
+  </metadata>
+</package>
