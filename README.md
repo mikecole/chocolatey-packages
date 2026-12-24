@@ -38,9 +38,9 @@ The workflow uses these repository settings (Settings → Secrets and variables 
 | `GIST_TOKEN` | secret | GitHub personal access token with the `gist` scope, for the update report gist |
 | `AU_PUSH` | variable | `true` to push packages, commit updates and update the gist. Unset or anything else is a dry run that only reports; runs on other branches are always dry runs. |
 
-Some packages (`caffeine`, `line`, `peace` and `whocrashed`) have a download URL without a version. When the publisher replaces the file, the package's checksum no longer matches and installs fail. The **Check unversioned downloads** workflow (`.github/workflows/check-downloads.yml`) compares those files with the packages' checksums every hour, and starts **Update packages** for just the ones that changed. Add new packages with such a URL to `PACKAGES` in that workflow.
+Some packages, such as `caffeine` and `line`, have a download URL without a version. When the publisher replaces the file, the package's checksum no longer matches and installs fail. The **Check unversioned downloads** workflow (`.github/workflows/check-downloads.yml`) finds these packages by itself, compares their files with the packages' checksums every hour, and starts **Update packages** for just the ones that changed. New packages need no setup. To see which packages it checks, run `pwsh .github/scripts/Check-Downloads.ps1 -List`.
 
-If the file changed but its version didn't, the update adds the date as a fourth version part, for example `1.98.0.20261224`. That isn't possible for `line` and `peace`, whose versions already have four parts: their update run then fails, and the package needs a fix by hand.
+If the file changed but its version didn't, the update adds the date as a fourth version part, for example `1.98.0.20261224`. That isn't possible for packages whose versions already have four parts, such as `line` and `peace`: their update run then fails, and the package needs a fix by hand.
 
 New versions then go through [moderation](https://docs.chocolatey.org/en-us/community-repository/moderation/) on the community repository before they're public.
 

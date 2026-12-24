@@ -1,6 +1,6 @@
-# Checks every hour whether the downloads of packages with an unversioned URL are still the files
-# that the packages expect. The publisher replaces those files in place, and from then on the
-# package's checksum doesn't match and installs fail. When that happens, this starts the
+# Finds the packages with an unversioned download URL, and checks every hour whether their downloads
+# are still the files that the packages expect. The publisher replaces those files in place, and from
+# then on the package's checksum doesn't match and installs fail. When that happens, this starts the
 # "Update packages" workflow for just those packages. That workflow still checks every package daily.
 name: Check unversioned downloads
 
@@ -18,7 +18,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PACKAGES: caffeine line peace whocrashed
   STATE_FILE: ${{ github.workspace }}/.download-state/state.json
 
 jobs:
@@ -32,18 +31,18 @@ jobs:
       - uses: actions/cache/restore@v6
         with:
           path: .download-state
-          key: download-state-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: download-state-
+          key: download-files-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: download-files-
 
       - name: Check downloads
         id: check
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: ./.github/scripts/Check-Downloads.ps1 -Package ($env:PACKAGES -split ' ') -StateFile $env:STATE_FILE -Ref '${{ github.ref_name }}'
+        run: ./.github/scripts/Check-Downloads.ps1 -StateFile $env:STATE_FILE -Ref '${{ github.ref_name }}'
 
       - uses: actions/cache/save@v6
         if: always() && steps.check.outputs.state_changed == 'true'
         with:
           path: .download-state
-          key: download-state-${{ github.run_id }}-${{ github.run_attempt }}
+          key: download-files-${{ github.run_id }}-${{ github.run_attempt }}
