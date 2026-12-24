@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>sejdapdfeditor</id>
+    <version>7.10.2</version>
+    <title>Sejda PDF Desktop</title>
+    <authors>Sejda BV</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.sejda.com/eula</licenseUrl>
+    <projectUrl>https://www.sejda.com/desktop</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/sejdapdfeditor.png</iconUrl>
+    <description><![CDATA[Sejda PDF Desktop edits PDF files on your own computer, without uploading them. Change text and images, fill in and sign forms, merge, split, compress, convert and OCR documents.
+
+It's free to use with daily limits: 3 tasks a day, for documents of up to 50 MB or 200 pages. A paid license removes the limits.
+
+## Package notes
+
+* Installs the official 64-bit program for all users, without prompts.
+]]></description>
+    <summary>Edits, merges, splits and signs PDF files</summary>
+    <releaseNotes>https://www.sejda.com/desktop-release-notes</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/sejdapdfeditor</packageSourceUrl>
+    <copyright>Sejda BV</copyright>
+    <docsUrl>https://www.sejda.com/help</docsUrl>
+    <tags>sejdapdfeditor sejda pdf editor merge split ocr sign freemium admin</tags>
+  </metadata>
+</package>
