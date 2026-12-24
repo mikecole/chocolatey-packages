@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>circe</id>
+    <version>5.5.0</version>
+    <title>Circé</title>
+    <authors>IGN (Institut national de l'information géographique et forestière)</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://geodesie.ign.fr/files/geodesie/2024-11/Circe_contrat_licence_0.pdf</licenseUrl>
+    <projectUrl>https://geodesie.ign.fr/circe-v5</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/circe.png</iconUrl>
+    <description><![CDATA[Circé converts and transforms coordinates between the geodetic reference systems and map projections that are used in France and its overseas territories. It comes from IGN, the French national mapping agency.
+
+It handles single points and lists of points, and has a window as well as a command-line mode. The program and its manual are in French.
+
+## Package notes
+
+* Installs the official Circé Service Public France program for all users, without prompts.
+]]></description>
+    <summary>Converts map coordinates between French reference systems</summary>
+    <releaseNotes>https://geodesie.ign.fr/circe-v5</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/circe</packageSourceUrl>
+    <copyright>IGN</copyright>
+    <docsUrl>https://geodesie.ign.fr/files/geodesie/2024-11/CirceV5ManuelUtilisateur.pdf</docsUrl>
+    <tags>circe ign geodesy coordinates conversion gis lambert rgf93 freeware admin</tags>
+  </metadata>
+</package>
