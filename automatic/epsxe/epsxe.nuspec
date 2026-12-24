@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>epsxe</id>
+    <version>2.0.18</version>
+    <title>ePSXe</title>
+    <authors>calb, Galtor, _Demo_</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.epsxe.com/</licenseUrl>
+    <projectUrl>https://www.epsxe.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/epsxe.png</iconUrl>
+    <description><![CDATA[ePSXe plays games for the first PlayStation on your PC, from a disc or a disc image. It supports memory cards, save states, game controllers and higher resolutions.
+
+You need your own games. ePSXe has a simulated BIOS that runs many games, and works best with the BIOS of your own PlayStation. Neither games nor a BIOS are included.
+
+## Package notes
+
+* Installs the official program in `C:\tools\ePSXe`, with a Start menu shortcut. The start of the path is different if you've changed Chocolatey's tools folder.
+* Upgrading or uninstalling the package keeps the files that you add to that folder, such as memory cards, save states, plugins and a BIOS.
+]]></description>
+    <summary>Emulator for the first PlayStation</summary>
+    <releaseNotes>https://www.epsxe.com/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/epsxe</packageSourceUrl>
+    <copyright>calb, Galtor and _Demo_</copyright>
+    <docsUrl>https://www.epsxe.com/</docsUrl>
+    <tags>epsxe playstation psx ps1 emulator gaming portable freeware admin</tags>
+  </metadata>
+</package>
