@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>jump-desktop</id>
+    <version>10.17.26</version>
+    <title>Jump Desktop</title>
+    <authors>Phase Five Systems</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.jumpdesktop.com/terms.html</licenseUrl>
+    <projectUrl>https://www.jumpdesktop.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/jump-desktop.png</iconUrl>
+    <description><![CDATA[Jump Desktop shows and controls other computers from this one, over the internet or your own network. The Windows app is free for individuals. Plans for teams are paid.
+
+To control this computer from elsewhere, install the `jump-desktop-connect` package on it instead.
+
+## Package notes
+
+* Installs the official program for all users, without prompts.
+]]></description>
+    <summary>Remote desktop viewer</summary>
+    <releaseNotes>https://docs.jumpdesktop.com/whats-new/changelog/jump-desktop/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/jump-desktop</packageSourceUrl>
+    <copyright>Phase Five Systems</copyright>
+    <docsUrl>https://docs.jumpdesktop.com/</docsUrl>
+    <tags>jump-desktop remote-desktop rdp vnc remote-access viewer freeware admin</tags>
+  </metadata>
+</package>
