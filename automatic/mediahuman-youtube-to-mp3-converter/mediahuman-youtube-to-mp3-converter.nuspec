@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>mediahuman-youtube-to-mp3-converter</id>
+    <version>3.9.25</version>
+    <title>MediaHuman YouTube to MP3 Converter</title>
+    <authors>MediaHuman</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.mediahuman.com/youtube-to-mp3-converter/</licenseUrl>
+    <projectUrl>https://www.mediahuman.com/youtube-to-mp3-converter/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/mediahuman-youtube-to-mp3-converter.png</iconUrl>
+    <description><![CDATA[MediaHuman YouTube to MP3 Converter downloads the audio of videos and songs from YouTube, Vimeo, SoundCloud, Mixcloud and other sites, as MP3 or in the original format.
+
+* Download whole playlists and channels, and fetch only the new tracks later
+* Download several tracks at the same time
+* Edit tags and cover art
+
+## Package notes
+
+* Installs the official program for all users, without prompts: the 64-bit one on 64-bit Windows, and the 32-bit one otherwise.
+* Installing, upgrading or uninstalling the package closes the app if it's running.
+* Only download what you have the right to.
+]]></description>
+    <summary>Downloads music from YouTube and other sites as MP3</summary>
+    <releaseNotes>https://www.mediahuman.com/youtube-to-mp3-converter/changelog.html</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/mediahuman-youtube-to-mp3-converter</packageSourceUrl>
+    <copyright>MediaHuman</copyright>
+    <docsUrl>https://www.mediahuman.com/youtube-to-mp3-converter/faq.html</docsUrl>
+    <tags>mediahuman-youtube-to-mp3-converter mediahuman youtube mp3 downloader converter soundcloud music freeware admin</tags>
+  </metadata>
+</package>
