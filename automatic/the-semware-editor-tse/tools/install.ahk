@@ -5,14 +5,19 @@
 #NoTrayIcon
 #SingleInstance Force
 
+; Without a desktop, such as in a scheduled task or a service, Windows reports the setup window as hidden
+DetectHiddenWindows true
+
 setupExe := A_Args[1]
 installFolder := A_Args[2]
 
 SplitPath setupExe, , &setupFolder
 Run '"' setupExe '"', setupFolder, , &setupPid
-setupWindow := WinWait("ahk_pid " setupPid, , 60)
-if !setupWindow
+setupWindow := WinWait("ahk_class TSE Pro GUI ahk_pid " setupPid, , 60)
+if !setupWindow {
+  ProcessClose setupPid
   ExitApp 1
+}
 Sleep 3000
 
 ; The keys go straight to the setup window, so it does not need to be the active window.
