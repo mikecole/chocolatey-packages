@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>edrawmax</id>
+    <version>16.0.4.1615</version>
+    <title>EdrawMax</title>
+    <authors>Edraw (Wondershare)</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.edrawsoft.com/license.html</licenseUrl>
+    <projectUrl>https://www.edrawsoft.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/edrawmax.png</iconUrl>
+    <description><![CDATA[EdrawMax makes diagrams of many kinds, such as flowcharts, organization charts, UML and network diagrams, floor plans, electrical circuits, timelines and infographics.
+
+It's a commercial program that you can try for free. Some features need a paid plan.
+
+## Package notes
+
+* Installs the official 64-bit program for all users, without prompts.
+]]></description>
+    <summary>Makes flowcharts, floor plans and other diagrams</summary>
+    <releaseNotes>https://www.edrawsoft.com/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/edrawmax</packageSourceUrl>
+    <copyright>Wondershare EdrawSoft</copyright>
+    <tags>edrawmax edraw wondershare diagram flowchart floor-plan uml network freemium admin</tags>
+  </metadata>
+</package>
