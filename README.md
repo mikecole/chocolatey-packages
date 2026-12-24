@@ -14,7 +14,7 @@ Source for packages I maintain on the [Chocolatey Community Repository](https://
 | `icons/` | Package icons. They're kept here, not in the packages, so older gallery versions that link to them keep working. |
 | `screenshots/` | Each package's app after its last test install, cropped from the **Test package** workflow. Used in pull requests. Not every package has one. |
 | `setup/` | `au_setup.ps1`, for running AU on your own machine |
-| `.github/` | The **Test package** workflow and its script |
+| `.github/` | The GitHub Actions workflows and their scripts |
 
 ## Automatic packages
 
@@ -37,6 +37,10 @@ The workflow uses these repository settings (Settings → Secrets and variables 
 | `CHOCO_API_KEY` | secret | Chocolatey community repository API key, for pushing packages |
 | `GIST_TOKEN` | secret | GitHub personal access token with the `gist` scope, for the update report gist |
 | `AU_PUSH` | variable | `true` to push packages, commit updates and update the gist. Unset or anything else is a dry run that only reports; runs on other branches are always dry runs. |
+
+Some packages (`caffeine`, `line`, `peace` and `whocrashed`) have a download URL without a version. When the publisher replaces the file, the package's checksum no longer matches and installs fail. The **Check unversioned downloads** workflow (`.github/workflows/check-downloads.yml`) compares those files with the packages' checksums every hour, and starts **Update packages** for just the ones that changed. Add new packages with such a URL to `PACKAGES` in that workflow.
+
+If the file changed but its version didn't, the update adds the date as a fourth version part, for example `1.98.0.20261224`. That isn't possible for `line` and `peace`, whose versions already have four parts: their update run then fails, and the package needs a fix by hand.
 
 New versions then go through [moderation](https://docs.chocolatey.org/en-us/community-repository/moderation/) on the community repository before they're public.
 
