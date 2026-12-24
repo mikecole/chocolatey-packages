@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>keepsolid-vpn</id>
+    <version>9.7.4</version>
+    <title>VPN Unlimited</title>
+    <authors>KeepSolid Inc.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.keepsolid.com/eua</licenseUrl>
+    <projectUrl>https://www.vpnunlimited.com/downloads/windows</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/keepsolid-vpn.png</iconUrl>
+    <description><![CDATA[VPN Unlimited is the Windows app for KeepSolid's VPN service. It encrypts your internet traffic and sends it through a VPN server in the country that you choose.
+
+You need a KeepSolid account. VPN Unlimited is a paid service.
+
+## Package notes
+
+* Installs the official 64-bit program for all users, without prompts.
+* Installing, upgrading or uninstalling the package closes VPN Unlimited if it's running, which ends its VPN connection.
+]]></description>
+    <summary>VPN app for KeepSolid's VPN Unlimited service</summary>
+    <releaseNotes>https://www.vpnunlimited.com/downloads/windows</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/keepsolid-vpn</packageSourceUrl>
+    <copyright>KeepSolid Inc.</copyright>
+    <docsUrl>https://www.vpnunlimited.com/help</docsUrl>
+    <tags>keepsolid-vpn vpn-unlimited keepsolid vpn privacy wireguard openvpn trial admin</tags>
+  </metadata>
+</package>
