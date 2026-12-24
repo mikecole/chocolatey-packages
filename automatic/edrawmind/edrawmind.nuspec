@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>edrawmind</id>
+    <version>14.0.5.1681</version>
+    <title>EdrawMind</title>
+    <authors>Edraw (Wondershare)</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.edrawsoft.com/license.html</licenseUrl>
+    <projectUrl>https://www.edrawsoft.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/edrawmind.png</iconUrl>
+    <description><![CDATA[EdrawMind makes mind maps, for brainstorming, taking notes and planning projects.
+
+It's a commercial program that you can try for free. Some features need a paid plan.
+
+## Package notes
+
+* Installs the official 64-bit program for all users, without prompts.
+* The download is about 500 MB.
+]]></description>
+    <summary>Makes mind maps for brainstorming and planning</summary>
+    <releaseNotes>https://www.edrawsoft.com/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/edrawmind</packageSourceUrl>
+    <copyright>Wondershare EdrawSoft</copyright>
+    <tags>edrawmind edraw wondershare mind-map brainstorming presentation freemium admin</tags>
+  </metadata>
+</package>
