@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>bitfocus-companion</id>
+    <version>5.1.5</version>
+    <title>Bitfocus Companion</title>
+    <authors>Bitfocus AS</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/bitfocus/companion/blob/main/LICENSE.md</licenseUrl>
+    <projectUrl>https://bitfocus.io/companion</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/bitfocus-companion.png</iconUrl>
+    <description><![CDATA[Companion turns an Elgato Stream Deck and other control surfaces into a control panel for live events. Its buttons can control hundreds of devices and programs, such as video switchers, OBS, vMix, PowerPoint, projectors, cameras and lighting. Without a Stream Deck, you can press the same buttons in a web browser.
+
+Companion runs in the background, and you set it up in your browser.
+
+Companion is free and open-source software, licensed under the MIT license.
+
+## Package notes
+
+* Downloads and runs the official 64-bit installer without prompts, for all users.
+* Close the Elgato Stream Deck program before you use a Stream Deck with Companion.
+* Upgrading or uninstalling closes Companion, so don't do that during a show.
+]]></description>
+    <summary>Controls presentation and broadcast equipment from a Stream Deck</summary>
+    <releaseNotes>https://github.com/bitfocus/companion/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/bitfocus-companion</packageSourceUrl>
+    <copyright>2018-2026 Bitfocus AS and contributors</copyright>
+    <projectSourceUrl>https://github.com/bitfocus/companion</projectSourceUrl>
+    <docsUrl>https://companion.free/</docsUrl>
+    <bugTrackerUrl>https://github.com/bitfocus/companion/issues</bugTrackerUrl>
+    <tags>bitfocus-companion companion stream-deck obs broadcast live-production automation admin foss</tags>
+  </metadata>
+</package>
