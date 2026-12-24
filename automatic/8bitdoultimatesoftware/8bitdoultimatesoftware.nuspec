@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>8bitdoultimatesoftware</id>
+    <version>2.16</version>
+    <title>8BitDo Ultimate Software</title>
+    <authors>8BitDo</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://support.8bitdo.com/ultimate/pro2.html</licenseUrl>
+    <projectUrl>https://support.8bitdo.com/ultimate/pro2.html</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/8bitdoultimatesoftware.png</iconUrl>
+    <description><![CDATA[8BitDo Ultimate Software customizes 8BitDo controllers such as the Pro 2. Change what the buttons do, adjust the sticks, triggers and vibration, create macros, and save it all in profiles that you can switch between.
+
+## Package notes
+
+* Installs the official program for all users, in `C:\tools\8BitDoUltimateSoftware`, with a Start menu shortcut. The start of the path is different if you've changed Chocolatey's tools folder.
+* Upgrading or uninstalling the package closes the program if it's running. Uninstalling removes that folder.
+* This is the first Ultimate Software. Newer controllers, such as the Ultimate 2, need Ultimate Software V2, which isn't part of this package.
+]]></description>
+    <summary>Sets up 8BitDo game controllers</summary>
+    <releaseNotes>https://support.8bitdo.com/ultimate/pro2.html</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/8bitdoultimatesoftware</packageSourceUrl>
+    <copyright>8BitDo</copyright>
+    <docsUrl>https://support.8bitdo.com/</docsUrl>
+    <tags>8bitdoultimatesoftware 8bitdo ultimate-software controller gamepad button-mapping macros freeware admin</tags>
+  </metadata>
+</package>
