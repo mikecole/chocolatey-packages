@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>integerscaler</id>
+    <version>2.21</version>
+    <title>IntegerScaler</title>
+    <authors>Marat Tanalin</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://tanalin.com/en/projects/integer-scaler/</licenseUrl>
+    <projectUrl>https://tanalin.com/en/projects/integer-scaler/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/integerscaler.png</iconUrl>
+    <description><![CDATA[IntegerScaler enlarges games that run in a window by a whole number (2x, 3x and so on), so every pixel stays a sharp square instead of being blurred. That helps with pixel art, old games, and Full HD games on a 4K screen.
+
+Switch the game to windowed mode and press Alt+F11. If that doesn't work in a game, press Ctrl+Alt+F11 and switch back to the game within five seconds.
+
+IntegerScaler is free of charge, but not open source.
+
+## Package notes
+
+* Downloads the official portable version. It has no installer, so this package adds a Start menu shortcut.
+* It runs in the notification area. Upgrading or uninstalling this package closes it.
+* IntegerScaler reads its optional `auto.txt` from its own folder, `lib\integerscaler\tools` in the Chocolatey folder. Keep a copy of yours elsewhere, because upgrades can remove it.
+]]></description>
+    <summary>Scales windowed games by whole numbers, without blur</summary>
+    <releaseNotes>https://tanalin.com/en/projects/integer-scaler/#history</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/integerscaler</packageSourceUrl>
+    <copyright>2001-2026 Marat Tanalin</copyright>
+    <docsUrl>https://tanalin.com/en/projects/integer-scaler/</docsUrl>
+    <tags>integerscaler integer-scaling pixel-art games retro upscaling tray portable</tags>
+  </metadata>
+</package>
