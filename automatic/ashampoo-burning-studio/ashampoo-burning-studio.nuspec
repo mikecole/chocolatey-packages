@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>ashampoo-burning-studio</id>
+    <version>1.27.5</version>
+    <title>Ashampoo Burning Studio FREE</title>
+    <authors>Ashampoo GmbH &amp; Co. KG</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.ashampoo.com/en-us/terms</licenseUrl>
+    <projectUrl>https://www.ashampoo.com/en-us/burning-studio-free</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/ashampoo-burning-studio.png</iconUrl>
+    <description><![CDATA[Ashampoo Burning Studio FREE burns CDs, DVDs and Blu-ray discs.
+
+* Burn data discs, and add to or erase rewritable ones
+* Make music CDs, or MP3 and WMA discs that hold more songs
+* Copy the tracks of an audio CD to your computer
+* Back up files to disc
+
+## Package notes
+
+* Installs the official program for all users, without prompts.
+]]></description>
+    <summary>Burns CDs, DVDs and Blu-ray discs</summary>
+    <releaseNotes>https://www.ashampoo.com/en-us/burning-studio-free</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/ashampoo-burning-studio</packageSourceUrl>
+    <copyright>Ashampoo GmbH &amp; Co. KG</copyright>
+    <docsUrl>https://support.ashampoo.com</docsUrl>
+    <tags>ashampoo-burning-studio ashampoo burning cd dvd blu-ray audio-cd ripper backup freeware admin</tags>
+  </metadata>
+</package>
