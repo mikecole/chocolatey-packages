@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>battery-limiter</id>
+    <version>1.0.7</version>
+    <title>Battery Limiter</title>
+    <authors>Zlatko Pocrnic (robotonfire.com)</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.robotonfire.com/</licenseUrl>
+    <projectUrl>https://www.robotonfire.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/battery-limiter.png</iconUrl>
+    <description><![CDATA[Battery Limiter warns you when your laptop's battery reaches the charge level that you set, so you remember to unplug it. It can also warn you when the battery is low, and call a web address to switch off a smart plug.
+
+## Package notes
+
+* Installs the official program for all users, without prompts. The installer also makes Battery Limiter start when you sign in to Windows.
+* Battery Limiter starts hidden, as an icon in the notification area of the taskbar. Open it from that icon.
+* The package has the version of the installer. The app itself shows 1.0.8 for installer 1.0.7.
+]]></description>
+    <summary>Warns you when your laptop battery is charged to a limit</summary>
+    <releaseNotes>https://www.robotonfire.com/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/battery-limiter</packageSourceUrl>
+    <copyright>robotonfire.com</copyright>
+    <docsUrl>https://www.robotonfire.com/</docsUrl>
+    <tags>battery-limiter battery laptop charge alarm notification freeware admin</tags>
+  </metadata>
+</package>
