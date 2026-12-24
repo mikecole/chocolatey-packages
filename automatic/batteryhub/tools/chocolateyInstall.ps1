@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 
 # The portable build, because the installer only installs for the current user, and refuses to run when
@@ -6,8 +6,8 @@ $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $packageArgs = @{
   packageName    = 'batteryhub'
   unzipLocation  = $toolsDir
-  url64bit       = 'https://github.com/BigTiger12688/BatteryHub/releases/download/v1.0.0/BatteryHub-1.0.0-windows-x64.zip'
-  checksum64     = '84a1b596ab2ad4936bc81591c50926cd381dc3395ffd5cfdfcb9ff41f4234e6e'
+  url64bit       = 'https://github.com/BigTiger12688/BatteryHub/releases/download/V1.2.0/BatteryHub-1.2.0-windows-x64.zip'
+  checksum64     = 'd4e5bf5a49279aabe58bcaa6a6cc6a3570325d65bb858bb32905cc45d8004a5d'
   checksumType64 = 'sha256'
 }
 
