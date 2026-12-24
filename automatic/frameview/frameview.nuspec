@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>frameview</id>
+    <version>2.0</version>
+    <title>NVIDIA FrameView</title>
+    <authors>NVIDIA Corporation</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.nvidia.com/en-us/geforce/technologies/frameview/</licenseUrl>
+    <projectUrl>https://www.nvidia.com/en-us/geforce/technologies/frameview/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/frameview.png</iconUrl>
+    <description><![CDATA[FrameView measures frame rates, frame times, power use and performance per watt while you play a game. It works with a wide range of graphics cards, shows the numbers in an overlay and writes them to a log file.
+
+## Package notes
+
+* Installs the official 64-bit program for all users, without prompts.
+* FrameView asks for administrator rights when it starts.
+]]></description>
+    <summary>Measures frame rates, frame times and GPU power use</summary>
+    <releaseNotes>https://www.nvidia.com/en-us/geforce/technologies/frameview/release-notes/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/frameview</packageSourceUrl>
+    <copyright>NVIDIA Corporation</copyright>
+    <docsUrl>https://www.nvidia.com/en-us/geforce/technologies/frameview/</docsUrl>
+    <tags>frameview nvidia fps frame-rate benchmark gpu power performance gaming freeware admin</tags>
+  </metadata>
+</package>
