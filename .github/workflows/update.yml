@@ -20,6 +20,10 @@ on:
         description: 'Packages to force, optionally to a version, e.g. "zoom line:1.2.3"'
         required: false
         default: ''
+      only_packages:
+        description: 'Check only these packages, e.g. "zoom line" (default: all). Leaves the report gist alone.'
+        required: false
+        default: ''
 
 permissions:
   contents: write          # AU commits updated packages back to master
@@ -37,7 +41,7 @@ jobs:
       api_key: ${{ secrets.CHOCO_API_KEY }}
       github_api_key: ${{ secrets.GIST_TOKEN }}
       github_user_repo: ${{ github.repository }}
-      gist_id: ${{ vars.AU_PUSH == 'true' && github.ref == 'refs/heads/master' && 'fc383d2a7d15fa7825ca98990d04357a' || '' }}
+      gist_id: ${{ vars.AU_PUSH == 'true' && github.ref == 'refs/heads/master' && !inputs.only_packages && 'fc383d2a7d15fa7825ca98990d04357a' || '' }}
       au_version: ''       # pin Chocolatey-AU here if a release breaks things
     steps:
       - uses: actions/checkout@v7
@@ -64,6 +68,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
           FORCED_PACKAGES: ${{ inputs.forced_packages }}
+          ONLY_PACKAGES: ${{ inputs.only_packages }}
         run: |
           $ErrorActionPreference = 'Continue'
           $forced = $env:FORCED_PACKAGES
@@ -96,7 +101,8 @@ jobs:
               }
           }
 
-          ./update_all.ps1 -ForcedPackages $forced
+          $only = @($env:ONLY_PACKAGES -split ' ' | Where-Object { $_ })
+          ./update_all.ps1 -Name $only -ForcedPackages $forced
 
           # update_all.ps1 leaves updateall's AUPackage results in $global:au_Results
           $results = @($global:au_Results)

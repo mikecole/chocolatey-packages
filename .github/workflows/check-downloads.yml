@@ -1,0 +1,48 @@
+# Finds the packages with an unversioned download URL, and checks every hour whether their downloads
+# are still the files that the packages expect. The publisher replaces those files in place, and from
+# then on the package's checksum doesn't match and installs fail. When that happens, this starts the
+# "Update packages" workflow for just those packages. That workflow still checks every package daily.
+name: Check unversioned downloads
+
+on:
+  schedule:
+    - cron: '41 * * * *'   # hourly; GitHub can start scheduled runs late or skip them
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write           # to start the update workflow
+
+concurrency:
+  group: check-downloads
+  cancel-in-progress: false
+
+env:
+  STATE_FILE: ${{ github.workspace }}/.download-state/state.json
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # Remembers the checksums of the files seen last time, so that unchanged files aren't downloaded
+      - uses: actions/cache/restore@v6
+        with:
+          path: .download-state
+          key: download-files-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: download-files-
+
+      - name: Check downloads
+        id: check
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./.github/scripts/Check-Downloads.ps1 -StateFile $env:STATE_FILE -Ref '${{ github.ref_name }}'
+
+      - uses: actions/cache/save@v6
+        if: always() && steps.check.outputs.state_changed == 'true'
+        with:
+          path: .download-state
+          key: download-files-${{ github.run_id }}-${{ github.run_attempt }}
