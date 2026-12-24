@@ -4,7 +4,7 @@ $shortcut = Join-Path ([Environment]::GetFolderPath('CommonPrograms')) 'ePSXe.ln
 if (Test-Path $shortcut) { Remove-Item $shortcut -Force }
 
 # Remove only the files that the package installed, and folders that are empty then
-Get-ChildItem $env:ChocolateyPackageFolder -Filter '*.zip.txt' | ForEach-Object {
+Get-ChildItem (Get-ChocolateyPath -PathType 'PackagePath') -Filter '*.zip.txt' | ForEach-Object {
   Uninstall-ChocolateyZipPackage -PackageName 'epsxe' -ZipFileName ($_.Name -replace '\.txt$')
 }
 $folder = Join-Path (Get-ToolsLocation) 'ePSXe'
