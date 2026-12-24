@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>leafable</id>
+    <version>0.2.3</version>
+    <title>Leafable</title>
+    <authors>Hi Daydream</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://hidaydream.cloud/leafable/en/</licenseUrl>
+    <projectUrl>https://hidaydream.cloud/leafable/en/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/leafable.png</iconUrl>
+    <description><![CDATA[Leafable is a PDF app that works like Preview on a Mac. Open a PDF to read it, or drag PDFs and photos into its sidebar to combine them. You can reorder, rotate, delete and extract pages, compress files, highlight, add notes, sign, and fill in forms. It works on your own computer, without uploading your files.
+
+The core features are free of charge. The optional Leafable Pro, a one-time purchase, adds editing a PDF's own text and converting to Word with the layout kept. Leafable is not open source.
+
+## Package notes
+
+* Downloads and runs the official installer without prompts. Leafable always installs for the current user only.
+* Close Leafable before you uninstall it. Its uninstaller has no silent mode, so this package confirms its question for you.
+* Leafable needs 64-bit Windows 10 or 11, and it also updates itself.
+]]></description>
+    <summary>Reads, combines, marks up and signs PDFs</summary>
+    <releaseNotes>https://github.com/hesay77-cmyk/leafable/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/leafable</packageSourceUrl>
+    <copyright>2026 Hi Daydream</copyright>
+    <docsUrl>https://hidaydream.cloud/leafable/en/</docsUrl>
+    <tags>leafable pdf merge split compress annotate sign viewer</tags>
+  </metadata>
+</package>
