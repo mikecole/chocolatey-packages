@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>enjarify</id>
+    <version>1.0.3</version>
+    <title>Enjarify</title>
+    <authors>Robert Grosse</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Storyyeller/enjarify/blob/master/LICENSE.txt</licenseUrl>
+    <projectUrl>https://github.com/Storyyeller/enjarify</projectUrl>
+    <description><![CDATA[Enjarify translates Dalvik bytecode to equivalent Java bytecode, so that Java analysis tools can analyze Android apps.
+
+    enjarify yourapp.apk
+
+This creates `yourapp-enjarify.jar` in the current folder.
+
+### Notes
+
+- It uses PyPy (`pypy3`), which the author recommends because it's faster, when that is on the PATH. Otherwise it uses Python 3.
+]]></description>
+    <summary>Translates Android's Dalvik bytecode to Java bytecode.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/enjarify</packageSourceUrl>
+    <copyright>Copyright 2015 Google Inc.</copyright>
+    <projectSourceUrl>https://github.com/Storyyeller/enjarify</projectSourceUrl>
+    <docsUrl>https://github.com/Storyyeller/enjarify#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/Storyyeller/enjarify/issues</bugTrackerUrl>
+    <tags>enjarify android dalvik dex apk jar java bytecode cli foss</tags>
+    <dependencies>
+      <dependency id="python3" version="3.0" />
+    </dependencies>
+  </metadata>
+</package>
