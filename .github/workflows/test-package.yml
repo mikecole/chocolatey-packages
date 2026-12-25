@@ -57,23 +57,9 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          $ErrorActionPreference = 'Continue'
-          New-Item C:\FakeSteam\steamapps, D:\Lib\steamapps\common\SteamVR\bin, D:\Lib\steamapps\common\SteamVR\drivers -ItemType Directory -Force | Out-Null
-          Set-Content C:\FakeSteam\steamapps\libraryfolders.vdf "`"libraryfolders`"`n{`n`"0`"`n{`n`"path`"  `"C:\\FakeSteam`"`n}`n`"1`"`n{`n`"path`"  `"D:\\Lib`"`n}`n}"
-          New-Item HKLM:\SOFTWARE\WOW6432Node\Valve\Steam -Force | Out-Null
-          Set-ItemProperty HKLM:\SOFTWARE\WOW6432Node\Valve\Steam InstallPath C:\FakeSteam
-          choco pack automatic/slimevr-server/slimevr-server.nuspec --outputdirectory . | Out-Null
-          choco install slimevr-server -y --no-progress --source "$pwd;https://community.chocolatey.org/api/v2/" | Select-Object -Last 14
-          Write-Host "PROBE driver files $(@(Get-ChildItem D:\Lib\steamapps\common\SteamVR\drivers\slimevr -Recurse -File).Count)"
-          Write-Host "PROBE rules $(@(Get-NetFirewallRule -DisplayName 'SlimeVR*').Count)"
-          Start-Process "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\SlimeVR Server.lnk"; Start-Sleep 25
-          Get-CimInstance Win32_Process -Filter "Name='java.exe' or Name='SlimeVR.exe'" | ForEach-Object { Write-Host "PROBE proc $($_.Name) $($_.ExecutablePath)" }
-          Get-NetUDPEndpoint -LocalPort 6969 -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "PROBE listens UDP 6969 $((Get-Process -Id $_.OwningProcess).Name)" }
-          Get-NetTCPConnection -State Listen -LocalPort 21110 -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "PROBE listens TCP 21110 $((Get-Process -Id $_.OwningProcess).Name)" }
-          choco install slimevr-server -y --force --no-progress --source "$pwd;https://community.chocolatey.org/api/v2/" | Select-Object -Last 8
-          Write-Host "PROBE rules after reinstall $(@(Get-NetFirewallRule -DisplayName 'SlimeVR*').Count) still running $(@(Get-Process SlimeVR,java -ErrorAction SilentlyContinue).Count)"
-          choco uninstall slimevr-server -y | Select-Object -Last 6
-          Write-Host "PROBE after uninstall: rules $(@(Get-NetFirewallRule -DisplayName 'SlimeVR*' -ErrorAction SilentlyContinue).Count) driver $(Test-Path D:\Lib\steamapps\common\SteamVR\drivers\slimevr) lib $(Test-Path C:\ProgramData\chocolatey\lib\slimevr-server)"
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
 
       - name: Upload screenshots and logs
         if: always()
