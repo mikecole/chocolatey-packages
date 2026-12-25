@@ -1,0 +1,19 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+The two zip files are unmodified copies of the official downloads. To check:
+
+1. Download from the publisher:
+   https://sourceforge.net/projects/stefanstools/files/FileTool/FileTool-1.0.0.814.zip/download
+   https://sourceforge.net/projects/stefanstools/files/FileTool/FileTool64-1.0.0.814.zip/download
+2. Get the checksum with: Get-FileHash <file> -Algorithm SHA256
+3. Compare it with this:
+
+   FileTool-1.0.0.814.zip
+   checksum: cdb30bdca7325494fb9352e3953ef37b9b78ea0a8ae5e9651a12e17c063e182f
+   FileTool64-1.0.0.814.zip
+   checksum: 8da31c834f096b28d089830e657e4bcaf49fe93e09d9a6234a5db7a72c95ce27
+
+LICENSE.txt was copied from https://github.com/stefankueng/tools/blob/main/LICENSE
+The source code is at https://github.com/stefankueng/tools
