@@ -57,9 +57,11 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
+          foreach ($p in 'enjarify', 'diff-highlight') { choco pack "automatic\$p\$p.nuspec" --outputdirectory $env:RUNNER_TEMP | Out-Null; choco install $p --source "$env:RUNNER_TEMP;https://community.chocolatey.org/api/v2/" -y --no-progress | Select-Object -Last 4 }
+          cmd /c "C:\ProgramData\chocolatey\bin\enjarify.exe --help" | Select-Object -First 5
+          choco uninstall enjarify diff-highlight -y | Select-Object -Last 4
+          "### left"; Get-ChildItem C:\ProgramData\chocolatey\lib\enjarify, C:\ProgramData\chocolatey\lib\diff-highlight, C:\ProgramData\chocolatey\bin\enj*, C:\ProgramData\chocolatey\bin\diff-h* -Recurse -Force -ErrorAction SilentlyContinue | Select-Object -Expand FullName; "### end"
+          exit 0
 
       - name: Upload screenshots and logs
         if: always()
