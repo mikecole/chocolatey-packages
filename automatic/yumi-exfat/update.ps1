@@ -18,4 +18,9 @@ function global:au_GetLatest {
     @{ URL32 = "https://yumiusb.com/?pdl_download=YUMI/YUMI-exFAT-$version.exe"; Version = $version }
 }
 
-update -ChecksumFor 32
+function global:au_BeforeUpdate {
+    # -ChecksumFor 32 would leave the download in the tools folder, and so in the package
+    $Latest.Checksum32 = Get-RemoteChecksum $Latest.URL32
+}
+
+update -ChecksumFor none
