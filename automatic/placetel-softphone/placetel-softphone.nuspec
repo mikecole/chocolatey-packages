@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>placetel-softphone</id>
+    <version>14.0.0.24458</version>
+    <title>Placetel Softphone</title>
+    <authors>Global IP Telecommunications GmbH</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.placetel.de/rechtliches/allgemeine-geschaeftsbedingungen</licenseUrl>
+    <projectUrl>https://www.placetel.de/hilfe/telefonanlage/placetel-softphone-fuer-windows</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/placetel-softphone.png</iconUrl>
+    <description><![CDATA[Placetel Softphone turns your PC into a phone for the Placetel cloud telephone system. Placetel is a German provider, and its website and help pages are in German.
+
+### Notes
+
+- You need a Placetel account to make calls.
+- The basic phone functions are free. The PRO version needs a license, and can be tried for 30 days.
+- The installer has no silent mode, but the setup inside it does. This package lets the installer unpack that setup, closes its window, and then runs the setup silently. A window can show up for a moment.
+]]></description>
+    <summary>Phone app for the Placetel cloud telephone system.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/placetel-softphone</packageSourceUrl>
+    <copyright>Copyright Global IP Telecommunications GmbH</copyright>
+    <docsUrl>https://www.placetel.de/hilfe/telefonanlage/placetel-softphone-fuer-windows</docsUrl>
+    <bugTrackerUrl>https://www.placetel.de/hilfe</bugTrackerUrl>
+    <tags>placetel-softphone placetel softphone voip sip telephone</tags>
+  </metadata>
+</package>
