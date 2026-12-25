@@ -27,4 +27,9 @@ function global:au_GetLatest {
     }
 }
 
-update -ChecksumFor 64
+function global:au_BeforeUpdate {
+    # -ChecksumFor 64 would leave the download in the tools folder, and so in the package
+    $Latest.Checksum64 = Get-RemoteChecksum $Latest.URL64
+}
+
+update -ChecksumFor none
