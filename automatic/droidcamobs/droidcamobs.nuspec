@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>droidcamobs</id>
+    <version>2.5.1.3301</version>
+    <title>DroidCam OBS Plugin</title>
+    <authors>Dev47Apps</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/dev47apps/droidcam-obs-plugin/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://droidcam.app/obs/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/droidcamobs.png</iconUrl>
+    <description><![CDATA[DroidCam OBS is a plugin for OBS Studio that uses your Android phone or iPhone as a camera. The phone connects over Wi-Fi or USB, in resolutions up to 4K, and you can use several phones at the same time.
+
+The plugin is free and open-source software, licensed under the GPL-2.0 license.
+
+## Package notes
+
+* You also need the DroidCam app on your phone, from its app store. The app is free at standard definition. HD video has a watermark until you buy its Pro upgrade.
+* The plugin is made for a specific version of OBS Studio. This package needs OBS Studio 33 or later and installs it if it's missing.
+* Close OBS Studio before you install, upgrade or uninstall this package. It stops with an error if OBS Studio is running.
+* Portable copies of OBS Studio aren't supported. The plugin is added to the installed one.
+* The last part of the package version shows the OBS Studio version that the plugin was built for: 2.5.1.3301 is plugin 2.5.1, build 1 for OBS Studio 33.
+]]></description>
+    <summary>Use your phone as a camera in OBS Studio</summary>
+    <releaseNotes>https://github.com/dev47apps/droidcam-obs-plugin/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/droidcamobs</packageSourceUrl>
+    <copyright>Dev47Apps</copyright>
+    <projectSourceUrl>https://github.com/dev47apps/droidcam-obs-plugin</projectSourceUrl>
+    <docsUrl>https://droidcam.app/obs/usage/</docsUrl>
+    <bugTrackerUrl>https://github.com/dev47apps/droidcam-obs-plugin/issues</bugTrackerUrl>
+    <tags>droidcamobs droidcam obs obs-studio plugin camera webcam phone android ios foss</tags>
+    <dependencies>
+      <dependency id="obs-studio" version="33.0.0" />
+    </dependencies>
+  </metadata>
+</package>
