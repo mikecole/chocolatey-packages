@@ -57,39 +57,9 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          $ErrorActionPreference = 'Continue'
-          choco pack automatic/everything.net/everything.net.nuspec --outputdirectory . | Out-Null
-          choco install everything.net -y --no-progress --source "$pwd;https://community.chocolatey.org/api/v2/" | Select-Object -Last 4
-          if ($env:LAUNCH -eq 'net5') {
-            choco install dotnet-5.0-desktopruntime -y --no-progress | Select-Object -Last 3
-            $c = "$env:ProgramData\chocolatey\lib\everything.net\tools\Everything.NET\EverythingNET.runtimeconfig.json"
-            Set-Content $c ((Get-Content $c -Raw) -replace '"rollForward": "Major",', '')
-          }
-          Get-Service Everything* | ForEach-Object { "PROBE service $($_.Name) $($_.Status)" }
-          Start-Process 'C:\Program Files\Everything\Everything.exe' '-startup'; Start-Sleep 25
-          "PROBE everything $(@(Get-Process Everything -ErrorAction SilentlyContinue).Count)"
-          choco install es -y --no-progress | Select-Object -Last 2
-          Get-Process Everything | ForEach-Object { "PROBE proc $($_.Id) session $($_.SessionId) cpu $([int]$_.CPU)" }
-          foreach ($i in 1..4) { "PROBE es $(@(es.exe -n 5 notepad 2>&1) -join ' | ') total $(es.exe -get-result-count notepad 2>&1)"; Start-Sleep 5 }
-          Get-Content "$env:APPDATA\Everything\Everything.ini", "C:\Program Files\Everything\Everything.ini" -ErrorAction SilentlyContinue | Select-String '^(ntfs_volume_paths|ntfs_volume_includes|auto_include_fixed|run_as_admin|app_data|allow_ipc|folders)' | ForEach-Object { "PROBE ini $_" }
-          Get-Volume | ForEach-Object { "PROBE volume $($_.DriveLetter) $($_.FileSystemType)" }
-          Set-Location "$env:ProgramData\chocolatey\lib\everything.net\tools\Everything.NET"
-          Add-Type -Namespace P -Name E -MemberDefinition '[DllImport("Everything.dll", CharSet = CharSet.Unicode)] public static extern void Everything_SetSearchW(string s); [DllImport("Everything.dll")] public static extern bool Everything_QueryW(bool w); [DllImport("Everything.dll")] public static extern int Everything_GetLastError(); [DllImport("Everything.dll")] public static extern int Everything_GetNumResults();'
-          [Environment]::CurrentDirectory = "$pwd"; $env:PATH = "$pwd;$env:PATH"
-          [P.E]::Everything_SetSearchW('notepad'); "PROBE dll query $([P.E]::Everything_QueryW($true)) error $([P.E]::Everything_GetLastError()) results $([P.E]::Everything_GetNumResults())"
-          $w = New-Object -ComObject WScript.Shell
-          Start-Process "$env:ProgramData\chocolatey\lib\everything.net\tools\Everything.NET\EverythingNET.exe"
-          $sw = [Diagnostics.Stopwatch]::StartNew()
-          do { Start-Sleep 1; $title = (Get-Process EverythingNET -ErrorAction SilentlyContinue).MainWindowTitle } while (-not $title -and $sw.Elapsed.TotalSeconds -lt 60)
-          "PROBE window [$title] after $([int]$sw.Elapsed.TotalSeconds) s"; Start-Sleep 5
-          "PROBE before $(@(Get-Process EverythingNET -ErrorAction SilentlyContinue).Count)"
-          "PROBE activated $($w.AppActivate('Everything.NET'))"; Start-Sleep 1; $w.SendKeys('notepad'); Start-Sleep 12
-          "PROBE typed $(@(Get-Process EverythingNET -ErrorAction SilentlyContinue).Count) [$((Get-Process EverythingNET -ErrorAction SilentlyContinue).MainWindowTitle)]"
-          Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = '.NET Runtime', 'Application Error' } -ErrorAction SilentlyContinue | Select-Object -First 2 | ForEach-Object { $_.Message -split "`n" | Select-Object -First 14 | ForEach-Object { "PROBE event $_" } }
-          Add-Type -AssemblyName System.Drawing
-          $b = New-Object Drawing.Bitmap 1024, 768; $g = [Drawing.Graphics]::FromImage($b); $g.CopyFromScreen(0, 0, 0, 0, $b.Size)
-          $m = New-Object IO.MemoryStream; $b.Save($m, [Drawing.Imaging.ImageFormat]::Jpeg)
-          Write-Host "BEGIN SCREENSHOT search"; [Convert]::ToBase64String($m.ToArray()) -split '(.{200})' | Where-Object { $_ } | ForEach-Object { Write-Host $_ }; Write-Host "END SCREENSHOT search"
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
 
       - name: Upload screenshots and logs
         if: always()
