@@ -16,7 +16,11 @@ function global:au_GetLatest {
     $page = Invoke-WebRequest "$site/download.html" -UseBasicParsing
     if ($page.Content -notmatch 'href="(Images3/NEWTRAL R_Mouse Wireless (\d+(?:\.\d+)+) Setup\.zip)"') { throw 'No right-handed wireless setup on the download page' }
 
-    @{ URL32 = "$site/$($Matches[1] -replace ' ', '%20')"; Version = $Matches[2] }
+    $url = "$site/$($Matches[1] -replace ' ', '%20')"
+    $version = $Matches[2]
+
+    # AU would get the checksum by running the install script, which needs 7-Zip
+    @{ URL32 = $url; Version = $version; Checksum32 = Get-RemoteChecksum $url }
 }
 
-update -ChecksumFor 32
+update -ChecksumFor none
