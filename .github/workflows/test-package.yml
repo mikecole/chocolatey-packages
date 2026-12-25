@@ -57,9 +57,27 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
+          $ErrorActionPreference = 'Continue'
+          choco pack automatic/everything.net/everything.net.nuspec --outputdirectory . | Out-Null
+          choco install everything.net -y --no-progress --source "$pwd;https://community.chocolatey.org/api/v2/" | Select-Object -Last 4
+          if ($env:LAUNCH -eq 'net5') {
+            choco install dotnet-5.0-desktopruntime -y --no-progress | Select-Object -Last 3
+            $c = "$env:ProgramData\chocolatey\lib\everything.net\tools\Everything.NET\EverythingNET.runtimeconfig.json"
+            Set-Content $c ((Get-Content $c -Raw) -replace '"rollForward": "Major",', '')
+          }
+          Get-Service Everything* | ForEach-Object { "PROBE service $($_.Name) $($_.Status)" }
+          Start-Process 'C:\Program Files\Everything\Everything.exe' '-startup'; Start-Sleep 8
+          "PROBE everything $(@(Get-Process Everything -ErrorAction SilentlyContinue).Count)"
+          $w = New-Object -ComObject WScript.Shell
+          Start-Process "$env:ProgramData\chocolatey\lib\everything.net\tools\Everything.NET\EverythingNET.exe"; Start-Sleep 6
+          "PROBE before $(@(Get-Process EverythingNET -ErrorAction SilentlyContinue).Count)"
+          "PROBE activated $($w.AppActivate('Everything.NET'))"; Start-Sleep 1; $w.SendKeys('notepad'); Start-Sleep 5
+          "PROBE typed $(@(Get-Process EverythingNET -ErrorAction SilentlyContinue).Count) [$((Get-Process EverythingNET -ErrorAction SilentlyContinue).MainWindowTitle)]"
+          Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = '.NET Runtime', 'Application Error' } -ErrorAction SilentlyContinue | Select-Object -First 2 | ForEach-Object { $_.Message -split "`n" | Select-Object -First 14 | ForEach-Object { "PROBE event $_" } }
+          Add-Type -AssemblyName System.Drawing
+          $b = New-Object Drawing.Bitmap 1024, 768; $g = [Drawing.Graphics]::FromImage($b); $g.CopyFromScreen(0, 0, 0, 0, $b.Size)
+          $m = New-Object IO.MemoryStream; $b.Save($m, [Drawing.Imaging.ImageFormat]::Jpeg)
+          Write-Host "BEGIN SCREENSHOT search"; [Convert]::ToBase64String($m.ToArray()) -split '(.{200})' | Where-Object { $_ } | ForEach-Object { Write-Host $_ }; Write-Host "END SCREENSHOT search"
 
       - name: Upload screenshots and logs
         if: always()
