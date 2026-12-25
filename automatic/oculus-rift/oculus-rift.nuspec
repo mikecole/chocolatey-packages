@@ -17,7 +17,7 @@
 - The installer is small and downloads about 850 MB more. Its window shows the progress, but you don't need to click anything.
 - The app opens at the end of the install. You need a Meta account to use it.
 - The app updates itself.
-- Uninstalling this package keeps the Vulkan runtime that came with the app, because other programs can use it.
+- Uninstalling this package keeps the Visual C++ and Vulkan runtimes that came with the app, because other programs can use them.
 ]]></description>
     <summary>The PC app and drivers for Oculus Rift, Rift S and Meta Quest headsets.</summary>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/oculus-rift</packageSourceUrl>
@@ -25,8 +25,5 @@
     <docsUrl>https://www.meta.com/help/quest/</docsUrl>
     <bugTrackerUrl>https://www.meta.com/help/quest/</bugTrackerUrl>
     <tags>oculus-rift oculus meta horizon link quest rift vr virtual-reality admin</tags>
-    <dependencies>
-      <dependency id="vcredist2013" version="12.0.30501.20150616" />
-    </dependencies>
   </metadata>
 </package>
