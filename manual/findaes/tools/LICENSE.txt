@@ -1,0 +1,14 @@
+FindAES
+
+From findaes-1.2/main.c in the zip file:
+
+  FindAES version 1.2 by Jesse Kornblum
+  http://jessekornblum.com/tools/findaes/
+  This code is public domain.
+
+From findaes-1.2/aes.c in the zip file:
+
+  The code in this file was originally written by Sam Trenholme
+  and was released to the public domain. [...]
+  Modifications made by Jesse Kornblum and are also released
+  to the public domain.
