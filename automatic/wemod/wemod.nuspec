@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>wemod</id>
+    <version>12.82.0</version>
+    <title>WeMod (Wand)</title>
+    <authors>WeMod LLC</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://wand.com/terms</licenseUrl>
+    <projectUrl>https://www.wemod.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/wemod.png</iconUrl>
+    <description><![CDATA[WeMod, now called Wand, finds the games on your PC and offers mods and trainers for them, such as unlimited health or money. It also has game maps and guides.
+
+### Notes
+
+- It's meant for single-player games. Using it in online games can break their rules and get your account banned.
+- The app is free, with a paid Pro version. It asks you to create an account.
+- It changes the memory of running games, so some antivirus programs warn about it.
+- It installs for the current user only, and updates itself. The download is about 270 MB.
+]]></description>
+    <summary>Mods and trainers for single-player PC games.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/wemod</packageSourceUrl>
+    <copyright>Copyright WeMod LLC</copyright>
+    <docsUrl>https://wand.com/support</docsUrl>
+    <bugTrackerUrl>https://community.wemod.com/</bugTrackerUrl>
+    <tags>wemod wand trainer mods games</tags>
+  </metadata>
+</package>
