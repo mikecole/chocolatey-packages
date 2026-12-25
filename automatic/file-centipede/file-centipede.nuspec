@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>file-centipede</id>
+    <version>2.91</version>
+    <title>File Centipede</title>
+    <authors>filecxx</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/filecxx/FileCentipede#licensing-and-source-code-policy</licenseUrl>
+    <projectUrl>https://filecxx.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/file-centipede.png</iconUrl>
+    <description><![CDATA[File Centipede is a download manager and network file manager. It handles HTTP, FTP, SSH, WebDAV, BitTorrent, magnet links and streams, and has browser extensions.
+
+### Notes
+
+- It's paid software on Windows. Without a license you can try it, and it shows a reminder every hour.
+- This package unpacks the portable version and adds a Start Menu shortcut. The first time you open it, the app shows its own setup window. Choose "Install" there for file associations and its system service, or "Skip" to use it without them.
+- If you chose "Install", run "uninstall" from the app's Help menu before you uninstall this package.
+- Close the app before you upgrade it, or the package closes it for you.
+]]></description>
+    <summary>Download manager and file manager for HTTP, BitTorrent, FTP, SSH and WebDAV.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/file-centipede</packageSourceUrl>
+    <copyright>Copyright filecxx</copyright>
+    <projectSourceUrl>https://github.com/filecxx/FileCentipede</projectSourceUrl>
+    <docsUrl>https://filecxx.com/en_US/index.html</docsUrl>
+    <bugTrackerUrl>https://github.com/filecxx/FileCentipede/issues</bugTrackerUrl>
+    <tags>file-centipede download-manager torrent ftp ssh webdav trial</tags>
+  </metadata>
+</package>
