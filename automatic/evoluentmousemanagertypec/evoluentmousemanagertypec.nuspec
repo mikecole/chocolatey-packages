@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>evoluentmousemanagertypec</id>
+    <version>6.0.3.0</version>
+    <title>Evoluent Mouse Manager for VerticalMouse 3 and C</title>
+    <authors>Evoluent</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://evoluent.com/support/download/</licenseUrl>
+    <projectUrl>https://evoluent.com/support/download/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/evoluentmousemanagertypec.png</iconUrl>
+    <description><![CDATA[Evoluent Mouse Manager customizes the buttons and the wheel of the Evoluent VerticalMouse, for example to assign keyboard shortcuts, clicks and other actions to them, with different settings for each program.
+
+### Notes
+
+- **This version is for the VerticalMouse 3 and C.** For the VerticalMouse 4 and D, use the `evoluentmousemanager` package. The two can't be installed together.
+- Restart the computer after the install, and uninstall other mouse drivers first, except for a touchpad's.
+- It doesn't work on Windows for ARM.
+]]></description>
+    <summary>Customizes the buttons and wheel of the Evoluent VerticalMouse 3 and C.</summary>
+    <releaseNotes>https://evoluent.com/support/download/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/evoluentmousemanagertypec</packageSourceUrl>
+    <copyright>Copyright Evoluent</copyright>
+    <docsUrl>https://evoluent.com/download/Win_Mouse_Manager_Instructions.pdf</docsUrl>
+    <tags>evoluent verticalmouse mouse driver ergonomic admin</tags>
+  </metadata>
+</package>
