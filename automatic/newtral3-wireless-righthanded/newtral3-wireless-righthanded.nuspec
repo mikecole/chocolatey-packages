@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>newtral3-wireless-righthanded</id>
+    <version>1.0.0.2</version>
+    <title>NEWTRAL 3 Wireless Mouse (right-handed)</title>
+    <authors>Newtralmouse</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>http://www.newtralmouse.com/</licenseUrl>
+    <projectUrl>http://www.newtralmouse.com/</projectUrl>
+    <description><![CDATA[Settings app for the right-handed NEWTRAL 3 ergonomic wireless mouse (N300BWM, N30BWL and N300BWL). It sets what the buttons do and how fast the pointer moves.
+
+### Notes
+
+- This is only for the right-handed wireless model. The left-handed one has its own app.
+- The setup's default folder is `C:\NEWTRAL R_Mouse Wireless`. The app keeps its settings there, so uninstalling removes them too.
+- The app starts with Windows, for the user who installs it.
+]]></description>
+    <summary>Settings app for the right-handed NEWTRAL 3 wireless mouse.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/newtral3-wireless-righthanded</packageSourceUrl>
+    <copyright>Copyright Newtralmouse</copyright>
+    <docsUrl>http://www.newtralmouse.com/Images2/Newtral3WirelessManual.pdf</docsUrl>
+    <bugTrackerUrl>http://www.newtralmouse.com/contact.html</bugTrackerUrl>
+    <tags>newtral3-wireless-righthanded newtral mouse driver ergonomic</tags>
+    <dependencies>
+      <dependency id="7zip.portable" version="23.1.0" />
+    </dependencies>
+  </metadata>
+</package>

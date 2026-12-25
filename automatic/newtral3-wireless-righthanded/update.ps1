@@ -1,0 +1,22 @@
+$ErrorActionPreference = 'Stop'
+Import-Module Chocolatey-AU
+
+$site = 'http://www.newtralmouse.com'
+
+function global:au_SearchReplace {
+    @{
+        'tools\ChocolateyInstall.ps1' = @{
+            "(?i)(^\s*url\s*=\s*)('.*')"      = "`$1'$($Latest.URL32)'"
+            "(?i)(^\s*checksum\s*=\s*)('.*')" = "`$1'$($Latest.Checksum32)'"
+        }
+    }
+}
+
+function global:au_GetLatest {
+    $page = Invoke-WebRequest "$site/download.html" -UseBasicParsing
+    if ($page.Content -notmatch 'href="(Images3/NEWTRAL R_Mouse Wireless (\d+(?:\.\d+)+) Setup\.zip)"') { throw 'No right-handed wireless setup on the download page' }
+
+    @{ URL32 = "$site/$($Matches[1] -replace ' ', '%20')"; Version = $Matches[2] }
+}
+
+update -ChecksumFor 32
