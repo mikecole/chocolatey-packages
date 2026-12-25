@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>xcp-ng-center</id>
+    <version>25.4.25119.20261225</version>
+    <title>XCP-ng Center</title>
+    <authors>XCP-ng</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/xcp-ng/xenadmin/blob/development/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/xcp-ng/xenadmin</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/xcp-ng-center.png</iconUrl>
+    <description><![CDATA[XCP-ng Center manages XCP-ng and XenServer hosts from Windows. You can use it to deploy, monitor and migrate virtual machines, and to manage their hosts, pools and storage.
+
+### Notes
+
+- Volunteers maintain this app. The official client for XCP-ng is [Xen Orchestra](https://xen-orchestra.com), which runs in a browser.
+- Version 25 stores its settings in a new way. If you upgrade from version 20, you have to add your servers and settings again.
+]]></description>
+    <summary>Windows app for managing XCP-ng and XenServer hosts.</summary>
+    <releaseNotes>https://github.com/xcp-ng/xenadmin/releases/tag/v25.04</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/xcp-ng-center</packageSourceUrl>
+    <copyright>Copyright XCP-ng and contributors</copyright>
+    <projectSourceUrl>https://github.com/xcp-ng/xenadmin</projectSourceUrl>
+    <docsUrl>https://github.com/xcp-ng/xenadmin#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/xcp-ng/xenadmin/issues</bugTrackerUrl>
+    <tags>xcp-ng-center xcp-ng xcpng xenserver xenadmin virtualization foss</tags>
+    <dependencies>
+      <dependency id="dotnetfx" version="4.8.0.20220524" />
+    </dependencies>
+  </metadata>
+</package>
