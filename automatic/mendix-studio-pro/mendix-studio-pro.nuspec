@@ -14,7 +14,7 @@
 
 ### Notes
 
-- It needs a free or paid Mendix account.
+- It asks you to sign in with a Mendix account, but you can do that later.
 - The installer also downloads and installs what the app needs, such as .NET, a Java development kit and Git for Windows, if they are missing.
 - Every version installs next to the older ones. Uninstalling this package only removes its own version.
 ]]></description>
