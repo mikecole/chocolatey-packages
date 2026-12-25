@@ -57,66 +57,9 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          $ErrorActionPreference = 'Continue'; $ProgressPreference = 'SilentlyContinue'
-          $src = Get-Content .github\scripts\Test-Package.ps1 -Raw
-          $OutputDir = "$env:RUNNER_TEMP\test-package"; mkdir $OutputDir -Force | Out-Null; $w = "$env:RUNNER_TEMP\w"; mkdir $w -Force | Out-Null
-          $ast = [System.Management.Automation.Language.Parser]::ParseInput($src, [ref]$null, [ref]$null)
-          $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -match 'Screenshot' }, $true) | ForEach-Object { Invoke-Expression $_.Extent.Text }
-          function Keys { Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName | ForEach-Object { "$($_.DisplayName) | $($_.DisplayVersion) | $($_.UninstallString) | $($_.QuietUninstallString)" } }
-          function Info($f) { Get-Item $f | ForEach-Object { "$($_.Name) $($_.Length) ver=$($_.VersionInfo.FileVersion) prod=$($_.VersionInfo.ProductName) sig=$((Get-AuthenticodeSignature $_.FullName).SignerCertificate.Subject) sha256=$((Get-FileHash $_.FullName).Hash)" } }
-          "PROBE $env:LAUNCH"
-          function Reg { Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object DisplayName }
-          function Lnk { Get-ChildItem "$env:PUBLIC\Desktop", "$env:USERPROFILE\Desktop", "$env:ProgramData\Microsoft\Windows\Start Menu", "$env:APPDATA\Microsoft\Windows\Start Menu" -Recurse -Filter *.lnk -ea 0 | ForEach-Object FullName }
-          function New-Procs($p0) { Get-Process | Where-Object { $_.Id -notin $p0 -and $_.Name -notmatch 'conhost|curl|svchost' } }
-          function Run-It($n, $f, $arg, $wait) {
-            "=== $n [$arg]"; Info $f; $r0 = @(Reg | ForEach-Object PSPath); $l0 = @(Lnk); $p0 = @(Get-Process | ForEach-Object Id)
-            $t = Get-Date; $p = Start-Process $f -ArgumentList $arg -PassThru; $null = $p.Handle; $ok = $p.WaitForExit($wait * 1000); "exited=$ok code=$(if ($ok) { $p.ExitCode }) secs=$([int]((Get-Date) - $t).TotalSeconds)"
-            Start-Sleep 6; Save-Screenshot "$n-after"
-            New-Procs $p0 | ForEach-Object { "P $($_.Name) $($_.Path) [$($_.MainWindowTitle)]" } | Select-Object -Unique -First 15
-            Reg | Where-Object { $_.PSPath -notin $r0 } | ForEach-Object { "R $($_.PSPath -replace '.*Uninstall\\') | $($_.PSPath -replace '^.*::(HKEY_[A-Z_]+).*', '$1') | $($_.DisplayName) | $($_.DisplayVersion) | $($_.Publisher) | $($_.InstallLocation) | $($_.UninstallString) | Q $($_.QuietUninstallString)" }
-            Lnk | Where-Object { $_ -notin $l0 } | ForEach-Object { $s = (New-Object -ComObject WScript.Shell).CreateShortcut($_); "K $_ -> $($s.TargetPath) $($s.Arguments)"; $script:last = $s.TargetPath }
-          }
-          function Dl($n, $u) { $f = "$w\$n.exe"; & curl.exe -sL -m 150 -o $f -w '%{http_code} %{size_download} %{url_effective}' $u | Out-Host; $f }
-          function Open-It($n, $exe, $secs = 15) { "--- open $exe"; Start-Process $exe -ea Continue; Start-Sleep $secs; Save-Screenshot "$n-open"; Get-Process | Where-Object MainWindowTitle | ForEach-Object { "W $($_.Name) [$($_.MainWindowTitle)] $($_.Path)" } }
-          switch ($env:LAUNCH) {
-           'p1' {
-            Run-It 'restream' (Dl 'restream' 'https://s3.eu-central-1.amazonaws.com/restream-chat-client/Restream%20Chat%20Setup%202.8.2.exe') '/S' 90
-            Open-It 'restream' $script:last
-            Get-Process *restream* | Stop-Process -Force
-            Run-It 'iexplorer' (Dl 'iexplorer' 'https://macroplant.com/iexplorer/download/pc/5.0.14') '/S' 120
-            Open-It 'iexplorer' $script:last
-           }
-           'p2' {
-            Run-It 'placetel' (Dl 'placetel' 'https://placetel.softversion.de/softphones/placetel_standard_pro_cti.exe') '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' 100
-            Open-It 'placetel' $script:last
-           }
-           'p3' {
-            $f = Dl 'jet' 'https://www.jetaudio.com/download/5fc01426-741d-41b8-a120-d890330ec672/jetAudio/JAD8112_PLUS.exe'
-            Run-It 'jetaudio' $f '-s' 90
-            if (-not (Reg | Where-Object DisplayName -match 'jetAudio')) { "NOT INSTALLED"; Get-Content "$w\setup.log" -ea 0; Get-Process | Where-Object Path -like "$env:TEMP*" | Stop-Process -Force -ea 0; Run-It 'jetaudio2' $f '/s /v"/qn /norestart"' 60 }
-            Open-It 'jetaudio' $script:last
-           }
-           'p4' {
-            Run-It 'nvc' (Dl 'nvc' 'https://closest-dl.techpowerup.com/files/NVCleanstall_1.19.0.exe') '/install /VERYSILENT /SUPPRESSMSGBOXES /NORESTART' 60
-            Open-It 'nvc' $script:last
-            & curl.exe -s -o "$w\nt.zip" 'http://www.newtralmouse.com/Images3/NEWTRAL%20R_Mouse%20Wireless%201.0.0.2%20Setup.zip'; & 7z x -y -p1234 "-o$w\nt" "$w\nt.zip" | Select-Object -Last 3
-            Run-It 'newtral' (Get-ChildItem "$w\nt\*.exe").FullName '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' 60
-            Open-It 'newtral' $script:last
-           }
-           'p5' {
-            Run-It 'wemod' (Dl 'wemod' 'https://storage-cdn.wemod.com/app/releases/stable/Wand-12.82.0.exe') '--silent' 120
-            Open-It 'wemod' $script:last 25
-           }
-           'p6' {
-            & curl.exe -sL -o "$w\fc.zip" https://raw.githubusercontent.com/filecxx/FileCentipede/refs/tags/2.91/release/filecxx_latest_win_x64.zip -w '%{http_code} %{size_download}'; (Get-FileHash "$w\fc.zip").Hash
-            & 7z x -y "-o$w\fc" "$w\fc.zip" | Select-Object -Last 3; Get-ChildItem "$w\fc" -Recurse -Include *.exe, *.txt, *.md, *licen* | ForEach-Object { "$($_.FullName) $($_.Length) $($_.VersionInfo.FileVersion)" }
-            Get-ChildItem "$w\fc" | ForEach-Object Name
-            $e = Get-ChildItem "$w\fc" -Recurse -Filter fileu.exe | Select-Object -First 1; if (-not $e) { $e = Get-ChildItem "$w\fc" -Recurse -Filter *.exe | Sort-Object Length -Descending | Select-Object -First 1 }
-            Open-It 'fc' $e.FullName 20
-           }
-          }
-          'PROBE END'
-          exit 0
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
 
       - name: Upload screenshots and logs
         if: always()
