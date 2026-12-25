@@ -1,0 +1,17 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+MailNoter-1.0.1.zip is an unmodified copy of the official download. To check:
+
+1. Download from the publisher:
+   https://sourceforge.net/projects/mailnoter/files/MailNoter-1.0.1.zip/download
+2. Get the checksum with: Get-FileHash <file> -Algorithm SHA256
+3. Compare it with this:
+
+   MailNoter-1.0.1.zip
+   checksum: a1921d04deb09a18ac514fa82416fe2b623d14dc66f657404bdff6d987ce6c11
+
+The license is named on https://sourceforge.net/projects/mailnoter/, and LICENSE.txt
+has the text of that license
+The source code is at https://sourceforge.net/projects/mailnoter/
