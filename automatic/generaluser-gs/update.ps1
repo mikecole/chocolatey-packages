@@ -22,4 +22,9 @@ function global:au_GetLatest {
     @{ URL32 = "https://raw.githubusercontent.com/$repo/$commit/$file"; Version = $Matches[1] }
 }
 
-update -ChecksumFor 32
+function global:au_BeforeUpdate {
+    # -ChecksumFor 32 would leave the download in the tools folder, and so in the package
+    $Latest.Checksum32 = Get-RemoteChecksum $Latest.URL32
+}
+
+update -ChecksumFor none
