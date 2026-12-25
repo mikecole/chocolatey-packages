@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>restream-chat</id>
+    <version>2.8.2</version>
+    <title>Restream Chat</title>
+    <authors>Restream, Inc.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://restream.io/terms-of-service</licenseUrl>
+    <projectUrl>https://restream.io/chat</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/restream-chat.png</iconUrl>
+    <description><![CDATA[Restream Chat shows the chat messages of your live streams on Twitch, YouTube, Facebook, Kick and other platforms in one window, and lets you reply from there. The window can stay on top of a game, and can read messages aloud.
+
+### Notes
+
+- It needs a free or paid Restream account.
+- It installs for the current user only, and updates itself.
+]]></description>
+    <summary>Live stream chat from several platforms in one window.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/restream-chat</packageSourceUrl>
+    <copyright>Copyright Restream, Inc.</copyright>
+    <docsUrl>https://support.restream.io/en/articles/9286977-how-to-use-the-desktop-app-for-restream-chat</docsUrl>
+    <bugTrackerUrl>https://support.restream.io/</bugTrackerUrl>
+    <tags>restream-chat restream chat streaming twitch youtube</tags>
+  </metadata>
+</package>
