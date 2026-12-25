@@ -13,4 +13,9 @@ $packageArgs = @{
 
 if (Get-OSArchitectureWidth -Compare 32) { throw 'Pokemon TCG Live needs 64-bit Windows' }
 
-Install-ChocolateyPackage @packageArgs
+# TEMPORARY
+try { Install-ChocolateyPackage @packageArgs } catch {
+  $l = Get-Content (Join-Path $env:TEMP 'pokemon-tcgl.MsiInstall.log')
+  $l | Select-String 'return value 3|requires|cannot be|AI_DETECTED|error|Prereq' | Select-Object -First 60 | ForEach-Object { Write-Host "PROBE $_" }
+  throw
+}
