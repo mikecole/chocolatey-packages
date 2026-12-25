@@ -1,0 +1,15 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+pcanyscan.zip is an unmodified copy of the official download. To check:
+
+1. Download from the publisher:
+   https://www.nirsoft.net/utils/pcanyscan.zip
+2. Get the checksum with: Get-FileHash <file> -Algorithm SHA256
+3. Compare it with this:
+
+   pcanyscan.zip
+   checksum: 91c1e4c532b724338bfc5ef00722f857fbe67ae539d186c656068495081ef0ee
+
+LICENSE.txt was copied from https://www.nirsoft.net/utils/pcanyscan.html

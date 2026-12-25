@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>evernote2onenote</id>
+    <version>1.3.6</version>
+    <title>Evernote2Onenote</title>
+    <authors>Stefan Kueng</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.gnu.org/licenses/gpl-3.0.html</licenseUrl>
+    <projectUrl>https://tools.stefankueng.com/Evernote2Onenote.html</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/evernote2onenote.png</iconUrl>
+    <description><![CDATA[Evernote2Onenote copies your Evernote notes to OneNote. Export the notes from Evernote as an ENEX file, then open that file in Evernote2Onenote to import them.
+
+### Notes
+
+- You need the desktop version of OneNote, not the old app from the Microsoft Store. This package doesn't install it.
+- It installs with a Start menu shortcut and an `Evernote2Onenote` command.
+- Upgrading or uninstalling the package closes Evernote2Onenote if it's running.
+]]></description>
+    <summary>Imports notes that you exported from Evernote into OneNote.</summary>
+    <releaseNotes>https://github.com/stefankueng/EvImSync/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/evernote2onenote</packageSourceUrl>
+    <copyright>Copyright (c) 2014-2023 Stefan Kueng</copyright>
+    <projectSourceUrl>https://github.com/stefankueng/EvImSync</projectSourceUrl>
+    <docsUrl>https://tools.stefankueng.com/Evernote2Onenote.html</docsUrl>
+    <bugTrackerUrl>https://github.com/stefankueng/EvImSync/issues</bugTrackerUrl>
+    <tags>evernote2onenote evernote onenote notes import enex migration portable foss</tags>
+    <dependencies>
+      <dependency id="dotnetfx" version="4.8.0.20190930" />
+    </dependencies>
+  </metadata>
+</package>
