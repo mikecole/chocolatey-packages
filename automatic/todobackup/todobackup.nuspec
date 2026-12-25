@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>todobackup</id>
+    <version>2026.2</version>
+    <title>EaseUS Todo Backup Free</title>
+    <authors>EaseUS</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.easeus.com/license.htm</licenseUrl>
+    <projectUrl>https://www.easeus.com/backup-software/tb-free.html</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/todobackup.png</iconUrl>
+    <description><![CDATA[EaseUS Todo Backup Free makes backups of files, disks, partitions or the whole Windows system, once or on a schedule, and restores them. It can also make a bootable recovery disk.
+
+### Notes
+
+- It doesn't support Windows Server. EaseUS has other editions for that.
+- It installs drivers and a service that runs in the background.
+- Upgrading or uninstalling closes the app first, so don't do that while a backup is running.
+- Some features, such as cloning a disk, need the paid Home edition.
+- By installing this package you accept the [EaseUS license agreement](https://www.easeus.com/license.htm).
+]]></description>
+    <summary>Backs up and restores files, disks, partitions and Windows itself.</summary>
+    <releaseNotes>https://www.easeus.com/backup-software/version-update-history.html</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/todobackup</packageSourceUrl>
+    <copyright>Copyright (c) CHENGDU Yiwo Tech Development Co., Ltd</copyright>
+    <docsUrl>https://kb.easeus.com/</docsUrl>
+    <bugTrackerUrl>https://www.easeus.com/support-center/</bugTrackerUrl>
+    <tags>todobackup easeus todo backup restore disk</tags>
+  </metadata>
+</package>
