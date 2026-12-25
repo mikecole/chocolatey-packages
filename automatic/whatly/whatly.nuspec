@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>whatly</id>
-    <version>7.9.2</version>
+    <version>7.9.3</version>
     <title>Whatly</title>
     <authors>Ángel Guzmán Maeso</authors>
     <owners>cole.mike</owners>
