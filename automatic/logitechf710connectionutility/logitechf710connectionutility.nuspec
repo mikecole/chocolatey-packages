@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>logitechf710connectionutility</id>
+    <version>2.15.264</version>
+    <title>Logitech Gamepad F710 Connection Utility</title>
+    <authors>Logitech</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://support.logi.com/hc/en-us/articles/360024703714</licenseUrl>
+    <projectUrl>https://support.logi.com/hc/en-us/articles/360024703714</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/logitechf710connectionutility.png</iconUrl>
+    <description><![CDATA[The Logitech Gamepad F710 Connection Utility pairs a Logitech F710 wireless gamepad with its USB receiver, for example when the gamepad no longer connects or you have a replacement receiver.
+
+## Package notes
+
+* The utility is a single program that needs no setup. The package puts it in its own folder and adds a Start menu shortcut.
+]]></description>
+    <summary>Pairs a Logitech F710 gamepad with its USB receiver</summary>
+    <releaseNotes>https://support.logi.com/hc/en-us/articles/360024703714</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/logitechf710connectionutility</packageSourceUrl>
+    <copyright>Logitech</copyright>
+    <docsUrl>https://support.logi.com/hc/en-us/articles/360024703714</docsUrl>
+    <tags>logitechf710connectionutility logitech f710 gamepad controller wireless receiver pairing freeware</tags>
+  </metadata>
+</package>
