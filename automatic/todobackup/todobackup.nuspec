@@ -17,7 +17,7 @@
 - It doesn't support Windows Server. EaseUS has other editions for that.
 - It installs drivers and a service that runs in the background.
 - Upgrading or uninstalling closes the app first, so don't do that while a backup is running.
-- Some features need the paid Home edition.
+- Some features, such as cloning a disk, need the paid Home edition.
 - By installing this package you accept the [EaseUS license agreement](https://www.easeus.com/license.htm).
 ]]></description>
     <summary>Backs up and restores files, disks, partitions and Windows itself.</summary>
@@ -26,6 +26,6 @@
     <copyright>Copyright (c) CHENGDU Yiwo Tech Development Co., Ltd</copyright>
     <docsUrl>https://kb.easeus.com/</docsUrl>
     <bugTrackerUrl>https://www.easeus.com/support-center/</bugTrackerUrl>
-    <tags>todobackup easeus todo backup restore clone disk</tags>
+    <tags>todobackup easeus todo backup restore disk</tags>
   </metadata>
 </package>
