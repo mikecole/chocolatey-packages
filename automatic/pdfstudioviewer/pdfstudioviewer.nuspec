@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>pdfstudioviewer</id>
+    <version>2024.0.1</version>
+    <title>PDF Studio Viewer</title>
+    <authors>Qoppa Software</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.qoppa.com/pdfstudio/buy/eula/</licenseUrl>
+    <projectUrl>https://www.qoppa.com/pdfstudioviewer/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/pdfstudioviewer.png</iconUrl>
+    <description><![CDATA[PDF Studio Viewer is a free PDF viewer. It can also fill in forms, and add comments and other marks to documents.
+
+### Notes
+
+- Qoppa PDF Studio is now Xodo PDF Studio. The publisher still offers this viewer, but its last version is from June 2024.
+]]></description>
+    <summary>Free PDF viewer.</summary>
+    <releaseNotes>https://www.qoppa.com/pdfstudioviewer/download/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/pdfstudioviewer</packageSourceUrl>
+    <copyright>Copyright Qoppa Software</copyright>
+    <docsUrl>https://www.qoppa.com/pdfstudioviewer/</docsUrl>
+    <bugTrackerUrl>https://www.qoppa.com/support/</bugTrackerUrl>
+    <tags>pdfstudioviewer pdf viewer reader forms annotations</tags>
+  </metadata>
+</package>
