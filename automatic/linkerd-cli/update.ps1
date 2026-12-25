@@ -21,4 +21,9 @@ function global:au_GetLatest {
     @{ URL64 = $asset.browser_download_url; Version = $asset.name -replace $assetPattern, '$1' }
 }
 
-update -NoCheckUrl -ChecksumFor 64
+function global:au_BeforeUpdate {
+    # -ChecksumFor 64 would leave the download in the tools folder, and so in the package
+    $Latest.Checksum64 = Get-RemoteChecksum $Latest.URL64
+}
+
+update -NoCheckUrl -ChecksumFor none
