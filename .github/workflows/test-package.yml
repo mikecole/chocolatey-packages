@@ -43,7 +43,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: windows-11-arm
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -57,10 +57,6 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          if (-not (Get-Command choco -ErrorAction SilentlyContinue)) {
-            iex ((New-Object Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
-            $env:ChocolateyInstall = "$env:ProgramData\chocolatey"; $env:Path += ";$env:ChocolateyInstall\bin"
-          }
           ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
             -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
             -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
