@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>everything.net</id>
+    <version>1.2</version>
+    <title>Everything.NET</title>
+    <authors>Frank Skare (stax76)</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/stax76/Everything.NET/blob/master/License.txt</licenseUrl>
+    <projectUrl>https://github.com/stax76/Everything.NET</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/everything.net.png</iconUrl>
+    <description><![CDATA[Everything.NET is a frontend with a dark mode for [Everything](https://www.voidtools.com/), which finds files and folders by name right away. Everything itself must be running.
+
+### Notes
+
+- `Esc` closes the app, `Up` brings back the last search, and a right-click opens the file's menu.
+- It was made for .NET 5, which has no more security updates, so the package lets it use .NET 8 or later instead.
+]]></description>
+    <summary>Frontend with a dark mode for the Everything file search.</summary>
+    <releaseNotes>https://github.com/stax76/Everything.NET/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/everything.net</packageSourceUrl>
+    <copyright>Copyright (C) 2017-2020 Frank Skare (stax76)</copyright>
+    <docsUrl>https://github.com/stax76/Everything.NET#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/stax76/Everything.NET/issues</bugTrackerUrl>
+    <tags>everything search files dark-mode foss</tags>
+    <dependencies>
+      <dependency id="everything" version="1.4" />
+      <dependency id="dotnet-8.0-desktopruntime" version="8.0.0" />
+    </dependencies>
+  </metadata>
+</package>
