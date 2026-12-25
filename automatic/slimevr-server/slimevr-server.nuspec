@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>slimevr-server</id>
-    <version>21.0.0</version>
+    <version>21.1.0</version>
     <title>SlimeVR Server</title>
     <authors>SlimeVR Contributors</authors>
     <owners>cole.mike</owners>

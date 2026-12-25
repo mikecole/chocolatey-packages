@@ -9,22 +9,22 @@ if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'Slime
 $server = @{
   packageName    = 'slimevr-server'
   unzipLocation  = Join-Path $toolsDir 'SlimeVR'
-  url64bit       = 'https://github.com/SlimeVR/SlimeVR-Server/releases/download/v21.0.0/SlimeVR-win64.zip'
-  checksum64     = '00000040bd4f15205648818e318f50ed8f049b3b80d577a227aeef08f4d8c100'
+  url64bit       = 'https://github.com/SlimeVR/SlimeVR-Server/releases/download/v21.1.0/SlimeVR-win64.zip'
+  checksum64     = '44e6ba40bd4f15205648818e318f50ed8f049b3b80d577a227aeef08f4d8c100'
   checksumType64 = 'sha256'
 }
 $java = @{
   packageName    = 'slimevr-server-java'
   unzipLocation  = Join-Path $toolsDir 'java'
-  url64bit       = 'https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_x64_windows_hotspot_17.0.21_9.zip'
-  checksum64     = '1111112fd286dc2736d55cc8c9260980baefd275ad48cda242335bb0f08e0795'
+  url64bit       = 'https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_windows_hotspot_17.0.21.1_2.zip'
+  checksum64     = '739d8f2fd286dc2736d55cc8c9260980baefd275ad48cda242335bb0f08e0795'
   checksumType64 = 'sha256'
 }
 $driver = @{
   packageName    = 'slimevr-server-driver'
   unzipLocation  = Join-Path $toolsDir 'driver'
-  url64bit       = 'https://github.com/SlimeVR/SlimeVR-OpenVR-Driver/releases/download/v5.0.0/slimevr-openvr-driver-win64.zip'
-  checksum64     = '2222228f1f9285014c89447e6b82c3ef59dae428127437fd06d5b8e1054d632b'
+  url64bit       = 'https://github.com/SlimeVR/SlimeVR-OpenVR-Driver/releases/download/v6.0.0/slimevr-openvr-driver-win64.zip'
+  checksum64     = '6b86598f1f9285014c89447e6b82c3ef59dae428127437fd06d5b8e1054d632b'
   checksumType64 = 'sha256'
 }
 
