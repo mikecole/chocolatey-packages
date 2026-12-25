@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>officeconnect</id>
+    <version>2026.209.1020.5640</version>
+    <title>Workday Adaptive Planning OfficeConnect</title>
+    <authors>Workday, Inc.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectUrl>https://adaptiveplanning.doc.workday.com/r/0BUDwnxyZl6BbmOU9di~AA/root</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/officeconnect.png</iconUrl>
+    <description><![CDATA[OfficeConnect is an add-in for Microsoft Excel, Word and PowerPoint that connects to Workday Adaptive Planning. You can build reports with your Adaptive Planning data in Office documents, and refresh them when the data changes.
+
+## Package notes
+
+* You need a Workday Adaptive Planning account.
+* The install fails if the desktop version of Microsoft Excel 2016 or later isn't installed. The package doesn't install Office.
+* The add-in is installed for the person who runs the install. Other users of the PC don't get it.
+* The installer adds Workday's code signing certificate to that user's trusted publishers, so that Office loads the add-in without a prompt. To skip that, use `--install-arguments="'SKIPCERTINSTALL=1'"`.
+]]></description>
+    <summary>Adaptive Planning reports in Excel, Word and PowerPoint</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/officeconnect</packageSourceUrl>
+    <copyright>Workday, Inc.</copyright>
+    <docsUrl>https://adaptiveplanning.doc.workday.com/r/0BUDwnxyZl6BbmOU9di~AA/root</docsUrl>
+    <tags>officeconnect workday adaptive-planning adaptive-insights office excel word powerpoint add-in reporting</tags>
+    <dependencies>
+      <dependency id="vstor2010" version="10.0.50903" />
+      <dependency id="webview2-runtime" version="110.0.1587.40" />
+    </dependencies>
+  </metadata>
+</package>
