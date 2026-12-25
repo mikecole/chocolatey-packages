@@ -1,8 +1,6 @@
 $ErrorActionPreference = 'Stop'
 Import-Module Chocolatey-AU
 
-$page = 'https://hidaydream.cloud/leafable/en/'
-
 function global:au_SearchReplace {
     @{
         'tools\ChocolateyInstall.ps1' = @{
@@ -13,10 +11,12 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $html = (Invoke-WebRequest $page -UseBasicParsing).Content
-    if ($html -notmatch 'href="(/leafable/download/Leafable-Setup-(\d+(\.\d+)+)\.exe)"') { throw "No download link on $page" }
+    # The links on hidaydream.cloud go to the newest version once there is one, so use the official copies on GitHub
+    $release = Invoke-RestMethod 'https://api.github.com/repos/hesay77-cmyk/leafable/releases/latest'
+    $exe = $release.assets | Where-Object { $_.name -match '^Leafable-Setup-[\d.]+\.exe$' } | Select-Object -First 1
+    if (-not $exe) { throw "No installer in release $($release.tag_name)" }
 
-    @{ URL64 = "https://hidaydream.cloud$($Matches[1])"; Version = $Matches[2] }
+    @{ URL64 = $exe.browser_download_url; Version = $release.tag_name -replace '^v' }
 }
 
 update -ChecksumFor 64
