@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>peerblock</id>
+    <version>1.2.0.69301</version>
+    <title>PeerBlock</title>
+    <authors>PeerBlock, LLC</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/PeerBlock/peerblock/blob/master/license.txt</licenseUrl>
+    <projectUrl>https://code.google.com/archive/p/peerblock/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/peerblock.png</iconUrl>
+    <description><![CDATA[PeerBlock controls which computers yours can talk to on the internet. It blocks the addresses on lists that you choose, for example those of advertisers, spyware or organizations that watch file sharing. You can also make your own lists.
+
+### Notes
+
+- The lists come from I-Blocklist, which sells subscriptions for some of them.
+- By default PeerBlock also blocks websites on the lists. If a site doesn't open, choose `Allow HTTP`.
+- This is the last version. It dates from 2014, and PeerBlock is no longer developed.
+- Upgrading or uninstalling the package closes PeerBlock if it's running. Your settings and lists stay in PeerBlock's folder.
+- The package version ends in 69301 because the package itself changed. The program is version 1.2 (r693).
+- The installer is included in this package, as its license allows. `tools\VERIFICATION.txt` tells you how to compare it with the official download.
+]]></description>
+    <summary>Blocks connections to and from the IP addresses on block lists.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/manual/peerblock</packageSourceUrl>
+    <copyright>Copyright (c) 2004-2007 Cory Nelson, 2009-2015 PeerBlock, LLC</copyright>
+    <projectSourceUrl>https://github.com/PeerBlock/peerblock</projectSourceUrl>
+    <docsUrl>https://code.google.com/archive/p/peerblock/</docsUrl>
+    <tags>peerblock firewall ip-filter blocklist p2p privacy peerguardian foss embedded admin</tags>
+  </metadata>
+</package>
