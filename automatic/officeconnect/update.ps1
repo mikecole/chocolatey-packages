@@ -13,17 +13,19 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    # The link is always the same. Only the installer itself has the version.
+    # The link is always the same. Only the installer itself has the version. Take the checksum here
+    # too: to get it, AU would run the install script, which stops when Excel isn't installed.
     $installer = Join-Path ([IO.Path]::GetTempPath()) "au-$([guid]::NewGuid()).exe"
     try {
         (New-Object Net.WebClient).DownloadFile($url, $installer)
         $version = "$((Get-Item $installer).VersionInfo.FileVersion)".Trim()
+        $checksum = (Get-FileHash $installer -Algorithm SHA256).Hash.ToLower()
     } finally {
         Remove-Item $installer -Force -ErrorAction SilentlyContinue
     }
     if ($version -notmatch '^\d+(\.\d+){3}$') { throw "Unexpected version in the installer: $version" }
 
-    @{ URL32 = $url; Version = $version }
+    @{ URL32 = $url; Version = $version; Checksum32 = $checksum }
 }
 
-update -ChecksumFor 32
+update -NoCheckUrl -ChecksumFor none
