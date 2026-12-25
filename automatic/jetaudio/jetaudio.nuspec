@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>jetaudio</id>
+    <version>8.1.12</version>
+    <title>jetAudio Plus</title>
+    <authors>COWON</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.jetaudio.com/tos/</licenseUrl>
+    <projectUrl>https://www.jetaudio.com/</projectUrl>
+    <description><![CDATA[jetAudio plays music and video, manages a media library, and can rip CDs and convert audio files. It has an equalizer, sound effects, synchronized lyrics and skins.
+
+### Notes
+
+- This is jetAudio Plus, which used to be paid and is now free. It has replaced jetAudio Basic on the publisher's website.
+- Windows lists the app as version 8.1.0, also after an install of 8.1.12.
+- The first time you open it, the app asks which of its windows you want to use.
+]]></description>
+    <summary>Music and video player with a media library, CD ripping and conversion.</summary>
+    <releaseNotes>https://www.jetaudio.com/download/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/jetaudio</packageSourceUrl>
+    <copyright>Copyright JetAudio, Inc.</copyright>
+    <docsUrl>https://www.jetaudio.com/support/</docsUrl>
+    <bugTrackerUrl>https://www.jetaudio.com/support/</bugTrackerUrl>
+    <tags>jetaudio music video player audio converter</tags>
+  </metadata>
+</package>
