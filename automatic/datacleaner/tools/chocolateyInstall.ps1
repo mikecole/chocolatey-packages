@@ -19,10 +19,12 @@ Install-ChocolateyZipPackage @packageArgs
 $jar = Join-Path $appDir 'DataCleaner.jar'
 if (-not (Test-Path -LiteralPath $jar)) { throw 'DataCleaner.jar is not in the archive' }
 
-Install-BinFile -Name 'datacleaner' -Path (Join-Path $appDir 'datacleaner.cmd')
+# The app's own datacleaner.cmd saves the settings of the user in the app's folder, where the next upgrade would delete them.
+# This one leaves them where the app puts them by default, in the profile of the user.
+Install-BinFile -Name 'datacleaner' -Path (Join-Path $toolsDir 'datacleaner.cmd')
 
 # The folder of Java changes with each Java update, so let Windows find javaw.exe in the PATH when the shortcut is opened.
-# The memory limit is the one that datacleaner.cmd uses. Window style 7 is minimized.
+# The memory limit is the one that the app's own script uses. Window style 7 is minimized.
 $shortcutArgs = @{
   shortcutFilePath = Join-Path ([Environment]::GetFolderPath('CommonPrograms')) 'DataCleaner.lnk'
   targetPath       = Join-Path $env:SystemRoot 'System32\cmd.exe'
