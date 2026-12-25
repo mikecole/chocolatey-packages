@@ -57,32 +57,9 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          $ErrorActionPreference = 'Continue'; $ProgressPreference = 'SilentlyContinue'
-          $src = Get-Content .github\scripts\Test-Package.ps1 -Raw
-          $OutputDir = "$env:RUNNER_TEMP\test-package"; mkdir $OutputDir -Force | Out-Null; $w = "$env:RUNNER_TEMP\w"; mkdir $w -Force | Out-Null
-          $ast = [System.Management.Automation.Language.Parser]::ParseInput($src, [ref]$null, [ref]$null)
-          $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -match 'Screenshot' }, $true) | ForEach-Object { Invoke-Expression $_.Extent.Text }
-          function Keys { Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName | ForEach-Object { "$($_.DisplayName) | $($_.DisplayVersion) | $($_.UninstallString) | $($_.QuietUninstallString)" } }
-          function Info($f) { Get-Item $f | ForEach-Object { "$($_.Name) $($_.Length) ver=$($_.VersionInfo.FileVersion) prod=$($_.VersionInfo.ProductName) sig=$((Get-AuthenticodeSignature $_.FullName).SignerCertificate.Subject) sha256=$((Get-FileHash $_.FullName).Hash)" } }
-          "PROBE start"
-          foreach ($i in $env:LAUNCH -split ',') {
-            $n = Get-ChildItem $env:GITHUB_WORKSPACE -Recurse -Filter "$i.nuspec" | Select-Object -First 1
-            choco install $i -y --no-progress 2>&1 | Out-Null; "RC old $i $LASTEXITCODE"
-            choco pack $n.FullName --outputdirectory C:\pk 2>&1 | Out-Null
-            $exe = @{ pcanyscan='pcanyscan'; evernote2onenote='Evernote2Onenote' }[$i]
-            if ($exe) { Start-Process "C:\ProgramData\chocolatey\bin\$exe.exe"; Start-Sleep 5; "RUNNING old $(@(Get-Process $exe -ErrorAction Ignore).Count)" }
-            $o = choco upgrade $i -y --no-progress -s "C:\pk;https://community.chocolatey.org/api/v2/" 2>&1; "RC up $i $LASTEXITCODE"; $o | Select-String 'ERROR|WARN|upgraded|Closing' | Select-Object -First 6 | ForEach-Object { "OUT $_" }
-            Get-ChildItem C:\ProgramData\chocolatey\bin -Filter *.exe | Where-Object { $_.Name -match 'pcany|evernote|regsvr|armory' } | ForEach-Object { "SHIM $($_.Name)" }
-            Get-ItemProperty 'HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' | Where-Object DisplayName -like '*Armory*' | ForEach-Object { "KEY $($_.DisplayName) $($_.DisplayVersion)" }
-            $c = 'HKLM:\SOFTWARE\WOW6432Node\Classes\CLSID\{248DD896-BB45-11CF-9ABC-0080C7E7B78D}\InprocServer32'
-            if ($i -eq 'pcanyscan') { "OCX $((Get-Item $c -ErrorAction Ignore).GetValue(''))" }
-            $o = choco uninstall $i -y --no-progress 2>&1; "RC un $i $LASTEXITCODE"; $o | Select-String 'ERROR|WARN' | Select-Object -First 5 | ForEach-Object { "OUT $_" }
-            if ($i -eq 'pcanyscan') { "OCX left $(Test-Path $c)" }
-            Get-Item "C:\ProgramData\chocolatey\lib\$i",'C:\Program Files (x86)\Armory' -ErrorAction Ignore | ForEach-Object { "LEFT $_" }
-            Get-ChildItem 'C:\ProgramData\Microsoft\Windows\Start Menu\Programs' -Recurse -Filter *.lnk | Where-Object Name -match 'armory|evernote|pcany' | ForEach-Object { "LEFT $($_.Name)" }
-          }
-          'PROBE END'
-          exit 0
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
 
       - name: Upload screenshots and logs
         if: always()
