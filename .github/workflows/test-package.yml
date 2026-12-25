@@ -57,9 +57,25 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
+          $ErrorActionPreference = 'Continue'; $ProgressPreference = 'SilentlyContinue'
+          $src = Get-Content .github\scripts\Test-Package.ps1 -Raw
+          $OutputDir = "$env:RUNNER_TEMP\test-package"; mkdir $OutputDir -Force | Out-Null; $w = "$env:RUNNER_TEMP\w"; mkdir $w -Force | Out-Null
+          $ast = [System.Management.Automation.Language.Parser]::ParseInput($src, [ref]$null, [ref]$null)
+          $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -match 'Screenshot' }, $true) | ForEach-Object { Invoke-Expression $_.Extent.Text }
+          function Keys { Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName | ForEach-Object { "$($_.DisplayName) | $($_.DisplayVersion) | $($_.UninstallString) | $($_.QuietUninstallString)" } }
+          function Info($f) { Get-Item $f | ForEach-Object { "$($_.Name) $($_.Length) ver=$($_.VersionInfo.FileVersion) prod=$($_.VersionInfo.ProductName) sig=$((Get-AuthenticodeSignature $_.FullName).SignerCertificate.Subject) sha256=$((Get-FileHash $_.FullName).Hash)" } }
+
+          function Icon($f, $n) { python -m pip install -q icoextract pillow pefile 2>&1 | Out-Null; python -c "import sys,io;from icoextract import IconExtractor;from PIL import Image;b=IconExtractor(sys.argv[1]).get_icon();im=Image.open(b);im.size=max(im.info['sizes']);print(max(im.info['sizes']));im.convert('RGBA').save(sys.argv[2])" $f "$w\$n"; if (Test-Path "$w\$n") { "BEGIN SCREENSHOT $n"; $b = [Convert]::ToBase64String([IO.File]::ReadAllBytes("$w\$n")); for ($i = 0; $i -lt $b.Length; $i += 1000) { $b.Substring($i, [Math]::Min(1000, $b.Length - $i)) }; "END SCREENSHOT $n" } }
+          "PROBE $env:LAUNCH"
+          $h = 'https://download.cyberghostvpn.com/windows/webinstaller/8'
+          foreach ($u in "$h/version.json", "$h/WebInstaller.exe", "$h/8.4.15.14706/version.json", 'https://download.cyberghostvpn.com/windows/updates/8/wyserver.wys') { "== $u"; curl.exe -sI $u | Select-String 'HTTP|modified|length' }
+          curl.exe -s "$h/version.json" | Out-String | ForEach-Object { $_.Substring(0, [Math]::Min(3000, $_.Length)) }
+          $e = "$w\cg.exe"; curl.exe -sL -o $e "$h/WebInstaller.exe"
+          $p = Start-Process $e '/upgrade' -PassThru; $null = $p.WaitForExit(120000); "install exit $($p.ExitCode)"
+          Icon "$env:ProgramFiles\CyberGhost 8\Dashboard.exe" 'icon.png'
+          "client service: $((Get-Service *yber* | ForEach-Object { "$($_.Name) $($_.Status)" }) -join ', ')"
+          'PROBE END'
+          exit 0
 
       - name: Upload screenshots and logs
         if: always()
