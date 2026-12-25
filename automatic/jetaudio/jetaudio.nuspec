@@ -9,7 +9,6 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.jetaudio.com/tos/</licenseUrl>
     <projectUrl>https://www.jetaudio.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/jetaudio.png</iconUrl>
     <description><![CDATA[jetAudio plays music and video, manages a media library, and can rip CDs and convert audio files. It has an equalizer, sound effects, synchronized lyrics and skins.
 
 ### Notes

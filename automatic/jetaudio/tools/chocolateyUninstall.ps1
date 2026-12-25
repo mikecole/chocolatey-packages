@@ -10,7 +10,7 @@ if (-not $key) {
 if ($key.UninstallString -notmatch '^"?(.+?\.exe)"?(\s|$)') { throw "Unexpected uninstall command: $($key.UninstallString)" }
 $setup = $Matches[1]
 
-# The answer file says yes to removing jetAudio, and no to the second question
+# The answer file says yes to removing jetAudio, and no to also deleting the album data and downloaded skins
 $arguments = '-runfromtemp -l0x0409 -removeonly -s -f1"{0}" -f2"{1}"' -f (Join-Path $toolsDir 'uninstall.iss'), (Join-Path $env:TEMP 'jetaudio-uninstall.log')
 Uninstall-ChocolateyPackage -PackageName 'jetaudio' -FileType 'exe' -SilentArgs $arguments -File $setup -ValidExitCodes @(0)
 
