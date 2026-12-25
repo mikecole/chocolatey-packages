@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>diskext</id>
+    <version>1.20.0.20261225</version>
+    <title>DiskExt</title>
+    <authors>Mark Russinovich</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://learn.microsoft.com/sysinternals/license-terms</licenseUrl>
+    <projectUrl>https://learn.microsoft.com/sysinternals/downloads/diskext</projectUrl>
+    <description><![CDATA[DiskExt shows which physical disks the volumes of your PC are on, and where on those disks. This is useful for volumes that span more than one disk.
+
+### Usage
+
+- `diskext` shows all volumes.
+- `diskext C` shows only drive C.
+
+### Notes
+
+- By installing this package you accept the [Sysinternals license terms](https://learn.microsoft.com/sysinternals/license-terms).
+- The `sysinternals` package has all the Sysinternals tools, including this one.
+]]></description>
+    <summary>Command-line tool that shows which disks a volume is on.</summary>
+    <releaseNotes>https://learn.microsoft.com/sysinternals/downloads/diskext</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/diskext</packageSourceUrl>
+    <copyright>Copyright (c) Mark Russinovich</copyright>
+    <docsUrl>https://learn.microsoft.com/sysinternals/downloads/diskext</docsUrl>
+    <bugTrackerUrl>https://learn.microsoft.com/answers/tags/326/sysinternals</bugTrackerUrl>
+    <tags>diskext sysinternals disk volume partition cli portable</tags>
+  </metadata>
+</package>
