@@ -57,23 +57,9 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          $ErrorActionPreference = 'Continue'
-          foreach ($p in 'enjarify', 'diff-highlight') { choco pack "automatic\$p\$p.nuspec" --outputdirectory $env:RUNNER_TEMP | Out-Null; choco install $p --source "$env:RUNNER_TEMP;https://community.chocolatey.org/api/v2/" -y --no-progress | Select-Object -Last 6 }
-          Import-Module C:\ProgramData\chocolatey\helpers\chocolateyProfile.psm1; Update-SessionEnvironment
-          "### enjarify"; Get-ChildItem C:\ProgramData\chocolatey\bin\enjarify*, C:\ProgramData\chocolatey\bin\diff-high* | Select-Object -Expand Name
-          py -0p; $w = "$env:RUNNER_TEMP\enj"; mkdir $w | Out-Null; Set-Location $w
-          [IO.File]::WriteAllText("$w\Hello.java", 'public class Hello { public static void main(String[] a){ long s=0; for(int i=0;i<10;i++) s+=i*2L; try { Object o=null; o.toString(); } catch(NullPointerException e){ System.out.println("caught"); } System.out.println("Hello from enjarify "+s); } }')
-          javac --release 8 Hello.java 2>&1 | Out-Null
-          $d8 = Get-ChildItem "$env:ANDROID_HOME\build-tools\*\d8.bat" | Select-Object -Last 1; "d8: $d8"
-          & $d8.FullName Hello.class --output $w; Get-ChildItem $w | Select-Object Name, Length
-          cmd /c "enjarify classes.dex -o out.jar 2>&1"; "exit $LASTEXITCODE"; java -cp out.jar Hello
-          "### diff-highlight"; Set-Location $env:RUNNER_TEMP; mkdir g | Out-Null; Set-Location g; git init -q .; git config user.email a@b.c; git config user.name a
-          'the quick brown fox' | Set-Content f.txt -Encoding Ascii; git add .; git commit -qm 1; 'the quick red fox' | Set-Content f.txt -Encoding Ascii
-          git config pager.diff 'diff-highlight | cat -v'
-          "via cmd:"; cmd /c "git diff --color | diff-highlight > out.txt"; (Get-Content out.txt -Raw) -replace "`e|$([char]27)", '<ESC>'
-          "via Git's shell:"; & 'C:\Program Files\Git\bin\bash.exe' -lc 'git diff --color | diff-highlight | cat -v'; & 'C:\Program Files\Git\bin\bash.exe' -lc 'which diff-highlight; GIT_PAGER_IN_USE=1 git -c color.ui=always diff | sh -c "diff-highlight | cat -v"'
-          choco uninstall enjarify diff-highlight -y | Select-Object -Last 4; Get-ChildItem C:\ProgramData\chocolatey\bin\enjarify*, C:\ProgramData\chocolatey\bin\diff-high*, C:\ProgramData\chocolatey\lib\enjarify, C:\ProgramData\chocolatey\lib\diff-highlight -ErrorAction SilentlyContinue
-          exit 0
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
 
       - name: Upload screenshots and logs
         if: always()
