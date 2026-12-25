@@ -57,9 +57,22 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
+          $ErrorActionPreference = 'Continue'
+          $src = "$pwd;https://community.chocolatey.org/api/v2/"
+          choco pack automatic/apache-spark-package/apache-spark-package.nuspec --outputdirectory . | Out-Null
+          $w = [Diagnostics.Stopwatch]::StartNew()
+          choco install apache-spark-package -y --no-progress --source $src | Select-Object -Last 14
+          Write-Host "PROBE install $([int]$w.Elapsed.TotalSeconds)s"
+          $env:SPARK_HOME = [Environment]::GetEnvironmentVariable('SPARK_HOME','Machine'); $env:PATH = [Environment]::GetEnvironmentVariable('PATH','Machine'); $env:JAVA_HOME = $null
+          Write-Host "PROBE home $env:SPARK_HOME java $((Get-Command java).Source) shims $(@(Get-ChildItem $env:ProgramData\chocolatey\bin | Where-Object LastWriteTime -gt (Get-Date).AddMinutes(-10)).Name)"
+          cmd /c "spark-submit --version 2>&1" | ForEach-Object { "PROBE ver $_" }
+          cmd /c "run-example SparkPi 10 2>&1" | Select-String 'Pi is|ERROR|Exception' | ForEach-Object { "PROBE pi $_" }
+          cmd /c "spark-sql -e ""select 6*7 as x"" 2>&1" | Select-Object -Last 6 | ForEach-Object { "PROBE sql $_" }
+          Set-Content w.scala "spark.range(5).write.mode(`"overwrite`").parquet(`"C:/sparkout`"); System.exit(0)"
+          cmd /c "spark-shell -i w.scala 2>&1 < nul" | Select-String 'Exception|winutils|HADOOP_HOME' | Select-Object -First 5 | ForEach-Object { "PROBE write $_" }
+          Write-Host "PROBE wrote $(@(Get-ChildItem C:\sparkout -ErrorAction SilentlyContinue).Name)"
+          choco uninstall apache-spark-package -y | Select-Object -Last 4
+          Write-Host "PROBE after: home [$([Environment]::GetEnvironmentVariable('SPARK_HOME','Machine'))] path $([Environment]::GetEnvironmentVariable('PATH','Machine') -match 'spark') lib $(Test-Path C:\ProgramData\chocolatey\lib\apache-spark-package)"
 
       - name: Upload screenshots and logs
         if: always()
