@@ -26,7 +26,7 @@
     <bugTrackerUrl>https://support.cyberghostvpn.com/</bugTrackerUrl>
     <tags>cyberghost-vpn cyberghost vpn privacy security admin</tags>
     <dependencies>
-      <dependency id="autohotkey.portable" version="2.0.0" />
+      <dependency id="autohotkey.portable" version="[2.0.19,3.0)" />
     </dependencies>
   </metadata>
 </package>

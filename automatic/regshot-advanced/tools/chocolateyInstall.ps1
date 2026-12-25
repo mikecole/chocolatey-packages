@@ -14,7 +14,7 @@ $ini = Join-Path $toolsDir 'regshot.ini'
 $ansi = [Text.Encoding]::GetEncoding(1252)
 $text = [IO.File]::ReadAllText($ini, $ansi)
 $settings = [ordered] @{
-  Title    = ''
+  Title    = 'Default'
   Language = 'English'
   BaseDir  = '%USERPROFILE%\Documents\Regshot'
   Editor   = 'notepad.exe'
@@ -27,10 +27,9 @@ foreach ($name in $settings.Keys) {
 }
 [IO.File]::WriteAllText($ini, $text, $ansi)
 
-# A short name for the command line, and no console window that waits for it
+# It reads its settings and templates from the folder it starts in, so no shim, just a Start menu shortcut
 $exe = Join-Path $toolsDir 'Regshot-x64-Unicode-dbg.exe'
 New-Item "$exe.ignore" -Type File -Force | Out-Null
-Install-BinFile -Name 'regshot-advanced' -Path $exe -UseStart
 
 $shortcut = Join-Path ([Environment]::GetFolderPath('CommonPrograms')) 'Regshot Advanced.lnk'
 Install-ChocolateyShortcut -ShortcutFilePath $shortcut -TargetPath $exe -WorkingDirectory $toolsDir

@@ -15,6 +15,7 @@
 ### Notes
 
 - It only comes as a 64-bit program, and it always asks for administrator rights.
+- Start it from the Start menu. It has no command, because it reads its settings from the folder it starts in.
 - The author only published a debug build of this version.
 - The author's settings are in German and point to folders on their own computer. This package changes them to English, saves to `Documents\Regshot` as text, and opens the results in Notepad.
 - The settings are in `regshot.ini`, in the package's `tools` folder. An upgrade or uninstall removes them.
