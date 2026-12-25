@@ -57,19 +57,9 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          $ErrorActionPreference = 'Continue'
-          choco install microsoft-office-deployment -y --no-progress --params "/64bit /Product:O365BusinessRetail" | Select-Object -Last 5
-          foreach ($p in 'officeconnect', 'planningforexcel') { choco pack "automatic/$p/$p.nuspec" --outputdirectory . | Out-Null }
-          choco install officeconnect planningforexcel -y --no-progress --source "$pwd;https://community.chocolatey.org/api/v2/" | Select-Object -Last 8
-          foreach ($app in 'Excel', 'Word', 'PowerPoint') {
-            try {
-              $o = New-Object -ComObject "$app.Application"
-              Start-Sleep 15
-              foreach ($a in $o.COMAddIns) { Write-Host "PROBE $app $($o.Version) $($a.ProgId) connect=$($a.Connect) [$($a.Description)]" }
-              $o.Quit()
-            } catch { Write-Host "PROBE $app failed: $_" }
-            Get-ChildItem "HKCU:\SOFTWARE\Microsoft\Office\$app\Addins" -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "PROBE key $($_.Name) load=$($_.GetValue('LoadBehavior')) $($_.GetValue('Manifest'))" }
-          }
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
 
       - name: Upload screenshots and logs
         if: always()
