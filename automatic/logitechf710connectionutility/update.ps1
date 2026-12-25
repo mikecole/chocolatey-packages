@@ -19,4 +19,9 @@ function global:au_GetLatest {
     }
 }
 
-update -ChecksumFor 32
+function global:au_BeforeUpdate {
+    # -ChecksumFor 32 would leave the download in the tools folder, and so in the package
+    $Latest.Checksum32 = Get-RemoteChecksum $Latest.URL32
+}
+
+update -ChecksumFor none
