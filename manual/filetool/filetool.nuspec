@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>filetool</id>
+    <version>1.0.0.81401</version>
+    <title>FileTool</title>
+    <authors>Stefan Kueng</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/stefankueng/tools/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://tools.stefankueng.com/FileTool.html</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/filetool.png</iconUrl>
+    <description><![CDATA[FileTool creates files for testing: many small ones, a few very big ones, or whole trees of folders. It can also lock files, so you can see how your program behaves when it can't open them.
+
+### Notes
+
+- It installs with a Start menu shortcut. The command is `FileTool64` on 64-bit Windows and `FileTool` on 32-bit.
+- Upgrading or uninstalling the package closes FileTool if it's running.
+- This is version 1.0.0.814, the last one. The package version ends in 81401 because the package itself changed.
+- The program is included in this package, as its license allows. `tools\VERIFICATION.txt` tells you how to compare it with the official download.
+]]></description>
+    <summary>Creates test files and folders in bulk, and locks files for testing.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/manual/filetool</packageSourceUrl>
+    <copyright>Copyright (c) 2013 Stefan Kueng</copyright>
+    <projectSourceUrl>https://github.com/stefankueng/tools</projectSourceUrl>
+    <docsUrl>https://tools.stefankueng.com/FileTool.html</docsUrl>
+    <bugTrackerUrl>https://github.com/stefankueng/tools/issues</bugTrackerUrl>
+    <tags>filetool testing files folders lock portable foss embedded</tags>
+  </metadata>
+</package>
