@@ -8,6 +8,18 @@ if ($installed -and [version] $installed.DisplayVersion -ge $version -and -not $
   return
 }
 
+# The installer asks a question if it finds a VPN app that is still open, and that includes CyberGhost itself
+if ($installed) {
+  $folder = Join-Path $env:ProgramFiles 'CyberGhost 8'
+  Get-Service 'CyberGhost8Service' -ErrorAction SilentlyContinue | Stop-Service -Force
+  [array] $running = Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$folder\*" }
+  if ($running) {
+    Write-Host 'Closing CyberGhost'
+    $running | Stop-Process -Force
+    $running | Wait-Process -Timeout 20 -ErrorAction SilentlyContinue
+  }
+}
+
 $packageArgs = @{
   packageName    = 'cyberghost-vpn'
   fileType       = 'exe'

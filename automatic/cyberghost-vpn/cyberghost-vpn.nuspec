@@ -16,6 +16,7 @@
 
 - You need a CyberGhost account, which is a paid subscription, to connect.
 - The installer always downloads the newest version. Its window shows the progress, but you don't need to click anything.
+- Close other VPN apps first, or the installer asks if it may close them. An upgrade closes CyberGhost, which ends its VPN connection.
 - The app opens at the end of the install, and updates itself.
 - The uninstaller has no silent mode, so this package answers its question with AutoHotkey.
 ]]></description>
