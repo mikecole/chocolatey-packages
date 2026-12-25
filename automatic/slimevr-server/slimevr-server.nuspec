@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>slimevr-server</id>
+    <version>21.1.0</version>
+    <title>SlimeVR Server</title>
+    <authors>SlimeVR Contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/SlimeVR/SlimeVR-Server/blob/main/LICENSE-MIT</licenseUrl>
+    <projectUrl>https://slimevr.dev/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/slimevr-server.png</iconUrl>
+    <description><![CDATA[SlimeVR Server receives the movements of SlimeVR trackers, which are worn on the body, and works out your pose from them. It passes the pose on to SteamVR and other programs, for full-body tracking in virtual reality and for motion capture.
+
+### Notes
+
+- The package installs the same parts as the publisher's installer: the server, its own copy of Java 17, the firewall rules for the trackers, and the driver for SteamVR.
+- The SteamVR driver is only installed when SteamVR is found. If you install SteamVR later, run `choco install slimevr-server --force`. Close SteamVR before you install, upgrade or uninstall this package.
+- The USB drivers for trackers are not included. Windows Update usually has them. You only need them to connect a tracker with a cable.
+- Settings are kept when you uninstall the package.
+]]></description>
+    <summary>Server for SlimeVR full-body trackers, for virtual reality and motion capture.</summary>
+    <releaseNotes>https://github.com/SlimeVR/SlimeVR-Server/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/slimevr-server</packageSourceUrl>
+    <copyright>Copyright (c) 2020 Eiren Rain and SlimeVR Contributors</copyright>
+    <projectSourceUrl>https://github.com/SlimeVR/SlimeVR-Server</projectSourceUrl>
+    <docsUrl>https://docs.slimevr.dev/server/index.html</docsUrl>
+    <bugTrackerUrl>https://github.com/SlimeVR/SlimeVR-Server/issues</bugTrackerUrl>
+    <tags>slimevr full-body-tracking motion-capture vr steamvr vrchat foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.0" />
+    </dependencies>
+  </metadata>
+</package>
