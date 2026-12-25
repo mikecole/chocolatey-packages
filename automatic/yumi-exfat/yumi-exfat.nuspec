@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>yumi-exfat</id>
+    <version>1.0.5.1</version>
+    <title>YUMI exFAT</title>
+    <authors>Pendrivelinux.com</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</licenseUrl>
+    <projectUrl>https://yumiusb.com/yumi-exfat/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/yumi-exfat.png</iconUrl>
+    <description><![CDATA[YUMI exFAT makes a multiboot USB drive: one drive that can start several operating systems, installers and rescue tools. You add ISO, IMG, VHD or EFI files, and choose one from a menu when the computer starts. It's based on Ventoy.
+
+### Features
+
+- Files larger than 4 GB, because the drive uses exFAT
+- Computers with BIOS or UEFI firmware
+- Saved changes (persistence) for supported Linux distributions
+- Links to download many distributions and tools
+
+### Notes
+
+- Preparing a drive erases everything on it. Check that you've picked the right one.
+- The app is a single portable file, so this package adds a Start Menu shortcut for it. It needs administrator rights each time you open it.
+]]></description>
+    <summary>Makes a USB drive that can start several operating systems and tools.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/yumi-exfat</packageSourceUrl>
+    <copyright>Copyright Pendrivelinux.com</copyright>
+    <docsUrl>https://yumiusb.com/yumi-exfat/</docsUrl>
+    <bugTrackerUrl>https://yumiusb.com/contact/</bugTrackerUrl>
+    <tags>yumi-exfat yumi multiboot usb bootable iso ventoy portable foss</tags>
+  </metadata>
+</package>
