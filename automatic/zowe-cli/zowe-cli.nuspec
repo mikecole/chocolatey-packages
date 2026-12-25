@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>zowe-cli</id>
+    <version>8.46.0</version>
+    <title>Zowe CLI</title>
+    <authors>Zowe Project Contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/zowe/zowe-cli/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://www.zowe.org/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/zowe-cli.png</iconUrl>
+    <description><![CDATA[Zowe CLI works with IBM z/OS mainframes from the command line. It can submit jobs and read their output, manage data sets and Unix files, and issue TSO and console commands. You can use it in scripts and add plug-ins.
+
+Zowe is a project of the Open Mainframe Project. It's free and open-source software, licensed under the EPL-2.0 license.
+
+## Package notes
+
+* Downloads the official release from npm and adds the `zowe` command for all users. It runs with the Node.js on your PATH, which must be version 22.11 or later.
+* If you've also installed Zowe CLI with npm, remove that one (`npm uninstall -g @zowe/cli`), or the `zowe` command can start either of them.
+* Your configuration and plug-ins are in the `.zowe` folder of your user profile. Upgrading or uninstalling the package keeps them.
+* Upgrading or uninstalling the package stops the Zowe daemon if it's running from this package.
+]]></description>
+    <summary>Command-line tool for IBM z/OS mainframes</summary>
+    <releaseNotes>https://github.com/zowe/zowe-cli/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/zowe-cli</packageSourceUrl>
+    <copyright>Contributors to the Zowe Project</copyright>
+    <projectSourceUrl>https://github.com/zowe/zowe-cli</projectSourceUrl>
+    <docsUrl>https://docs.zowe.org/stable/user-guide/cli-using-usingcli</docsUrl>
+    <bugTrackerUrl>https://github.com/zowe/zowe-cli/issues</bugTrackerUrl>
+    <tags>zowe-cli zowe mainframe zos ibm cobol jcl cli foss</tags>
+    <dependencies>
+      <dependency id="nodejs" version="22.11.0" />
+    </dependencies>
+  </metadata>
+</package>
