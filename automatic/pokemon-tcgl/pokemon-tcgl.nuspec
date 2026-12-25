@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>pokemon-tcgl</id>
+    <version>1.45.1.0</version>
+    <title>Pokémon Trading Card Game Live</title>
+    <authors>The Pokémon Company International</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.pokemon.com/us/terms-of-use/</licenseUrl>
+    <projectUrl>https://tcg.pokemon.com/en-us/tcgl/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/pokemon-tcgl.png</iconUrl>
+    <description><![CDATA[Pokémon Trading Card Game Live (Pokémon TCG Live) is the official video game version of the Pokémon Trading Card Game. You can build decks and play against others online, on Windows, Mac, Android and iOS. It's free to play.
+
+## Package notes
+
+* You need a Pokémon Trainer Club account and a broadband connection to play. The game downloads more files the first time you start it.
+* The game needs Windows 10 or later, 64-bit.
+* The installer puts the game in the user profile of the person who runs the install, not in Program Files. Other users of the PC don't get it.
+* This is a different game from Pokémon TCG Online, which is the `pokemon-tcg` package.
+]]></description>
+    <summary>Official Pokémon Trading Card Game for Windows</summary>
+    <releaseNotes>https://tcg.pokemon.com/en-us/tcgl/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/pokemon-tcgl</packageSourceUrl>
+    <copyright>The Pokémon Company International</copyright>
+    <docsUrl>https://support.pokemon.com/hc/en-us/categories/360005098131</docsUrl>
+    <tags>pokemon-tcgl pokemon tcg trading-card-game card-game ptcgl game freeware</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30133" />
+    </dependencies>
+  </metadata>
+</package>
