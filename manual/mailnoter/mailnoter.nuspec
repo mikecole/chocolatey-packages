@@ -15,6 +15,7 @@
 ### Notes
 
 - It installs with a Start menu shortcut and a `MailNoter` command.
+- When it starts for the first time, MailNoter may say that its hotkey is already in use. Close the message and choose another hotkey in the options.
 - Upgrading or uninstalling the package closes MailNoter if it's running.
 - This is the last version. It dates from 2009.
 - The program is included in this package, as its license allows. `tools\VERIFICATION.txt` tells you how to compare it with the official download.
