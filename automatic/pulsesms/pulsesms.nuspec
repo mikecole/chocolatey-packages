@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>pulsesms</id>
+    <version>4.5.4</version>
+    <title>Pulse SMS</title>
+    <authors>Maple Media</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://home.pulsesms.app/terms/</licenseUrl>
+    <projectUrl>https://home.pulsesms.app/overview/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/pulsesms.png</iconUrl>
+    <description><![CDATA[Pulse SMS sends and receives the text messages of an Android phone on a computer, together with the Pulse SMS app on the phone.
+
+### Notes
+
+- It needs the Pulse SMS app on an Android phone, and a Pulse account.
+- It needs Windows 10 or later.
+]]></description>
+    <summary>Send and receive an Android phone's text messages on a computer.</summary>
+    <releaseNotes>https://github.com/maplemedia/pulse-sms-desktop/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/pulsesms</packageSourceUrl>
+    <copyright>Copyright (c) 2026 Maple Media, LLC</copyright>
+    <docsUrl>https://home.pulsesms.app/help/</docsUrl>
+    <bugTrackerUrl>https://github.com/maplemedia/pulse-sms-desktop/issues</bugTrackerUrl>
+    <tags>pulsesms sms texting messaging android</tags>
+  </metadata>
+</package>
