@@ -1,0 +1,16 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+The zip file is an unmodified copy of the download on the author's release page. To check it:
+
+1. Open https://github.com/skydive241/Regshot-Advanced/releases/tag/v3.0.0
+2. Download "Regshot 3.0.0 Debug Unicode.zip", which is linked in the text of the release
+3. Get its checksum with: Get-FileHash <file> -Algorithm SHA256
+4. Compare it with this one:
+
+   checksum: 45079a51b0f3b0d79a8155ef523a85a0a70b253a8518e2b2520da7c49dd084c7
+
+The source code of this version is at https://github.com/skydive241/Regshot-Advanced/tree/v3.0.0
+
+LICENSE.txt was copied from license_lgpl-2.1.txt in the zip file.

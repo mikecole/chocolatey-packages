@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>regshot-advanced</id>
+    <version>3.0.0</version>
+    <title>Regshot Advanced</title>
+    <authors>Patrick (skydive241), Regshot Team</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/skydive241/Regshot-Advanced/blob/master/license_lgpl-2.1.txt</licenseUrl>
+    <projectUrl>https://github.com/skydive241/Regshot-Advanced</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/regshot-advanced.png</iconUrl>
+    <description><![CDATA[Regshot Advanced takes a snapshot of your registry and files before and after a change, such as an install, and shows the differences. It is a fork of Regshot that can also write the result as HTML, registry files, scripts, or Inno Setup and NSIS code.
+
+### Notes
+
+- It only comes as a 64-bit program, and it always asks for administrator rights.
+- The author only published a debug build of this version.
+- The author's settings are in German and point to folders on their own computer. This package changes them to English, saves to `Documents\Regshot` as text, and opens the results in Notepad.
+- The settings are in `regshot.ini`, in the package's `tools` folder. An upgrade or uninstall removes them.
+- The program is included in this package, as its license allows. `tools\VERIFICATION.txt` tells you how to compare it with the original.
+]]></description>
+    <summary>Shows what an installer changed in the registry and the file system.</summary>
+    <releaseNotes>https://github.com/skydive241/Regshot-Advanced/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/regshot-advanced</packageSourceUrl>
+    <copyright>Copyright 2021 Patrick (skydive241), 1999-2012 TiANWEi and the Regshot Team</copyright>
+    <projectSourceUrl>https://github.com/skydive241/Regshot-Advanced</projectSourceUrl>
+    <docsUrl>https://github.com/skydive241/Regshot-Advanced/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/skydive241/Regshot-Advanced/issues</bugTrackerUrl>
+    <tags>regshot-advanced regshot registry compare snapshot portable foss embedded admin</tags>
+  </metadata>
+</package>
