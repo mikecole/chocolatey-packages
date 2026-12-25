@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>speex</id>
+    <version>1.0.4.20261225</version>
+    <title>Speex</title>
+    <authors>Xiph.Org Foundation</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.speex.org/docs/manual/speex-manual/node15.html</licenseUrl>
+    <projectUrl>https://www.speex.org/</projectUrl>
+    <description><![CDATA[Speex is a free audio format made for speech. This package has the command-line programs `speexenc`, which turns WAV files into Speex files, and `speexdec`, which decodes or plays them, along with the library for developers.
+
+### Notes
+
+- Speex has been replaced by [Opus](https://opus-codec.org/), which its makers say is better in all respects. Use this package if you still need to work with Speex files.
+- This is the last official version for Windows. Newer versions only come as source code.
+- The commands `speexenc` and `speexdec` are available everywhere.
+- The installer is included in this package, as its license allows. `tools\VERIFICATION.txt` tells you how to compare it with the official download.
+]]></description>
+    <summary>Command-line encoder and decoder for the Speex speech codec.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/manual/speex</packageSourceUrl>
+    <copyright>Copyright (c) Xiph.Org Foundation</copyright>
+    <projectSourceUrl>https://gitlab.xiph.org/xiph/speex</projectSourceUrl>
+    <docsUrl>https://www.speex.org/docs/</docsUrl>
+    <bugTrackerUrl>https://gitlab.xiph.org/xiph/speex/-/issues</bugTrackerUrl>
+    <tags>speex audio codec voice speech encoder decoder cli foss embedded</tags>
+    <dependencies>
+      <dependency id="autohotkey.portable" version="[2.0.19,3.0)" />
+    </dependencies>
+  </metadata>
+</package>
