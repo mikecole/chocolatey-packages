@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>puttie</id>
+    <version>2024.5.23</version>
+    <title>PuTTie</title>
+    <authors>Lucia Andrea Illanes Albornoz</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/lalbornoz/PuTTie/blob/master/LICENCE</licenseUrl>
+    <projectUrl>https://github.com/lalbornoz/PuTTie</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/puttie.png</iconUrl>
+    <description><![CDATA[PuTTie is a fork of PuTTY, the SSH and Telnet client. It adds background images, transparency, clickable links, a search in the window and other features.
+
+### Notes
+
+- **PuTTie is not maintained at the moment.** This build is from May 2024, so it doesn't have PuTTY's later security fixes. To be safe, use PuTTY itself (`putty`) for connections that matter.
+- This is the build that keeps its settings in the registry.
+- The package adds the `puttie` command. The other programs, such as `plink`, `pscp` and `puttygen`, are in the package's `tools\PuTTie` folder without a command, because PuTTY's have the same names.
+- The builds have no version numbers, so the package's version is the date of the release.
+]]></description>
+    <summary>Fork of the PuTTY SSH client with background images, transparency and clickable links.</summary>
+    <releaseNotes>https://github.com/lalbornoz/PuTTie/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/puttie</packageSourceUrl>
+    <copyright>Copyright 2018, 2022, 2023, 2024 Lucia Andrea Illanes Albornoz; PuTTY is copyright 1997-2024 Simon Tatham</copyright>
+    <docsUrl>https://github.com/lalbornoz/PuTTie/blob/master/PuTTie/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/lalbornoz/PuTTie/issues</bugTrackerUrl>
+    <tags>puttie putty ssh telnet terminal foss</tags>
+  </metadata>
+</package>
