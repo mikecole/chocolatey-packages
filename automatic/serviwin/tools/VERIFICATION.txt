@@ -1,0 +1,17 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+The two zip files are unmodified copies of the official downloads. To check them:
+
+1. Download the files. These links always give the newest version, so they only match while this is it.
+   32-bit: https://www.nirsoft.net/utils/serviwin.zip
+   64-bit: https://www.nirsoft.net/utils/serviwin-x64.zip
+2. Get their checksums with: Get-FileHash <file> -Algorithm SHA256
+3. Compare them with these:
+
+   Version: 1.75
+   checksum32: cab59665b9c08f839c51bd83aa8d04065ab74452ddcb4218cd7f9ca4046aa8c5
+   checksum64: bf9b2d2d186574375323f23f053b21643793c30976b929ae3156a4648d821c59
+
+LICENSE.txt was copied from readme.txt in the zip files

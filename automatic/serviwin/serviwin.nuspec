@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>serviwin</id>
+    <version>1.75</version>
+    <title>ServiWin</title>
+    <authors>Nir Sofer</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.nirsoft.net/utils/serviwin.html</licenseUrl>
+    <projectUrl>https://www.nirsoft.net/utils/serviwin.html</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/serviwin.png</iconUrl>
+    <description><![CDATA[ServiWin lists the drivers and services that are installed on your PC, with details such as their file, version, company and startup type. You can start, stop, restart or pause them, change their startup type, and save the list to a file.
+
+### Notes
+
+- Run ServiWin as administrator to change a driver or service.
+- It installs with a Start menu shortcut and a `serviwin` command. You get the 64-bit version on 64-bit Windows.
+- Upgrading or uninstalling the package closes ServiWin if it's running.
+- Versions before 1.75 installed ServiWin with the `serviwin.install` package. An upgrade doesn't remove that one. To remove it, run `choco uninstall serviwin.install`.
+- The program is included in this package, as its license allows. `tools\VERIFICATION.txt` tells you how to compare it with the official download.
+]]></description>
+    <summary>Lists the drivers and services on your PC, and starts, stops or changes them.</summary>
+    <releaseNotes>https://www.nirsoft.net/utils/serviwin.html</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/serviwin</packageSourceUrl>
+    <copyright>Copyright (c) 2003 - 2026 Nir Sofer</copyright>
+    <docsUrl>https://www.nirsoft.net/utils/serviwin.html</docsUrl>
+    <bugTrackerUrl>https://www.nirsoft.net/contact-new.html</bugTrackerUrl>
+    <tags>serviwin nirsoft services drivers windows portable freeware embedded admin</tags>
+  </metadata>
+</package>
