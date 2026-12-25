@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>linkerd-cli</id>
-    <version>26.12.4</version>
+    <version>26.12.5</version>
     <title>Linkerd CLI</title>
     <authors>Linkerd Authors</authors>
     <owners>cole.mike</owners>
