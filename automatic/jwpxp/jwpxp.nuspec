@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>jwpxp</id>
+    <version>1.67</version>
+    <title>JWPxp</title>
+    <authors>MIJET, Glenn Rosenthal</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</licenseUrl>
+    <projectUrl>https://mijet.eludevisibility.org/JWPxp/JWPxp.html</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/jwpxp.png</iconUrl>
+    <description><![CDATA[JWPxp is a text editor for writing Japanese, with a built-in Japanese-English dictionary and kanji lookup. It's a greatly improved version of JWPce, which was last updated in 2005.
+
+* Type Japanese with its own input method, or with the one in Windows
+* Look up words in the EDICT dictionary, in Japanese or English
+* Find kanji by radical, stroke count, reading and other ways
+* See details of any kanji in your text
+
+## Package notes
+
+* The Start menu shortcut makes JWPxp keep your settings and user dictionary in your own `%APPDATA%` folder, so they stay when you upgrade or uninstall the package.
+* The `jwpce` package installs the older JWPce. You can have both.
+]]></description>
+    <summary>Japanese text editor with a Japanese-English dictionary</summary>
+    <releaseNotes>https://mijet.eludevisibility.org/JWPxp/JWPxp.html</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/jwpxp</packageSourceUrl>
+    <copyright>1997-2005 Glenn Rosenthal, MIJET</copyright>
+    <projectSourceUrl>https://mijet.eludevisibility.org/JWPxp/Source.7z</projectSourceUrl>
+    <docsUrl>https://mijet.eludevisibility.org/JWPxp/JWPxp.html</docsUrl>
+    <tags>jwpxp jwpce japanese kanji dictionary edict text-editor word-processor foss</tags>
+  </metadata>
+</package>
