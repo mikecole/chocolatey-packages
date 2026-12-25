@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>movefile</id>
-    <version>1.2.0.20261225</version>
+    <version>1.30</version>
     <title>MoveFile</title>
     <authors>Mark Russinovich</authors>
     <owners>cole.mike</owners>
@@ -20,6 +20,7 @@
 ### Notes
 
 - Run `movefile` as administrator.
+- The version of this package follows PendMoves, not MoveFile: PendMoves 1.3 is version 1.30.
 - By installing this package you accept the [Sysinternals license terms](https://learn.microsoft.com/sysinternals/license-terms).
 - The `sysinternals` package has all the Sysinternals tools, including these.
 ]]></description>
