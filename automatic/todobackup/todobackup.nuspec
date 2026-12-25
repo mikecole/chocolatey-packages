@@ -16,6 +16,7 @@
 
 - It doesn't support Windows Server. EaseUS has other editions for that.
 - It installs drivers and a service that runs in the background.
+- Upgrading or uninstalling closes the app first, so don't do that while a backup is running.
 - Some features need the paid Home edition.
 - By installing this package you accept the [EaseUS license agreement](https://www.easeus.com/license.htm).
 ]]></description>

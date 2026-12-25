@@ -3,6 +3,8 @@ $ErrorActionPreference = 'Stop'
 # The installer stops without a message on Windows Server
 if ((Get-CimInstance Win32_OperatingSystem).ProductType -ne 1) { throw 'EaseUS Todo Backup Free does not support Windows Server.' }
 
+. "$PSScriptRoot\helpers.ps1"
+
 $packageArgs = @{
   packageName    = 'todobackup'
   fileType       = 'exe'
@@ -14,4 +16,5 @@ $packageArgs = @{
   softwareName   = 'EaseUS Todo Backup*'
 }
 
+Stop-TodoBackup
 Install-ChocolateyPackage @packageArgs
