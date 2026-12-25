@@ -16,7 +16,7 @@
 
 - This is the last version. The author stopped developing it.
 - Fonts that don't use Unicode, such as Wingdings, aren't shown.
-- Its own launcher, `findthatfont.exe`, doesn't work on current Windows. The package corrects the shortcuts so that they do.
+- The first time you start it, FindThatFont! may only show a box with help about XULRunner. Close the box and start it again: from then on it opens normally.
 - Close FindThatFont! before you uninstall or upgrade the package.
 ]]></description>
     <summary>Shows the fonts on your PC and sorts them into categories.</summary>

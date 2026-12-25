@@ -11,24 +11,3 @@ $packageArgs = @{
   softwareName   = 'FindThatFont!*'
 }
 Install-ChocolateyPackage @packageArgs
-
-$key = Get-UninstallRegistryKey -SoftwareName 'FindThatFont!*' | Select-Object -First 1
-if (-not $key) { throw 'FindThatFont! was not installed.' }
-$folder = Split-Path -Parent $key.UninstallString.Trim('"')
-
-# The program's own launcher, findthatfont.exe, only shows a help box on current Windows. Let the shortcuts that
-# the setup created start its engine directly, which works. The uninstaller still removes them.
-$shortcuts = @(
-  Join-Path ([Environment]::GetFolderPath('Programs')) 'FindThatFont!\FindThatFont!.lnk'
-  Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'FindThatFont!.lnk'
-)
-foreach ($shortcut in $shortcuts | Where-Object { Test-Path -LiteralPath $_ }) {
-  $shortcutArgs = @{
-    ShortcutFilePath = $shortcut
-    TargetPath       = Join-Path $folder 'xulrunner\xulrunner.exe'
-    Arguments        = '"{0}"' -f (Join-Path $folder 'application.ini')
-    WorkingDirectory = $folder
-    IconLocation     = Join-Path $folder 'chrome\icons\default\xul-main.ico'
-  }
-  Install-ChocolateyShortcut @shortcutArgs
-}
