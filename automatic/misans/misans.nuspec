@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>misans</id>
+    <version>2025.7.14</version>
+    <title>MiSans</title>
+    <authors>Xiaomi</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://hyperos.mi.com/font/en/download/</licenseUrl>
+    <projectUrl>https://hyperos.mi.com/font/en/</projectUrl>
+    <description><![CDATA[MiSans is Xiaomi's font family for Chinese and Latin text. The package installs its 10 weights, from Thin to Heavy, as TrueType fonts for all users.
+
+### Notes
+
+- Xiaomi's license allows free use. It asks you to note in software that uses MiSans that it does so, and doesn't allow you to change the fonts or pass them on by themselves. The package downloads them from Xiaomi. Read the license on the [download page](https://hyperos.mi.com/font/en/download/).
+- The variable font, and the other families such as MiSans Latin and MiSans TC, are not included.
+- The archive has no version number, so the package's version is its date. The fonts themselves say version 4.009.
+]]></description>
+    <summary>Xiaomi's font family for Chinese and Latin text.</summary>
+    <releaseNotes>https://hyperos.mi.com/font/en/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/misans</packageSourceUrl>
+    <copyright>Copyright 2020-2025 Beijing Xiaomi Mobile Software Co., Ltd.</copyright>
+    <docsUrl>https://hyperos.mi.com/font/en/</docsUrl>
+    <tags>misans font xiaomi chinese typeface admin</tags>
+  </metadata>
+</package>
