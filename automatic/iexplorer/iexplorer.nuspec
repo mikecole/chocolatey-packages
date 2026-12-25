@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>iexplorer</id>
+    <version>5.0.14</version>
+    <title>iExplorer</title>
+    <authors>Macroplant LLC</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://macroplant.com/iexplorer/license-agreement</licenseUrl>
+    <projectUrl>https://macroplant.com/iexplorer</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/iexplorer.png</iconUrl>
+    <description><![CDATA[iExplorer shows the messages, photos, music, contacts and files on an iPhone or iPad, or in its backups, and copies them to your PC.
+
+### Notes
+
+- Browsing and previewing is free. You need a paid plan to export items or transfer music.
+- To connect a device, Windows also needs Apple's device driver, which comes with Apple Devices or iTunes.
+- It installs for the current user only.
+]]></description>
+    <summary>Shows and copies the data on an iPhone or iPad, or in its backups.</summary>
+    <releaseNotes>https://macroplant.com/iexplorer/whats-new</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/iexplorer</packageSourceUrl>
+    <copyright>Copyright Macroplant LLC</copyright>
+    <docsUrl>https://macroplant.com/iexplorer/tutorials</docsUrl>
+    <bugTrackerUrl>https://macroplant.com/support</bugTrackerUrl>
+    <tags>iexplorer iphone ipad backup ios transfer trial</tags>
+  </metadata>
+</package>
