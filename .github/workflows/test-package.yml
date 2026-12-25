@@ -43,7 +43,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ${{ inputs.runner }}
+    runs-on: windows-11-arm
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -57,6 +57,14 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
+          if (-not (Get-Command choco -ErrorAction SilentlyContinue)) {
+            iex ((New-Object Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+            $env:ChocolateyInstall = "$env:ProgramData\chocolatey"; $env:Path += ";$env:ChocolateyInstall\bin"
+          }
+          reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\OOBE /v DisablePrivacyExperience /t REG_DWORD /d 1 /f
+          Get-Process | Where-Object MainWindowTitle | ForEach-Object { Write-Host "PROBE window $($_.ProcessName): $($_.MainWindowTitle)" }
+          Get-Process WWAHost, CloudExperienceHost*, UserOOBEBroker, WindowsTerminal, wsl -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "PROBE stop $($_.ProcessName)"; Stop-Process $_ -Force -ErrorAction SilentlyContinue }
+          Start-Sleep 5
           ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
             -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
             -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
