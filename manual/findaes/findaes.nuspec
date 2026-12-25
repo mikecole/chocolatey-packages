@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>findaes</id>
+    <version>1.2.0.20261225</version>
+    <title>FindAES</title>
+    <authors>Jesse Kornblum</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://sourceforge.net/projects/findaes/</licenseUrl>
+    <projectUrl>https://sourceforge.net/projects/findaes/</projectUrl>
+    <description><![CDATA[FindAES searches files for AES encryption keys by looking for their key schedules. It finds 128-, 192- and 256-bit keys, such as the ones that TrueCrypt and BitLocker use. It was made for memory images, but works on any file.
+
+### Notes
+
+- FindAES is a command: run `findaes <file>`.
+- The program is included in this package, as its license allows. `tools\VERIFICATION.txt` tells you how to compare it with the official download.
+]]></description>
+    <summary>Finds AES encryption keys in memory images and other files.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/manual/findaes</packageSourceUrl>
+    <copyright>Public domain</copyright>
+    <docsUrl>https://sourceforge.net/projects/findaes/</docsUrl>
+    <tags>findaes aes encryption key forensics memory cli portable embedded public-domain</tags>
+  </metadata>
+</package>
