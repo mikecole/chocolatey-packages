@@ -1,0 +1,16 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+rehash-0.2-win.zip is an unmodified copy of the official download. To check:
+
+1. Download from the publisher:
+   https://sourceforge.net/projects/rehash/files/rehash/0.2/rehash-0.2-win.zip/download
+2. Get the checksum with: Get-FileHash <file> -Algorithm SHA256
+3. Compare it with this:
+
+   rehash-0.2-win.zip
+   checksum: 7ac0cb28709f01096e196de58f303f7682d4cd697a03faa34587e292bf390d84
+
+LICENSE.txt is license.txt from the zip file
+The source code is at https://sourceforge.net/projects/rehash/files/rehash/0.2/
