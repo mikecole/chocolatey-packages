@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>medal.tv</id>
+    <version>2652.761.1</version>
+    <title>Medal</title>
+    <authors>Medal B.V.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://medal.tv/terms</licenseUrl>
+    <projectUrl>https://medal.tv/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/medal.tv.png</iconUrl>
+    <description><![CDATA[Medal records your games in the background and lets you save the last moments as a clip with a hotkey. You can then edit the clips and share them.
+
+* Clip what just happened with a hotkey, or record whole sessions
+* Edit clips: trim, and add text, stickers, music and effects
+* Record game, voice chat and music as separate audio tracks
+* Share clips with a link
+
+Medal is free. A paid subscription adds more features, such as sharing clips without a watermark.
+
+## Package notes
+
+* You need a Medal account to use the app.
+* The installer puts Medal in the user profile of the person who runs the install, not in Program Files. Other users of the PC don't get it.
+* Medal needs 64-bit Windows, and updates itself.
+]]></description>
+    <summary>Record, edit and share clips of your games</summary>
+    <releaseNotes>https://medal.tv/blog</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/medal.tv</packageSourceUrl>
+    <copyright>Medal B.V.</copyright>
+    <docsUrl>https://support.medal.tv/</docsUrl>
+    <tags>medal.tv medal clips gameplay game-recorder screen-recorder video-editor freeware</tags>
+  </metadata>
+</package>
