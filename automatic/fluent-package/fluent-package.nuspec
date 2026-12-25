@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>fluent-package</id>
+    <version>6.0.6</version>
+    <title>Fluent Package (Fluentd)</title>
+    <authors>Fluentd Project</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/fluent/fluent-package-builder/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://www.fluentd.org/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/fluent-package.png</iconUrl>
+    <description><![CDATA[Fluentd collects logs from many sources, filters and reformats them, and sends them on to files, databases, search engines or cloud storage.
+
+Fluent Package is the Fluentd project's own installer. It has Fluentd, the Ruby it runs on and commonly used plug-ins, such as those for Elasticsearch, Kafka and Amazon S3. It was called Treasure Agent (td-agent) before version 5. It's free and open-source software, licensed under the Apache License 2.0.
+
+## Package notes
+
+* Installs the long-term support (LTS) version. Fluent Package needs 64-bit Windows 10, Windows Server 2016 or later.
+* Installs to `C:\opt\fluent` and adds the `fluentdwinsvc` Windows service. A new install doesn't start the service. It starts with Windows, or you can start it with `Start-Service fluentdwinsvc` after you've changed the configuration.
+* If the service is running when you upgrade the package, it's started again afterwards.
+* The configuration is in `C:\opt\fluent\etc\fluent\fluentd.conf`. Upgrading or uninstalling the package keeps it.
+* The `fluentd` and `fluent-gem` commands aren't on your PATH. Use **Fluent Package Command Prompt** in the Start menu.
+* If td-agent 4 is installed, the installer replaces it and moves its configuration to the new folder.
+]]></description>
+    <summary>Fluentd log collector as a Windows service</summary>
+    <releaseNotes>https://github.com/fluent/fluent-package-builder/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/fluent-package</packageSourceUrl>
+    <copyright>Fluentd Project</copyright>
+    <projectSourceUrl>https://github.com/fluent/fluent-package-builder</projectSourceUrl>
+    <docsUrl>https://docs.fluentd.org/</docsUrl>
+    <bugTrackerUrl>https://github.com/fluent/fluent-package-builder/issues</bugTrackerUrl>
+    <tags>fluent-package fluentd td-agent treasure-agent logging logs log-collector service foss</tags>
+  </metadata>
+</package>
