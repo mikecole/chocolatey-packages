@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>diff-highlight</id>
+    <version>2.54.0</version>
+    <title>diff-highlight</title>
+    <authors>Jeff King</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/git/git/blob/master/COPYING</licenseUrl>
+    <projectUrl>https://github.com/git/git/tree/master/contrib/diff-highlight</projectUrl>
+    <description><![CDATA[diff-highlight highlights the part of each line that changed in Git's diffs. It comes with Git's source code, but not with Git for Windows.
+
+To use it for all diffs:
+
+    git config --global pager.log "diff-highlight | less"
+    git config --global pager.show "diff-highlight | less"
+    git config --global pager.diff "diff-highlight | less"
+
+### Notes
+
+- It runs with the Perl that comes with Git for Windows.
+- The package's version is the Git version that last changed diff-highlight.
+]]></description>
+    <summary>Highlights the changed part of each line in Git's diffs.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/diff-highlight</packageSourceUrl>
+    <copyright>Copyright the Git contributors</copyright>
+    <projectSourceUrl>https://github.com/git/git/tree/master/contrib/diff-highlight</projectSourceUrl>
+    <docsUrl>https://github.com/git/git/blob/master/contrib/diff-highlight/README</docsUrl>
+    <bugTrackerUrl>https://git-scm.com/community</bugTrackerUrl>
+    <tags>diff-highlight git diff pager perl cli foss</tags>
+    <dependencies>
+      <dependency id="git" version="2.0" />
+    </dependencies>
+  </metadata>
+</package>
