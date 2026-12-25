@@ -20,4 +20,5 @@ function global:au_GetLatest {
     @{ URL32 = 'https://mijet.eludevisibility.org/JWPxp/JWPxp.zip'; Version = $Matches[1] }
 }
 
-update -ChecksumFor 32
+# The site refuses the archive to some of GitHub's machines, so don't check the link on every run
+update -NoCheckUrl -ChecksumFor 32
