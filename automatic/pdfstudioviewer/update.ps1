@@ -17,8 +17,13 @@ function global:au_GetLatest {
     # take the checksum from this download.
     $exe = Join-Path ([IO.Path]::GetTempPath()) "au-$([guid]::NewGuid()).exe"
     try {
-        (New-Object Net.WebClient).DownloadFile($url, $exe)
-        $version = (Get-Item $exe).VersionInfo.FileVersion.Trim()
+        # The server refuses requests without a user agent
+        $client = New-Object Net.WebClient
+        $client.Headers['User-Agent'] = 'chocolatey command line'
+        $client.DownloadFile($url, $exe)
+        # The version text in the installer is garbled, but the numbers are right
+        $info = (Get-Item $exe).VersionInfo
+        $version = '{0}.{1}.{2}' -f $info.FileMajorPart, $info.FileMinorPart, $info.FileBuildPart
         $checksum = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
     } finally {
         Remove-Item $exe -Force -ErrorAction SilentlyContinue

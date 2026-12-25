@@ -10,7 +10,7 @@
     <licenseUrl>https://www.qoppa.com/pdfstudio/buy/eula/</licenseUrl>
     <projectUrl>https://www.qoppa.com/pdfstudioviewer/</projectUrl>
     <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/pdfstudioviewer.png</iconUrl>
-    <description><![CDATA[PDF Studio Viewer is a free PDF viewer. It also fills in forms, adds comments and highlights, and compares and searches documents.
+    <description><![CDATA[PDF Studio Viewer is a free PDF viewer. It can also fill in forms, and add comments and other marks to documents.
 
 ### Notes
 
