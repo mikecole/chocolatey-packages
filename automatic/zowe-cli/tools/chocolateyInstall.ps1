@@ -35,3 +35,6 @@ if (-not (Test-Path (Join-Path $zoweDir 'lib\main.js'))) { throw 'lib\main.js no
 Get-ChildItem $zoweDir -Filter '*.exe' -Recurse | ForEach-Object { New-Item "$($_.FullName).ignore" -ItemType File -Force | Out-Null }
 
 Install-BinFile -Name 'zowe' -Path (Join-Path $toolsDir 'zowe.cmd')
+
+# TEMPORARY: runs the new command in a window, for the launch test
+Set-Content C:\run-zowe.cmd "@echo off`r`ntitle zowe`r`ncd /d C:\`r`necho ^> zowe --version`r`ncall zowe --version`r`necho ^> zowe plugins list`r`ncall zowe plugins list`r`necho ^> zowe zos-files upload file-to-data-set`r`ncall zowe zos-files upload file-to-data-set `"C:\no such file.txt`" `"TEST.DATA`" --host example.invalid --user a --password b 2>&1`r`necho exit code %errorlevel%`r`nstart /b cmd /c zowe --daemon`r`npause"
