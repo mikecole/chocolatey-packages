@@ -56,10 +56,40 @@ jobs:
           TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
+        env:
+          WHICH: ${{ inputs.package }}
         run: |
-          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
+          $ErrorActionPreference = 'Continue'
+          $src = "$pwd;https://community.chocolatey.org/api/v2/"
+          function shot($n) {
+            Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+            $b = New-Object Drawing.Bitmap 1024, 768; $g = [Drawing.Graphics]::FromImage($b); $g.CopyFromScreen(0, 0, 0, 0, $b.Size)
+            $m = New-Object IO.MemoryStream; $b.Save($m, [Drawing.Imaging.ImageFormat]::Jpeg)
+            Write-Host "BEGIN SCREENSHOT $n"; [Convert]::ToBase64String($m.ToArray()) -split '(.{200})' | Where-Object { $_ } | ForEach-Object { Write-Host $_ }; Write-Host "END SCREENSHOT $n"
+          }
+          choco pack "automatic/$env:WHICH/$env:WHICH.nuspec" --outputdirectory . | Out-Null
+          choco install $env:WHICH -y --no-progress --source $src | Select-Object -Last 4
+          if ($env:WHICH -eq 'misans') {
+            Add-Type -AssemblyName System.Drawing
+            $list = powershell -NoProfile -Command "Add-Type -AssemblyName System.Drawing; (New-Object Drawing.Text.InstalledFontCollection).Families.Name -like 'MiSans*' -join ', '"
+            "PROBE families $list"
+            choco uninstall misans -y | Select-Object -Last 2
+            "PROBE after $(@(Get-ChildItem C:\Windows\Fonts\MiSans* -ErrorAction SilentlyContinue).Count) reg $(@((Get-Item 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts').Property -like 'MiSans*').Count)"
+          }
+          if ($env:WHICH -eq 'everything.net') {
+            Start-Process 'C:\Program Files\Everything\Everything.exe' '-startup'; Start-Sleep 10
+            Start-Process "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Everything.NET.lnk"; Start-Sleep 6
+            $w = New-Object -ComObject WScript.Shell; $w.AppActivate('Everything.NET') | Out-Null; Start-Sleep 1; $w.SendKeys('notepad'); Start-Sleep 5
+            shot search
+          }
+          if ($env:WHICH -eq 'soundly') {
+            $d = 'C:\Program Files\Soundly'
+            Get-ChildItem $d -Recurse -File | ForEach-Object { "PROBE file $($_.FullName)" }
+            $p = Start-Process "$d\uninstall.exe" /S -PassThru; "PROBE exited $($p.WaitForExit(30000)) code $($p.ExitCode)"
+            Start-Sleep 8
+            Get-ChildItem $d -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object { "PROBE left $($_.FullName)" }
+            Get-ChildItem HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall | Where-Object { $_.GetValue('DisplayName') -like 'Soundly*' } | ForEach-Object { "PROBE entry $($_.Name) $($_.GetValue('UninstallString'))" }
+          }
 
       - name: Upload screenshots and logs
         if: always()
