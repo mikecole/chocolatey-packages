@@ -57,21 +57,9 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          $ErrorActionPreference = 'Continue'
-          $src = "$pwd;https://community.chocolatey.org/api/v2/"
-          choco pack automatic/apache-spark-package/apache-spark-package.nuspec --outputdirectory . | Out-Null
-          $a = Start-Job { Set-Location $using:pwd; choco install hadoop -y --no-progress 2>&1 }
-          $a | Wait-Job -Timeout 400 | Out-Null; Receive-Job $a | Select-Object -Last 25 | ForEach-Object { "PROBE hadoop $_" }
-          choco install apache-spark-package -y --no-progress --source $src | Select-Object -Last 3
-          foreach ($n in 'HADOOP_HOME','JAVA_HOME','SPARK_HOME') { $v = [Environment]::GetEnvironmentVariable($n,'Machine'); Set-Item "env:$n" "$v"; Write-Host "PROBE env $n=$v" }
-          $env:PATH = [Environment]::GetEnvironmentVariable('PATH','Machine')
-          Write-Host "PROBE java $((Get-Command java).Source)"
-          Get-Content $env:ProgramData\chocolatey\lib\hadoop\tools\*nstall.ps1 | ForEach-Object { "PROBE script $_" }
-          Get-ChildItem $env:HADOOP_HOME\bin -Include winutils.exe,hadoop.dll -Recurse | ForEach-Object { "PROBE have $($_.FullName)" }
-          cmd /c "run-example SparkPi 10 2>&1" | Select-String 'Pi is|ERROR|Exception' | Select-Object -First 5 | ForEach-Object { "PROBE pi $_" }
-          Set-Content w.scala "spark.range(5).write.mode(`"overwrite`").parquet(`"C:/sparkout`"); System.exit(0)"
-          cmd /c "spark-shell -i w.scala 2>&1 < nul" | Select-String 'Exception|winutils|HADOOP_HOME|Unsatisfied' | Select-Object -First 5 | ForEach-Object { "PROBE write $_" }
-          Write-Host "PROBE wrote $(@(Get-ChildItem C:\sparkout -ErrorAction SilentlyContinue).Name)"
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
 
       - name: Upload screenshots and logs
         if: always()
