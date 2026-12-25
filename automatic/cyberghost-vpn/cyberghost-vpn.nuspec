@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>cyberghost-vpn</id>
+    <version>8.4.15.14706</version>
+    <title>CyberGhost VPN</title>
+    <authors>CyberGhost S.R.L.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.cyberghostvpn.com/terms</licenseUrl>
+    <projectUrl>https://www.cyberghostvpn.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/cyberghost-vpn.png</iconUrl>
+    <description><![CDATA[CyberGhost VPN encrypts your internet connection and hides your IP address, using servers in many countries.
+
+### Notes
+
+- You need a CyberGhost account, which is a paid subscription, to connect.
+- The installer always downloads the newest version. Its window shows the progress, but you don't need to click anything.
+- Close other VPN apps first, or the installer asks if it may close them. An upgrade closes CyberGhost, which ends its VPN connection.
+- The app opens at the end of the install, and updates itself.
+- The uninstaller has no silent mode, so this package answers its question with AutoHotkey.
+]]></description>
+    <summary>VPN client for CyberGhost.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/cyberghost-vpn</packageSourceUrl>
+    <copyright>Copyright CyberGhost S.R.L.</copyright>
+    <docsUrl>https://support.cyberghostvpn.com/</docsUrl>
+    <bugTrackerUrl>https://support.cyberghostvpn.com/</bugTrackerUrl>
+    <tags>cyberghost-vpn cyberghost vpn privacy security admin</tags>
+    <dependencies>
+      <dependency id="autohotkey.portable" version="[2.0.19,3.0)" />
+    </dependencies>
+  </metadata>
+</package>
