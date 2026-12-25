@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>apache-spark-package</id>
+    <version>4.3.0</version>
+    <title>Apache Spark</title>
+    <authors>Apache Software Foundation</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.apache.org/licenses/LICENSE-2.0</licenseUrl>
+    <projectUrl>https://spark.apache.org/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/apache-spark-package.png</iconUrl>
+    <description><![CDATA[Apache Spark is an engine for large-scale data processing. It has APIs for Scala, Java, Python and R, and tools for SQL, machine learning, graphs and streaming. It runs on one computer or on a cluster.
+
+### Notes
+
+- This is the build with Hadoop 3 included. It adds the commands, such as `spark-shell`, `spark-submit` and `pyspark`, to the PATH, and sets `SPARK_HOME`. Open a new command prompt after the install.
+- Spark uses the Java in `JAVA_HOME`, if that is set, and needs Java 17 or later. Otherwise it uses the Java on the PATH.
+- `pyspark` also needs Python 3.11 or later, which the package doesn't install.
+- On Windows, Spark needs Hadoop's `winutils.exe` and `hadoop.dll` to save files and to run programs from a jar, such as the included examples. Apache doesn't publish them for Windows, so they are not in this package. The shells, SQL queries and Python programs work without them. If you have them, set `HADOOP_HOME` to the folder that has them in its `bin` folder.
+- The `hadoop` package doesn't include them either, and it sets `JAVA_HOME` to Java 8, which Spark can't use.
+]]></description>
+    <summary>Engine for large-scale data processing.</summary>
+    <releaseNotes>https://spark.apache.org/releases/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/apache-spark-package</packageSourceUrl>
+    <copyright>Copyright The Apache Software Foundation</copyright>
+    <projectSourceUrl>https://github.com/apache/spark</projectSourceUrl>
+    <docsUrl>https://spark.apache.org/docs/latest/</docsUrl>
+    <bugTrackerUrl>https://issues.apache.org/jira/projects/SPARK</bugTrackerUrl>
+    <tags>apache spark big-data analytics hadoop sql pyspark cli foss</tags>
+    <dependencies>
+      <dependency id="temurin21jre" version="21.0" />
+    </dependencies>
+  </metadata>
+</package>
