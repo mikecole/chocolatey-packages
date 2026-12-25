@@ -1,0 +1,17 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+AutoTypeCustomFieldPicker.plgx is an unmodified copy of the official download. To check:
+
+1. Download from the publisher:
+   https://github.com/berrnd/KeePassAutoTypeCustomFieldPicker/raw/master/AutoTypeCustomFieldPicker.plgx
+2. Get the checksum with: Get-FileHash <file> -Algorithm SHA256
+3. Compare it with this:
+
+   AutoTypeCustomFieldPicker.plgx
+   checksum: ad6da9f74907d12b44ce05a9732e753e959337e156d541e114af7821b5bc4da4
+
+LICENSE.txt is licence.txt from the plugin's repository, followed by
+the text of the GPL version 3
+The source code is at https://github.com/berrnd/KeePassAutoTypeCustomFieldPicker
