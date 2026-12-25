@@ -21,7 +21,7 @@ It handles single points and lists of points, and has a window as well as a comm
     <summary>Converts map coordinates between French reference systems</summary>
     <releaseNotes>https://geodesie.ign.fr/circe-v5</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/circe</packageSourceUrl>
-    <copyright>IGN</copyright>
+    <copyright>Copyright IGN</copyright>
     <docsUrl>https://geodesie.ign.fr/files/geodesie/2024-11/CirceV5ManuelUtilisateur.pdf</docsUrl>
     <tags>circe ign geodesy coordinates conversion gis lambert rgf93 freeware admin</tags>
   </metadata>
