@@ -57,15 +57,9 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          $ErrorActionPreference = 'Continue'
-          choco pack automatic/jwpxp/jwpxp.nuspec --outputdirectory . | Out-Null
-          choco install jwpxp -y --no-progress --source "$pwd" | Select-Object -Last 3
-          $before = Get-Date
-          Start-Process "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\JWPxp.lnk"; Start-Sleep 8
-          Get-CimInstance Win32_Process -Filter "Name='JWPxp.exe'" | ForEach-Object { Write-Host "PROBE cmd $($_.CommandLine)" }
-          Get-Process JWPxp | ForEach-Object { $_.CloseMainWindow() } ; Start-Sleep 5
-          Write-Host "PROBE still running: $(@(Get-Process JWPxp -ErrorAction SilentlyContinue).Count)"
-          foreach ($d in $env:APPDATA, "$env:ProgramData\chocolatey\lib\jwpxp\tools\JWPxp") { Get-ChildItem $d -File | Where-Object LastWriteTime -gt $before | ForEach-Object { Write-Host "PROBE wrote $($_.FullName)" } }
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
 
       - name: Upload screenshots and logs
         if: always()
