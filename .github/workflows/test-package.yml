@@ -57,6 +57,9 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
+          $office = Start-Process choco -ArgumentList 'install microsoft-office-deployment -y --no-progress --params "/64bit /Product:O365BusinessRetail"' -NoNewWindow -Wait -PassThru
+          Write-Host "PROBE office $($office.ExitCode)"
+          Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Office\16.0' -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "PROBE $_" }
           ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
             -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
             -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
