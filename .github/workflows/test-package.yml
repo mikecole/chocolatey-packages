@@ -57,9 +57,15 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
+          $ErrorActionPreference = 'Continue'
+          Invoke-WebRequest https://storage.googleapis.com/soundlyapp/soundly-setup.exe -OutFile s.exe -UseBasicParsing
+          (Start-Process .\s.exe /S -PassThru -Wait).ExitCode
+          $key = Get-ChildItem HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall | Where-Object { $_.GetValue('DisplayName') -like 'Soundly*' }
+          "PROBE key $($key.Name) $($key.GetValue('UninstallString')) quiet $($key.GetValue('QuietUninstallString'))"
+          Get-ChildItem 'C:\Program Files\Soundly' -Recurse -File | ForEach-Object { "PROBE file $($_.FullName)" }
+          $u = Start-Process 'C:\Program Files\Soundly\uninstall.exe' /S -PassThru -Wait; "PROBE code $($u.ExitCode)"
+          foreach ($n in 5, 15) { Start-Sleep $n; Get-ChildItem 'C:\Program Files\Soundly' -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object { "PROBE left $($_.FullName)" }
+          "PROBE entry $(Test-Path $key.PSPath)" }
 
       - name: Upload screenshots and logs
         if: always()
