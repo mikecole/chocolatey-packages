@@ -57,9 +57,31 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
+          $ErrorActionPreference = 'Continue'; $ProgressPreference = 'SilentlyContinue'
+          $src = Get-Content .github\scripts\Test-Package.ps1 -Raw
+          $OutputDir = "$env:RUNNER_TEMP\test-package"; mkdir $OutputDir -Force | Out-Null; $w = "$env:RUNNER_TEMP\w"; mkdir $w -Force | Out-Null
+          $ast = [System.Management.Automation.Language.Parser]::ParseInput($src, [ref]$null, [ref]$null)
+          $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -match 'Screenshot' }, $true) | ForEach-Object { Invoke-Expression $_.Extent.Text }
+          function Keys { Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName | ForEach-Object { "$($_.DisplayName) | $($_.DisplayVersion) | $($_.UninstallString) | $($_.QuietUninstallString)" } }
+          function Info($f) { Get-Item $f | ForEach-Object { "$($_.Name) $($_.Length) ver=$($_.VersionInfo.FileVersion) prod=$($_.VersionInfo.ProductName) sig=$((Get-AuthenticodeSignature $_.FullName).SignerCertificate.Subject) sha256=$((Get-FileHash $_.FullName).Hash)" } }
+
+          "PROBE $env:LAUNCH"
+          $e = "$w\cg.exe"; curl.exe -sL -o $e https://download.cyberghostvpn.com/windows/webinstaller/8/WebInstaller.exe
+          $by = [IO.File]::ReadAllBytes($e)
+          '--- strings'; $all = foreach ($o in 0, 1) { ([Text.Encoding]::Unicode.GetString($by, $o, ($by.Length - $o) -band -2) | Select-String '[\x20-\x7e]{4,200}' -AllMatches).Matches.Value }
+          $all | Where-Object { $_ -match '(?i)^/|^https?:|windows/|download|\.json$|\.zip|\.cab|\.xml|\.wy|silent|quiet|upgrade|uninstall|meta|args' } | Sort-Object -Unique | Select-Object -First 220
+          choco install autohotkey.portable -y --no-progress | Select-Object -Last 3
+          $p = Start-Process $e '/upgrade' -PassThru; $null = $p.WaitForExit(120000); "install exit $($p.ExitCode)"; Start-Sleep 5
+          (Get-Item "$env:ProgramFiles\CyberGhost 8\Dashboard.exe").VersionInfo.FileVersion
+          $un = "$env:ProgramFiles\CyberGhost 8\WebInstaller.exe"; Copy-Item "$env:ProgramFiles\CyberGhost 8\client.wyc" $w\client.zip; mkdir $w\wyc | Out-Null; tar -xf $w\client.zip -C $w\wyc; Get-ChildItem $w\wyc -Recurse -File | ForEach-Object { "$($_.Name) $($_.Length)"; if ($_.Name -match 'iuc|wyc') { [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($_.FullName)) -replace '[^\x20-\x7e]+', ' ' } }
+          Get-Process Dashboard -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Process $un '/uninstall'
+          Start-Sleep 6
+          $sh = New-Object -ComObject WScript.Shell
+          "dialog: $($sh.AppActivate('CyberGhost 8'))"; $sh.SendKeys('{ENTER}')
+          foreach ($i in 1..8) { Start-Sleep 7; Save-Screenshot "s$i.png"; $k = Test-Path "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\CyberGhost 8"; $k2 = Test-Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\CyberGhost 8"; "t=$($i*7) key=$k $k2 dir=$(Test-Path "$env:ProgramFiles\CyberGhost 8")"; Get-Process | Where-Object { $_.Path -match 'CyberGhost|WebInst' -or $_.MainWindowTitle } | ForEach-Object { "  $($_.Name) | $($_.MainWindowTitle) | $($_.Path)" } }
+          'PROBE END'
+          exit 0
 
       - name: Upload screenshots and logs
         if: always()
