@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>planningforexcel</id>
+    <version>2026.209.1020.5640</version>
+    <title>Workday Adaptive Planning for Excel</title>
+    <authors>Workday, Inc.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectUrl>https://adaptiveplanning.doc.workday.com/r/0BUDwnxyZl6BbmOU9di~AA/K0f~obSBNFPAhewCwv~smw</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/planningforexcel.png</iconUrl>
+    <description><![CDATA[Planning for Excel is an add-in for Microsoft Excel that connects to Workday Adaptive Planning. You can open your Adaptive Planning sheets in Excel, edit them there, and submit the changes.
+
+## Package notes
+
+* You need a Workday Adaptive Planning account and the desktop version of Microsoft Excel for Windows. The package doesn't install Excel.
+* The add-in is installed for the person who runs the install. Other users of the PC don't get it.
+* The installer adds Workday's code signing certificate to that user's trusted publishers, so that Excel loads the add-in without a prompt. To skip that, use `--install-arguments="'SKIPCERTINSTALL=1'"`.
+]]></description>
+    <summary>Work with Workday Adaptive Planning sheets in Excel</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/planningforexcel</packageSourceUrl>
+    <copyright>Workday, Inc.</copyright>
+    <docsUrl>https://adaptiveplanning.doc.workday.com/r/0BUDwnxyZl6BbmOU9di~AA/K0f~obSBNFPAhewCwv~smw</docsUrl>
+    <tags>planningforexcel workday adaptive-planning adaptive-insights excel add-in planning budgeting forecasting</tags>
+    <dependencies>
+      <dependency id="vstor2010" version="10.0.50903" />
+      <dependency id="webview2-runtime" version="110.0.1587.40" />
+    </dependencies>
+  </metadata>
+</package>
