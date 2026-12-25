@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>startupdelayer</id>
+    <version>4.0.37</version>
+    <title>Startup Delayer</title>
+    <authors>Codebit Labs</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://startupdelayer.com/terms/</licenseUrl>
+    <projectUrl>https://startupdelayer.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/startupdelayer.png</iconUrl>
+    <description><![CDATA[Startup Delayer controls which apps open with Windows, and when. It can delay, reorder and disable them, so that Windows is ready to use sooner.
+
+### Notes
+
+- The app is free for one PC. The paid Pro version adds startup profiles, more launch rules and backups.
+- It installs for the current user only, and updates itself.
+- This is the new version 4. It can import settings from Startup Delayer Classic (version 3), which is a separate app.
+]]></description>
+    <summary>Delays, reorders and disables the apps that start with Windows.</summary>
+    <releaseNotes>https://startupdelayer.com/changelog/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/startupdelayer</packageSourceUrl>
+    <copyright>Copyright 2026 Codebit Labs</copyright>
+    <docsUrl>https://startupdelayer.com/docs/</docsUrl>
+    <bugTrackerUrl>https://startupdelayer.com/support/</bugTrackerUrl>
+    <tags>startupdelayer startup delay boot autostart</tags>
+    <dependencies>
+      <dependency id="dotnet-10.0-desktopruntime" version="10.0.0" />
+    </dependencies>
+  </metadata>
+</package>
