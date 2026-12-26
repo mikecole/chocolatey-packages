@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>iexplorer</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://macroplant.com/iexplorer/license-agreement</licenseUrl>
     <projectUrl>https://macroplant.com/iexplorer</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/iexplorer.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@8a27063f3ac348981ab0aa615d0ee680532c62ec/icons/iexplorer.png</iconUrl>
     <description><![CDATA[iExplorer shows the messages, photos, music, contacts and files on an iPhone or iPad, or in its backups, and copies them to your PC.
 
 ### Notes
