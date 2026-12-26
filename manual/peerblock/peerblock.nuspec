@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>peerblock</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/PeerBlock/peerblock/blob/master/license.txt</licenseUrl>
     <projectUrl>https://code.google.com/archive/p/peerblock/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/peerblock.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@a13d82974bef622a58bdd3cb0fe9e63d6eb29963/icons/peerblock.png</iconUrl>
     <description><![CDATA[PeerBlock controls which computers yours can talk to on the internet. It blocks the addresses on lists that you choose, for example those of advertisers, spyware or organizations that watch file sharing. You can also make your own lists.
 
 ### Notes
