@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>placetel-softphone</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.placetel.de/rechtliches/allgemeine-geschaeftsbedingungen</licenseUrl>
     <projectUrl>https://www.placetel.de/hilfe/telefonanlage/placetel-softphone-fuer-windows</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/placetel-softphone.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@1f503e21703c7094dccec23ddf5e7fc5a3e1de88/icons/placetel-softphone.png</iconUrl>
     <description><![CDATA[Placetel Softphone turns your PC into a phone for the Placetel cloud telephone system. Placetel is a German provider, and its website and help pages are in German.
 
 ### Notes
