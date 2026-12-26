@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>mailnoter</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</licenseUrl>
     <projectUrl>https://tools.stefankueng.com/MailNoter.html</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/mailnoter.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@8b1320c2a0d266f1f57af5a9e495f323f4eece22/icons/mailnoter.png</iconUrl>
     <description><![CDATA[MailNoter helps you collect notes from other programs, mainly browsers, and keep them in your email account. Copy something, and MailNoter puts it in a new email that you can edit and send to yourself. You can then find your notes on any device that reads your email.
 
 ### Notes
