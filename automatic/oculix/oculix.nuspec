@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>oculix</id>
+    <version>4.0.0</version>
+    <title>OculiX</title>
+    <authors>Raimund Hocke and the OculiX contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/oculix-org/Oculix/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/oculix-org/Oculix</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@28e8878e6a4cd9d8d80f03b7a7285e75ac8e0770/icons/oculix.png</iconUrl>
+    <description><![CDATA[OculiX is the successor of SikuliX. It finds images and text on the screen, then clicks and types for you. Use it to automate or test programs that you can't control in another way. Its editor lets you capture images and write the scripts.
+
+### Notes
+
+- Open OculiX from the Start Menu, or with the command `oculix`. To run a script without the editor, use `oculix -r <script>`.
+- It needs 64-bit Java 17 or later. This package installs a Java 21 runtime.
+- If an older Java comes first in your PATH, OculiX can't start.
+- Close OculiX before you upgrade or uninstall it.
+]]></description>
+    <summary>Automates anything you see on the screen (formerly SikuliX).</summary>
+    <releaseNotes>https://github.com/oculix-org/Oculix/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/oculix</packageSourceUrl>
+    <copyright>Copyright (c) 2018 Raimund Hocke</copyright>
+    <docsUrl>https://github.com/oculix-org/Oculix/blob/master/IDE/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/oculix-org/Oculix/issues</bugTrackerUrl>
+    <tags>oculix sikulix sikuli automation gui-testing image-recognition ocr foss</tags>
+    <dependencies>
+      <dependency id="temurin21jre" version="21.0" />
+    </dependencies>
+  </metadata>
+</package>
