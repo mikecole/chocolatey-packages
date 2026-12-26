@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>snapgene-viewer</id>
+    <version>9.0.1</version>
+    <title>SnapGene Viewer</title>
+    <authors>GSL Biotech</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.snapgene.com/legal-disclaimers</licenseUrl>
+    <projectUrl>https://www.snapgene.com/snapgene-viewer</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/snapgene-viewer.png</iconUrl>
+    <description><![CDATA[SnapGene Viewer opens DNA, RNA and protein sequence files. You can look at plasmid maps, annotate features and share the files with colleagues.
+
+### Notes
+
+- SnapGene Viewer is now part of SnapGene, so this package installs SnapGene. For the free viewer, choose `Use SnapGene in Viewer Mode` when it starts. Everything else needs a paid license.
+- The package doesn't remove a separate SnapGene Viewer from version 7 or older.
+]]></description>
+    <summary>Shows and annotates DNA sequences and plasmid maps.</summary>
+    <releaseNotes>https://www.snapgene.com/updates</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/snapgene-viewer</packageSourceUrl>
+    <copyright>(c) GSL Biotech LLC</copyright>
+    <docsUrl>https://support.snapgene.com/</docsUrl>
+    <tags>snapgene-viewer snapgene dna plasmid sequence biology genetics freeware admin</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
