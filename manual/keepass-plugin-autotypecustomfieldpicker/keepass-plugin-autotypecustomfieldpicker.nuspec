@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>keepass-plugin-autotypecustomfieldpicker</id>
+    <version>1.0.0.20261225</version>
+    <title>KeePass AutoTypeCustomFieldPicker plugin</title>
+    <authors>Bernd Bestel</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/berrnd/KeePassAutoTypeCustomFieldPicker/blob/master/licence.txt</licenseUrl>
+    <projectUrl>https://github.com/berrnd/KeePassAutoTypeCustomFieldPicker</projectUrl>
+    <description><![CDATA[This KeePass 2 plugin adds the placeholder `{PICKCUSTOMFIELD}` for auto-type. When KeePass gets to it, a window opens where you pick one of the entry's custom fields, and KeePass types its value. That helps on sites that ask a different security question each time.
+
+### Notes
+
+- Restart KeePass after installing, upgrading or uninstalling the plugin.
+- The package looks for an installed KeePass first, and then for a portable one in Chocolatey's tools folder.
+- The author archived the plugin in 2026 and no longer maintains it.
+- The plugin is included in this package, as its license allows. `tools\VERIFICATION.txt` tells you how to compare it with the official download.
+]]></description>
+    <summary>KeePass plugin that lets you pick a custom field during auto-type.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/manual/keepass-plugin-autotypecustomfieldpicker</packageSourceUrl>
+    <copyright>Copyright (c) Bernd Bestel</copyright>
+    <docsUrl>https://github.com/berrnd/KeePassAutoTypeCustomFieldPicker#readme</docsUrl>
+    <tags>keepass plugin auto-type password foss embedded</tags>
+    <dependencies>
+      <dependency id="keepass" version="[2.0,3.0)" />
+    </dependencies>
+  </metadata>
+</package>
