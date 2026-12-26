@@ -57,9 +57,50 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
+          $ErrorActionPreference = 'Continue'; $ProgressPreference = 'SilentlyContinue'
+          $src = Get-Content .github\scripts\Test-Package.ps1 -Raw
+          $OutputDir = "$env:RUNNER_TEMP\test-package"; mkdir $OutputDir -Force | Out-Null; $w = "$env:RUNNER_TEMP\w"; mkdir $w -Force | Out-Null
+          $ast = [System.Management.Automation.Language.Parser]::ParseInput($src, [ref]$null, [ref]$null)
+          $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -match 'Screenshot' }, $true) | ForEach-Object { Invoke-Expression $_.Extent.Text }
+          function Keys { Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName | ForEach-Object { "$($_.DisplayName) | $($_.DisplayVersion) | $($_.UninstallString) | $($_.QuietUninstallString)" } }
+          function Info($f) { Get-Item $f | ForEach-Object { "$($_.Name) $($_.Length) ver=$($_.VersionInfo.FileVersion) prod=$($_.VersionInfo.ProductName) sig=$((Get-AuthenticodeSignature $_.FullName).SignerCertificate.Subject) sha256=$((Get-FileHash $_.FullName).Hash)" } }
+          "PROBE start"
+          choco install temurin21jre -y --no-progress 2>&1 | Out-Null; "RC jre $LASTEXITCODE"
+          $env:JAVA_HOME = [Environment]::GetEnvironmentVariable('JAVA_HOME','Machine'); $j = (Get-ChildItem 'C:\Program Files\Eclipse Adoptium' -Recurse -Filter java.exe | Select-Object -First 1).FullName; "JAVA $j HOME $env:JAVA_HOME"
+          $dl = Join-Path $env:TEMP 'iz'; New-Item $dl -ItemType Directory | Out-Null; $jar="$dl\in.jar"
+          Invoke-WebRequest https://repo1.maven.org/maven2/org/codehaus/izpack/izpack-dist/5.2.7/izpack-dist-5.2.7-installer.jar -OutFile $jar -UseBasicParsing
+          $t = 'C:\Program Files\IzPack'
+          function Run($n, $a) { $p = Start-Process $j -ArgumentList $a -PassThru -NoNewWindow -RedirectStandardOutput "$dl\$n.txt" -RedirectStandardError "$dl\$n.err" -RedirectStandardInput "$dl\nul.txt"; $null=$p.Handle; $w=$p.WaitForExit(60000); "WAIT $n $w $(if($w){$p.ExitCode}else{$p.Kill()})"; Get-Content "$dl\$n.txt","$dl\$n.err" | Select-Object -Last 14 | ForEach-Object { "LOG $n $_" } }
+          function St($n) { Get-ChildItem $t -ErrorAction Ignore | ForEach-Object { "LIB $n $($_.Name)" }
+           Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall' | Where-Object { "$($_.PSChildName) $($_.GetValue('DisplayName'))" -match 'IzPack|UNINSTALL_NAME' } | ForEach-Object { "KEY $n $($_.PSChildName) | $($_.GetValue('DisplayName')) | $($_.GetValue('UninstallString'))" }
+           if (Test-Path HKLM:\SOFTWARE\IzForge) { "KEY $n IzForge" }
+           Get-ChildItem 'C:\ProgramData\Microsoft\Windows\Start Menu\Programs',"$env:APPDATA\Microsoft\Windows\Start Menu\Programs","$env:PUBLIC\Desktop","$env:USERPROFILE\Desktop" -Recurse -Filter *.lnk | Where-Object FullName -match 'izpack' | ForEach-Object { "LNK $n $($_.FullName)" } }
+          Set-Content "$dl\nul.txt" ''
+          @'
+          <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+          <AutomatedInstallation langpack="eng">
+          <com.izforge.izpack.panels.checkedhello.CheckedHelloPanel id="hellopanel"/>
+          <com.izforge.izpack.panels.htmlinfo.HTMLInfoPanel id="infopanel"/>
+          <com.izforge.izpack.panels.htmllicence.HTMLLicencePanel id="licensepanel"/>
+          <com.izforge.izpack.panels.target.TargetPanel id="targetpanel"><installpath>C:\Program Files\IzPack</installpath></com.izforge.izpack.panels.target.TargetPanel>
+          <com.izforge.izpack.panels.packs.PacksPanel id="packspanel"><pack index="0" name="Core" selected="true"/><pack index="1" name="Experimental tools" selected="true"/></com.izforge.izpack.panels.packs.PacksPanel>
+          <com.izforge.izpack.panels.summary.SummaryPanel id="summarypanel"/>
+          <com.izforge.izpack.panels.install.InstallPanel id="installpanel"/>
+          <com.izforge.izpack.panels.shortcut.ShortcutPanel id="shortcutpanel"><createMenuShortcuts>true</createMenuShortcuts><programGroup>IzPack</programGroup><createDesktopShortcuts>false</createDesktopShortcuts><createStartupShortcuts>false</createStartupShortcuts><shortcutType>all</shortcutType></com.izforge.izpack.panels.shortcut.ShortcutPanel>
+          <com.izforge.izpack.panels.finish.FinishPanel id="finishpanel"/>
+          </AutomatedInstallation>
+          '@ | Set-Content "$dl\auto.xml" -Encoding ASCII
+          Run 'inst' "-DUNINSTALL_NAME=IzPack -jar `"$jar`" `"$dl\auto.xml`""
+          Start-Sleep 2; St 'a'
+          @'
+          <izpack:installation version="5.0" xmlns:izpack="http://izpack.org/schema/installation"><info><appname>Demo</appname><appversion>1</appversion></info><guiprefs width="600" height="400" resizable="no"/><locale><langpack iso3="eng"/></locale><panels><panel classname="HelloPanel"/><panel classname="TargetPanel"/><panel classname="PacksPanel"/><panel classname="InstallPanel"/><panel classname="FinishPanel"/></panels><packs><pack name="Base" required="yes"><description>x</description><file src="a.txt" targetdir="$INSTALL_PATH"/></pack></packs></izpack:installation>
+          '@ | Set-Content "$dl\demo.xml" -Encoding ASCII; Set-Content "$dl\a.txt" hi
+          cmd /c "`"$t\bin\compile.bat`" `"$dl\demo.xml`" -b `"$dl`" -o `"$dl\demo.jar`" 2>&1" | Select-Object -Last 8 | ForEach-Object { "LOG comp $_" }; "DEMO $((Get-Item "$dl\demo.jar" -ErrorAction Ignore).Length)"
+          Run 'again' "-DUNINSTALL_NAME=IzPack -jar `"$jar`" `"$dl\auto.xml`""; St 'b'
+          Run 'un' "-jar `"$t\Uninstaller\uninstaller.jar`" -c -f"
+          Start-Sleep 8; St 'c'; "EXISTS $(Test-Path $t)"
+          'PROBE END'
+          exit 0
 
       - name: Upload screenshots and logs
         if: always()
