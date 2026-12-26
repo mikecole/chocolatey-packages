@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>evernote2onenote</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.gnu.org/licenses/gpl-3.0.html</licenseUrl>
     <projectUrl>https://tools.stefankueng.com/Evernote2Onenote.html</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/evernote2onenote.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@757010da0f6b69e34b9cff01078ff3f1a646edf6/icons/evernote2onenote.png</iconUrl>
     <description><![CDATA[Evernote2Onenote copies your Evernote notes to OneNote. Export the notes from Evernote as an ENEX file, then open that file in Evernote2Onenote to import them.
 
 ### Notes
