@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>mailnoter</id>
+    <version>1.0.1.20261225</version>
+    <title>MailNoter</title>
+    <authors>Stefan Kueng</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</licenseUrl>
+    <projectUrl>https://tools.stefankueng.com/MailNoter.html</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@8b1320c2a0d266f1f57af5a9e495f323f4eece22/icons/mailnoter.png</iconUrl>
+    <description><![CDATA[MailNoter helps you collect notes from other programs, mainly browsers, and keep them in your email account. Copy something, and MailNoter puts it in a new email that you can edit and send to yourself. You can then find your notes on any device that reads your email.
+
+### Notes
+
+- It installs with a Start menu shortcut and a `MailNoter` command.
+- When it starts for the first time, MailNoter may say that its hotkey is already in use. Close the message and choose another hotkey in the options.
+- Upgrading or uninstalling the package closes MailNoter if it's running.
+- This is the last version. It dates from 2009.
+- The program is included in this package, as its license allows. `tools\VERIFICATION.txt` tells you how to compare it with the official download.
+]]></description>
+    <summary>Sends notes from your browser and other apps to your own email account.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/manual/mailnoter</packageSourceUrl>
+    <copyright>Copyright (c) 2009 Stefan Kueng</copyright>
+    <projectSourceUrl>https://sourceforge.net/projects/mailnoter/</projectSourceUrl>
+    <docsUrl>https://tools.stefankueng.com/MailNoter.html</docsUrl>
+    <tags>mailnoter notes email clipboard browser portable foss embedded</tags>
+  </metadata>
+</package>
