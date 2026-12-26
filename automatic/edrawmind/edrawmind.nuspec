@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>edrawmind</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.edrawsoft.com/license.html</licenseUrl>
     <projectUrl>https://www.edrawsoft.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/edrawmind.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@e2f9dfa3c86b156f7eec559d4c6f426bf112eae1/icons/edrawmind.png</iconUrl>
     <description><![CDATA[EdrawMind makes mind maps, for brainstorming, taking notes and planning projects.
 
 It's a commercial program that you can try for free. Some features need a paid plan.
