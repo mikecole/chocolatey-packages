@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>soundly</id>
+    <version>2026.12.0.18</version>
+    <title>Soundly</title>
+    <authors>Soundly AS</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://getsoundly.com/terms/</licenseUrl>
+    <projectUrl>https://getsoundly.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@8b60b03be0848659329cbce9e284b1094c942ae1/icons/soundly.png</iconUrl>
+    <description><![CDATA[Soundly is a sound effects library and search tool for sound designers and video editors. It searches your own sounds and an online library, and sends them to an audio or video editor.
+
+### Notes
+
+- It needs a free account. Paid plans have more sounds and features.
+]]></description>
+    <summary>Finds and manages sound effects, for sound designers.</summary>
+    <releaseNotes>https://getsoundly.com/changelog/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/soundly</packageSourceUrl>
+    <copyright>Copyright Soundly</copyright>
+    <docsUrl>https://getsoundly.com/support/</docsUrl>
+    <bugTrackerUrl>https://getsoundly.com/contact/</bugTrackerUrl>
+    <tags>soundly sound-effects audio library sound-design</tags>
+  </metadata>
+</package>
