@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>wemod</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://wand.com/terms</licenseUrl>
     <projectUrl>https://www.wemod.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/wemod.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ea6ee10a407fff209cca0832df4d257168e2fbf3/icons/wemod.png</iconUrl>
     <description><![CDATA[WeMod, now called Wand, finds the games on your PC and offers mods and trainers for them, such as unlimited health or money. It also has game maps and guides.
 
 ### Notes
