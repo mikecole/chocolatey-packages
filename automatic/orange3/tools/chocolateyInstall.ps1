@@ -7,7 +7,7 @@ $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 
 $packageArgs = @{
   packageName    = 'orange3'
-  fileFullPath   = Join-Path (Get-PackageCacheLocation) 'orange3Install.exe'
+  fileFullPath   = "$env:TEMP\orange3\$env:ChocolateyPackageVersion\orange3Install.exe"
   url64bit       = 'https://download.biolab.si/download/files/Orange3-3.41.0-x86_64.exe'
   checksum64     = '9c2f65a00875332e0e99cd1c1c0c73c12d3d93daa3afc7661c66be62eb3c7ee1'
   checksumType64 = 'sha256'
