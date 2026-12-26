@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>pcanyscan</id>
+    <version>1.01</version>
+    <title>pcANYWHERE Hosts Scanner</title>
+    <authors>Nir Sofer</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.nirsoft.net/utils/pcanyscan.html</licenseUrl>
+    <projectUrl>https://www.nirsoft.net/utils/pcanyscan.html</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c2a0dda0021b3801b27b82259e0e8de8d8865b65/icons/pcanyscan.png</iconUrl>
+    <description><![CDATA[pcANYWHERE Hosts Scanner looks through a range of IP addresses and lists the computers that answer as a pcAnywhere host. Symantec no longer supports pcAnywhere, so this helps to find old installations that are still running.
+
+### Notes
+
+- Only scan your own network.
+- It installs with a Start menu shortcut and a `pcanyscan` command.
+- The program needs Microsoft's Winsock control (`MSWINSCK.OCX`). The package registers the copy that comes with the program, unless your PC already has one.
+- This is the last version. It dates from 2002.
+- The program is included in this package, as its license allows. `tools\VERIFICATION.txt` tells you how to compare it with the official download.
+]]></description>
+    <summary>Finds computers in your network that run pcAnywhere.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/manual/pcanyscan</packageSourceUrl>
+    <copyright>Copyright (c) 2002 Nir Sofer</copyright>
+    <docsUrl>https://www.nirsoft.net/utils/pcanyscan.html</docsUrl>
+    <bugTrackerUrl>https://www.nirsoft.net/contact-new.html</bugTrackerUrl>
+    <tags>pcanyscan pcanywhere scanner network security remote-access portable nirsoft freeware embedded</tags>
+  </metadata>
+</package>
