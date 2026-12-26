@@ -20,4 +20,5 @@ function global:au_GetLatest {
     @{ URL64 = $newest.Value; Version = $newest.Groups[1].Value }
 }
 
-update -ChecksumFor 64
+# The server refuses AU's check of the URL, which sends no user agent
+update -ChecksumFor 64 -NoCheckUrl
