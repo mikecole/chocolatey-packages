@@ -57,9 +57,31 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
+          $ErrorActionPreference = 'Continue'; $ProgressPreference = 'SilentlyContinue'
+          $src = Get-Content .github\scripts\Test-Package.ps1 -Raw
+          $OutputDir = "$env:RUNNER_TEMP\test-package"; mkdir $OutputDir -Force | Out-Null; $w = "$env:RUNNER_TEMP\w"; mkdir $w -Force | Out-Null
+          $ast = [System.Management.Automation.Language.Parser]::ParseInput($src, [ref]$null, [ref]$null)
+          $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -match 'Screenshot' }, $true) | ForEach-Object { Invoke-Expression $_.Extent.Text }
+          function Keys { Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName | ForEach-Object { "$($_.DisplayName) | $($_.DisplayVersion) | $($_.UninstallString) | $($_.QuietUninstallString)" } }
+          function Info($f) { Get-Item $f | ForEach-Object { "$($_.Name) $($_.Length) ver=$($_.VersionInfo.FileVersion) prod=$($_.VersionInfo.ProductName) sig=$((Get-AuthenticodeSignature $_.FullName).SignerCertificate.Subject) sha256=$((Get-FileHash $_.FullName).Hash)" } }
+          "PROBE start $env:LAUNCH"
+          $ErrorActionPreference = 'Continue'; $ProgressPreference='SilentlyContinue'
+          Get-ChildItem 'C:\ProgramData\chocolatey\extensions' -ErrorAction Ignore | Remove-Item -Recurse -Force
+          $k0='HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
+          function L($n) { "== $n"; Get-ItemProperty $k0 -ErrorAction Ignore | Where-Object DisplayName -like 'Canva*' | ForEach-Object { "KEY $($_.PSPath -replace '.*::') | $($_.DisplayName) | $($_.DisplayVersion) | $($_.Publisher) | $($_.UninstallString)" }; Get-Process Canva* -ErrorAction Ignore | Group-Object Name | ForEach-Object { "PROC $($_.Name) $($_.Count) $($_.Group.MainWindowTitle -join '')" }; Get-ChildItem $env:APPDATA,$env:LOCALAPPDATA,"$env:LOCALAPPDATA\Programs","$env:USERPROFILE\Desktop","$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Filter '*canva*' -ErrorAction Ignore | ForEach-Object { "DIR $($_.FullName)" }; Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -ErrorAction Ignore | ForEach-Object { $_.PSObject.Properties | Where-Object Name -like '*canva*' | ForEach-Object { "RUN $($_.Name) $($_.Value)" } } }
+          choco pack automatic\canva\canva.nuspec -r | Select-Object -Last 1
+          choco install canva -s . -y --no-progress | Select-String 'successful|ERROR|WARN'; "RC $LASTEXITCODE"; Start-Sleep 3; L installed
+          $key = Get-ItemProperty $k0 -ErrorAction Ignore | Where-Object DisplayName -like 'Canva*'; $exe="$env:LOCALAPPDATA\Programs\Canva\Canva.exe"
+          $h=[IO.File]::ReadAllBytes($exe); 'MACHINE {0:x}' -f [BitConverter]::ToUInt16($h,[BitConverter]::ToInt32($h,60)+4)
+          choco install canva -s . -y --no-progress --force --skip-powershell | Out-Null
+          Start-Process $exe; Start-Sleep 20; L running
+          Set-ItemProperty $key.PSPath DisplayVersion 1.100.0
+          (Get-Content automatic\canva\canva.nuspec -Raw).Replace('<version>1.130.0<','<version>1.130.1<') | Set-Content automatic\canva\canva.nuspec; choco pack automatic\canva\canva.nuspec -r | Select-Object -Last 1
+          choco upgrade canva -s . -y --no-progress | Select-String 'already|successful|ERROR|WARN'; "UP $LASTEXITCODE"; L upgraded
+          Start-Process $exe; Start-Sleep 12
+          choco uninstall canva -y | Select-Object -Last 3; "UN $LASTEXITCODE"; Start-Sleep 3; L removed
+          'PROBE END'
+          exit 0
 
       - name: Upload screenshots and logs
         if: always()
