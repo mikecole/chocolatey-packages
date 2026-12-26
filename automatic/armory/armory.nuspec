@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>armory</id>
+    <version>0.96.5</version>
+    <title>Armory</title>
+    <authors>goatpig</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/goatpig/BitcoinArmory/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/goatpig/BitcoinArmory</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@547a84fb7c26d09c6c50e9eddcf34de344702f8b/icons/armory.png</iconUrl>
+    <description><![CDATA[Armory is a Bitcoin wallet for people who manage their own keys. It can hold several wallets, print paper backups, and keep the keys on a computer that is never connected to the internet, so that you sign payments offline.
+
+### Notes
+
+- To go online, Armory needs [Bitcoin Core](https://bitcoincore.org/) with the full blockchain on the same PC. This package doesn't install it.
+- Armory reads the block files of Bitcoin Core itself, and version 0.96.5 is from 2018. Since version 28, Bitcoin Core can store those files in a scrambled form that older programs can't read. If you start a new blockchain download, start Bitcoin Core with `-blocksxor=0`.
+- Close Armory before you upgrade or uninstall the package.
+- Uninstalling leaves your wallets in `%APPDATA%\Armory`.
+]]></description>
+    <summary>Bitcoin wallet with cold storage and paper backups.</summary>
+    <releaseNotes>https://github.com/goatpig/BitcoinArmory/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/armory</packageSourceUrl>
+    <copyright>Copyright (c) 2011-2015 Armory Technologies, Inc., 2016-2018 goatpig</copyright>
+    <docsUrl>https://github.com/goatpig/BitcoinArmory#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/goatpig/BitcoinArmory/issues</bugTrackerUrl>
+    <tags>armory bitcoin wallet cryptocurrency cold-storage offline foss</tags>
+  </metadata>
+</package>
