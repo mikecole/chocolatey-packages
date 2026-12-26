@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>restream-chat</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://restream.io/terms-of-service</licenseUrl>
     <projectUrl>https://restream.io/chat</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/restream-chat.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7f177f36f7358c401ed0a8a1d8ffb2446a59c9f0/icons/restream-chat.png</iconUrl>
     <description><![CDATA[Restream Chat shows the chat messages of your live streams on Twitch, YouTube, Facebook, Kick and other platforms in one window, and lets you reply from there. The window can stay on top of a game, and can read messages aloud.
 
 ### Notes
