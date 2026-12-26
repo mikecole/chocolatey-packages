@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>btop4win</id>
+    <version>1.0.5</version>
+    <title>btop++ for Windows</title>
+    <authors>aristocratos</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/aristocratos/btop4win/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/aristocratos/btop4win</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/btop4win.png</iconUrl>
+    <description><![CDATA[btop++ for Windows shows how busy your computer is, in the terminal. It has live graphs for the processor, memory, disks and network, and lists of processes and services that you can filter, sort and stop. It works with the keyboard and the mouse, and comes with many color themes.
+
+Start it with `btop` or `btop4win`.
+
+### Notes
+
+- Windows Terminal is recommended. Windows 11 already has it.
+- Run it as administrator to see all details of every process.
+- Settings are stored next to the program, so they are only saved when you run it as administrator. The package keeps them when it updates, and deletes them when you uninstall it.
+- This is the standard edition, without graphics card details and processor temperatures.
+- Close btop before you upgrade or uninstall it.
+]]></description>
+    <summary>A colorful system monitor for the terminal: processor, memory, disks, network, processes and services.</summary>
+    <releaseNotes>https://github.com/aristocratos/btop4win/releases/tag/v1.0.5</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/btop4win</packageSourceUrl>
+    <copyright>Copyright (c) aristocratos</copyright>
+    <docsUrl>https://github.com/aristocratos/btop4win#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/aristocratos/btop4win/issues</bugTrackerUrl>
+    <tags>btop4win btop system-monitor resource-monitor process-viewer task-manager terminal cli tui foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.40.33810" />
+    </dependencies>
+  </metadata>
+</package>
