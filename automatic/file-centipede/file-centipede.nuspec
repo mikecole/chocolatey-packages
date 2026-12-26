@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>file-centipede</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/filecxx/FileCentipede#licensing-and-source-code-policy</licenseUrl>
     <projectUrl>https://filecxx.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/file-centipede.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7b4305d9855ab4420b20ccef2784e2f1a6cd469b/icons/file-centipede.png</iconUrl>
     <description><![CDATA[File Centipede is a download manager and network file manager. It handles HTTP, FTP, SSH, WebDAV, BitTorrent, magnet links and streams, and has browser extensions.
 
 ### Notes
