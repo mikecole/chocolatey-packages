@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>datacleaner</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/datacleaner/DataCleaner/blob/main/COPYING.txt</licenseUrl>
     <projectUrl>https://datacleaner.github.io/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/datacleaner.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@422405ab1621288bcb22457906dc489d33321e18/icons/datacleaner.png</iconUrl>
     <description><![CDATA[DataCleaner finds and fixes problems in your data. You can profile data, look for missing values, patterns and duplicates, and correct or enrich records. It reads databases, CSV files, Excel spreadsheets and other sources.
 
 ### Notes
