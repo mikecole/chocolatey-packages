@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>armory</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/goatpig/BitcoinArmory/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://github.com/goatpig/BitcoinArmory</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/armory.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@547a84fb7c26d09c6c50e9eddcf34de344702f8b/icons/armory.png</iconUrl>
     <description><![CDATA[Armory is a Bitcoin wallet for people who manage their own keys. It can hold several wallets, print paper backups, and keep the keys on a computer that is never connected to the internet, so that you sign payments offline.
 
 ### Notes
@@ -23,7 +23,6 @@
     <releaseNotes>https://github.com/goatpig/BitcoinArmory/releases</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/armory</packageSourceUrl>
     <copyright>Copyright (c) 2011-2015 Armory Technologies, Inc., 2016-2018 goatpig</copyright>
-    <projectSourceUrl>https://github.com/goatpig/BitcoinArmory</projectSourceUrl>
     <docsUrl>https://github.com/goatpig/BitcoinArmory#readme</docsUrl>
     <bugTrackerUrl>https://github.com/goatpig/BitcoinArmory/issues</bugTrackerUrl>
     <tags>armory bitcoin wallet cryptocurrency cold-storage offline foss</tags>
