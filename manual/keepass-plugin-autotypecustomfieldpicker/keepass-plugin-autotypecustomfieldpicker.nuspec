@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>keepass-plugin-autotypecustomfieldpicker</id>
@@ -21,7 +21,6 @@
     <summary>KeePass plugin that lets you pick a custom field during auto-type.</summary>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/manual/keepass-plugin-autotypecustomfieldpicker</packageSourceUrl>
     <copyright>Copyright (c) Bernd Bestel</copyright>
-    <projectSourceUrl>https://github.com/berrnd/KeePassAutoTypeCustomFieldPicker</projectSourceUrl>
     <docsUrl>https://github.com/berrnd/KeePassAutoTypeCustomFieldPicker#readme</docsUrl>
     <tags>keepass plugin auto-type password foss embedded</tags>
     <dependencies>
