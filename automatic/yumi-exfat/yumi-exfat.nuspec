@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>yumi-exfat</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</licenseUrl>
     <projectUrl>https://yumiusb.com/yumi-exfat/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/yumi-exfat.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@2f54aa79d96b5f02d97b4768c71bbfdd042b905f/icons/yumi-exfat.png</iconUrl>
     <description><![CDATA[YUMI exFAT makes a multiboot USB drive: one drive that can start several operating systems, installers and rescue tools. You add ISO, IMG, VHD or EFI files, and choose one from a menu when the computer starts. It's based on Ventoy.
 
 ### Features
