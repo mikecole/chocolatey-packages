@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>datacleaner</id>
+    <version>5.10.2</version>
+    <title>DataCleaner</title>
+    <authors>Kasper Sorensen and contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/datacleaner/DataCleaner/blob/main/COPYING.txt</licenseUrl>
+    <projectUrl>https://datacleaner.github.io/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@422405ab1621288bcb22457906dc489d33321e18/icons/datacleaner.png</iconUrl>
+    <description><![CDATA[DataCleaner finds and fixes problems in your data. You can profile data, look for missing values, patterns and duplicates, and correct or enrich records. It reads databases, CSV files, Excel spreadsheets and other sources.
+
+### Notes
+
+- Open DataCleaner from the Start Menu, or with the command `datacleaner`.
+- It needs Java 21 or later. This package installs a Java 21 runtime.
+- If an older Java comes first in your PATH, DataCleaner can't start.
+]]></description>
+    <summary>Tool for checking, profiling and cleaning up data.</summary>
+    <releaseNotes>https://github.com/datacleaner/DataCleaner/releases/tag/DataCleaner-5.10.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/datacleaner</packageSourceUrl>
+    <copyright>Copyright DataCleaner contributors</copyright>
+    <projectSourceUrl>https://github.com/datacleaner/DataCleaner</projectSourceUrl>
+    <docsUrl>https://datacleaner.github.io/documentation</docsUrl>
+    <bugTrackerUrl>https://github.com/datacleaner/DataCleaner/issues</bugTrackerUrl>
+    <tags>datacleaner data quality profiling cleansing etl foss</tags>
+    <dependencies>
+      <dependency id="temurin21jre" version="21.0" />
+    </dependencies>
+  </metadata>
+</package>
