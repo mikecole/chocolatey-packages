@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>onenote</id>
+    <version>16.0.20527.20150</version>
+    <title>OneNote</title>
+    <authors>Microsoft</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.microsoft.com/en-us/servicesagreement/</licenseUrl>
+    <projectUrl>https://www.onenote.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/onenote.png</iconUrl>
+    <description><![CDATA[OneNote is a digital notebook. You can type, write or draw anywhere on a page, add pictures, files and web clippings, sort everything into sections and search all of it.
+
+### Package parameters
+
+- `/Language:de-de` - Install OneNote in this language. Without it, OneNote uses the language of Windows, or English if there is no version for it.
+
+Example: `choco install onenote --params "/Language:de-de"`
+
+To install the 32-bit version, add `--x86`.
+
+### Notes
+
+- This is the free desktop app, which stores its notebooks on OneDrive. It needs a Microsoft account.
+- The package installs OneNote with Microsoft's Office Deployment Tool, and has the version number of that tool. The tool always installs the current version of OneNote, which then updates itself.
+- Microsoft 365 and Office already come with OneNote. If one of them has installed it, the package leaves it alone.
+]]></description>
+    <summary>Keeps your notes, drawings and clippings in digital notebooks.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/onenote</packageSourceUrl>
+    <copyright>(c) Microsoft Corporation</copyright>
+    <docsUrl>https://support.microsoft.com/onenote</docsUrl>
+    <tags>onenote microsoft notes office freeware admin</tags>
+  </metadata>
+</package>
