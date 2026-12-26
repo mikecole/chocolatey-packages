@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>bitmessage</id>
+    <version>0.6.3.2</version>
+    <title>Bitmessage</title>
+    <authors>Jonathan Warren, The Bitmessage Developers</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Bitmessage/PyBitmessage/blob/v0.6/LICENSE</licenseUrl>
+    <projectUrl>https://bitmessage.org/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@000b6bb054032337d60afc05a395500e73187604/icons/bitmessage.png</iconUrl>
+    <description><![CDATA[Bitmessage sends encrypted messages without a mail server or an account. It passes all messages through a network of its users, which makes it hard to see who is writing to whom. You can write to one person, publish to subscribers, or talk in groups called chans.
+
+### Notes
+
+- It installs with a Start menu shortcut and a `Bitmessage` command.
+- Bitmessage waits until you choose `Connect now` before it goes online.
+- Your keys and messages are in `%APPDATA%\PyBitmessage`. They stay there when you uninstall the package.
+- Upgrading or uninstalling the package closes Bitmessage if it's running.
+]]></description>
+    <summary>Sends encrypted messages over a decentralized network.</summary>
+    <releaseNotes>https://github.com/Bitmessage/PyBitmessage/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/bitmessage</packageSourceUrl>
+    <copyright>Copyright (c) 2012-2016 Jonathan Warren, 2012-2022 The Bitmessage Developers</copyright>
+    <projectSourceUrl>https://github.com/Bitmessage/PyBitmessage</projectSourceUrl>
+    <docsUrl>https://bitmessage.org/wiki/Main_Page</docsUrl>
+    <bugTrackerUrl>https://github.com/Bitmessage/PyBitmessage/issues</bugTrackerUrl>
+    <tags>bitmessage messaging encryption privacy p2p decentralized portable foss</tags>
+  </metadata>
+</package>
