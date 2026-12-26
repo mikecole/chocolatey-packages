@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>llama-cpp</id>
+    <version>1.2.0</version>
+    <title>llama.cpp</title>
+    <authors>ggml-org</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/ggml-org/llama.cpp/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/ggml-org/llama.cpp</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7afadf9660d88a80af6b5cac365991b34f4a46ba/icons/llama-cpp.png</iconUrl>
+    <description><![CDATA[llama.cpp runs large language models (LLMs) on your own computer. You can chat with a model in the terminal, or start a server with a web page and an API like OpenAI's. It uses models in the GGUF format, and can download them from Hugging Face.
+
+Chat with a model:
+
+    llama-cli -hf ggml-org/Qwen3.5-0.8B-GGUF
+
+Start the server, then open http://127.0.0.1:8080:
+
+    llama-server -hf ggml-org/Qwen3.5-0.8B-GGUF
+
+### Notes
+
+- This is the Vulkan version, which works with most NVIDIA, AMD and Intel graphics cards. Without a suitable card or driver, it uses the processor. The project also has versions for CUDA, ROCm and others.
+- The package follows the project's numbered releases, such as 1.2.0, and not its daily builds, such as b13368.
+- An upgrade stops the llama.cpp programs of this package that are running.
+- Models can be many gigabytes. Uninstalling keeps the ones you downloaded.
+- The package has versions for x64 and ARM64.
+
+The icon comes from [llama-brand](https://github.com/ggml-org/llama-brand) (CC BY-NC 4.0).
+]]></description>
+    <summary>Runs AI language models on your own computer.</summary>
+    <releaseNotes>https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/llama-cpp</packageSourceUrl>
+    <copyright>Copyright (c) 2023-2026 The ggml authors</copyright>
+    <docsUrl>https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/ggml-org/llama.cpp/issues</bugTrackerUrl>
+    <tags>llama-cpp llama.cpp llama llm ai gguf ggml inference vulkan cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.40.33810" />
+    </dependencies>
+  </metadata>
+</package>
