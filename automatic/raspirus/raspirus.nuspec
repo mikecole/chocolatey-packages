@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>raspirus</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/Raspirus/raspirus/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://github.com/Raspirus/raspirus</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/raspirus.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f3a81e9e3bf0da8159f59a77e65739cf2dc8254d/icons/raspirus.png</iconUrl>
     <description><![CDATA[Raspirus scans USB drives, files and folders for malware, including compressed files. It was first made for scanning USB drives with a Raspberry Pi.
 
 ### Notes
@@ -20,7 +20,6 @@
     <releaseNotes>https://github.com/Raspirus/raspirus/releases/tag/v2.2.0</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/raspirus</packageSourceUrl>
     <copyright>Copyright Raspirus Team</copyright>
-    <projectSourceUrl>https://github.com/Raspirus/raspirus</projectSourceUrl>
     <docsUrl>https://github.com/Raspirus/raspirus/wiki</docsUrl>
     <bugTrackerUrl>https://github.com/Raspirus/raspirus/issues</bugTrackerUrl>
     <tags>raspirus malware antivirus scanner usb security foss</tags>
