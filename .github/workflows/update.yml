@@ -91,6 +91,7 @@ jobs:
                           choco pack
                           if ($LASTEXITCODE -ne 0) { throw "choco pack failed with exit code $LASTEXITCODE" }
                           Push-Package
+                          if ($LASTEXITCODE -ne 0) { throw "choco push failed with exit code $LASTEXITCODE" }
                       } catch {
                           Write-Host "::error::Pushing $package failed: $_"
                           $failed += $package
