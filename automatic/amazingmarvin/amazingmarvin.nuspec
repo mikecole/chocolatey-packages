@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>amazingmarvin</id>
+    <version>1.72.1</version>
+    <title>Amazing Marvin</title>
+    <authors>Amazing Marvin</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://amazingmarvin.com/eula/</licenseUrl>
+    <projectUrl>https://amazingmarvin.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9ef3935373df5b5d771d290efd4bd0468cfe6f78/icons/amazingmarvin.png</iconUrl>
+    <description><![CDATA[Amazing Marvin is a to-do app and daily planner. You turn on only the features that suit how you work, such as time tracking, time blocking, habits, goals and rewards. It was designed with ADHD in mind.
+
+### Notes
+
+- It needs an account and a paid subscription, after a free 14-day trial.
+- It installs for the current user only, and updates itself.
+]]></description>
+    <summary>Customizable to-do app and daily planner.</summary>
+    <releaseNotes>https://amazingmarvin.com/changelog/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/amazingmarvin</packageSourceUrl>
+    <copyright>Copyright Amazing Marvin</copyright>
+    <docsUrl>https://help.amazingmarvin.com/</docsUrl>
+    <bugTrackerUrl>https://help.amazingmarvin.com/</bugTrackerUrl>
+    <tags>amazingmarvin marvin productivity todo tasks planner trial</tags>
+  </metadata>
+</package>
