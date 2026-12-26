@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>izpack</id>
+    <version>5.2.7</version>
+    <title>IzPack</title>
+    <authors>Julien Ponge, IzPack contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/izpack/izpack/blob/master/LICENSE</licenseUrl>
+    <projectUrl>http://izpack.org/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/izpack.png</iconUrl>
+    <description><![CDATA[IzPack makes installers for Java applications. You describe the installer in an XML file, and IzPack turns it and your files into one JAR file that runs on Windows, Linux and macOS.
+
+### Notes
+
+- To make an installer, run `"%ProgramFiles%\IzPack\bin\compile.bat" install.xml`. The package doesn't add a command for it to the PATH.
+- IzPack needs Java, so the package depends on `temurin21jre`.
+- It installs with the experimental tools, such as `izpack2exe`.
+]]></description>
+    <summary>Makes installers for Java applications that run on any system.</summary>
+    <releaseNotes>https://github.com/izpack/izpack/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/izpack</packageSourceUrl>
+    <copyright>Copyright (c) Julien Ponge and the IzPack contributors</copyright>
+    <projectSourceUrl>https://github.com/izpack/izpack</projectSourceUrl>
+    <docsUrl>https://izpack.atlassian.net/wiki/spaces/IZPACK/overview</docsUrl>
+    <bugTrackerUrl>https://github.com/izpack/izpack/issues</bugTrackerUrl>
+    <tags>izpack installer java packaging cross-platform jar foss admin</tags>
+    <dependencies>
+      <dependency id="temurin21jre" version="21.0" />
+    </dependencies>
+  </metadata>
+</package>
