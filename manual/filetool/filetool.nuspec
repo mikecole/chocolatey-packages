@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>filetool</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/stefankueng/tools/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://tools.stefankueng.com/FileTool.html</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/filetool.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7fe7c929f5b4953be944a80626e533eba7b3cbf5/icons/filetool.png</iconUrl>
     <description><![CDATA[FileTool creates files for testing: many small ones, a few very big ones, or whole trees of folders. It can also lock files, so you can see how your program behaves when it can't open them.
 
 ### Notes
