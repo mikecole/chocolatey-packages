@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>pano-scrobbler</id>
+    <version>4.48</version>
+    <title>Pano Scrobbler</title>
+    <authors>kawaiiDango</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/kawaiiDango/pano-scrobbler/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/kawaiiDango/pano-scrobbler</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@af07210ba33b1da704b7c5f6bab31ff1f5e2d01e/icons/pano-scrobbler.png</iconUrl>
+    <description><![CDATA[Pano Scrobbler keeps track of the music you play on your PC, and sends it to Last.fm, Libre.fm, ListenBrainz and other services, or to a file. It works with every player and browser that shows its music in Windows' media controls. You can also see your charts and history in it, correct song details automatically and block songs.
+
+### Package parameters
+
+- `/NoStartup` - Don't start Pano Scrobbler with Windows.
+
+Example: `choco install pano-scrobbler --params "/NoStartup"`
+
+### Notes
+
+- It starts with Windows by default, like when you install it by hand, because it only records music while it runs. An update doesn't change that setting. It closes Pano Scrobbler, so start it again afterwards.
+- Most services need an account. Signing in needs Microsoft's WebView2, which Windows 11 has.
+- Uninstalling keeps your settings.
+]]></description>
+    <summary>Records the music you play on Last.fm, ListenBrainz and other services.</summary>
+    <releaseNotes>https://github.com/kawaiiDango/pano-scrobbler/releases/tag/448</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/pano-scrobbler</packageSourceUrl>
+    <copyright>(c) kawaiiDango</copyright>
+    <docsUrl>https://github.com/kawaiiDango/pano-scrobbler/blob/main/faq.md</docsUrl>
+    <bugTrackerUrl>https://github.com/kawaiiDango/pano-scrobbler/issues</bugTrackerUrl>
+    <tags>pano-scrobbler scrobbler lastfm librefm listenbrainz music foss admin</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.40.33810" />
+    </dependencies>
+  </metadata>
+</package>
