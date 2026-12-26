@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>comfyui-desktop</id>
+    <version>1.4.0</version>
+    <title>Comfy Desktop (ComfyUI)</title>
+    <authors>Comfy Org</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Comfy-Org/Comfy-Desktop/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/Comfy-Org/Comfy-Desktop</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9758c4a74446da7db12cfa892f486dce82639a85/icons/comfyui-desktop.png</iconUrl>
+    <description><![CDATA[Comfy Desktop is the official desktop app for ComfyUI, a program that makes images, video and audio with AI models. You build your workflow by connecting blocks. The app installs ComfyUI with everything it needs, can keep several versions side by side, and updates them.
+
+### Notes
+
+- **This package installs the app, not ComfyUI itself.** When you start the app, it helps you set up ComfyUI. That can download several gigabytes, and AI models need more.
+- A graphics card from NVIDIA or AMD is recommended.
+- At first start, the app asks you to agree to its terms, and you can turn off sharing usage data.
+- It installs for the current user only.
+- The app can update itself. The package leaves a copy that is already the same version or newer alone.
+- An upgrade closes the app if it is running, so wait until your work has finished.
+- Uninstalling keeps your ComfyUI versions, models and images. To delete those too, uninstall the app from the Windows settings instead.
+]]></description>
+    <summary>Installs, runs and updates ComfyUI, which makes images and video with AI.</summary>
+    <releaseNotes>https://github.com/Comfy-Org/Comfy-Desktop/releases/tag/v1.4.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/comfyui-desktop</packageSourceUrl>
+    <copyright>Copyright (c) Comfy Org</copyright>
+    <docsUrl>https://github.com/Comfy-Org/Comfy-Desktop#getting-started</docsUrl>
+    <bugTrackerUrl>https://github.com/Comfy-Org/Comfy-Desktop/issues</bugTrackerUrl>
+    <tags>comfyui-desktop comfyui comfy ai image-generation stable-diffusion diffusion foss</tags>
+  </metadata>
+</package>
