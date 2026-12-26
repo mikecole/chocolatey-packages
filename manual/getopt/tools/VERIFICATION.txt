@@ -1,0 +1,22 @@
+VERIFICATION
+
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+The files come from the GnuWin32 project:
+
+  https://sourceforge.net/projects/gnuwin32/files/util-linux/2.14.1/util-linux-ng-2.14.1-bin.zip
+  https://sourceforge.net/projects/gnuwin32/files/util-linux/2.14.1/util-linux-ng-2.14.1-dep.zip
+
+To check them, download both zip files, extract them and compare the SHA256 checksums, for example with Get-FileHash:
+
+  getopt.exe (in the bin zip, bin/getopt.exe)
+  49defb33959edd0bbec5a7b647b8953d549e2a30c64292cc92f273b3768e6a14
+
+  libintl3.dll (in the dep zip, bin/libintl3.dll)
+  f48ce1866602b114e653c876334b771107559acf1c685373d2305034613958f0
+
+  libiconv2.dll (in the dep zip, bin/libiconv2.dll)
+  3ec2d1a924ef6f19f2db45e48b9cf4b74a904af5720100e3da02182eee3bcf02
+
+The file LICENSE.txt has the license texts of the bin zip and of the GNU project.

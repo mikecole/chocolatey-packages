@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>getopt</id>
+    <version>2.14.1.20261226</version>
+    <title>getopt</title>
+    <authors>Frodo Looijaard, GnuWin32</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</licenseUrl>
+    <projectUrl>https://sourceforge.net/projects/gnuwin32/files/util-linux/2.14.1/</projectUrl>
+    <description><![CDATA[getopt breaks up the options of a command line, so that shell scripts can read them easily. It's part of util-linux, and this version was built for Windows by the GnuWin32 project.
+
+### Notes
+
+- This is the last version of the GnuWin32 project, from 2008.
+- Run `getopt --version` to try it.
+]]></description>
+    <summary>Parses the options of a command line in scripts.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/manual/getopt</packageSourceUrl>
+    <copyright>(c) Frodo Looijaard</copyright>
+    <docsUrl>https://sourceforge.net/projects/gnuwin32/files/util-linux/2.14.1/</docsUrl>
+    <tags>getopt cli util-linux gnuwin32 foss</tags>
+  </metadata>
+</package>
