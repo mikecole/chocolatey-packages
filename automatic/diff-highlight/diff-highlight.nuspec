@@ -1,9 +1,9 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>diff-highlight</id>
     <version>2.54.0</version>
-    <title>diff-highlight</title>
+    <title>Git diff-highlight</title>
     <authors>Jeff King</authors>
     <owners>cole.mike</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
@@ -25,7 +25,6 @@ To use it for all diffs:
     <summary>Highlights the changed part of each line in Git's diffs.</summary>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/diff-highlight</packageSourceUrl>
     <copyright>Copyright the Git contributors</copyright>
-    <projectSourceUrl>https://github.com/git/git/tree/master/contrib/diff-highlight</projectSourceUrl>
     <docsUrl>https://github.com/git/git/blob/master/contrib/diff-highlight/README</docsUrl>
     <bugTrackerUrl>https://git-scm.com/community</bugTrackerUrl>
     <tags>diff-highlight git diff pager perl cli foss</tags>
