@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>mendix-studio-pro</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.mendix.com/terms-of-use</licenseUrl>
     <projectUrl>https://docs.mendix.com/refguide/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/mendix-studio-pro.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9635fa83f8a1e3317f14c6e1ac8cd184ce18a32f/icons/mendix-studio-pro.png</iconUrl>
     <description><![CDATA[Mendix Studio Pro is a low-code development environment for building, testing and deploying apps on the Mendix platform.
 
 ### Notes
