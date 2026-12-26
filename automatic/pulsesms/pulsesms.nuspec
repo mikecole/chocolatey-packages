@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>pulsesms</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://home.pulsesms.app/terms/</licenseUrl>
     <projectUrl>https://home.pulsesms.app/overview/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/pulsesms.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@977a405754ee8d042898eb3746e83a774da402fb/icons/pulsesms.png</iconUrl>
     <description><![CDATA[Pulse SMS sends and receives the text messages of an Android phone on a computer, together with the Pulse SMS app on the phone.
 
 ### Notes
