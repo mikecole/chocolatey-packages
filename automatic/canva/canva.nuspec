@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>canva</id>
+    <version>1.130.0</version>
+    <title>Canva Desktop</title>
+    <authors>Canva</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.canva.com/policies/terms-of-use/</licenseUrl>
+    <projectUrl>https://www.canva.com/download/windows/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@8c885c7e5cfa2260fa1a67917bb874794c2341ba/icons/canva.png</iconUrl>
+    <description><![CDATA[Canva is a design tool for people without design training. Start from a template or an empty page, and make social media posts, presentations, posters, documents, videos and more by dragging text, photos and shapes into place. You can work on a design together with others.
+
+### Notes
+
+- You need a Canva account and an internet connection. The basic plan is free of charge. Paid plans add more templates, photos and tools.
+- It installs for the current user only.
+- The app can update itself. The package leaves a copy that is already the same version or newer alone.
+- An upgrade or uninstall closes the app if it is running.
+- Canva is not open source. By installing this package you accept the [Canva Terms of Use](https://www.canva.com/policies/terms-of-use/).
+]]></description>
+    <summary>Makes graphics, presentations, posters, videos and other designs from templates.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/canva</packageSourceUrl>
+    <copyright>Copyright (c) Canva Pty Ltd</copyright>
+    <docsUrl>https://www.canva.com/help/</docsUrl>
+    <tags>canva graphic-design design presentation poster photo-editor video-editor social-media</tags>
+  </metadata>
+</package>
