@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>serviwin</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.nirsoft.net/utils/serviwin.html</licenseUrl>
     <projectUrl>https://www.nirsoft.net/utils/serviwin.html</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/serviwin.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3ea817ca03649453062ca048a4851806425ffef4/icons/serviwin.png</iconUrl>
     <description><![CDATA[ServiWin lists the drivers and services that are installed on your PC, with details such as their file, version, company and startup type. You can start, stop, restart or pause them, change their startup type, and save the list to a file.
 
 ### Notes
