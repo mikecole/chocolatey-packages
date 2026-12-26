@@ -6,8 +6,6 @@ function global:au_SearchReplace {
         'tools\ChocolateyInstall.ps1' = @{
             "(?i)(^\s*url64bit\s*=\s*)('.*')"         = "`$1'$($Latest.URL64)'"
             "(?i)(^\s*checksum64\s*=\s*)('.*')"       = "`$1'$($Latest.Checksum64)'"
-            "(?i)(^\s*\`$urlArm64\s*=\s*)('.*')"      = "`$1'$($Latest.UrlArm64)'"
-            "(?i)(^\s*\`$checksumArm64\s*=\s*)('.*')" = "`$1'$($Latest.ChecksumArm64)'"
             "(-ge \[version\] )('[\d.]+')"            = "`$1'$($Latest.AppVersion)'"
         }
         'comfyui-desktop.nuspec' = @{
@@ -23,17 +21,11 @@ function global:au_GetLatest {
     if ($list -notmatch '(?m)^version: (\d+\.\d+\.\d+)\s*$') { throw 'No version in latest.yml' }
     $version = $Matches[1]
 
-    $files = foreach ($arch in 'x64', 'arm64') {
-        if ($list -notmatch "url: (.+-$arch\.exe)\s+sha512: ([A-Za-z0-9+/=]{88})\s") { throw "No $arch installer with a checksum in latest.yml" }
-        @{
-            Url      = "$base/" + [uri]::EscapeDataString($Matches[1])
-            Checksum = [BitConverter]::ToString([Convert]::FromBase64String($Matches[2])).Replace('-', '').ToLower()
-        }
-    }
+    if ($list -notmatch 'url: (.+-x64\.exe)\s+sha512: ([A-Za-z0-9+/=]{88})\s') { throw 'No x64 installer with a checksum in latest.yml' }
 
     @{
-        URL64 = $files[0].Url; Checksum64 = $files[0].Checksum
-        UrlArm64 = $files[1].Url; ChecksumArm64 = $files[1].Checksum
+        URL64 = "$base/" + [uri]::EscapeDataString($Matches[1])
+        Checksum64 = [BitConverter]::ToString([Convert]::FromBase64String($Matches[2])).Replace('-', '').ToLower()
         Version = $version; AppVersion = $version
         ReleaseNotes = "https://github.com/Comfy-Org/Comfy-Desktop/releases/tag/v$version"
     }

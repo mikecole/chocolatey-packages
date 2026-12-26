@@ -14,13 +14,13 @@
 
 ### Notes
 
-- **This package installs the app, not ComfyUI itself.** When you start the app, it helps you set up ComfyUI. That downloads several gigabytes, and AI models need more.
+- **This package installs the app, not ComfyUI itself.** When you start the app, it helps you set up ComfyUI. That can download several gigabytes, and AI models need more.
 - A graphics card from NVIDIA or AMD is recommended.
+- At first start, the app asks you to agree to its terms, and you can turn off sharing usage data.
 - It installs for the current user only.
 - The app can update itself. The package leaves a copy that is already the same version or newer alone.
 - An upgrade closes the app if it is running, so wait until your work has finished.
 - Uninstalling keeps your ComfyUI versions, models and images. To delete those too, uninstall the app from the Windows settings instead.
-- The package has versions for x64 and ARM64.
 ]]></description>
     <summary>Installs, runs and updates ComfyUI, which makes images and video with AI.</summary>
     <releaseNotes>https://github.com/Comfy-Org/Comfy-Desktop/releases/tag/v1.4.0</releaseNotes>

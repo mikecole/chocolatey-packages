@@ -13,15 +13,6 @@ $packageArgs = @{
   softwareName   = 'Comfy *'
 }
 
-$urlArm64      = 'https://download.todesktop.com/241130tqe9q3y/Comfy%20Desktop%20Setup%201.4.0%20-%20Build%202612235e8f4sqz4-arm64.exe'
-$checksumArm64 = 'ff07b7ab69a2d018176700d2b5423f22ee99e494f3b3cfb72b232018d1f655288b4d276c09653d149b83917348a46645485e499cb02ddfdf293c524f433687f0'
-
-# 12 is ARM64
-if (@(Get-CimInstance Win32_Processor)[0].Architecture -eq 12) {
-  $packageArgs.url64bit   = $urlArm64
-  $packageArgs.checksum64 = $checksumArm64
-}
-
 # The app updates itself, so it can be newer than this package
 [array] $keys = Get-UninstallRegistryKey -SoftwareName $packageArgs.softwareName | Where-Object { $_.Publisher -like 'Comfy Org*' }
 $installed = $keys | Where-Object { $_.DisplayVersion -match '^\d+(\.\d+)+$' } | ForEach-Object { [version] $_.DisplayVersion } |
