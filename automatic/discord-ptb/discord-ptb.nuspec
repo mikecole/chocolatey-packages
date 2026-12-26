@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>discord-ptb</id>
+    <version>1.0.1241</version>
+    <title>Discord PTB (Public Test Build)</title>
+    <authors>Discord Inc.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://discord.com/terms</licenseUrl>
+    <projectUrl>https://discord.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7a5df7667213159935fb18f5a6612ebea0731cf9/icons/discord-ptb.png</iconUrl>
+    <description><![CDATA[Discord PTB is the public test version of Discord, the voice, video and text chat app. It gets new features and fixes before the normal version, and can have more bugs.
+
+### Notes
+
+- It installs next to the normal version of Discord, with its own settings, and uses the same account.
+- It installs for the current user only, and updates itself. If it is already installed, the package leaves it alone, and the package isn't updated for each new build.
+- It isn't available for 32-bit Windows.
+]]></description>
+    <summary>The public test version of Discord, with new features before the normal version.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/discord-ptb</packageSourceUrl>
+    <copyright>Copyright Discord Inc.</copyright>
+    <tags>discord-ptb discord ptb test beta voice chat gaming</tags>
+  </metadata>
+</package>
