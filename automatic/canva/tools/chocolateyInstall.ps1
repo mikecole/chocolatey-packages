@@ -8,11 +8,11 @@ $packageArgs = @{
   checksumType   = 'sha512'
   silentArgs     = '/S'
   validExitCodes = @(0)
-  softwareName   = 'Canva *'
+  softwareName   = 'Canva*'
 }
 
 # The app updates itself, so it can be newer than this package
-[array] $keys = Get-UninstallRegistryKey -SoftwareName $packageArgs.softwareName | Where-Object { $_.DisplayName -match '^Canva \d' }
+[array] $keys = Get-UninstallRegistryKey -SoftwareName $packageArgs.softwareName | Where-Object { $_.DisplayName -match '^Canva( \d|$)' }
 $installed = $keys | Where-Object { $_.DisplayVersion -match '^\d+(\.\d+)+$' } | ForEach-Object { [version] $_.DisplayVersion } |
   Sort-Object -Descending | Select-Object -First 1
 if ($installed -and $installed -ge [version] '1.130.0' -and -not $env:ChocolateyForce) {

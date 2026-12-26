@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 
-[array] $keys = Get-UninstallRegistryKey -SoftwareName 'Canva *' | Where-Object { $_.DisplayName -match '^Canva \d' }
+[array] $keys = Get-UninstallRegistryKey -SoftwareName 'Canva*' | Where-Object { $_.DisplayName -match '^Canva( \d|$)' }
 if ($keys.Count -eq 0) {
   Write-Warning 'Canva is already uninstalled'
   return
