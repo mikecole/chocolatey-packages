@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>fluent-package</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/fluent/fluent-package-builder/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://www.fluentd.org/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/fluent-package.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c56712b311f1d0d14920736028b657898bdb34ca/icons/fluent-package.png</iconUrl>
     <description><![CDATA[Fluentd collects logs from many sources, filters and reformats them, and sends them on to files, databases, search engines or cloud storage.
 
 Fluent Package is the Fluentd project's own installer. It has Fluentd, the Ruby it runs on and commonly used plug-ins, such as those for Elasticsearch, Kafka and Amazon S3. It was called Treasure Agent (td-agent) before version 5. It's free and open-source software, licensed under the Apache License 2.0.

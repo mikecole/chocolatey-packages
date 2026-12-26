@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>winpython</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/winpython/winpython/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://winpython.github.io/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/winpython.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@eba0e9ad5b038d856fc97d519d8e6de41c6650fb/icons/winpython.png</iconUrl>
     <description><![CDATA[WinPython is a portable Python distribution for Windows. It lives in one folder and doesn't register itself as the system's Python, so it can sit beside other Python installs.
 
 WinPython is free and open-source software, licensed under the MIT license. The packages it bundles have their own licenses.

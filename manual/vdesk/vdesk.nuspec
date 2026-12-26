@@ -17,9 +17,8 @@
         <releaseNotes>https://github.com/eksime/VDesk/releases</releaseNotes>
         <docsUrl>https://github.com/eksime/VDesk</docsUrl>
         <bugTrackerUrl>https://github.com/eksime/VDesk/issues</bugTrackerUrl>
-        <projectSourceUrl>https://github.com/eksime/VDesk</projectSourceUrl>
         <dependencies>
-            <dependency id="dotnet4.7.1" />
+            <dependency id="dotnet4.7.1" version="4.7.2558.20190226" />
         </dependencies>
     </metadata>
 </package>

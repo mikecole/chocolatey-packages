@@ -15,7 +15,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <description>DirectX is a collection of APIs for handling tasks related to games and videos.</description>
     <tags>microsoft directx games gaming opengl</tags>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/Directx9.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3918a9c6d4ce0441d7aef9229a628d0f35f1ee28/icons/Directx9.png</iconUrl>
   </metadata>
   <files>
     <file src="tools\**" />

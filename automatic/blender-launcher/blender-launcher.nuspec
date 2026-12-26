@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>blender-launcher</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/Victor-IX/Blender-Launcher-V2/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://github.com/Victor-IX/Blender-Launcher-V2</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/blender-launcher.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ea182b8010b48cc666e9e53452fa88f676bd720f/icons/blender-launcher.png</iconUrl>
     <description><![CDATA[Blender Launcher is a standalone client that manages stable, daily and experimental builds of [Blender](https://www.blender.org/) and its popular forks [Bforartists](https://www.bforartists.de/) and [UPBGE](https://upbge.org/).
 
 This package installs Blender Launcher V2, the maintained successor of [DotBow's Blender Launcher](https://github.com/DotBow/Blender-Launcher), which was archived in November 2023.
@@ -33,7 +33,6 @@ Features include:
     <releaseNotes>https://github.com/Victor-IX/Blender-Launcher-V2/releases</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/blender-launcher</packageSourceUrl>
     <copyright>Victor-IX and contributors</copyright>
-    <projectSourceUrl>https://github.com/Victor-IX/Blender-Launcher-V2</projectSourceUrl>
     <docsUrl>https://victor-ix.github.io/Blender-Launcher-V2</docsUrl>
     <bugTrackerUrl>https://github.com/Victor-IX/Blender-Launcher-V2/issues</bugTrackerUrl>
     <tags>blender launcher 3d version-manager portable foss</tags>

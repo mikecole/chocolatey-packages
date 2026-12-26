@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>zoc-terminal</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.emtec.com/order.html</licenseUrl>
     <projectUrl>https://www.emtec.com/zoc/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/zoc-terminal.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ff960f1a2ed71e78bd0527090a5b15430d2f5ad9/icons/zoc-terminal.png</iconUrl>
     <description><![CDATA[ZOC is a terminal emulator for connecting to servers, network devices and older systems over SSH, Telnet, a serial port and more. It has tabbed sessions with thumbnails, an address book, many emulations such as xterm, VT220 and TN3270, and scripting for repeated tasks.
 
 ZOC is commercial software. You can try it before you buy a license.

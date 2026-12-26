@@ -16,7 +16,7 @@
     <copyright>Copyright 1999-2018 RingCentral, Inc.</copyright>
     <tags>chat communicator</tags>
     <dependencies>
-      <dependency id="ringcentral-classic" />
+      <dependency id="ringcentral-classic" version="24.3.260.20261219" />
     </dependencies>
   </metadata>
   <files />

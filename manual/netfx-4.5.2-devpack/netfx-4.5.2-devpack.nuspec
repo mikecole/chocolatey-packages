@@ -9,7 +9,7 @@
         <owners>Mike Cole</owners>
         <projectUrl>https://www.microsoft.com/en-us/download/details.aspx?id=42637</projectUrl>
         <copyright>Copyright Microsoft Corporation</copyright>
-        <iconUrl>http://cdn.rawgit.com/mikecole/chocolatey-packages/master/icons/dotnet452developerpack.png</iconUrl>
+        <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3918a9c6d4ce0441d7aef9229a628d0f35f1ee28/icons/dotnet452developerpack.png</iconUrl>
         <requireLicenseAcceptance>false</requireLicenseAcceptance>
         <description>The .NET Framework 4.5.2 Developer Pack installs the multi-targeting pack for .NET Framework 4.5.2. Developers can build applications targeting the .NET Framework 4.5.2 using either Visual Studio 2013, Visual Studio 2012 or third party IDEs. You need to download the web installer instead of this package if you intend to redistribute .NET Framework 4.5.2.</description>
         <summary>Microsoft .NET Framework 4.5.2 Developer Pack for Windows Vista SP2, Windows 7 SP1, Windows 8, Windows 8.1, Windows Server 2008 SP2 Windows Server 2008 R2 SP1, Windows Server 2012 and Windows Server 2012 R2</summary>

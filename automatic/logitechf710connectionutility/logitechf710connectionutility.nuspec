@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>logitechf710connectionutility</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://support.logi.com/hc/en-us/articles/360024703714</licenseUrl>
     <projectUrl>https://support.logi.com/hc/en-us/articles/360024703714</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/logitechf710connectionutility.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@2828fdd8b743da2f448d2857e86bc6815157463e/icons/logitechf710connectionutility.png</iconUrl>
     <description><![CDATA[The Logitech Gamepad F710 Connection Utility pairs a Logitech F710 wireless gamepad with its USB receiver, for example when the gamepad no longer connects or you have a replacement receiver.
 
 ## Package notes

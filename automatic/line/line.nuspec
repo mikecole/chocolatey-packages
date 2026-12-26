@@ -11,7 +11,7 @@
     <projectUrl>http://line.naver.jp/en/#</projectUrl>
     <copyright></copyright>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <iconUrl>https://rawcdn.githack.com/mikecole/chocolatey-packages/69f2551f8aefa335874cb778752f593dbe33c7aa/icons/line.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3918a9c6d4ce0441d7aef9229a628d0f35f1ee28/icons/line.png</iconUrl>
     <tags>messenger communication messaging voice-chat video-call voice-call</tags>
     <summary>Free SMS, Free Voice call messenger application.</summary>
     <description>

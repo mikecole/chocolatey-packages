@@ -13,7 +13,7 @@
         <tags>SQL Server Data Tools SSDT Visual Studio 2017 admin</tags>
 		<summary>This update addresses product defects for SQL Server projects, database deployments, and database tools.</summary>
 		<description>This update addresses product defects for SQL Server projects, database deployments, and database tools.</description>
-		<iconUrl>http://cdn.rawgit.com/mikecole/chocolatey-packages/master/icons/ssdt15.png</iconUrl>
+		<iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3918a9c6d4ce0441d7aef9229a628d0f35f1ee28/icons/ssdt15.png</iconUrl>
 		<releaseNotes>https://msdn.microsoft.com/en-us/library/mt674925.aspx</releaseNotes>
 		<licenseUrl>https://docs.microsoft.com/en-us/sql/ssdt/sql-server-data-tools-license-terms-vs2017</licenseUrl>
 		<dependencies>

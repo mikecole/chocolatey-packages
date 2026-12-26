@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>shutterencoder</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/paulpacifico/shutter-encoder/blob/master/LICENSE.txt</licenseUrl>
     <projectUrl>https://www.shutterencoder.com</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/shutterencoder.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9b86aa4008e7131291b6e8c3b0b57f85ae9e5f54/icons/shutterencoder.png</iconUrl>
     <description><![CDATA[Shutter Encoder is a media transcoding, conversion and processing application built on FFmpeg, designed for video editors and post-production work. It offers:
 
 * Video, audio and image conversion, including H.264, H.265, ProRes, DNxHR, AV1 and VP9

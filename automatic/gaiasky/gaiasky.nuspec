@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>gaiasky</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://codeberg.org/gaiasky/gaiasky/src/branch/master/LICENSE.md</licenseUrl>
     <projectUrl>https://gaiasky.space/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/gaiasky.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@8b4a4206911547d55d6aefe9271498996ce35d4d/icons/gaiasky.png</iconUrl>
     <description><![CDATA[Gaia Sky is a 3D map of the universe that you can fly through. It shows planets, moons, asteroids, galaxies and more than a billion stars measured by the European Space Agency's Gaia mission. It also supports virtual reality headsets, Python scripting and planetarium projection.
 
 Gaia Sky is free and open-source software, licensed under the MPL-2.0.

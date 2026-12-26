@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>master-me</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/trummerschlunk/master_me/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://github.com/trummerschlunk/master_me</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/master-me.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7a18894ec2eb4c7578c05ebe36be9d6fd3c5bc47/icons/master-me.png</iconUrl>
     <description><![CDATA[master_me is a free and open source audio plug-in that optimizes sound in live streaming situations. Introducing no latency, it takes care of master levels and "polishes" the sound with a chain of effects, closely modeled after the audio chain of Klaus Scheuermann's mastering studio in Berlin.
 
 It is meant for live streamers and internet radio stations: load it on the master channel of your streaming software (such as OBS) or DAW. It is not intended to automatically master recorded music, though some of its modules can be useful in a music mastering chain.
@@ -31,7 +31,6 @@ Uninstalling removes those files. The JACK standalone app in the release is not 
     <releaseNotes>https://github.com/trummerschlunk/master_me/releases</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/master-me</packageSourceUrl>
     <copyright>Klaus Scheuermann and contributors</copyright>
-    <projectSourceUrl>https://github.com/trummerschlunk/master_me</projectSourceUrl>
     <bugTrackerUrl>https://github.com/trummerschlunk/master_me/issues</bugTrackerUrl>
     <tags>master_me audio mastering plugin vst vst3 clap lv2 streaming obs foss</tags>
   </metadata>

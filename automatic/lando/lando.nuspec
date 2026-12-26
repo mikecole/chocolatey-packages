@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>lando</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/lando/core/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://lando.dev/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/lando.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@5578aeadc62e7af2eb4799df23dde983ad48d350/icons/lando.png</iconUrl>
     <description><![CDATA[Lando sets up local development environments with Docker. Describe what a project needs, such as PHP, Node.js, a database or a whole Drupal or WordPress stack, in a `.lando.yml` file, and `lando start` runs it. Everyone on the team gets the same environment.
 
 Lando is free and open-source software, licensed under the MIT license.

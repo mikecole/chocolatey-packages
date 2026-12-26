@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>d-connect</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/DharunAnandan/D-Connect/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://github.com/DharunAnandan/D-Connect</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/d-connect.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@963f6d4efc78351e535cbf2df64fee9c4f532398/icons/d-connect.png</iconUrl>
     <description><![CDATA[D-Connect links your Android phone with your PC over your own Wi-Fi network or a USB cable. See and answer notifications and text messages, send files, share the clipboard, mirror the phone's screen, and use the phone as a touchpad. It can also remind you to rest your eyes, on both screens at once.
 
 D-Connect is free to use, and needs no account. Its source code is public, but it isn't open-source software: the license reserves all rights.
@@ -27,7 +27,6 @@ D-Connect is free to use, and needs no account. Its source code is public, but i
     <releaseNotes>https://github.com/DharunAnandan/D-Connect/releases</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/d-connect</packageSourceUrl>
     <copyright>2026 Dharun A</copyright>
-    <projectSourceUrl>https://github.com/DharunAnandan/D-Connect</projectSourceUrl>
     <docsUrl>https://github.com/DharunAnandan/D-Connect/blob/main/docs/INSTALL.md</docsUrl>
     <bugTrackerUrl>https://github.com/DharunAnandan/D-Connect/issues</bugTrackerUrl>
     <tags>d-connect android phone notifications sms clipboard file-transfer screen-mirroring eye-care admin</tags>

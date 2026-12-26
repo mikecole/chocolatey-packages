@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>strokesplus.net</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://strokesplus.net/</licenseUrl>
     <projectUrl>https://strokesplus.net/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/strokesplus.net.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@6dd7435fad88fdd51e261f066493ce97278eaa42/icons/strokesplus.net.png</iconUrl>
     <description><![CDATA[StrokesPlus.net runs actions when you draw shapes with the mouse, a pen or your finger. It also has hotkeys, text expansion, and scripts in JavaScript for your own actions.
 
 StrokesPlus.net is freeware. The license is in `License.txt` in the program's folder.

@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>circe</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://geodesie.ign.fr/files/geodesie/2024-11/Circe_contrat_licence_0.pdf</licenseUrl>
     <projectUrl>https://geodesie.ign.fr/circe-v5</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/circe.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f3d4ca4aee7ca45205fd9bf8ebb7c911337e5efd/icons/circe.png</iconUrl>
     <description><![CDATA[Circé converts and transforms coordinates between the geodetic reference systems and map projections that are used in France and its overseas territories. It comes from IGN, the French national mapping agency.
 
 It handles single points and lists of points, and has a window as well as a command-line mode. The program and its manual are in French.

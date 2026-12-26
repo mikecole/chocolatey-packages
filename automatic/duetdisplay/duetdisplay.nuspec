@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>duetdisplay</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.duetdisplay.com/help-center/duet-terms-and-conditions</licenseUrl>
     <projectUrl>https://www.duetdisplay.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/duetdisplay.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@2ce8ef662709c4d382bfc62f5507d79013b45266/icons/duetdisplay.png</iconUrl>
     <description><![CDATA[Duet Display turns an iPad, iPhone, Android device, Mac or another PC into an extra screen for your computer. It can also mirror your screen, work as a drawing tablet, and give remote access to your computer.
 
 You need a Duet account and the Duet app on the other device. Duet has paid plans.

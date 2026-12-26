@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>8bitdoultimatesoftware</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://support.8bitdo.com/ultimate/pro2.html</licenseUrl>
     <projectUrl>https://support.8bitdo.com/ultimate/pro2.html</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/8bitdoultimatesoftware.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@8969f52ee656de89aa78fb23375673737e647993/icons/8bitdoultimatesoftware.png</iconUrl>
     <description><![CDATA[8BitDo Ultimate Software customizes 8BitDo controllers such as the Pro 2. Change what the buttons do, adjust the sticks, triggers and vibration, create macros, and save it all in profiles that you can switch between.
 
 ## Package notes

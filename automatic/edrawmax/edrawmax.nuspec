@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>edrawmax</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.edrawsoft.com/license.html</licenseUrl>
     <projectUrl>https://www.edrawsoft.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/edrawmax.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c21d77f4f41b648f32203f4062b8dd7205f7c882/icons/edrawmax.png</iconUrl>
     <description><![CDATA[EdrawMax makes diagrams of many kinds, such as flowcharts, organization charts, UML and network diagrams, floor plans, electrical circuits, timelines and infographics.
 
 It's a commercial program that you can try for free. Some features need a paid plan.

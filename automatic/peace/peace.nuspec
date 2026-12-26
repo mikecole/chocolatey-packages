@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>peace</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</licenseUrl>
     <projectUrl>https://sourceforge.net/projects/peace-equalizer-apo-extension/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/peace.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@4231e2642416c1b93e6fe62a92ee6fdf16c22383/icons/peace.png</iconUrl>
     <description><![CDATA[Peace is a graphical interface for Equalizer APO, the system-wide equalizer for Windows. It offers:
 
 * Sliders for up to 31 frequencies, per speaker if needed

@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>pdfstudioviewer</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.qoppa.com/pdfstudio/buy/eula/</licenseUrl>
     <projectUrl>https://www.qoppa.com/pdfstudioviewer/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/pdfstudioviewer.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@399f47595ad073c2cd1bc6569dbafa66d747883b/icons/pdfstudioviewer.png</iconUrl>
     <description><![CDATA[PDF Studio Viewer is a free PDF viewer. It can also fill in forms, and add comments and other marks to documents.
 
 ### Notes

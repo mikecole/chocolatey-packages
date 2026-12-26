@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>desmume</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/TASEmulators/desmume/blob/master/license.txt</licenseUrl>
     <projectUrl>https://desmume.org/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/desmume.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@846e116591642b0a40ab93a8758fa8ba15cd33e8/icons/desmume.png</iconUrl>
     <description><![CDATA[DeSmuME is a Nintendo DS emulator. Besides running DS software, it has tools for testing DS features, from viewing ROM properties to managing Action Replay cheats.
 
 DeSmuME is free and open-source software, licensed under the GPL-2.0 (or later).

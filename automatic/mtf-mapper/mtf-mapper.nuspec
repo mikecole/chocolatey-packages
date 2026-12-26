@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>mtf-mapper</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://sourceforge.net/p/mtfmapper/code/HEAD/tree/trunk/license.txt</licenseUrl>
     <projectUrl>https://sourceforge.net/projects/mtfmapper/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/mtf-mapper.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@4fdf2560d2c2099c9256dbfe076a6ce7431e37b0/icons/mtf-mapper.png</iconUrl>
     <description><![CDATA[MTF Mapper measures the sharpness of lenses and cameras from photos of test charts. It finds dark rectangles on a light background and measures the Modulation Transfer Function (MTF) across their edges, using a slanted-edge method similar to ISO 12233.
 
 * Map the sharpness of a lens across the field of view
