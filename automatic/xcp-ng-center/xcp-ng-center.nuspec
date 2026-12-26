@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>xcp-ng-center</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/xcp-ng/xenadmin/blob/development/LICENSE</licenseUrl>
     <projectUrl>https://github.com/xcp-ng/xenadmin</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/xcp-ng-center.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@cf7539b5b43ccd16327e81b5cd5a7f759aae7a4b/icons/xcp-ng-center.png</iconUrl>
     <description><![CDATA[XCP-ng Center manages XCP-ng and XenServer hosts from Windows. You can use it to deploy, monitor and migrate virtual machines, and to manage their hosts, pools and storage.
 
 ### Notes
@@ -21,7 +21,6 @@
     <releaseNotes>https://github.com/xcp-ng/xenadmin/releases/tag/v25.04</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/xcp-ng-center</packageSourceUrl>
     <copyright>Copyright XCP-ng and contributors</copyright>
-    <projectSourceUrl>https://github.com/xcp-ng/xenadmin</projectSourceUrl>
     <docsUrl>https://github.com/xcp-ng/xenadmin#readme</docsUrl>
     <bugTrackerUrl>https://github.com/xcp-ng/xenadmin/issues</bugTrackerUrl>
     <tags>xcp-ng-center xcp-ng xcpng xenserver xenadmin virtualization foss</tags>
