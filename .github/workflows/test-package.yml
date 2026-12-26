@@ -57,35 +57,9 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          $ErrorActionPreference = 'Continue'; $ProgressPreference = 'SilentlyContinue'
-          $src = Get-Content .github\scripts\Test-Package.ps1 -Raw
-          $OutputDir = "$env:RUNNER_TEMP\test-package"; mkdir $OutputDir -Force | Out-Null; $w = "$env:RUNNER_TEMP\w"; mkdir $w -Force | Out-Null
-          $ast = [System.Management.Automation.Language.Parser]::ParseInput($src, [ref]$null, [ref]$null)
-          $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -match 'Screenshot' }, $true) | ForEach-Object { Invoke-Expression $_.Extent.Text }
-          function Keys { Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName | ForEach-Object { "$($_.DisplayName) | $($_.DisplayVersion) | $($_.UninstallString) | $($_.QuietUninstallString)" } }
-          function Info($f) { Get-Item $f | ForEach-Object { "$($_.Name) $($_.Length) ver=$($_.VersionInfo.FileVersion) prod=$($_.VersionInfo.ProductName) sig=$((Get-AuthenticodeSignature $_.FullName).SignerCertificate.Subject) sha256=$((Get-FileHash $_.FullName).Hash)" } }
-          "PROBE start $env:LAUNCH"
-          $ErrorActionPreference = 'Continue'; $ProgressPreference='SilentlyContinue'
-          Get-ChildItem 'C:\ProgramData\chocolatey\extensions' -ErrorAction Ignore | Remove-Item -Recurse -Force
-          $d="$env:ProgramFiles\DockerSandboxes"; $sbx="$d\bin\sbx.exe"; $n='automatic\docker-sandboxes\docker-sandboxes.nuspec'
-          function L($t) { "== $t"; Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*','HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction Ignore | Where-Object DisplayName -like 'Docker Sand*' | ForEach-Object { "KEY $($_.DisplayName) | $($_.DisplayVersion)" }; "PATH $([Environment]::GetEnvironmentVariable('Path','Machine') -split ';' -match 'DockerSand')"; Get-Process sbx,docker-docklet,network-proxy -ErrorAction Ignore | ForEach-Object { "PROC $($_.Name) $($_.Id)" }; Get-ChildItem $env:LOCALAPPDATA,$env:APPDATA,$env:USERPROFILE -Force -ErrorAction Ignore | Where-Object Name -match 'sandbox|sbx|^\.docker$' | ForEach-Object { "DIR $($_.FullName)" } }
-          # an older version first
-          $i='automatic\docker-sandboxes\tools\chocolateyInstall.ps1'; $o=Get-Content $i -Raw; $on=Get-Content $n -Raw
-          $rel=Invoke-RestMethod 'https://api.github.com/repos/docker/sbx-releases/releases/tags/v0.56.0' -Headers @{Authorization="Bearer $env:GITHUB_TOKEN"} -ErrorAction Continue
-          $a=$rel.assets | Where-Object name -eq 'DockerSandboxesMachine.msi'; "OLD $($a.name) $($a.digest)"
-          $old='https://github.com/docker/sbx-releases/releases/download/v0.56.0/DockerSandboxesMachine.msi'; Invoke-WebRequest $old -OutFile "$env:TEMP\old.msi" -UseBasicParsing; $h=(Get-FileHash "$env:TEMP\old.msi").Hash
-          $o.Replace('v0.57.0','v0.56.0').Replace('6d24bb709e81ee25332a22c7e97bb0725f60f724fbfef817bb10c921f406e986',$h) | Set-Content $i; $on.Replace('<version>0.57.0<','<version>0.56.0<') | Set-Content $n
-          choco pack $n -r | Select-Object -Last 1
-          $o | Set-Content $i; $on | Set-Content $n; choco pack $n -r | Select-Object -Last 1
-          choco install docker-sandboxes --version 0.56.0 -s . -y --no-progress | Select-String 'successful|ERROR|WARN'; "RC $LASTEXITCODE"; L 'old installed'
-          & $sbx version 2>&1 | Out-String
-          $j = Start-Job { & "$env:ProgramFiles\DockerSandboxes\bin\sbx.exe" daemon start 2>&1 }; Start-Sleep 8; "JOB $($j.State): $(Receive-Job $j | Select-Object -First 5 | Out-String)"; L 'daemon'
-          choco upgrade docker-sandboxes -s . -y --no-progress | Select-String 'Stopping|successful|ERROR|daemon|reboot|WARN'; "UP $LASTEXITCODE"; L upgraded
-          & $sbx version 2>&1 | Out-String
-          $j = Start-Job { & "$env:ProgramFiles\DockerSandboxes\bin\sbx.exe" daemon start 2>&1 }; Start-Sleep 6; L 'daemon 2'
-          choco uninstall docker-sandboxes -y | Select-Object -Last 6; "UN $LASTEXITCODE left=$(Test-Path $d)"; L removed
-          'PROBE END'
-          exit 0
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
 
       - name: Upload screenshots and logs
         if: always()
