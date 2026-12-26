@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>clash-verge-rev</id>
+    <version>2.6.0</version>
+    <title>Clash Verge Rev</title>
+    <authors>Clash Verge Rev</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/clash-verge-rev/clash-verge-rev/blob/dev/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/clash-verge-rev/clash-verge-rev</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/clash-verge-rev.png</iconUrl>
+    <description><![CDATA[Clash Verge Rev is a desktop app for the Clash Meta (mihomo) proxy. It manages proxy profiles, rules and connections, and can set the Windows system proxy or send all traffic through a virtual network adapter (TUN mode). It continues the Clash Verge project.
+
+### Notes
+
+- It doesn't come with a proxy server or subscription. You need your own.
+- **Turn off the system proxy and TUN mode in the app before you uninstall it.** Otherwise Windows can keep using a proxy that no longer runs, and you lose your internet connection.
+- An upgrade closes the app and starts it again if it was running. Your connection stops for a moment.
+- The app can update itself. The package leaves a copy that is already the same version or newer alone.
+- Uninstalling keeps your profiles and settings.
+- The package has versions for x64 and ARM64.
+]]></description>
+    <summary>Desktop app for the Clash Meta (mihomo) proxy.</summary>
+    <releaseNotes>https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/clash-verge-rev</packageSourceUrl>
+    <copyright>Copyright (c) Clash Verge Rev contributors</copyright>
+    <docsUrl>https://clash-verge-rev.github.io/</docsUrl>
+    <bugTrackerUrl>https://github.com/clash-verge-rev/clash-verge-rev/issues</bugTrackerUrl>
+    <tags>clash-verge-rev clash mihomo clash-meta proxy network vpn foss admin</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.40.33810" />
+    </dependencies>
+  </metadata>
+</package>
