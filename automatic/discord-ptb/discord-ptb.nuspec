@@ -15,13 +15,12 @@
 ### Notes
 
 - It installs next to the normal version of Discord, with its own settings, and uses the same account.
-- It installs for the current user only, and updates itself. The package isn't updated for each new build.
+- It installs for the current user only, and updates itself. If it is already installed, the package leaves it alone, and the package isn't updated for each new build.
 - It isn't available for 32-bit Windows.
 ]]></description>
     <summary>The public test version of Discord, with new features before the normal version.</summary>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/discord-ptb</packageSourceUrl>
     <copyright>Copyright Discord Inc.</copyright>
-    <docsUrl>https://support.discord.com/hc/en-us/articles/360035675191-Discord-Testing-Clients</docsUrl>
     <tags>discord-ptb discord ptb test beta voice chat gaming</tags>
   </metadata>
 </package>
