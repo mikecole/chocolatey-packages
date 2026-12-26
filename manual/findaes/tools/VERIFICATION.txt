@@ -1,0 +1,15 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+findaes-1.2.zip is an unmodified copy of the official download. To check:
+
+1. Download from the publisher:
+   https://sourceforge.net/projects/findaes/files/findaes-1.2.zip/download
+2. Get the checksum with: Get-FileHash <file> -Algorithm SHA256
+3. Compare it with this:
+
+   findaes-1.2.zip
+   checksum: daf6de6d5ff428bf0d0888c6c060796cd94c4ab738bb8bc15cd7582444f7803b
+
+LICENSE.txt quotes the source code in the zip file
