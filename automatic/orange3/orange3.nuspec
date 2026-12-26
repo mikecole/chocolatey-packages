@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>orange3</id>
@@ -9,13 +9,14 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://orangedatamining.com/license/</licenseUrl>
     <projectUrl>https://orangedatamining.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/orange3.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@1801964a4f987f1d462a76a8c4e972ffeb50c427/icons/orange3.png</iconUrl>
     <description><![CDATA[Orange is a data mining and machine learning toolbox with visual programming. You build an analysis by connecting widgets on a canvas: load data, clean it, explore it in interactive charts, and train and compare models. It works for beginners and experts, and no code is needed.
 
 ### Notes
 
-- The installer unpacks a complete Python environment, so it can take several minutes. It needs a few gigabytes of disk space.
+- The installer unpacks a complete Python environment, so it can take several minutes. It needs about 3 GB of disk space.
 - It installs for all users. If Orange is already installed for the current user only, the package updates that installation instead.
+- An update removes the old version first, because the installer can't update Orange in place. This also removes add-ons, so install them again afterwards. Your settings and workflows stay.
 - Add-ons are installed from the Options menu in Orange. For an installation for all users, start Orange as administrator to do that.
 ]]></description>
     <summary>Data mining, machine learning and data visualization without programming.</summary>
