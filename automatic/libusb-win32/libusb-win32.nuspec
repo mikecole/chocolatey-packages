@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>libusb-win32</id>
+    <version>1.4.0.2</version>
+    <title>libusb-win32 (driver and filter tools)</title>
+    <authors>libusb-win32 developers</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/mcuee/libusb-win32/blob/master/libusb/installer_license.txt</licenseUrl>
+    <projectUrl>https://github.com/mcuee/libusb-win32</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/libusb-win32.png</iconUrl>
+    <description><![CDATA[libusb-win32 lets programs use many USB devices directly, through the libusb 0.1 API. It consists of a signed kernel driver (`libusb0.sys`) and a library (`libusb0.dll`). Older programs for programmers, measuring devices and microcontroller boards often need it.
+
+### Notes
+
+- This is the version with the filter driver, which works next to a device's own driver. No device uses it until you choose one: open Filter Wizard in the Start Menu, or run `install-filter.exe`.
+- Take care with filters for a keyboard, a mouse or a whole class of devices, because those devices can stop working.
+- Uninstalling removes the filters. It keeps `libusb0.sys` and `libusb0.dll` in the Windows folder, because other programs can use them.
+- New programs should rather use libusb 1.0 or WinUSB.
+]]></description>
+    <summary>USB driver and library that let programs use USB devices directly.</summary>
+    <releaseNotes>https://github.com/mcuee/libusb-win32/releases/tag/release_1.4.0.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/libusb-win32</packageSourceUrl>
+    <copyright>Copyright (c) 2002-2026 libusb-win32 developers</copyright>
+    <docsUrl>https://github.com/mcuee/libusb-win32/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/mcuee/libusb-win32/issues</bugTrackerUrl>
+    <tags>libusb-win32 libusb usb driver filter development foss admin</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.40.33810" />
+    </dependencies>
+  </metadata>
+</package>
