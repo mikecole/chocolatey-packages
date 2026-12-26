@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>docker-sandboxes</id>
+    <version>0.57.0</version>
+    <title>Docker Sandboxes (sbx)</title>
+    <authors>Docker Inc.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.docker.com/legal/docker-subscription-service-agreement/</licenseUrl>
+    <projectUrl>https://docs.docker.com/sandboxes/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@56f99368d10ef5da36e038127612a208bc0332a8/icons/docker-sandboxes.png</iconUrl>
+    <description><![CDATA[Docker Sandboxes gives AI coding agents, such as Claude Code, Codex, Copilot and Cursor, their own small virtual machine to work in. The agent can install software and run containers there, and you decide which files, network addresses and credentials it can use. You don't need Docker Desktop.
+
+Open a new terminal after the installation and start with `sbx login`.
+
+### Notes
+
+- It needs Windows 11 and an Intel or AMD processor. The installer also accepts Windows 10 22H2.
+- Sandboxes on your own computer need the Windows Hypervisor Platform. The package doesn't turn it on. To do that, run `Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All` as administrator, and restart if Windows asks for it.
+- You need a Docker account. Sandboxes in Docker's cloud need a paid plan, and the AI agents can have costs of their own.
+- It sends usage data to Docker. To turn that off, run `sbx settings set telemetry.disabled true`.
+- The package installs it for all users. If you already installed it for yourself only, for example with winget, uninstall that one first.
+- An upgrade or uninstall stops your running sandboxes. Uninstalling keeps your sandboxes and settings. To delete them, run `sbx reset` before you uninstall.
+- Docker Sandboxes is not open source. By installing this package you accept the [Docker Subscription Service Agreement](https://www.docker.com/legal/docker-subscription-service-agreement/).
+]]></description>
+    <summary>Runs AI coding agents in isolated sandboxes, away from the rest of your computer.</summary>
+    <releaseNotes>https://github.com/docker/sbx-releases/releases/tag/v0.57.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/docker-sandboxes</packageSourceUrl>
+    <copyright>Copyright (c) Docker Inc.</copyright>
+    <docsUrl>https://docs.docker.com/sandboxes-cli/</docsUrl>
+    <bugTrackerUrl>https://github.com/docker/sbx-releases/issues</bugTrackerUrl>
+    <tags>docker-sandboxes docker sbx sandbox ai agent coding-agent claude codex cli microvm</tags>
+  </metadata>
+</package>
