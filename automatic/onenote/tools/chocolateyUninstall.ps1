@@ -19,3 +19,6 @@ Invoke-DeploymentTool (Join-Path $toolsDir 'odt') @'
 '@
 
 if (Test-FreeOneNote) { throw 'The Office Deployment Tool did not remove OneNote' }
+
+# Chocolatey would keep the files that this script changed
+Remove-Item -LiteralPath (Join-Path $toolsDir 'odt') -Recurse -Force
