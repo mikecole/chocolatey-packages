@@ -7,7 +7,6 @@
     <authors>Maple Media</authors>
     <owners>cole.mike</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <licenseUrl>https://home.pulsesms.app/terms/</licenseUrl>
     <projectUrl>https://home.pulsesms.app/overview/</projectUrl>
     <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@977a405754ee8d042898eb3746e83a774da402fb/icons/pulsesms.png</iconUrl>
     <description><![CDATA[Pulse SMS sends and receives the text messages of an Android phone on a computer, together with the Pulse SMS app on the phone.
