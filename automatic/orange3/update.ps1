@@ -11,6 +11,8 @@ function global:au_SearchReplace {
 }
 
 function global:au_BeforeUpdate {
+    # Showing progress makes the 400 MB download take over ten minutes
+    $global:ProgressPreference = 'SilentlyContinue'
     $Latest.Checksum64 = Get-RemoteChecksum $Latest.URL64
 }
 
