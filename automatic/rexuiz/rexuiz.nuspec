@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>rexuiz</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/kasymovga/DarkPlacesRM/blob/master/COPYING</licenseUrl>
     <projectUrl>https://rexuiz.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/rexuiz.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ebcb38ca3dfc3c6054b4186a557ed9c8fbb5fa31/icons/rexuiz.png</iconUrl>
     <description><![CDATA[Rexuiz is a fast first-person shooter in the style of Quake, based on the open-source game Nexuiz. Play online or against bots, in modes such as deathmatch, capture the flag and race.
 
 Rexuiz is free and open-source software, licensed under the GPL.

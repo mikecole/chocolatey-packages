@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>batteryhub</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/BigTiger12688/BatteryHub/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://bigtiger12688.github.io/BatteryHub/en/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/batteryhub.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3780d784d0061691193a997f239eb5149a073802/icons/batteryhub.png</iconUrl>
     <description><![CDATA[BatteryHub shows the battery levels of your Bluetooth devices, and of supported 2.4 GHz mice, keyboards and headsets, in the Windows tray. It also offers:
 
 * Low-battery alerts per device

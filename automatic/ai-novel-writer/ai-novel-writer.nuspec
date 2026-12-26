@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>ai-novel-writer</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/EthanYoQ/Pagekin/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://github.com/EthanYoQ/Pagekin</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/ai-novel-writer.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@1b5d8d2cab3e84c4fb582e5c0e83d2592e85d439/icons/ai-novel-writer.png</iconUrl>
     <description><![CDATA[Pagekin, called AI Novel Writer until recently, is a writing app for long novels. It keeps track of characters, story threads and chapter plans, and uses AI to draft and revise under your control. It compares every change with your own text before anything is replaced.
 
 Your books stay on your computer. The AI features need a model: either an API key for a service such as OpenAI, Gemini or DeepSeek, which receives the text you send it and may charge for it, or a local model with Ollama.
@@ -27,7 +27,6 @@ Pagekin is free and open-source software, licensed under the GPL-3.0.
     <releaseNotes>https://github.com/EthanYoQ/Pagekin/releases</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/ai-novel-writer</packageSourceUrl>
     <copyright>2026 AI Novel Writer Maintainers</copyright>
-    <projectSourceUrl>https://github.com/EthanYoQ/Pagekin</projectSourceUrl>
     <docsUrl>https://github.com/EthanYoQ/Pagekin/blob/master/README_en.md</docsUrl>
     <bugTrackerUrl>https://github.com/EthanYoQ/Pagekin/issues</bugTrackerUrl>
     <tags>ai-novel-writer pagekin writing novel fiction author ai llm ollama foss admin</tags>

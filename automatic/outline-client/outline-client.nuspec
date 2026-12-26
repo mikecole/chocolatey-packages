@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>outline-client</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/OutlineFoundation/outline-apps/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://getoutline.org/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/outline-client.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@4a2e62051876bfc8c3f739e541d9c4cca9107a82/icons/outline-client.png</iconUrl>
     <description><![CDATA[Outline Client connects your computer to an Outline VPN server, using an access key you get from whoever runs the server. Outline is based on the Shadowsocks protocol and is designed to be hard to block.
 
 Outline Client is free and open-source software, licensed under the Apache-2.0 license.

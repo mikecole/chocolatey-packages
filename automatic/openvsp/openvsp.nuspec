@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>openvsp</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/OpenVSP/OpenVSP/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://openvsp.org/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/openvsp.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3bc760e9de3310dcd75c268bb91faffc9b426b06/icons/openvsp.png</iconUrl>
     <description><![CDATA[OpenVSP (Vehicle Sketch Pad) is a tool for designing the shape of aircraft. You describe a design with common engineering parameters, such as span, sweep and airfoil, and it builds a 3D model that you can export for engineering analysis. It was originally developed by NASA, and it includes the VSPAERO aerodynamics solver.
 
 OpenVSP is free and open-source software, licensed under the NASA Open Source Agreement 1.3.

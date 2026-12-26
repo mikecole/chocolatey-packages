@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>cap</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/CapSoftware/Cap/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://cap.so/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/cap.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@38557fdeff2a824b70c77ae80d4ac1b59d6b7f2e/icons/cap.png</iconUrl>
     <description><![CDATA[Cap is a screen recorder, and an open-source alternative to Loom. Record your screen, a window or an area, with your camera and microphone if you like. You can then edit the recording and export it, or share it with a link.
 
 Recording and editing work on your own computer. Sharing links uses Cap's online service, which needs an account and has paid plans, or a server you host yourself.

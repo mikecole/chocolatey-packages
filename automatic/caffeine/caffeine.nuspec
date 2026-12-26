@@ -9,7 +9,7 @@
     <authors>Tom Revell, Zhorn Software</authors>
     <owners>Mike Cole</owners>
     <projectUrl>http://www.zhornsoftware.co.uk/caffeine/index.html</projectUrl>
-    <iconUrl>https://rawcdn.githack.com/mikecole/chocolatey-packages/8a5007ecfdb235a2a9ae4e61bf8317d3614f5ff9/icons/caffeine.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3918a9c6d4ce0441d7aef9229a628d0f35f1ee28/icons/caffeine.png</iconUrl>
     <copyright>Tom Revell</copyright>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <description>If you have problems with your PC locking or going to sleep, caffeine will keep it awake. It works by simulating a keypress once every 59 seconds, so your machine thinks you're still working at the keyboard, so won't lock the screen or activate the screensaver.</description>

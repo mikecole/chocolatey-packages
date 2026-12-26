@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>battery-limiter</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.robotonfire.com/</licenseUrl>
     <projectUrl>https://www.robotonfire.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/battery-limiter.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7a8857b0b5ca5e2ae5091cad6eaf452bba97a81c/icons/battery-limiter.png</iconUrl>
     <description><![CDATA[Battery Limiter warns you when your laptop's battery reaches the charge level that you set, so you remember to unplug it. It can also warn you when the battery is low, and call a web address to switch off a smart plug.
 
 ## Package notes

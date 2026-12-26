@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>securesafe</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://securesafe.com/legal-definitions</licenseUrl>
     <projectUrl>https://securesafe.com/files</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/securesafe.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@41e68dfdf36149d9454c1bac021a5d8130ce0ca0/icons/securesafe.png</iconUrl>
     <description><![CDATA[SecureSafe Files is the desktop app for SecureSafe, a Swiss service that stores your files with end-to-end encryption. You can organize and share confidential documents from your computer.
 
 You need a SecureSafe account.

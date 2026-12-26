@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>nymvpn</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/nymtech/nym-vpn-client/blob/develop/LICENSE</licenseUrl>
     <projectUrl>https://nym.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/nymvpn.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@4e18623e16cd707414105f83cf6e3832f14a9fc4/icons/nymvpn.png</iconUrl>
     <description><![CDATA[NymVPN is a VPN that sends your traffic through a decentralized network, so no single server knows both who you are and what you connect to. It has two modes:
 
 * **Fast**, through two servers, for everyday use

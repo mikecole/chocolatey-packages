@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>keepsolid-vpn</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.keepsolid.com/eua</licenseUrl>
     <projectUrl>https://www.vpnunlimited.com/downloads/windows</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/keepsolid-vpn.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@6a0b5757bea6d00cfd5f2c7c3aef5468f0c9a858/icons/keepsolid-vpn.png</iconUrl>
     <description><![CDATA[VPN Unlimited is the Windows app for KeepSolid's VPN service. It encrypts your internet traffic and sends it through a VPN server in the country that you choose.
 
 You need a KeepSolid account. VPN Unlimited is a paid service.

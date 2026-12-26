@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>frameview</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.nvidia.com/en-us/geforce/technologies/frameview/</licenseUrl>
     <projectUrl>https://www.nvidia.com/en-us/geforce/technologies/frameview/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/frameview.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@1f38363b13cabba32781106fab3a0f458e719e18/icons/frameview.png</iconUrl>
     <description><![CDATA[FrameView measures frame rates, frame times, power use and performance per watt while you play a game. It works with a wide range of graphics cards, shows the numbers in an overlay and writes them to a log file.
 
 ## Package notes

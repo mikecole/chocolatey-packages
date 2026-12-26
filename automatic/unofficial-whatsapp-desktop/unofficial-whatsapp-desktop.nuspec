@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>unofficial-whatsapp-desktop</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/oOthkOo/whatsapp-desktop/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://github.com/oOthkOo/whatsapp-desktop</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/unofficial-whatsapp-desktop.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@b61ed203841c673b465a399c7c95a4832cf7414e/icons/unofficial-whatsapp-desktop.png</iconUrl>
     <description><![CDATA[An unofficial desktop app for WhatsApp. It shows the official WhatsApp Web in its own window, and adds notifications, a tray icon, an unread count and starting with Windows.
 
 This is not a product of WhatsApp or Meta. You need a WhatsApp account on your phone.
@@ -23,7 +23,6 @@ This is not a product of WhatsApp or Meta. You need a WhatsApp account on your p
     <releaseNotes>https://github.com/oOthkOo/whatsapp-desktop/releases</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/unofficial-whatsapp-desktop</packageSourceUrl>
     <copyright>oOthkOo and contributors</copyright>
-    <projectSourceUrl>https://github.com/oOthkOo/whatsapp-desktop</projectSourceUrl>
     <docsUrl>https://github.com/oOthkOo/whatsapp-desktop#readme</docsUrl>
     <bugTrackerUrl>https://github.com/oOthkOo/whatsapp-desktop/issues</bugTrackerUrl>
     <tags>unofficial-whatsapp-desktop whatsapp chat messenger electron open-source foss</tags>

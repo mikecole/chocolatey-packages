@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>lightable</id>
@@ -7,9 +7,9 @@
     <authors>Hi Daydream</authors>
     <owners>cole.mike</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <licenseUrl>https://hidaydream.cloud/lightable/en/</licenseUrl>
+    <licenseUrl>https://hidaydream.cloud/legal/terms/en/</licenseUrl>
     <projectUrl>https://hidaydream.cloud/lightable/en/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/lightable.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@b43bb631c9fe8daddeb50fa6157cb686f78dd3dc/icons/lightable.png</iconUrl>
     <description><![CDATA[Lightable is a photo viewer for going through many pictures quickly. It opens JPG, PNG, HEIC, WebP, TIFF and the raw files of many cameras. You can compare photos side by side with the same zoom, give them stars and color labels, and play a folder as a slideshow. Ratings are saved in XMP files next to the photos.
 
 Viewing and sorting photos is free of charge. The optional Lightable Pro is a one-time purchase. Lightable is not open source.

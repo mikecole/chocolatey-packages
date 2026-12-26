@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>gai</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://webpath.iche2.com/app/gai/download_en.html</licenseUrl>
     <projectUrl>https://webpath.iche2.com/app/gai/download_en.html</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/gai.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c2cfd9ac63e3ea36a4a87378eabff255c3c2ddef/icons/gai.png</iconUrl>
     <description><![CDATA[Gai is a toolkit for beginners in generative AI. Chat with Google's Gemini models using text, images and video, manage your prompts and their settings, and run saved prompts on a schedule.
 
 ## Package notes

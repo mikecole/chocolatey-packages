@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>goodbuddy</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/mesalogo/goodbuddy/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://mesalogo.github.io/goodbuddy/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/goodbuddy.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ee7754405cffc111194090031db9541175a88e07/icons/goodbuddy.png</iconUrl>
     <description><![CDATA[GoodBuddy is a desktop workspace for working with AI: chat with models, run coding agents, keep notes and a knowledge base, and schedule tasks.
 
 Your workspace is stored on your computer, and no GoodBuddy account is needed. You connect the models yourself. An online model receives what you send it, and its provider may charge for it.

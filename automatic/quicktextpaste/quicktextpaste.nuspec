@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>quicktextpaste</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.softwareok.com/?seite=Microsoft/QuickTextPaste/Eula</licenseUrl>
     <projectUrl>https://www.softwareok.com/?seite=Microsoft/QuickTextPaste</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/quicktextpaste.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@39cb03880b4e0fa3c1fa3a15aab69dece8d68f7b/icons/quicktextpaste.png</iconUrl>
     <description><![CDATA[QuickTextPaste types your often-used text for you. Give a snippet its own keyboard shortcut, then use it in any program: for greetings, addresses, standard replies or commands. It can also start programs and insert the date and time.
 
 QuickTextPaste is freeware by Nenad Hrg.

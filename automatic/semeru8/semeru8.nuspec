@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>semeru8</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://openjdk.org/legal/gplv2+ce.html</licenseUrl>
     <projectUrl>https://developer.ibm.com/languages/semeru-runtimes/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/semeru8.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3a5185bc512b75b8e9ef267decabf38637066501/icons/semeru8.png</iconUrl>
     <description><![CDATA[IBM Semeru Runtime Open Edition is IBM's free build of Java. It combines the OpenJDK class libraries with the Eclipse OpenJ9 virtual machine, which is designed to start quickly and use little memory.
 
 This package installs the Java 8 development kit (JDK), which includes the runtime (JRE).

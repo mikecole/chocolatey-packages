@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>openfiles</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://openfiles.pansysoft.app/</licenseUrl>
     <projectUrl>https://openfiles.pansysoft.app/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/openfiles.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@2259b2b51c3029e77380842555b0cd1414d9ae55/icons/openfiles.png</iconUrl>
     <description><![CDATA[OpenFiles is a file manager that can also open more than 350 file formats: documents, spreadsheets, photos, videos, code, archives, CAD drawings and more. It has tabs, split view, a quick preview with the Space key, and workflows for batches of files. You can also use it with an AI assistant.
 
 OpenFiles is proprietary software. Browsing and viewing files on your computer needs no account. The built-in AI service needs an account and uses paid credits, or you can use your own AI provider.

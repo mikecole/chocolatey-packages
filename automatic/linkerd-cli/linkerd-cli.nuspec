@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>linkerd-cli</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/linkerd/linkerd2/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://linkerd.io/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/linkerd-cli.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7886ad7834243c2f54da73fdef77d37429e6947c/icons/linkerd-cli.png</iconUrl>
     <description><![CDATA[Linkerd is a service mesh for Kubernetes. It adds encryption between services, metrics and reliability features to your cluster without changes to your code. This package has its command-line tool, `linkerd`, which installs, checks and inspects Linkerd in a cluster.
 
 Linkerd is free and open-source software, licensed under the Apache-2.0 license.

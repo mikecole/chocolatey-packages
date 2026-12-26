@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>epsxe</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.epsxe.com/</licenseUrl>
     <projectUrl>https://www.epsxe.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/epsxe.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@da1c367b0c537a683265a6a479fad1ede9267dd0/icons/epsxe.png</iconUrl>
     <description><![CDATA[ePSXe plays games for the first PlayStation on your PC, from a disc or a disc image. It supports memory cards, save states, game controllers and higher resolutions.
 
 You need your own games. ePSXe has a simulated BIOS that runs many games, and works best with the BIOS of your own PlayStation. Neither games nor a BIOS are included.
