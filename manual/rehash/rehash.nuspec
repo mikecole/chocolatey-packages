@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>rehash</id>
+    <version>0.2.0.20261225</version>
+    <title>ReHash</title>
+    <authors>Dominik Reichl</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://sourceforge.net/projects/rehash/</licenseUrl>
+    <projectUrl>https://rehash.sourceforge.net/</projectUrl>
+    <description><![CDATA[ReHash calculates hashes of files. It supports many algorithms, such as CRC-32, MD5, SHA-256, Tiger and Whirlpool, searches folders for files that match a pattern, and writes the results as text, HTML, XML or CSV.
+
+### Notes
+
+- ReHash is a command: run `rehash` to see its options.
+- This is the last version. It dates from 2003.
+- The program is included in this package, as its license allows. `tools\VERIFICATION.txt` tells you how to compare it with the official download.
+]]></description>
+    <summary>Command that calculates hashes of files with many algorithms.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/manual/rehash</packageSourceUrl>
+    <copyright>Copyright (c) 2003 Dominik Reichl</copyright>
+    <projectSourceUrl>https://sourceforge.net/projects/rehash/files/rehash/0.2/</projectSourceUrl>
+    <docsUrl>https://rehash.sourceforge.net/</docsUrl>
+    <bugTrackerUrl>https://sourceforge.net/p/rehash/_list/tickets</bugTrackerUrl>
+    <tags>rehash hash checksum md5 sha1 crc hmac cli portable foss embedded</tags>
+  </metadata>
+</package>
