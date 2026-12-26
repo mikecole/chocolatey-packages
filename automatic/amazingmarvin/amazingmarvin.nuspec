@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>amazingmarvin</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://amazingmarvin.com/eula/</licenseUrl>
     <projectUrl>https://amazingmarvin.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/amazingmarvin.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9ef3935373df5b5d771d290efd4bd0468cfe6f78/icons/amazingmarvin.png</iconUrl>
     <description><![CDATA[Amazing Marvin is a to-do app and daily planner. You turn on only the features that suit how you work, such as time tracking, time blocking, habits, goals and rewards. It was designed with ADHD in mind.
 
 ### Notes
