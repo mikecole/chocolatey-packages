@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>todobackup</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.easeus.com/license.htm</licenseUrl>
     <projectUrl>https://www.easeus.com/backup-software/tb-free.html</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/todobackup.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@cbcf8223e9f7e0beb10e48729d0f66e99a48d655/icons/todobackup.png</iconUrl>
     <description><![CDATA[EaseUS Todo Backup Free makes backups of files, disks, partitions or the whole Windows system, once or on a schedule, and restores them. It can also make a bootable recovery disk.
 
 ### Notes
