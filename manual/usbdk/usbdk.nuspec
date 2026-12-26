@@ -14,6 +14,7 @@
 ### Notes
 
 - This installs a driver, the runtime library and `UsbDkController.exe`, a command-line tool in `C:\Program Files\UsbDk Runtime Library`. `UsbDkController.exe -n` lists the USB devices.
+- Installing and uninstalling reset the USB controllers, so USB devices disconnect for a moment.
 - A device can't be used by Windows while a program has it through UsbDk.
 - 1.0.22 from 2020 is the newest version.
 ]]></description>
