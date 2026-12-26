@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>usbdk</id>
+    <version>1.0.22</version>
+    <title>UsbDk (USB Development Kit)</title>
+    <authors>Red Hat, Daynix</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/daynix/UsbDk/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/daynix/UsbDk</projectUrl>
+    <description><![CDATA[UsbDk gives programs direct and exclusive access to USB devices. It takes a device away from Windows and its normal driver for as long as a program uses it, so there is no need to replace the driver of each device. Programs that use libusb or redirect USB devices to virtual machines can work with it.
+
+### Notes
+
+- This installs a driver, the runtime library and `UsbDkController.exe`, a command-line tool in `C:\Program Files\UsbDk Runtime Library`. `UsbDkController.exe -n` lists the USB devices.
+- A device can't be used by Windows while a program has it through UsbDk.
+- 1.0.22 from 2020 is the newest version.
+]]></description>
+    <summary>Gives programs direct and exclusive access to USB devices.</summary>
+    <releaseNotes>https://github.com/daynix/UsbDk/releases/tag/v1.00-22</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/manual/usbdk</packageSourceUrl>
+    <copyright>Copyright (c) Red Hat, Inc.</copyright>
+    <docsUrl>https://github.com/daynix/UsbDk/tree/master/Documentation</docsUrl>
+    <bugTrackerUrl>https://github.com/daynix/UsbDk/issues</bugTrackerUrl>
+    <tags>usbdk usb driver libusb development foss admin</tags>
+  </metadata>
+</package>
