@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>findthatfont</id>
+    <version>1.0.0.20261225</version>
+    <title>FindThatFont!</title>
+    <authors>Mathijs Lagerberg</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/mlagerberg/FindThatFont-/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/mlagerberg/FindThatFont-</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@6f89a2111ed4699bf410bfcc96c20036e220247f/icons/findthatfont.png</iconUrl>
+    <description><![CDATA[FindThatFont! shows a preview of all fonts that are installed on your PC and sorts them into more than 30 categories, so you can find the right one faster. You can change the categories, hide fonts, search by name and keep a short list of favorites.
+
+### Notes
+
+- This is the last version. The author stopped developing it.
+- Fonts that don't use Unicode, such as Wingdings, aren't shown.
+- The first time you start it, FindThatFont! may only show a box with help about XULRunner. Close the box and start it again: from then on it opens normally.
+- Close FindThatFont! before you uninstall or upgrade the package.
+]]></description>
+    <summary>Shows the fonts on your PC and sorts them into categories.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/manual/findthatfont</packageSourceUrl>
+    <copyright>Copyright (c) 2007-2016 Mathijs Lagerberg</copyright>
+    <docsUrl>https://github.com/mlagerberg/FindThatFont-#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/mlagerberg/FindThatFont-/issues</bugTrackerUrl>
+    <tags>findthatfont fonts font-manager preview typography freeware</tags>
+    <dependencies>
+      <dependency id="autohotkey.portable" version="[2.0.19,3.0)" />
+    </dependencies>
+  </metadata>
+</package>
