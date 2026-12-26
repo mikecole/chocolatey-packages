@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>oculus-rift</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.meta.com/legal/supplemental-terms-of-service/</licenseUrl>
     <projectUrl>https://www.meta.com/quest/setup/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/oculus-rift.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c792a7a510af8caa672e830b72354b1ede65270e/icons/oculus-rift.png</iconUrl>
     <description><![CDATA[Meta Horizon Link, formerly the Oculus app, is the PC software for the Oculus Rift, the Rift S and Meta Quest headsets. It includes the headset drivers and the runtime for PC VR apps.
 
 ### Notes
