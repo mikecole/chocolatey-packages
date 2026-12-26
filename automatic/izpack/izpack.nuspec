@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>izpack</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/izpack/izpack/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://izpack.org/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/izpack.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@014761857358238bb2dd4e9ed103e144c38747fd/icons/izpack.png</iconUrl>
     <description><![CDATA[IzPack makes installers for Java applications. You describe the installer in an XML file, and IzPack turns it and your files into one JAR file that runs on Windows, Linux and macOS.
 
 ### Notes
