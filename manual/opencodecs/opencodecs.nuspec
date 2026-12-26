@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>opencodecs</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.xiph.org/licenses/bsd/</licenseUrl>
     <projectUrl>https://www.xiph.org/dshow/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/opencodecs.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@0f8147f154328bb3409e89cdc014349a6702bddf/icons/opencodecs.png</iconUrl>
     <description><![CDATA[Open Codecs lets Windows Media Player and other programs that use DirectShow play Ogg Vorbis, Speex, Theora, FLAC and WebM files. It has filters for 32-bit and 64-bit programs.
 
 ### Notes
