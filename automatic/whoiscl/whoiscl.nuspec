@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>whoiscl</id>
+    <version>1.90</version>
+    <title>WhoisCL</title>
+    <authors>Nir Sofer</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.nirsoft.net/utils/whoiscl.html</licenseUrl>
+    <projectUrl>https://www.nirsoft.net/utils/whoiscl.html</projectUrl>
+    <description><![CDATA[WhoisCL shows the WHOIS record of a domain, such as the registrar and the dates of registration and expiry. It finds the right WHOIS server by itself.
+
+### Usage
+
+`whoiscl chocolatey.org`
+
+Run `whoiscl` without a domain to see the options.
+
+### Notes
+
+- It can't look up some newer kinds of domains, such as `.dev`.
+]]></description>
+    <summary>Command-line tool that shows the registration details of a domain.</summary>
+    <releaseNotes>https://www.nirsoft.net/utils/whoiscl.html</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/whoiscl</packageSourceUrl>
+    <copyright>Copyright (c) 2005 - 2019 Nir Sofer</copyright>
+    <docsUrl>https://www.nirsoft.net/utils/whoiscl.html</docsUrl>
+    <bugTrackerUrl>https://www.nirsoft.net/contact-new.html</bugTrackerUrl>
+    <tags>whoiscl whois domain dns network cli portable nirsoft freeware</tags>
+  </metadata>
+</package>
