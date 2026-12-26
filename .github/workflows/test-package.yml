@@ -43,7 +43,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: windows-11-arm
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -57,30 +57,9 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          $ErrorActionPreference = 'Continue'; $ProgressPreference = 'SilentlyContinue'
-          $src = Get-Content .github\scripts\Test-Package.ps1 -Raw
-          $OutputDir = "$env:RUNNER_TEMP\test-package"; mkdir $OutputDir -Force | Out-Null; $w = "$env:RUNNER_TEMP\w"; mkdir $w -Force | Out-Null
-          $ast = [System.Management.Automation.Language.Parser]::ParseInput($src, [ref]$null, [ref]$null)
-          $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -match 'Screenshot' }, $true) | ForEach-Object { Invoke-Expression $_.Extent.Text }
-          function Keys { Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName | ForEach-Object { "$($_.DisplayName) | $($_.DisplayVersion) | $($_.UninstallString) | $($_.QuietUninstallString)" } }
-          function Info($f) { Get-Item $f | ForEach-Object { "$($_.Name) $($_.Length) ver=$($_.VersionInfo.FileVersion) prod=$($_.VersionInfo.ProductName) sig=$((Get-AuthenticodeSignature $_.FullName).SignerCertificate.Subject) sha256=$((Get-FileHash $_.FullName).Hash)" } }
-          "PROBE start $env:LAUNCH"
-          $ErrorActionPreference = 'Continue'; $ProgressPreference='SilentlyContinue'
-          $k0='HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
-          function L($n) { "== $n"; Get-ItemProperty $k0,'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction Ignore | Where-Object DisplayName -like 'Comfy*' | ForEach-Object { "KEY $($_.PSPath -replace '.*::') | $($_.DisplayName) | $($_.DisplayVersion) | $($_.Publisher) | $($_.UninstallString)" }; Get-Process Comfy* -ErrorAction Ignore | Group-Object Name | ForEach-Object { "PROC $($_.Name) $($_.Count) $($_.Group.MainWindowTitle -join '')" }; Get-ChildItem "$env:USERPROFILE","$env:APPDATA","$env:LOCALAPPDATA","$env:USERPROFILE\Documents" -Filter '*comfy*' -ErrorAction Ignore | ForEach-Object { "DIR $($_.FullName)" } }
-          choco pack automatic\comfyui-desktop\comfyui-desktop.nuspec -r | Select-Object -Last 1
-          choco install comfyui-desktop -s . -y --no-progress | Select-Object -Last 5; "RC $LASTEXITCODE"; L installed
-          $key = Get-ItemProperty $k0 | Where-Object DisplayName -like 'Comfy*'; $dir = Split-Path ($key.UninstallString -replace '^"([^"]+)".*','$1'); $exe = (Get-ChildItem $dir -Filter 'Comfy*.exe' | Select-Object -First 1).FullName; $exe
-          $h=[IO.File]::ReadAllBytes($exe); 'MACHINE {0:x}' -f [BitConverter]::ToUInt16($h,[BitConverter]::ToInt32($h,60)+4)
-          Start-Process $exe; Start-Sleep 25; L running
-          # pretend that an older version is installed
-          Set-ItemProperty $key.PSPath DisplayVersion 1.3.0
-          choco install comfyui-desktop -s . -y --no-progress --force | Select-String 'already|successful|ERROR'; L 'reinstalled while running'
-          $m="$env:LOCALAPPDATA\Comfy-Desktop\ShareD\models"; Get-ChildItem "$env:LOCALAPPDATA\Comfy-Desktop","$env:USERPROFILE\Comfy-Desktop" -ErrorAction Ignore | ForEach-Object { "SUB $($_.FullName)" }
-          choco install comfyui-desktop -s . -y --no-progress --force --skip-powershell | Out-Null
-          choco uninstall comfyui-desktop -y | Select-Object -Last 3; "UN $LASTEXITCODE"; Start-Sleep 3; L removed; Test-Path $dir; Get-Content "$env:TEMP\comfy-desktop-uninstall-cleanup.log" -ErrorAction Ignore | Select-Object -First 25
-          'PROBE END'
-          exit 0
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
 
       - name: Upload screenshots and logs
         if: always()
