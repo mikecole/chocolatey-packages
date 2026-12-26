@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>onenote</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.microsoft.com/en-us/servicesagreement/</licenseUrl>
     <projectUrl>https://www.onenote.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/onenote.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9d0b05ad00b67fe0acd322d5f564ac1d9ef8f8a0/icons/onenote.png</iconUrl>
     <description><![CDATA[OneNote is a digital notebook. You can type, write or draw anywhere on a page, add pictures, files and web clippings, sort everything into sections and search all of it.
 
 ### Package parameters
