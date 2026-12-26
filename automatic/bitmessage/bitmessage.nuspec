@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>bitmessage</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/Bitmessage/PyBitmessage/blob/v0.6/LICENSE</licenseUrl>
     <projectUrl>https://bitmessage.org/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/bitmessage.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@000b6bb054032337d60afc05a395500e73187604/icons/bitmessage.png</iconUrl>
     <description><![CDATA[Bitmessage sends encrypted messages without a mail server or an account. It passes all messages through a network of its users, which makes it hard to see who is writing to whom. You can write to one person, publish to subscribers, or talk in groups called chans.
 
 ### Notes
