@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>oculix</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/oculix-org/Oculix/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://github.com/oculix-org/Oculix</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/oculix.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@28e8878e6a4cd9d8d80f03b7a7285e75ac8e0770/icons/oculix.png</iconUrl>
     <description><![CDATA[OculiX is the successor of SikuliX. It finds images and text on the screen, then clicks and types for you. Use it to automate or test programs that you can't control in another way. Its editor lets you capture images and write the scripts.
 
 ### Notes
@@ -23,7 +23,6 @@
     <releaseNotes>https://github.com/oculix-org/Oculix/releases</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/oculix</packageSourceUrl>
     <copyright>Copyright (c) 2018 Raimund Hocke</copyright>
-    <projectSourceUrl>https://github.com/oculix-org/Oculix</projectSourceUrl>
     <docsUrl>https://github.com/oculix-org/Oculix/blob/master/IDE/README.md</docsUrl>
     <bugTrackerUrl>https://github.com/oculix-org/Oculix/issues</bugTrackerUrl>
     <tags>oculix sikulix sikuli automation gui-testing image-recognition ocr foss</tags>
