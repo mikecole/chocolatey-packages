@@ -23,6 +23,7 @@
 
 - **It is installed only for the user who runs the installation**, in `%LOCALAPPDATA%\Programs\gopeed`.
 - It can update itself.
+- When you start it, it becomes the app for magnet links and `.torrent` files. You can turn that off in its settings.
 - An upgrade closes a running Gopeed. Start it again afterwards.
 - Uninstalling it also removes its settings and its list of downloads. The downloaded files stay.
 ]]></description>
@@ -31,7 +32,7 @@
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/gopeed</packageSourceUrl>
     <copyright>Copyright (c) monkeyWie</copyright>
     <projectSourceUrl>https://github.com/GopeedLab/gopeed</projectSourceUrl>
-    <docsUrl>https://gopeed.com/docs/</docsUrl>
+    <docsUrl>https://gopeed.com/docs</docsUrl>
     <bugTrackerUrl>https://github.com/GopeedLab/gopeed/issues</bugTrackerUrl>
     <tags>gopeed download-manager downloader bittorrent torrent magnet ed2k hls m3u8 ftp http foss</tags>
   </metadata>
