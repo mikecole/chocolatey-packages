@@ -70,6 +70,7 @@ To avoid pushing anything, leave `$Env:au_Push` unset (`update_all.ps1` only pus
 
 The **Test package** workflow (Actions → Test package → Run workflow) installs a package from this repo on a fresh GitHub-hosted Windows machine, roughly the way the community repository's [package verifier](https://docs.chocolatey.org/en-us/community-repository/moderation/package-verifier) does:
 
+- removes the Chocolatey extensions that come with the runner, because the verifier doesn't have them
 - packs the package and installs that exact version, with dependencies from the community repository
 - fails if an install or the uninstall doesn't finish within the timeout, which usually means an installer is waiting on a dialog, and saves a screenshot
 - reports any app window that opens after the install
