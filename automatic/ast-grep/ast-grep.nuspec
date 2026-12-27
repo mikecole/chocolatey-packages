@@ -27,7 +27,7 @@ In PowerShell, use single quotes around patterns, because of the `$` signs.
 
 ### Notes
 
-- `sg` is a short name for the same program.
+- `sg`, the former name of the program, still works, but it shows a warning that it is deprecated.
 ]]></description>
     <summary>Finds and changes code by its structure instead of by its text.</summary>
     <releaseNotes>https://github.com/ast-grep/ast-grep/releases/tag/0.51.4</releaseNotes>
