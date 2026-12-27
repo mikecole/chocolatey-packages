@@ -24,7 +24,7 @@
 - It needs 8 GB of memory. It works without a graphics card, but an NVIDIA card makes it much faster.
 - Only clone voices that you have permission to use. See the project's [rules for responsible use](https://github.com/jamiepine/voicebox/blob/main/RESPONSIBLE_USE.md).
 - It is installed for all users, and can update itself.
-- Uninstalling it leaves your voices, recordings and models.
+- Uninstalling it leaves your voices and recordings in `%APPDATA%`, and the models in `%USERPROFILE%\.cache\huggingface`.
 ]]></description>
     <summary>Generates speech, clones voices and turns speech into text, all on your own computer.</summary>
     <releaseNotes>https://github.com/jamiepine/voicebox/releases/tag/v0.7.3</releaseNotes>

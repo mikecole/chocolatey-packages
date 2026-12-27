@@ -11,3 +11,10 @@ if ($keys.Count -gt 1) {
 }
 
 Uninstall-ChocolateyPackage -PackageName 'dbx' -FileType 'msi' -SilentArgs "$($keys[0].PSChildName) /qn /norestart" -ValidExitCodes @(0, 1605, 1614, 1641, 3010) -File ''
+
+# DBX adds its own dbx: links for the current user when it runs, and the uninstaller leaves them behind
+$link = 'HKCU:\Software\Classes\dbx'
+$command = Get-Item -LiteralPath "$link\shell\open\command" -ErrorAction SilentlyContinue
+if ($command -and $command.GetValue('') -match '^"?(.+?\.exe)' -and -not (Test-Path -LiteralPath $Matches[1])) {
+  Remove-Item -LiteralPath $link -Recurse -Force
+}
