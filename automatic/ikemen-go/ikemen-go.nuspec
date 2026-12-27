@@ -21,7 +21,7 @@
 
 ### Notes
 
-- It needs a graphics card or driver with OpenGL.
+- It needs a graphics card with a driver that supports OpenGL. Without it, the game shows an error and closes.
 - It is installed in `C:\tools\Ikemen-GO`, because it saves its settings there, and you can add your own characters and stages.
 - To add a character, put it in the folder `chars`, and add its name to `data\select.def`.
 - An upgrade closes a running game. It keeps your saved settings, your `select.def` and the files that you added, but replaces the other files that came with the engine.

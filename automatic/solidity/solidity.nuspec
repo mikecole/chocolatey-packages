@@ -16,7 +16,6 @@
 * Turns Solidity code into the bytecode that the blockchain runs
 * Makes the ABI, which describes how other programs can use the contract
 * Can optimize the code, and estimate what it costs to run
-* Checks parts of the code with its built-in model checker
 * Works with other tools through its JSON input and output
 
 ### Usage
