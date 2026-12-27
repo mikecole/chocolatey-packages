@@ -31,6 +31,8 @@ if ($key -and $key.GetValue('') -eq 'seelen-ui.file' -and -not (Test-Path -Liter
   $writable.Close()
 }
 
-# It also leaves the folder around its own one, which is empty then
+# It also leaves empty folders
 $parent = Split-Path (Split-Path $uninstaller)
-if ((Split-Path $parent -Leaf) -eq 'Seelen' -and (Test-Path -LiteralPath $parent) -and -not (Get-ChildItem -LiteralPath $parent -Force)) { Remove-Item -LiteralPath $parent -Force }
+if ((Split-Path $parent -Leaf) -eq 'Seelen' -and (Test-Path -LiteralPath $parent) -and -not (Get-ChildItem -LiteralPath $parent -Recurse -Force | Where-Object { -not $_.PSIsContainer })) {
+  Remove-Item -LiteralPath $parent -Recurse -Force
+}
