@@ -23,7 +23,7 @@
 ### Notes
 
 - To sync between devices, you need a server. The app can run one, or you can [host one yourself](https://actualbudget.org/docs/install/).
-- The app doesn't update itself.
+- It is only installed for the current user, and doesn't update itself.
 - An upgrade closes a running Actual.
 - Uninstalling it leaves your budgets, which are in `Documents\Actual` by default.
 ]]></description>
