@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>jupyterlab-desktop</id>
+    <version>4.6.3.1</version>
+    <title>JupyterLab Desktop App</title>
+    <authors>Project Jupyter</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/jupyterlab/jupyterlab-desktop/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/jupyterlab/jupyterlab-desktop</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@20fd01eefb494fb24d606c4799499a1ec483b514/icons/jupyterlab-desktop.png</iconUrl>
+    <description><![CDATA[JupyterLab Desktop is the quickest way to start with Jupyter notebooks on your own computer. It has JupyterLab in its own window, so you don't need a browser or a terminal.
+
+* Can install a Python environment with popular libraries such as NumPy, pandas and Matplotlib
+* Also works with Python environments that you already have
+* Opens notebooks, scripts and folders as separate sessions
+* Connects to Jupyter servers on your computer or elsewhere
+* Starts from the command line with `jlab`, for example `jlab notebook.ipynb`
+
+### Notes
+
+- It is installed for all users in `C:\JupyterLab`, and that folder is added to `PATH`.
+- `.ipynb` files open with it afterwards, unless you chose another app for them.
+- The download is about 610 MB.
+- The Python environment is not part of the installation. The app offers to install it when you start it for the first time.
+- The last number of the package version is the project's build number: 4.6.3.1 is what the project calls 4.6.3-1.
+- Uninstalling it leaves your settings and the Python environment in `%APPDATA%\jupyterlab-desktop`.
+]]></description>
+    <summary>The desktop app for JupyterLab, to work with Jupyter notebooks without setting up Python first.</summary>
+    <releaseNotes>https://github.com/jupyterlab/jupyterlab-desktop/releases/tag/v4.6.3-1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/jupyterlab-desktop</packageSourceUrl>
+    <copyright>Copyright (c) 2015-2026 Project Jupyter Contributors</copyright>
+    <docsUrl>https://github.com/jupyterlab/jupyterlab-desktop/blob/master/user-guide.md</docsUrl>
+    <bugTrackerUrl>https://github.com/jupyterlab/jupyterlab-desktop/issues</bugTrackerUrl>
+    <tags>jupyterlab-desktop jupyterlab jupyter notebook python data-science ipynb editor foss</tags>
+  </metadata>
+</package>
