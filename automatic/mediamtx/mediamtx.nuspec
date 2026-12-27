@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>mediamtx</id>
+    <version>1.23.0</version>
+    <title>MediaMTX Media Server</title>
+    <authors>aler9</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/bluenviron/mediamtx/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://mediamtx.org/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@70c0daa7f1ab108cb6ee1afd9c1b839ef8877ef2/icons/mediamtx.png</iconUrl>
+    <description><![CDATA[MediaMTX is a server for live video and audio. Cameras and programs such as OBS Studio, FFmpeg and GStreamer send streams to it, and players, browsers and other programs read them.
+
+* Works with RTSP, RTMP, SRT, WebRTC, HLS and other protocols, and converts between them
+* Forwards streams from other servers and cameras
+* Records streams and plays the recordings
+* Checks who may send and watch streams
+* Is a single program that needs nothing else
+
+### Usage
+
+MediaMTX reads its settings from `mediamtx.yml` in the folder where you start it, or from a file that you name. Make your own copy of the example first:
+
+`copy C:\ProgramData\chocolatey\lib\mediamtx\tools\mediamtx.yml C:\MyFolder`
+
+`mediamtx C:\MyFolder\mediamtx.yml`
+
+### Notes
+
+- Don't change the example file itself, because an upgrade replaces it.
+- With the example settings, anyone who can reach the computer can send and watch streams. Windows asks whether to allow connections when you start it for the first time.
+- An upgrade or uninstall stops MediaMTX if it runs from this package. Start it again afterwards.
+- It isn't installed as a Windows service.
+]]></description>
+    <summary>A media server that receives, sends, records and converts live video and audio streams.</summary>
+    <releaseNotes>https://github.com/bluenviron/mediamtx/releases/tag/v1.23.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/mediamtx</packageSourceUrl>
+    <copyright>Copyright (c) 2019 aler9</copyright>
+    <projectSourceUrl>https://github.com/bluenviron/mediamtx</projectSourceUrl>
+    <docsUrl>https://mediamtx.org/docs/kickoff/introduction</docsUrl>
+    <bugTrackerUrl>https://github.com/bluenviron/mediamtx/issues</bugTrackerUrl>
+    <tags>mediamtx media-server streaming rtsp rtmp webrtc srt hls proxy recording cli foss</tags>
+  </metadata>
+</package>
