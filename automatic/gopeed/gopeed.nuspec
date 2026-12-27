@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>gopeed</id>
+    <version>2.0.0</version>
+    <title>Gopeed Download Manager</title>
+    <authors>monkeyWie</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/GopeedLab/gopeed/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://gopeed.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/gopeed.png</iconUrl>
+    <description><![CDATA[Gopeed downloads files with several connections at the same time.
+
+* Supports HTTP, FTP, BitTorrent, magnet links, ed2k and HLS video (`.m3u8`)
+* Pauses, resumes and sorts downloads, and continues them after a restart
+* Can take over downloads from Chrome, Edge and Firefox, with its browser extension
+* Can be extended for more sites
+* Can unpack archives by itself
+* Is available in more than 20 languages
+
+### Notes
+
+- **It is installed only for the user who runs the installation**, in `%LOCALAPPDATA%\Programs\gopeed`.
+- It can update itself.
+- An upgrade closes a running Gopeed. Start it again afterwards.
+- Uninstalling it also removes its settings and its list of downloads. The downloaded files stay.
+]]></description>
+    <summary>A fast download manager for HTTP, FTP, BitTorrent, magnet, ed2k and HLS links.</summary>
+    <releaseNotes>https://github.com/GopeedLab/gopeed/releases/tag/v2.0.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/gopeed</packageSourceUrl>
+    <copyright>Copyright (c) monkeyWie</copyright>
+    <projectSourceUrl>https://github.com/GopeedLab/gopeed</projectSourceUrl>
+    <docsUrl>https://gopeed.com/docs/</docsUrl>
+    <bugTrackerUrl>https://github.com/GopeedLab/gopeed/issues</bugTrackerUrl>
+    <tags>gopeed download-manager downloader bittorrent torrent magnet ed2k hls m3u8 ftp http foss</tags>
+  </metadata>
+</package>
