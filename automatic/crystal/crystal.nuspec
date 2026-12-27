@@ -33,6 +33,7 @@
 
 - To make programs, you need the C++ build tools and the Windows SDK of Visual Studio, for example from [visualstudio2022-workload-vctools](https://community.chocolatey.org/packages/visualstudio2022-workload-vctools). This package doesn't install them, because they are large.
 - The makers of Crystal call their Windows version a preview, and it isn't fully supported yet.
+- Uninstalling it leaves its cache in `%LOCALAPPDATA%\crystal`.
 ]]></description>
     <summary>A programming language that reads like Ruby and compiles to fast programs.</summary>
     <releaseNotes>https://github.com/crystal-lang/crystal/releases/tag/1.22.3</releaseNotes>

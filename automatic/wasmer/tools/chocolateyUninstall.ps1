@@ -30,3 +30,9 @@ if ([Environment]::GetEnvironmentVariable('WASMER_DIR', 'User') -eq $folder) {
     Uninstall-ChocolateyEnvironmentVariable -VariableName 'WASMER_CACHE_DIR' -VariableType User
   }
 }
+
+# The uninstaller removes its folders from the PATH, but leaves empty entries behind. Keep variables such as %SystemRoot% as they are
+$key = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey('SYSTEM\CurrentControlSet\Control\Session Manager\Environment', $true)
+$path = $key.GetValue('Path', '', 'DoNotExpandEnvironmentNames')
+if ($path -match ';;') { $key.SetValue('Path', ($path -replace ';{2,}', ';').TrimEnd(';'), $key.GetValueKind('Path')) }
+$key.Close()

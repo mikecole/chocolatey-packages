@@ -28,7 +28,7 @@
 ### Notes
 
 - Open a new terminal after the installation, so that it finds `wasmer`.
-- It needs about 900 MB of disk space, most of it for the library for your own apps.
+- It needs about 800 MB of disk space, most of it for the library for your own apps.
 - **Privacy:** Wasmer sends usage data to its makers. `wasmer config set telemetry.enabled false` turns that off.
 - Update it with `choco upgrade wasmer` and not with `wasmer self-update`, which Chocolatey doesn't know about.
 - Uninstalling it leaves your settings and downloaded packages in `%USERPROFILE%\.wasmer`.
