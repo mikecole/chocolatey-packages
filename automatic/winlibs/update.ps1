@@ -19,7 +19,7 @@ function global:au_SearchReplace {
 
 function global:au_GetLatest {
     # Several editions are released side by side. This package has the one with POSIX threads, UCRT and LLVM.
-    $releases = foreach ($page in 1..3) { Invoke-RestMethod "https://api.github.com/repos/brechtsanders/winlibs_mingw/releases?per_page=50&page=$page" }
+    $releases = foreach ($page in 1..3) { (Invoke-RestMethod "https://api.github.com/repos/brechtsanders/winlibs_mingw/releases?per_page=50&page=$page") }
     $newest = $releases | ForEach-Object {
         if (-not $_.prerelease -and $_.tag_name -match '^(\d+\.\d+\.\d+)posix-(\d+\.\d+\.\d+)-(\d+\.\d+\.\d+)-ucrt-r(\d+)$') {
             @{ Release = $_; Version = [version] "$($Matches[1]).$($Matches[4])"; Gcc = $Matches[1]; Llvm = $Matches[2]; Mingw = $Matches[3]; Revision = $Matches[4] }

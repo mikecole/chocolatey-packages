@@ -33,14 +33,7 @@ if ($installed) { Stop-CopyQ (Split-Path -Parent $installed.UninstallString.Trim
 # The 64-bit installer doesn't see a 32-bit CopyQ, and would leave both installed
 if ($installed.PSPath -match 'WOW6432Node') {
   Write-Host "Removing the 32-bit $($installed.DisplayName) first"
-  $uninstallArgs = @{
-    PackageName    = 'copyq'
-    FileType       = 'exe'
-    SilentArgs     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
-    File           = $installed.UninstallString.Trim('"')
-    ValidExitCodes = @(0)
-  }
-  Uninstall-ChocolateyPackage @uninstallArgs
+  Uninstall-CopyQ $installed
 }
 
 $silentArgs = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART $scope /TASKS=`"$($tasks -join ',')`""

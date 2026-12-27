@@ -11,3 +11,16 @@ function Stop-CopyQ($Folder) {
   for ($i = 0; $i -lt 20 -and (& $running); $i++) { Start-Sleep -Milliseconds 500 }
   & $running | Stop-Process -Force -ErrorAction SilentlyContinue
 }
+
+function Uninstall-CopyQ($Key) {
+  $uninstaller = $Key.UninstallString.Trim('"')
+  Stop-CopyQ (Split-Path -Parent $uninstaller)
+  $uninstallArgs = @{
+    PackageName    = 'copyq'
+    FileType       = 'exe'
+    SilentArgs     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
+    File           = $uninstaller
+    ValidExitCodes = @(0)
+  }
+  Uninstall-ChocolateyPackage @uninstallArgs
+}
