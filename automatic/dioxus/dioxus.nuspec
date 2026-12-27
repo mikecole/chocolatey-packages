@@ -34,6 +34,7 @@
 - To build apps, you need [Rust](https://community.chocolatey.org/packages/rustup.install), which this package doesn't install.
 - **Privacy:** `dx` sends usage data to its makers. Set the environment variable `DX_TELEMETRY_ENABLED` to `false` to turn that off.
 - Update it with `choco upgrade dioxus` and not with `dx self-update`, which Chocolatey doesn't know about.
+- `dx` downloads some tools to `%USERPROFILE%\.dx`. Uninstalling it leaves them there.
 ]]></description>
     <summary>The command line tool of Dioxus, for making web, desktop and mobile apps in Rust.</summary>
     <releaseNotes>https://github.com/DioxusLabs/dioxus/releases/tag/v0.7.12</releaseNotes>
