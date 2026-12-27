@@ -15,6 +15,12 @@ function global:au_SearchReplace {
     }
 }
 
+function global:au_BeforeUpdate {
+    # GitHub has no checksums for files as old as those of version 0.4.1
+    $Latest.Checksum32 = Get-RemoteChecksum $Latest.URL32
+    $Latest.Checksum64 = Get-RemoteChecksum $Latest.URL64
+}
+
 function global:au_GetLatest {
     $release = Invoke-RestMethod 'https://api.github.com/repos/joewalnes/websocketd/releases/latest'
     if ($release.tag_name -notmatch '^v(\d+\.\d+\.\d+)$') { throw "Unexpected tag: $($release.tag_name)" }
@@ -22,9 +28,8 @@ function global:au_GetLatest {
     $latest = @{ Version = $version; ReleaseNotes = $release.html_url }
     foreach ($file in @{ 64 = "websocketd-${version}-windows_amd64.zip"; 32 = "websocketd-${version}-windows_386.zip" }.GetEnumerator()) {
         $asset = $release.assets | Where-Object { $_.name -eq $file.Value }
-        if ($asset.digest -notmatch '^sha256:([0-9a-f]{64})$') { throw "No $($file.Value) with a checksum in $($release.tag_name)" }
+        if (-not $asset) { throw "No $($file.Value) in $($release.tag_name)" }
         $latest["URL$($file.Key)"] = $asset.browser_download_url
-        $latest["Checksum$($file.Key)"] = $Matches[1]
     }
     $latest
 }
