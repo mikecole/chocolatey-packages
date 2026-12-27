@@ -21,7 +21,7 @@
 ### Notes
 
 - It is installed for all users, with a native version for ARM64.
-- It becomes one of the apps for `.bbmodel` and `.json` files.
+- `.bbmodel` and `.json` files open with it afterwards, unless you chose another app for them.
 - It updates itself.
 - Uninstalling it leaves your settings and plugins in `%APPDATA%\Blockbench`.
 ]]></description>

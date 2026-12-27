@@ -21,7 +21,7 @@
 ### Notes
 
 - It is installed for the current user only.
-- It becomes one of the apps for `.m3u` and `.m3u8` files.
+- `.m3u` and `.m3u8` files open with it afterwards, unless you chose another app for them.
 - It tells you about new versions and can install them itself.
 - Uninstalling it leaves your playlists and settings in `%APPDATA%`.
 ]]></description>

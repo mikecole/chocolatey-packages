@@ -23,7 +23,7 @@
 ### Notes
 
 - It needs Java, so the package installs Temurin 21 with it.
-- It is installed for all users, and adds an "Open with FFDec" option for `.swf` and similar files.
+- It is installed for all users, and adds an "Open with FFDec" option for `.swf` and similar files. An icon is added to the desktop.
 - Only change or extract files that you have the rights to.
 - Uninstalling it leaves your settings in `%APPDATA%\JPEXS\FFDec`.
 ]]></description>
