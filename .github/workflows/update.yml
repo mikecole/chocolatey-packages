@@ -69,14 +69,14 @@ jobs:
         run: |
           $ErrorActionPreference = 'Continue'
           $src = Get-Content update_all.ps1 -Raw
-          $m = [regex]::Match($src, '(?s)        if \(\$Env:github_api_token\) \{.*?\r?\n        \}\r?\n').Value
+          $m = [regex]::Match($src, '(?sm)^        if \(\$Env:github_api_token\) \{.*?\r?\n        \}\r?$').Value
           "SNIPPET $($m.Length)"
           $l = Start-Job { $h = New-Object Net.HttpListener; $h.Prefixes.Add('http://localhost:8099/'); $h.Start()
             for ($i=0; $i -lt 3; $i++) { $c = $h.GetContext(); $a = [string]$c.Request.Headers['Authorization']; $x = [string]$c.Request.Headers['X-T']; $o=[Text.Encoding]::UTF8.GetBytes("auth=[$($a.Length)] x=[$x]"); $c.Response.OutputStream.Write($o,0,$o.Length); $c.Response.Close() } }
           Start-Sleep 3
           $j = Start-Job { . ([scriptblock]::Create($using:m))
             $u = 'https://api.github.com/rate_limit'
-            "POS $((Invoke-RestMethod $u).rate.limit)"; "NAMED $((Invoke-RestMethod -Uri $u -UseBasicParsing).rate.limit)"
+            "PARSED $($null -ne (Get-Command Invoke-RestMethod).ScriptBlock)"; "POS $((Invoke-RestMethod $u).rate.limit)"; "NAMED $((Invoke-RestMethod -Uri $u -UseBasicParsing).rate.limit)"
             function f { (Invoke-RestMethod "https://api.github.com/rate_limit").rate.limit }; "FUNC $(f)"
             "IWR $(((Invoke-WebRequest $u -UseBasicParsing).Content | ConvertFrom-Json).rate.limit)"
             "OTHER $(Invoke-RestMethod http://localhost:8099/)"; "OTHERNAMED $(Invoke-RestMethod -Uri http://localhost:8099/api.github.com)"

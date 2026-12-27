@@ -78,11 +78,13 @@ $Options = [ordered]@{
         # the job of each package, so update.ps1 can just call Invoke-RestMethod.
         # The token only goes to api.github.com, never to the other sites the scripts use.
         if ($Env:github_api_token) {
-            $global:PSDefaultParameterValues['Invoke-RestMethod:Headers'] = {
-                $uri = $args[0].BoundParameters['Uri'] -as [uri]
-                if ($uri -and $uri.Scheme -eq 'https' -and $uri.Host -eq 'api.github.com') {
-                    @{ Authorization = "Bearer $Env:github_api_token" }
-                } else { @{} }
+            function global:Invoke-RestMethod {
+                $login = @{}
+                $url = @($args | ? { "$_" -match '^https?://' })[0]
+                if ("$url" -match '^https://api\.github\.com/' -and $args -notcontains '-Headers') {
+                    $login.Headers = @{ Authorization = "Bearer $Env:github_api_token" }
+                }
+                Microsoft.PowerShell.Utility\Invoke-RestMethod @args @login
             }
         }
 
