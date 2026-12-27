@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>tftpd64</id>
+    <version>4.74</version>
+    <title>Tftpd64 TFTP and DHCP Server</title>
+    <authors>Philippe Jounin</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/PJO2/tftpd64/blob/master/license.md</licenseUrl>
+    <projectUrl>https://github.com/PJO2/tftpd64</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@29188ce81c851918b831807a8b9346b3af88e10f/icons/tftpd64.png</iconUrl>
+    <description><![CDATA[Tftpd64 has several small network servers in one window. People use it to load software onto routers, switches and phones, and to start computers over the network.
+
+* Sends and receives files with TFTP, as a server and as a client
+* Gives out IP addresses with DHCP
+* Answers DNS questions, and gives the time with SNTP
+* Shows the messages of other devices with Syslog
+* Shows the progress of each transfer
+
+### Notes
+
+- **Its servers run as soon as you open it, including the DHCP server.** You can turn off the ones that you don't need under Settings, on the Global tab. A second DHCP server can cause problems in a network that already has one.
+- Windows Firewall can ask whether to let it use the network.
+- It is installed in `C:\tools\Tftpd64`, because it writes its settings next to the program. Files that you send are in the same folder, unless you choose another one.
+- An upgrade closes a running Tftpd64, and keeps your settings.
+- Uninstalling it removes the settings, and leaves other files that you put in its folder.
+]]></description>
+    <summary>Small servers for TFTP, DHCP, DNS, SNTP and Syslog in one window.</summary>
+    <releaseNotes>https://github.com/PJO2/tftpd64/releases/tag/v4.74</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/tftpd64</packageSourceUrl>
+    <copyright>Copyright (c) Philippe Jounin</copyright>
+    <docsUrl>https://github.com/PJO2/tftpd64/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/PJO2/tftpd64/issues</bugTrackerUrl>
+    <tags>tftpd64 tftpd32 tftp dhcp dns sntp syslog server network pxe portable foss</tags>
+  </metadata>
+</package>
