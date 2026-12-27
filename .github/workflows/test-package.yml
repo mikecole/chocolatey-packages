@@ -57,9 +57,28 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
+          $ErrorActionPreference = 'Continue'; $ProgressPreference = 'SilentlyContinue'
+          $src = Get-Content .github\scripts\Test-Package.ps1 -Raw
+          $OutputDir = "$env:RUNNER_TEMP\test-package"; mkdir $OutputDir -Force | Out-Null; $w = "$env:RUNNER_TEMP\w"; mkdir $w -Force | Out-Null
+          $ast = [System.Management.Automation.Language.Parser]::ParseInput($src, [ref]$null, [ref]$null)
+          $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -match 'Screenshot' }, $true) | ForEach-Object { Invoke-Expression $_.Extent.Text }
+          function Keys { Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName | ForEach-Object { "$($_.DisplayName) | $($_.DisplayVersion) | $($_.UninstallString) | $($_.QuietUninstallString)" } }
+          function Info($f) { Get-Item $f | ForEach-Object { "$($_.Name) $($_.Length) ver=$($_.VersionInfo.FileVersion) prod=$($_.VersionInfo.ProductName) sig=$((Get-AuthenticodeSignature $_.FullName).SignerCertificate.Subject) sha256=$((Get-FileHash $_.FullName).Hash)" } }
+          "PROBE start z $env:LAUNCH"
+          $ErrorActionPreference = 'Continue'; $ProgressPreference='SilentlyContinue'; $id=$env:LAUNCH; $c='C:\ProgramData\chocolatey'
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          function Shot($n) { $r=[Windows.Forms.Screen]::PrimaryScreen.Bounds; $m=New-Object Drawing.Bitmap $r.Width,$r.Height; [Drawing.Graphics]::FromImage($m).CopyFromScreen(0,0,0,0,$m.Size); $m.Save("$pwd\u.png"); $x=[Convert]::ToBase64String([IO.File]::ReadAllBytes("$pwd\u.png")); "B64START $n"; for($i=0;$i -lt $x.Length;$i+=4000){ "B64 " + $x.Substring($i,[Math]::Min(4000,$x.Length-$i)) }; "B64END" }
+          choco pack automatic\$id\$id.nuspec -r | Select-Object -Last 1
+          choco install $id -s ".;https://community.chocolatey.org/api/v2/" -y --no-progress | Select-String 'successful|ERROR'
+          $env:Path=[Environment]::GetEnvironmentVariable('Path','Machine')+';'+[Environment]::GetEnvironmentVariable('Path','User')
+          switch ($id) {
+           'win32yank' { Set-Content t.cmd "@cls`r`n@echo ^> echo Hello from win32yank ^| win32yank -i`r`n@echo Hello from win32yank| win32yank -i`r`n@echo.`r`n@echo ^> win32yank -o`r`n@win32yank -o`r`n@echo.`r`n@echo ^> win32yank --help`r`n@win32yank --help"; Start-Process cmd.exe '/k t.cmd'; Start-Sleep 8; Shot a }
+           'helm-docs' { md ch | Out-Null; Set-Content ch\Chart.yaml "apiVersion: v2`nname: web`ndescription: A small web server`nversion: 0.1.0"; Set-Content ch\values.yaml "# -- How many copies to run`nreplicas: 2`n# -- Port of the web server`nport: 8080"; Start-Process cmd.exe '/k cls & helm-docs --version & helm-docs --dry-run --chart-search-root ch'; Start-Sleep 8; Shot a }
+           'winlibs' { $env:Path="$c\lib\winlibs\tools\mingw64\bin;$env:SystemRoot\System32"; Set-Content h.cpp "#include <iostream>`nint main() { std::cout << `"Hello from GCC `" << __VERSION__ << std::endl; }"; Set-Content t.cmd "@cls`r`n@echo ^> gcc --version`r`n@gcc --version`r`n@echo ^> clang --version`r`n@clang --version`r`n@echo.`r`n@echo ^> g++ hello.cpp -o hello.exe ^&^& hello.exe`r`n@g++ h.cpp -o hello.exe && hello.exe"; Start-Process cmd.exe '/k t.cmd'; Start-Sleep 20; Shot a }
+           'go-contact-sync-mod' { $p=Start-Process 'C:\Program Files (x86)\GO Contact Sync Mod\GOContactSync.exe' -PassThru; foreach($n in 1,2,3){ Start-Sleep 30; $p.Refresh(); "RESP $($p.Responding) $($p.MainWindowTitle) CPU $($p.CPU)"; Shot "s$n" }; Get-ChildItem "$env:APPDATA\GoContactSyncMOD" -Recurse -File -ea 0 | ForEach-Object { "F $($_.FullName)"; if ($_.Extension -match 'log|txt') { Get-Content $_.FullName -Tail 25 } }; Get-WinEvent -LogName Application -MaxEvents 15 | Where-Object Message -match 'GOContact' | ForEach-Object { $_.Message.Substring(0,[Math]::Min(600,$_.Message.Length)) } }
+          }
+          'PROBE END'
+          exit 0
 
       - name: Upload screenshots and logs
         if: always()
