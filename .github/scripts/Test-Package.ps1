@@ -18,6 +18,8 @@
       8. Compares the machine with how it was before the install. Fails if an uninstall entry, a
          shortcut, the package's lib folder or a folder with program files (.exe or .dll) is left.
          Other left-over folders are only a warning, because some apps keep settings there on purpose.
+    Before that, it removes the Chocolatey extensions that come with GitHub's runners. The package
+    verifier doesn't have them, so a package that uses one without depending on it has to fail here.
     The package's direct dependencies are installed before the comparison starts, because they
     stay installed when the package is uninstalled.
     Screenshots and the Chocolatey log go to $OutputDir for upload as an artifact. Each screenshot
@@ -158,6 +160,18 @@ function Start-InstalledApp([string[]] $ShortcutsBefore) {
     return $null
 }
 
+function Remove-RunnerExtensions {
+    # Deletes the folders instead of using choco uninstall, which would also want to remove the
+    # preinstalled packages that depend on an extension. Both folders have to go: with only the
+    # lib folder left, Chocolatey thinks an extension is installed and doesn't put it back for a
+    # package that depends on it.
+    $folders = @(Get-ChildItem -Path (Join-Path $env:ChocolateyInstall 'lib') -Directory -Filter '*.extension' -ErrorAction SilentlyContinue)
+    $folders += @(Get-ChildItem -Path (Join-Path $env:ChocolateyInstall 'extensions') -Directory -ErrorAction SilentlyContinue)
+    $folders | Remove-Item -Recurse -Force
+    $names = @($folders | ForEach-Object { $_.Name -replace '\.extension$' } | Sort-Object -Unique)
+    if ($names) { Write-Summary "- Removed the runner's own Chocolatey extensions: $($names -join ', ')" }
+}
+
 function Invoke-ChocoWithTimeout([string] $Arguments, [string] $Label) {
     Write-Host "choco $Arguments"
     $process = Start-Process -FilePath 'choco' -ArgumentList $Arguments -NoNewWindow -PassThru
@@ -186,6 +200,8 @@ Write-Summary ''
 Write-Summary "- Runner: $((Get-CimInstance Win32_OperatingSystem).Caption) ($([Environment]::OSVersion.Version))"
 Write-Summary "- Chocolatey: $(choco --version)"
 Write-Summary "- Timeout: $TimeoutMinutes minutes for install and for uninstall"
+
+Remove-RunnerExtensions
 
 choco pack $nuspec.FullName --outputdirectory $packDir --no-progress
 if ($LASTEXITCODE -ne 0) { throw "choco pack failed with exit code $LASTEXITCODE" }
