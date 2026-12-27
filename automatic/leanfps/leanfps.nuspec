@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>leanfps</id>
-    <version>0.5.0</version>
+    <version>0.5.1</version>
     <title>LeanFPS</title>
     <authors>LeanFPS contributors</authors>
     <owners>cole.mike</owners>
