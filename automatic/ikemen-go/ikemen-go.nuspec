@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>ikemen-go</id>
+    <version>1.0.0</version>
+    <title>Ikemen GO Fighting Game Engine</title>
+    <authors>The Ikemen GO contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/ikemen-engine/Ikemen-GO/blob/develop/LICENCE.txt</licenseUrl>
+    <projectUrl>https://ikemen-engine.github.io/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/ikemen-go.png</iconUrl>
+    <description><![CDATA[Ikemen GO is an engine for 2D fighting games. It works with characters, stages and screens that were made for M.U.G.E.N, and has many features of its own.
+
+* Has a small set of characters and stages, so that you can play at once
+* Lets you add characters and stages from other people, or make your own
+* Can be played alone, with others on one computer, or over the internet
+* Has tag teams with up to four characters on each side
+* Works with game controllers
+
+### Notes
+
+- It needs a graphics card or driver with OpenGL.
+- It is installed in `C:\tools\Ikemen-GO`, because it saves its settings there, and you can add your own characters and stages.
+- To add a character, put it in the folder `chars`, and add its name to `data\select.def`.
+- An upgrade closes a running game. It keeps your saved settings, your `select.def` and the files that you added, but replaces the other files that came with the engine.
+- Uninstalling it leaves the files that you added or changed, and your saved settings.
+]]></description>
+    <summary>A free engine for 2D fighting games that also runs characters made for M.U.G.E.N.</summary>
+    <releaseNotes>https://github.com/ikemen-engine/Ikemen-GO/releases/tag/v1.0.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/ikemen-go</packageSourceUrl>
+    <copyright>Copyright (c) 2016-2026 Ikemen GO contributors</copyright>
+    <projectSourceUrl>https://github.com/ikemen-engine/Ikemen-GO</projectSourceUrl>
+    <docsUrl>https://github.com/ikemen-engine/Ikemen-GO/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/ikemen-engine/Ikemen-GO/issues</bugTrackerUrl>
+    <tags>ikemen-go ikemen mugen fighting game games engine 2d open-source foss</tags>
+  </metadata>
+</package>

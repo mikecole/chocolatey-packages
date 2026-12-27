@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>mujoco</id>
+    <version>4.2.0</version>
+    <title>MuJoCo Physics Simulator</title>
+    <authors>Google DeepMind</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/google-deepmind/mujoco/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://mujoco.org/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/mujoco.png</iconUrl>
+    <description><![CDATA[MuJoCo simulates how robots, bodies and other things with joints move and touch each other. The name stands for Multi-Joint dynamics with Contact.
+
+* Has MuJoCo Studio and Simulate, two apps for opening a model and trying it out
+* Lets you push and pull the model with the mouse while the simulation runs
+* Reads models in its own MJCF format, and in the URDF format of many robots
+* Has example models, such as a humanoid
+* Has a C library for using it in your own programs
+
+### Usage
+
+Open MuJoCo Studio or MuJoCo Simulate from the Start menu, and drag a model file into the window.
+
+`simulate humanoid.xml` opens a model from the command line.
+
+### Notes
+
+- It needs a graphics card or driver with OpenGL.
+- The example models, the library and its code examples are in `C:\ProgramData\chocolatey\lib\mujoco\tools`.
+- For the Python version, use `pip install mujoco`.
+]]></description>
+    <summary>A physics engine for research in robotics, biomechanics and machine learning.</summary>
+    <releaseNotes>https://github.com/google-deepmind/mujoco/releases/tag/4.2.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/mujoco</packageSourceUrl>
+    <copyright>Copyright Google DeepMind</copyright>
+    <projectSourceUrl>https://github.com/google-deepmind/mujoco</projectSourceUrl>
+    <docsUrl>https://mujoco.readthedocs.io/</docsUrl>
+    <bugTrackerUrl>https://github.com/google-deepmind/mujoco/issues</bugTrackerUrl>
+    <tags>mujoco physics simulation robotics simulator biomechanics reinforcement-learning engine foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.44.35211" />
+    </dependencies>
+  </metadata>
+</package>

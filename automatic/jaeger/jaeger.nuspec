@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>jaeger</id>
+    <version>2.23.0</version>
+    <title>Jaeger Distributed Tracing</title>
+    <authors>The Jaeger Authors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/jaegertracing/jaeger/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://www.jaegertracing.io/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/jaeger.png</iconUrl>
+    <description><![CDATA[Jaeger is a tracing system for apps that consist of many services. It collects traces from them and shows what happened during each request.
+
+* Shows the path of a request through your services as a timeline
+* Helps to find slow steps and the cause of errors
+* Draws a graph of how the services depend on each other
+* Works with OpenTelemetry, and accepts the formats of older Jaeger versions and Zipkin
+* Can save traces in Elasticsearch, OpenSearch, Cassandra, ClickHouse, Badger or memory
+
+### Usage
+
+`jaeger` starts Jaeger with settings for trying it out. Open http://localhost:16686 in your browser to use it, and press `Ctrl+C` to stop it.
+
+`jaeger --config my-settings.yaml` starts it with your own settings.
+
+The package also has `example-hotrod`, a small app that makes traces. Start it with `example-hotrod all`, and open http://localhost:8080.
+
+### Notes
+
+- Without a settings file, it keeps the traces in memory, so they are gone when you stop it.
+- **Security:** Jaeger has no login. By default, other computers on the network can open its web page, unless your firewall blocks that.
+- The package doesn't set up a Windows service. An upgrade stops a running Jaeger.
+]]></description>
+    <summary>Shows how requests move through your services, and where they are slow.</summary>
+    <releaseNotes>https://github.com/jaegertracing/jaeger/releases/tag/v2.23.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/jaeger</packageSourceUrl>
+    <copyright>Copyright (c) The Jaeger Authors</copyright>
+    <projectSourceUrl>https://github.com/jaegertracing/jaeger</projectSourceUrl>
+    <docsUrl>https://www.jaegertracing.io/docs/latest/</docsUrl>
+    <bugTrackerUrl>https://github.com/jaegertracing/jaeger/issues</bugTrackerUrl>
+    <tags>jaeger tracing distributed-tracing opentelemetry observability monitoring microservices cncf foss</tags>
+  </metadata>
+</package>

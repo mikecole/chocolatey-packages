@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>crystal</id>
+    <version>1.22.3</version>
+    <title>Crystal Programming Language</title>
+    <authors>Manas Technology Solutions and the Crystal contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/crystal-lang/crystal/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://crystal-lang.org/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/crystal.png</iconUrl>
+    <description><![CDATA[Crystal is a programming language with a syntax like that of Ruby. Its compiler checks your code for errors and makes fast programs from it.
+
+* Finds the types of variables by itself, and checks them before the program runs
+* Warns you before the program runs if a value can be missing
+* Runs many tasks at the same time with fibers
+* Can use C libraries directly
+* Has `shards`, a tool that downloads the libraries your project needs
+
+### Usage
+
+`crystal init app my-app` creates a project.
+
+`crystal run hello.cr` compiles a program and runs it.
+
+`crystal build --release hello.cr` makes an optimized `hello.exe`.
+
+`crystal play` opens a page in your browser where you can try Crystal.
+
+### Notes
+
+- To make programs, you need the C++ build tools and the Windows SDK of Visual Studio, for example from [visualstudio2022-workload-vctools](https://community.chocolatey.org/packages/visualstudio2022-workload-vctools). This package doesn't install them, because they are large.
+- The makers of Crystal call their Windows version a preview, and it isn't fully supported yet.
+]]></description>
+    <summary>A programming language that reads like Ruby and compiles to fast programs.</summary>
+    <releaseNotes>https://github.com/crystal-lang/crystal/releases/tag/1.22.3</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/crystal</packageSourceUrl>
+    <copyright>Copyright (c) Manas Technology Solutions</copyright>
+    <projectSourceUrl>https://github.com/crystal-lang/crystal</projectSourceUrl>
+    <docsUrl>https://crystal-lang.org/reference/</docsUrl>
+    <bugTrackerUrl>https://github.com/crystal-lang/crystal/issues</bugTrackerUrl>
+    <tags>crystal crystal-lang programming-language compiler shards developer-tools foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.44.35211" />
+    </dependencies>
+  </metadata>
+</package>
