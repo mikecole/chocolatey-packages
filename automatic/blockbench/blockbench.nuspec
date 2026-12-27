@@ -30,7 +30,7 @@
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/blockbench</packageSourceUrl>
     <copyright>Copyright (c) JannisX11</copyright>
     <projectSourceUrl>https://github.com/JannisX11/blockbench</projectSourceUrl>
-    <docsUrl>https://www.blockbench.net/wiki</docsUrl>
+    <docsUrl>https://www.blockbench.net/wiki/</docsUrl>
     <bugTrackerUrl>https://github.com/JannisX11/blockbench/issues</bugTrackerUrl>
     <tags>blockbench 3d modeling low-poly pixel-art minecraft textures animation editor foss</tags>
   </metadata>

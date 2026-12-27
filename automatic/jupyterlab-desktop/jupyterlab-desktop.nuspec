@@ -21,6 +21,7 @@
 ### Notes
 
 - It is installed for all users in `C:\JupyterLab`, and that folder is added to `PATH`.
+- `.ipynb` files open with it afterwards, unless you chose another app for them.
 - The download is about 610 MB.
 - The Python environment is not part of the installation. The app offers to install it when you start it for the first time.
 - The last number of the package version is the project's build number: 4.6.3.1 is what the project calls 4.6.3-1.
