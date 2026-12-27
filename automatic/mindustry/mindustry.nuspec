@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>mindustry</id>
+    <version>160.9</version>
+    <title>Mindustry Tower Defense Game</title>
+    <authors>Anuken</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Anuken/Mindustry/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://mindustrygame.github.io/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/mindustry.png</iconUrl>
+    <description><![CDATA[Mindustry is a strategy game. You mine resources, build factories to turn them into better materials, and defend yourself against waves of enemies.
+
+* Has a campaign on two planets, with many sectors to conquer
+* Lets you design production lines with conveyor belts, power and liquids
+* Has units that you can build and command
+* Can be played together or against others, over the internet or a local network
+* Has an editor for your own maps, and supports mods
+
+### Notes
+
+- It needs a graphics card or driver with OpenGL 2.0 or newer.
+- Start it from the Start menu.
+- An upgrade closes a running game. Save your progress first.
+- Uninstalling it leaves your saved games and settings in `%APPDATA%\Mindustry`.
+]]></description>
+    <summary>A free tower defense and strategy game about building factories.</summary>
+    <releaseNotes>https://github.com/Anuken/Mindustry/releases/tag/v160.9</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/mindustry</packageSourceUrl>
+    <copyright>Copyright (c) Anuken</copyright>
+    <projectSourceUrl>https://github.com/Anuken/Mindustry</projectSourceUrl>
+    <docsUrl>https://mindustrygame.github.io/wiki/</docsUrl>
+    <bugTrackerUrl>https://github.com/Anuken/Mindustry/issues</bugTrackerUrl>
+    <tags>mindustry game games tower-defense strategy rts automation sandbox multiplayer foss</tags>
+    <dependencies>
+      <dependency id="temurin21jre" version="21.0" />
+    </dependencies>
+  </metadata>
+</package>

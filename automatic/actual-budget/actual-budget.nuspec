@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>actual-budget</id>
+    <version>26.12.0</version>
+    <title>Actual Budget Desktop App</title>
+    <authors>The Actual Budget contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/actualbudget/actual/blob/master/LICENSE.txt</licenseUrl>
+    <projectUrl>https://actualbudget.org/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/actual-budget.png</iconUrl>
+    <description><![CDATA[Actual Budget is an app for your personal finances. It uses envelope budgeting: you give a purpose to all the money that you have.
+
+* Keeps your data on your own computer
+* Shows your accounts, budget and reports in one place
+* Imports transactions from the files of your bank (QIF, OFX, QFX, CAMT.053 and CSV)
+* Imports budgets from YNAB
+* Fills in payees and categories with rules, and has schedules for regular payments
+* Can sync with your other devices through your own server
+
+### Notes
+
+- To sync between devices, you need a server. The app can run one, or you can [host one yourself](https://actualbudget.org/docs/install/).
+- The app doesn't update itself.
+- An upgrade closes a running Actual.
+- Uninstalling it leaves your budgets, which are in `Documents\Actual` by default.
+]]></description>
+    <summary>A personal finance app that keeps your budget on your own computer.</summary>
+    <releaseNotes>https://github.com/actualbudget/actual/releases/tag/v26.12.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/actual-budget</packageSourceUrl>
+    <copyright>Copyright James Long and contributors</copyright>
+    <projectSourceUrl>https://github.com/actualbudget/actual</projectSourceUrl>
+    <docsUrl>https://actualbudget.org/docs/</docsUrl>
+    <bugTrackerUrl>https://github.com/actualbudget/actual/issues</bugTrackerUrl>
+    <tags>actual budget budgeting finance money personal-finance envelope-budgeting foss</tags>
+  </metadata>
+</package>

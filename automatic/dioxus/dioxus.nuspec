@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>dioxus</id>
+    <version>0.7.12</version>
+    <title>Dioxus CLI (dx)</title>
+    <authors>Dioxus Labs</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/DioxusLabs/dioxus/blob/main/LICENSE-MIT</licenseUrl>
+    <projectUrl>https://dioxuslabs.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/dioxus.png</iconUrl>
+    <description><![CDATA[Dioxus is a framework for making web, desktop and mobile apps in Rust from the same code. This package has its command line tool, `dx`.
+
+* Creates new projects from templates
+* Runs your app and shows changes to it at once
+* Builds apps for the web, desktop, Android and iOS
+* Makes installers and files that are ready to publish
+* Formats your code, and translates HTML to Dioxus
+
+### Usage
+
+`dx new my-app` creates a project.
+
+`dx serve` runs the project in the current folder, and updates it when you change the code.
+
+`dx bundle` makes the files to publish.
+
+`dx doctor` shows whether the tools that Dioxus needs are there.
+
+### Notes
+
+- To build apps, you need [Rust](https://community.chocolatey.org/packages/rustup.install), which this package doesn't install.
+- **Privacy:** `dx` sends usage data to its makers. Set the environment variable `DX_TELEMETRY_ENABLED` to `false` to turn that off.
+- Update it with `choco upgrade dioxus` and not with `dx self-update`, which Chocolatey doesn't know about.
+]]></description>
+    <summary>The command line tool of Dioxus, for making web, desktop and mobile apps in Rust.</summary>
+    <releaseNotes>https://github.com/DioxusLabs/dioxus/releases/tag/v0.7.12</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/dioxus</packageSourceUrl>
+    <copyright>Copyright (c) Dioxus Labs</copyright>
+    <projectSourceUrl>https://github.com/DioxusLabs/dioxus</projectSourceUrl>
+    <docsUrl>https://dioxuslabs.com/learn/0.7/</docsUrl>
+    <bugTrackerUrl>https://github.com/DioxusLabs/dioxus/issues</bugTrackerUrl>
+    <tags>dioxus dx rust cli webassembly wasm web desktop mobile framework developer-tools foss</tags>
+  </metadata>
+</package>
