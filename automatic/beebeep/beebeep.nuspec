@@ -29,7 +29,7 @@ For example: `choco install beebeep --params "/DesktopIcon /Firewall:private"`
 - BeeBEEP 6 is a completely new program. To bring your old chats, contacts and groups over, open Apps > Import from BeeBEEP 5.x.
 - It still talks to people who use BeeBEEP 5.8.6, so not everyone has to change at once. Shared folders and desktop sharing with version 5 are gone.
 - The older package was the portable version. This one installs BeeBEEP in Program Files for all users.
-@OLD@
+
 ### Notes
 
 - It needs 64-bit Windows 10 version 1809 or later.
