@@ -69,6 +69,7 @@ jobs:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
           FORCED_PACKAGES: ${{ inputs.forced_packages }}
           ONLY_PACKAGES: ${{ inputs.only_packages }}
+          GITHUB_API_TOKEN: ${{ github.token }}   # for update_all.ps1, to look up new versions
         run: |
           $ErrorActionPreference = 'Continue'
           $forced = $env:FORCED_PACKAGES
