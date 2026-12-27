@@ -44,8 +44,5 @@ An upgrade keeps the choices you made before, so you don't have to repeat these 
     <docsUrl>https://copyq.readthedocs.io/</docsUrl>
     <bugTrackerUrl>https://github.com/hluk/CopyQ/issues</bugTrackerUrl>
     <tags>copyq clipboard clipboard-manager clipboard-history copy paste productivity foss</tags>
-    <dependencies>
-      <dependency id="vcredist140" version="14.40.33810" />
-    </dependencies>
   </metadata>
 </package>
