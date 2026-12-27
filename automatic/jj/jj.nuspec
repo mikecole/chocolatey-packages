@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>jj</id>
+    <version>0.48.0</version>
+    <title>Jujutsu Version Control (jj)</title>
+    <authors>The Jujutsu Authors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/jj-vcs/jj/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://www.jj-vcs.dev/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@943871f2e5defa0c8f0376ab800b4be33e4499d0/icons/jj.png</iconUrl>
+    <description><![CDATA[Jujutsu, or `jj`, is a version control system for software projects. It stores its data in Git repositories, so you can use it with GitHub and other Git services, and with people who use Git.
+
+* Records your changes by itself: there is no staging area, and no need to stash
+* Can undo any operation
+* Updates the following commits by itself when you change an older one
+* Stores conflicts in commits, so that you can solve them later
+* Can be used next to Git in the same folder
+
+### Usage
+
+`jj git clone https://github.com/jj-vcs/jj` clones a repository.
+
+`jj git init --colocate` starts to use jj in an existing Git repository.
+
+`jj log` shows the history, and `jj undo` reverts the last operation.
+
+### Notes
+
+- Cloning, fetching and pushing need [Git](https://community.chocolatey.org/packages/git), which this package doesn't install.
+]]></description>
+    <summary>A version control system that works with Git repositories and is simpler to use.</summary>
+    <releaseNotes>https://github.com/jj-vcs/jj/releases/tag/v0.48.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/jj</packageSourceUrl>
+    <copyright>Copyright The Jujutsu Authors</copyright>
+    <projectSourceUrl>https://github.com/jj-vcs/jj</projectSourceUrl>
+    <docsUrl>https://docs.jj-vcs.dev/latest/</docsUrl>
+    <bugTrackerUrl>https://github.com/jj-vcs/jj/issues</bugTrackerUrl>
+    <tags>jj jujutsu version-control vcs dvcs git source-control developer-tools cli foss</tags>
+  </metadata>
+</package>
