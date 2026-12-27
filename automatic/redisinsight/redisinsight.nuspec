@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>redisinsight</id>
+    <version>3.12.0</version>
+    <title>Redis Insight</title>
+    <authors>Redis Ltd.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/redis/RedisInsight/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://redis.io/insight/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/redisinsight.png</iconUrl>
+    <description><![CDATA[Redis Insight is the official desktop app for Redis databases.
+
+* Browses, filters and edits keys, with support for JSON, hashes, lists, sets, streams and more
+* Has a Workbench for commands, with suggestions while you type and charts for the results
+* Finds slow commands and shows all commands live with the profiler
+* Analyzes memory use and gives tips to improve it
+* Works with Redis on your computer, on a server, in Redis Cloud and in Azure
+
+It is only the client, so you need a Redis database to connect to.
+
+### Notes
+
+- It is free to use. The source code is available under the Server Side Public License.
+- It is installed for all users.
+- On the first start, it asks you to accept the license and lets you choose what usage data it sends.
+- It can update itself.
+- Uninstalling it leaves your saved connections and settings in `%USERPROFILE%\.redis-insight`.
+]]></description>
+    <summary>A desktop app from Redis to look at, edit and analyze the data in Redis databases.</summary>
+    <releaseNotes>https://github.com/redis/RedisInsight/releases/tag/3.12.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/redisinsight</packageSourceUrl>
+    <copyright>Copyright (c) Redis Ltd.</copyright>
+    <projectSourceUrl>https://github.com/redis/RedisInsight</projectSourceUrl>
+    <docsUrl>https://redis.io/docs/latest/develop/tools/insight/</docsUrl>
+    <bugTrackerUrl>https://github.com/redis/RedisInsight/issues</bugTrackerUrl>
+    <tags>redisinsight redis-insight redis database gui client developer-tools admin</tags>
+  </metadata>
+</package>

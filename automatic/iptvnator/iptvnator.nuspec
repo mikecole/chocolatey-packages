@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>iptvnator</id>
+    <version>0.26.0</version>
+    <title>IPTVnator Player</title>
+    <authors>4gray</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/4gray/iptvnator/blob/master/LICENSE.md</licenseUrl>
+    <projectUrl>https://4gray.github.io/iptvnator/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/iptvnator.png</iconUrl>
+    <description><![CDATA[IPTVnator plays internet TV from sources that you add yourself. It is only a player: it doesn't come with channels, playlists or subscriptions, and it doesn't sell them.
+
+* Opens M3U and M3U8 playlists from a file or a web address, Xtream Codes accounts and Stalker portals
+* Shows channel groups, favorites and a TV guide
+* Remembers where you stopped in movies and series
+* Plays in its own player, or in MPV or VLC if you have them
+* Has light and dark themes, and many languages
+
+### Notes
+
+- It is installed for the current user only.
+- It becomes one of the apps for `.m3u` and `.m3u8` files.
+- It tells you about new versions and can install them itself.
+- Uninstalling it leaves your playlists and settings in `%APPDATA%`.
+]]></description>
+    <summary>A player for live TV, movies and series from your own IPTV playlists.</summary>
+    <releaseNotes>https://github.com/4gray/iptvnator/releases/tag/v0.26.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/iptvnator</packageSourceUrl>
+    <copyright>Copyright (c) 2019-2026 4gray</copyright>
+    <projectSourceUrl>https://github.com/4gray/iptvnator</projectSourceUrl>
+    <docsUrl>https://github.com/4gray/iptvnator/tree/master/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/4gray/iptvnator/issues</bugTrackerUrl>
+    <tags>iptvnator iptv player tv m3u playlist streaming video xtream stalker foss</tags>
+  </metadata>
+</package>

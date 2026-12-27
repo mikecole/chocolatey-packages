@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>blockbench</id>
+    <version>5.2.4</version>
+    <title>Blockbench 3D Model Editor</title>
+    <authors>JannisX11</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/JannisX11/blockbench/blob/master/LICENSE.MD</licenseUrl>
+    <projectUrl>https://www.blockbench.net/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/blockbench.png</iconUrl>
+    <description><![CDATA[Blockbench makes low-poly 3D models with pixel art textures. It is popular for Minecraft, but the models work in other games and programs too.
+
+* Has special formats for Minecraft Java Edition and Bedrock Edition
+* Paints textures directly on the model
+* Has an animation editor
+* Exports to common formats such as glTF, OBJ and FBX
+* Can be extended with plugins
+
+### Notes
+
+- It is installed for all users, with a native version for ARM64.
+- It becomes one of the apps for `.bbmodel` and `.json` files.
+- It updates itself.
+- Uninstalling it leaves your settings and plugins in `%APPDATA%\Blockbench`.
+]]></description>
+    <summary>A 3D editor for low-poly models with pixel art textures, for Minecraft and other games.</summary>
+    <releaseNotes>https://github.com/JannisX11/blockbench/releases/tag/v5.2.4</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/blockbench</packageSourceUrl>
+    <copyright>Copyright (c) JannisX11</copyright>
+    <projectSourceUrl>https://github.com/JannisX11/blockbench</projectSourceUrl>
+    <docsUrl>https://www.blockbench.net/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/JannisX11/blockbench/issues</bugTrackerUrl>
+    <tags>blockbench 3d modeling low-poly pixel-art minecraft textures animation editor foss</tags>
+  </metadata>
+</package>
