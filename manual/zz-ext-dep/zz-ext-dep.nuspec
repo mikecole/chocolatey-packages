@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd"><metadata><id>zz-ext-dep</id><version>1.0.0</version><title>Extension test</title><authors>test</authors><projectUrl>https://example.com/</projectUrl><tags>test</tags><summary>Temporary test</summary><description>Temporary test</description><dependencies><dependency id="chocolatey-core.extension" version="1.4.0" /></dependencies></metadata><files><file src="tools\**" target="tools" /></files></package>
