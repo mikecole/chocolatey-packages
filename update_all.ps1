@@ -73,6 +73,19 @@ $Options = [ordered]@{
     ForcedPackages = $ForcedPackages -split ' '
     BeforeEach = {
         param($PackageName, $Options )
+
+        # Log in to GitHub's API, which allows few requests per hour without a login. This runs in
+        # the job of each package, so update.ps1 can just call Invoke-RestMethod.
+        # The token only goes to api.github.com, never to the other sites the scripts use.
+        if ($Env:github_api_token) {
+            $global:PSDefaultParameterValues['Invoke-RestMethod:Headers'] = {
+                $uri = $args[0].BoundParameters['Uri'] -as [uri]
+                if ($uri -and $uri.Scheme -eq 'https' -and $uri.Host -eq 'api.github.com') {
+                    @{ Authorization = "Bearer $Env:github_api_token" }
+                } else { @{} }
+            }
+        }
+
         $p = $Options.ForcedPackages | ? { $_ -match "^${PackageName}(?:\:(.+))*$" }
         if (!$p) { return }
 
