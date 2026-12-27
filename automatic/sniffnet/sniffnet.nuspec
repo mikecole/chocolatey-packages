@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>sniffnet</id>
+    <version>1.6.0</version>
+    <title>Sniffnet Network Monitor</title>
+    <authors>Giuliano Bellini</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/GyulyVGC/sniffnet/blob/main/LICENSE-MIT</licenseUrl>
+    <projectUrl>https://sniffnet.app/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@36bd7d8b95e8aa81284255f3c8e072bd263ec4a0/icons/sniffnet.png</iconUrl>
+    <description><![CDATA[Sniffnet watches the traffic of a network adapter and shows it in clear charts and lists.
+
+* Shows how much is sent and received, live
+* Finds the names, countries and providers of the computers you are connected to
+* Recognizes more than 6000 services and protocols
+* Shows which programs use the network
+* Notifies you about events that you choose
+* Saves and opens PCAP files
+
+### Npcap is needed
+
+Sniffnet doesn't start without Npcap, the driver that captures the traffic. The free edition of Npcap can't be installed silently, so this package can't install it for you. Get it from [npcap.com](https://npcap.com/#download) and run its installer once. You already have it if you use a current Wireshark or Nmap.
+
+### Notes
+
+- It is installed for all users, and `sniffnet` works on the command line.
+- Only watch networks that you are allowed to.
+- Uninstalling it leaves your settings in `%APPDATA%`.
+]]></description>
+    <summary>Shows what your computer sends and receives over the network, and with whom.</summary>
+    <releaseNotes>https://github.com/GyulyVGC/sniffnet/releases/tag/v1.6.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/sniffnet</packageSourceUrl>
+    <copyright>Copyright (c) 2022 - Bellini Giuliano</copyright>
+    <projectSourceUrl>https://github.com/GyulyVGC/sniffnet</projectSourceUrl>
+    <docsUrl>https://sniffnet.app/wiki/</docsUrl>
+    <bugTrackerUrl>https://github.com/GyulyVGC/sniffnet/issues</bugTrackerUrl>
+    <tags>sniffnet network monitor traffic packet sniffer pcap analyzer rust foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
