@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>git-cliff</id>
+    <version>2.14.2</version>
+    <title>git-cliff Changelog Generator</title>
+    <authors>Orhun Parmaksiz</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/orhun/git-cliff/blob/main/LICENSE-MIT</licenseUrl>
+    <projectUrl>https://git-cliff.org/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/git-cliff.png</iconUrl>
+    <description><![CDATA[git-cliff reads the commits of a Git repository and writes a changelog from them.
+
+* Groups commits by type, such as features and fixes, with Conventional Commits or your own rules
+* Uses a template that you can change
+* Suggests the next version number
+* Adds data from GitHub, GitLab, Gitea and Bitbucket, such as pull requests and contributors
+* Supports repositories with several projects
+
+### Usage
+
+`git cliff --init` makes a settings file in the current repository.
+
+`git cliff -o CHANGELOG.md` writes the changelog.
+
+`git cliff --unreleased --bump` shows only what is new, under the next version number.
+]]></description>
+    <summary>Makes a changelog from the history of a Git repository.</summary>
+    <releaseNotes>https://github.com/orhun/git-cliff/releases/tag/v2.14.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/git-cliff</packageSourceUrl>
+    <copyright>Copyright (c) 2021-2025 Orhun Parmaksiz</copyright>
+    <projectSourceUrl>https://github.com/orhun/git-cliff</projectSourceUrl>
+    <docsUrl>https://git-cliff.org/docs/</docsUrl>
+    <bugTrackerUrl>https://github.com/orhun/git-cliff/issues</bugTrackerUrl>
+    <tags>git-cliff git changelog release-notes conventional-commits semver developer-tools rust cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>

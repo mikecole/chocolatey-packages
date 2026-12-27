@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>buf</id>
+    <version>1.76.0</version>
+    <title>Buf CLI for Protocol Buffers</title>
+    <authors>Buf Technologies, Inc.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/bufbuild/buf/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://buf.build/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/buf.png</iconUrl>
+    <description><![CDATA[Buf replaces `protoc` and the scripts around it.
+
+* Compiles `.proto` files, and finds them by itself
+* Checks their style, and formats them
+* Finds changes that would break programs that use an older version
+* Generates code with local or remote plugins
+* Calls gRPC and Connect services from the command line
+
+### Usage
+
+`buf config init` makes a settings file in the current folder.
+
+`buf lint` checks the files, and `buf format -w` formats them.
+
+`buf breaking --against ".git#branch=main"` compares them with another branch.
+
+`buf generate` generates code.
+
+### Notes
+
+- You don't need an account. The Buf Schema Registry, an online service of the same company, is optional.
+]]></description>
+    <summary>Compiles, checks and formats Protocol Buffers files, and generates code from them.</summary>
+    <releaseNotes>https://github.com/bufbuild/buf/releases/tag/v1.76.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/buf</packageSourceUrl>
+    <copyright>Copyright 2020-2026 Buf Technologies, Inc.</copyright>
+    <projectSourceUrl>https://github.com/bufbuild/buf</projectSourceUrl>
+    <docsUrl>https://buf.build/docs/cli/</docsUrl>
+    <bugTrackerUrl>https://github.com/bufbuild/buf/issues</bugTrackerUrl>
+    <tags>buf protobuf protocol-buffers grpc connect lint code-generator protoc developer-tools cli foss</tags>
+  </metadata>
+</package>

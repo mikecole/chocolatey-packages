@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>stranslate</id>
+    <version>2.0.12</version>
+    <title>STranslate Translator and OCR</title>
+    <authors>zggsong</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/STranslate/STranslate/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://stranslate.zggsong.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/stranslate.png</iconUrl>
+    <description><![CDATA[STranslate translates text that you type, select or capture from the screen. It asks several translation services and shows their answers together.
+
+* Works with Google, Microsoft, Yandex, DeepL, OpenAI and other services
+* Reads text in pictures and on the screen (OCR)
+* Reads text aloud
+* Has hotkeys, and stays in the notification area
+* Can be extended with plugins
+
+### Notes
+
+- It is installed for the current user only, and can update itself.
+- Its language follows Windows, and can be changed in the settings.
+- Some services work right away. Others need your own account or key.
+- The text that you translate is sent to the services that you use.
+- Uninstalling it leaves your settings in `%APPDATA%\STranslate`.
+]]></description>
+    <summary>Translates text with several services at once, also from screenshots.</summary>
+    <releaseNotes>https://github.com/STranslate/STranslate/releases/tag/v2.0.12</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/stranslate</packageSourceUrl>
+    <copyright>Copyright (c) 2022 zggsong</copyright>
+    <projectSourceUrl>https://github.com/STranslate/STranslate</projectSourceUrl>
+    <docsUrl>https://github.com/STranslate/STranslate/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/STranslate/STranslate/issues</bugTrackerUrl>
+    <tags>stranslate translate translation ocr dictionary screenshot text-to-speech deepl foss</tags>
+    <dependencies>
+      <dependency id="dotnet-10.0-desktopruntime" version="10.0.0" />
+    </dependencies>
+  </metadata>
+</package>

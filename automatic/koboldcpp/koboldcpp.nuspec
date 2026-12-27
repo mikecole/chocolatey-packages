@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>koboldcpp</id>
+    <version>1.127.1</version>
+    <title>KoboldCpp Local AI</title>
+    <authors>LostRuins (Concedo)</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/LostRuins/koboldcpp/blob/concedo/LICENSE.md</licenseUrl>
+    <projectUrl>https://koboldcpp.net/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/koboldcpp.png</iconUrl>
+    <description><![CDATA[KoboldCpp runs AI language models in the GGUF format on your own computer. It is based on llama.cpp and KoboldAI.
+
+* Has a web page to chat, write stories and play adventures
+* Uses the processor or the graphics card (NVIDIA, AMD and Intel)
+* Can also make and read images, speech and music with suitable models
+* Offers its models to other apps, with the same API as OpenAI, Ollama and others
+
+### Usage
+
+Start KoboldCpp from the Start menu, choose a model file (GGUF) and click Launch.
+
+`koboldcpp --model model.gguf` does the same on the command line. `koboldcpp --help` shows all options.
+
+### Notes
+
+- Models are not included. The project's [README](https://github.com/LostRuins/koboldcpp#readme) says where to get them.
+- The download is about 700 MB, because it includes the files for NVIDIA cards. Each start takes a moment, because the program unpacks itself first.
+- An upgrade or uninstall stops a running KoboldCpp.
+]]></description>
+    <summary>Runs AI models on your own computer, with a web page to chat and write stories.</summary>
+    <releaseNotes>https://github.com/LostRuins/koboldcpp/releases/tag/v1.127.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/koboldcpp</packageSourceUrl>
+    <copyright>Copyright (c) LostRuins (Concedo)</copyright>
+    <projectSourceUrl>https://github.com/LostRuins/koboldcpp</projectSourceUrl>
+    <docsUrl>https://github.com/LostRuins/koboldcpp/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/LostRuins/koboldcpp/issues</bugTrackerUrl>
+    <tags>koboldcpp ai llm gguf llama local chat roleplay stable-diffusion server api foss</tags>
+  </metadata>
+</package>

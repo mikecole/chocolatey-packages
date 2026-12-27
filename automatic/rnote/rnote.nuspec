@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>rnote</id>
+    <version>0.14.2</version>
+    <title>Rnote Handwritten Notes</title>
+    <authors>The Rnote Authors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/flxzt/rnote/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://rnote.flxzt.net/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/rnote.png</iconUrl>
+    <description><![CDATA[Rnote is for writing and drawing by hand, and for adding notes to documents and pictures.
+
+* Reacts to how hard you press, with pens in several styles
+* Has pages of any size, or one page without end, with lines, grids or dots
+* Opens PDF files and pictures so that you can write on them
+* Has shapes, text, a selection tool and an eraser
+* Exports to SVG, PDF and Xournal++ files
+* Saves your work by itself, and shows a folder of your notes
+
+### Notes
+
+- It is installed for all users. `rnote-cli` exports and checks notes on the command line.
+- Newer versions can open older files, but not always the other way around.
+- Uninstalling it leaves your notes and settings, and four fonts that it installs.
+]]></description>
+    <summary>An app for handwritten notes and sketches, made for pens and drawing tablets.</summary>
+    <releaseNotes>https://github.com/flxzt/rnote/releases/tag/v0.14.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/rnote</packageSourceUrl>
+    <copyright>Copyright (C) 2023 The Rnote Authors</copyright>
+    <projectSourceUrl>https://github.com/flxzt/rnote</projectSourceUrl>
+    <docsUrl>https://github.com/flxzt/rnote/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/flxzt/rnote/issues</bugTrackerUrl>
+    <tags>rnote notes handwriting drawing sketch pen tablet stylus pdf annotation whiteboard foss</tags>
+  </metadata>
+</package>

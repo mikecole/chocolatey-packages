@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>wasmtime</id>
+    <version>52.0.1</version>
+    <title>Wasmtime WebAssembly Runtime</title>
+    <authors>Bytecode Alliance</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/bytecodealliance/wasmtime/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://wasmtime.dev/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/wasmtime.png</iconUrl>
+    <description><![CDATA[Wasmtime runs WebAssembly programs from the command line. It is made by the Bytecode Alliance.
+
+* Supports WASI and the WebAssembly Component Model
+* Compiles programs to fast machine code while they load, or in advance
+* Keeps programs apart from the rest of your computer: they only get the files and network access that you allow
+* Can serve HTTP components
+
+### Usage
+
+`wasmtime hello.wasm` runs a program.
+
+`wasmtime run --dir . tool.wasm` also gives it access to the current folder.
+
+`wasmtime compile hello.wasm` compiles it in advance.
+
+### Notes
+
+- This package has the command line program. The libraries to use Wasmtime in your own programs are not included.
+]]></description>
+    <summary>Runs WebAssembly programs outside of the browser.</summary>
+    <releaseNotes>https://github.com/bytecodealliance/wasmtime/releases/tag/v52.0.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/wasmtime</packageSourceUrl>
+    <copyright>Copyright (c) The Wasmtime Project Developers</copyright>
+    <projectSourceUrl>https://github.com/bytecodealliance/wasmtime</projectSourceUrl>
+    <docsUrl>https://docs.wasmtime.dev/</docsUrl>
+    <bugTrackerUrl>https://github.com/bytecodealliance/wasmtime/issues</bugTrackerUrl>
+    <tags>wasmtime webassembly wasm wasi runtime component-model cranelift cli foss</tags>
+  </metadata>
+</package>

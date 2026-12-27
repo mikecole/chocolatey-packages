@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>mailpit</id>
+    <version>1.35.1</version>
+    <title>Mailpit Email Testing</title>
+    <authors>Ralph Slooten</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/axllent/mailpit/blob/develop/LICENSE</licenseUrl>
+    <projectUrl>https://mailpit.axllent.org/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/mailpit.png</iconUrl>
+    <description><![CDATA[Mailpit is a mail server for developers. Emails that you send to it are not delivered. You see them in a web page instead.
+
+* Shows each email as HTML, text and source, with its attachments
+* Checks how well mail programs support the HTML, and whether the links work
+* Searches and tags emails
+* Has an API for automatic tests
+* Can also pass emails on to a real mail server when you ask for it
+
+### Usage
+
+Run `mailpit`, and open <http://localhost:8025> in a browser. Set your app to send emails to `localhost`, port 1025.
+
+`mailpit --database mail.db` keeps the emails after you stop it.
+
+`mailpit --listen 127.0.0.1:8025 --smtp 127.0.0.1:1025` makes it available on your own computer only. Without this, others in your network can reach it too, if your firewall allows it.
+
+### Notes
+
+- An upgrade or uninstall stops a running Mailpit. Start it again afterwards.
+]]></description>
+    <summary>Catches the emails that your app sends, and shows them in a web page.</summary>
+    <releaseNotes>https://github.com/axllent/mailpit/releases/tag/v1.35.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/mailpit</packageSourceUrl>
+    <copyright>Copyright (c) 2022 Ralph Slooten</copyright>
+    <projectSourceUrl>https://github.com/axllent/mailpit</projectSourceUrl>
+    <docsUrl>https://mailpit.axllent.org/docs/</docsUrl>
+    <bugTrackerUrl>https://github.com/axllent/mailpit/issues</bugTrackerUrl>
+    <tags>mailpit email smtp testing developer-tools mail-server mailhog web-ui api cli foss</tags>
+  </metadata>
+</package>

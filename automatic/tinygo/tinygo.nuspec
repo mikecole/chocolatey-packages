@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>tinygo</id>
+    <version>0.45.0</version>
+    <title>TinyGo Compiler</title>
+    <authors>The TinyGo Authors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/tinygo-org/tinygo/blob/release/LICENSE</licenseUrl>
+    <projectUrl>https://tinygo.org/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/tinygo.png</iconUrl>
+    <description><![CDATA[TinyGo compiles Go programs for small devices and for WebAssembly. The results are much smaller than those of the standard Go compiler.
+
+* Supports more than 100 boards, such as Arduino, Raspberry Pi Pico, BBC micro:bit and ESP32
+* Makes WebAssembly programs for browsers and for WASI
+* Writes programs to a board, and shows its serial output
+* Also makes small programs for Windows, Linux and macOS
+
+### Usage
+
+`tinygo flash -target=pico main.go` compiles a program and writes it to a Raspberry Pi Pico.
+
+`tinygo build -o main.wasm -target=wasip1 main.go` makes a WebAssembly program.
+
+### Notes
+
+- TinyGo needs Go, so the package installs that too. Each version of TinyGo works with certain versions of Go: 0.45 works with Go 1.26 and 1.27.
+- It takes about 1.5 GB of space.
+- Some boards need extra tools to write programs to them. The [documentation](https://tinygo.org/docs/reference/microcontrollers/) says which.
+]]></description>
+    <summary>A Go compiler for microcontrollers and WebAssembly.</summary>
+    <releaseNotes>https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/tinygo</packageSourceUrl>
+    <copyright>Copyright (c) 2018-2026 The TinyGo Authors</copyright>
+    <projectSourceUrl>https://github.com/tinygo-org/tinygo</projectSourceUrl>
+    <docsUrl>https://tinygo.org/docs/</docsUrl>
+    <bugTrackerUrl>https://github.com/tinygo-org/tinygo/issues</bugTrackerUrl>
+    <tags>tinygo go golang compiler microcontroller embedded webassembly wasm arduino llvm cli foss</tags>
+    <dependencies>
+      <dependency id="golang" version="1.26.0" />
+    </dependencies>
+  </metadata>
+</package>
