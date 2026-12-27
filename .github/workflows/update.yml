@@ -45,16 +45,94 @@ jobs:
       au_version: ''       # pin Chocolatey-AU here if a release breaks things
     steps:
       - uses: actions/checkout@v7
-      - name: Stars
-        shell: pwsh
-        env:
-          GITHUB_API_TOKEN: ${{ github.token }}
+        with:
+          fetch-depth: 0
+
+      - name: Set up git and Chocolatey-AU
+        shell: powershell
         run: |
-          $r = Get-Content .github/repos.tmp.txt
-          for ($i = 0; $i -lt $r.Count; $i += 60) {
-            $k = $i; $q = ($r[$i..([Math]::Min($i+59, $r.Count-1))] | ForEach-Object { $o,$n = $_ -split '/'; "r${k}: repository(owner:`"$o`",name:`"$n`"){nameWithOwner stargazerCount isArchived pushedAt licenseInfo{spdxId} latestRelease{tagName publishedAt releaseAssets(first:60){nodes{name downloadCount}}}}"; $k++ }) -join ' '
-            foreach ($try in 1..3) { try { $x = Invoke-RestMethod https://api.github.com/graphql -Method Post -Headers @{Authorization="Bearer $env:GITHUB_API_TOKEN"} -Body (@{query="{$q}"} | ConvertTo-Json) -SkipHttpErrorCheck; if ($x.data) { break } } catch { "ERR $_" }; Start-Sleep 3 }
-            if (-not $x.data) { "BAD $i $($x | ConvertTo-Json -Depth 4 -Compress)"; continue }
-            $x.data.PSObject.Properties | Where-Object Value | ForEach-Object { $v = $_.Value; $a = @($v.latestRelease.releaseAssets.nodes | Where-Object { $_.name -match '\.(exe|msi|zip|msix|7z)$' -and $_.name -notmatch 'mac|darwin|osx|linux|\.app\.' })
-              "ST|$($r[[int]$_.Name.Substring(1)])|$($v.stargazerCount)|$($v.isArchived)|$(([datetime]$v.pushedAt).ToString('yyyy-MM-dd'))|$($v.licenseInfo.spdxId)|$($v.latestRelease.tagName)|$(if($v.latestRelease){([datetime]$v.latestRelease.publishedAt).ToString('yyyy-MM-dd')})|$(($a | Measure-Object downloadCount -Sum).Sum)|$(($a.name | Select-Object -First 6) -join ',')" }
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config --global core.safecrlf false
+
+          $chocoArgs = @('install', 'chocolatey-au', '-y', '--no-progress')
+          if ($env:au_version) { $chocoArgs += @('--version', $env:au_version) }
+          choco @chocoArgs
+          if ($LASTEXITCODE -ne 0) { throw "Installing chocolatey-au failed with exit code $LASTEXITCODE" }
+          Get-Module Chocolatey-AU -ListAvailable | Select-Object Name, Version
+          "AU_PUSH: $env:au_push"
+
+      - name: Update packages
+        shell: powershell
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          FORCED_PACKAGES: ${{ inputs.forced_packages }}
+          ONLY_PACKAGES: ${{ inputs.only_packages }}
+          GITHUB_API_TOKEN: ${{ github.token }}   # for update_all.ps1, to look up new versions
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $forced = $env:FORCED_PACKAGES
+
+          # Commit message commands, on a push to master only
+          if ($env:EVENT_NAME -eq 'push') {
+              if ($env:COMMIT_MESSAGE -match '\[AU ([A-Za-z0-9][^\]]*)\]') { $forced = $Matches[1] }
+
+              if ($env:COMMIT_MESSAGE -match '\[PUSH ([A-Za-z0-9][^\]]*)\]') {
+                  $packages = $Matches[1] -split ' '
+                  if ($env:au_push -ne 'true') { Write-Warning "AU_PUSH is not 'true': not pushing $packages"; exit 0 }
+                  Write-Host "PUSHING PACKAGES: $packages"
+                  $failed = @()
+                  foreach ($package in $packages) {
+                      Write-Host ("{0}`nPACKAGE: {1}`n" -f ('-' * 60), $package)
+                      $nuspec = Get-ChildItem -Recurse -Filter "$package.nuspec" | Select-Object -First 1
+                      if (!$nuspec) { Write-Host "::error::Can't find package '$package'"; $failed += $package; continue }
+                      Push-Location $nuspec.Directory
+                      try {
+                          choco pack
+                          if ($LASTEXITCODE -ne 0) { throw "choco pack failed with exit code $LASTEXITCODE" }
+                          Push-Package
+                          if ($LASTEXITCODE -ne 0) { throw "choco push failed with exit code $LASTEXITCODE" }
+                      } catch {
+                          Write-Host "::error::Pushing $package failed: $_"
+                          $failed += $package
+                      } finally { Pop-Location }
+                  }
+                  if ($failed) { exit 1 }
+                  exit 0
+              }
           }
+
+          $only = @($env:ONLY_PACKAGES -split ' ' | Where-Object { $_ })
+          ./update_all.ps1 -Name $only -ForcedPackages $forced
+
+          # update_all.ps1 leaves updateall's AUPackage results in $global:au_Results
+          $results = @($global:au_Results)
+          if (!$results) {
+              Write-Host "::error::AU returned no package results"
+              exit 1
+          }
+          $failed = @($results | Where-Object { $_.Error })
+          if ($failed) {
+              $names = ($failed | ForEach-Object { $_.Name }) -join ', '
+              Write-Host "::error::AU reported $($failed.Count) package error(s): $names; see Update-AUPackages.md in the artifact"
+              exit 1
+          }
+
+      - name: Collect AU output
+        if: always()
+        shell: powershell
+        run: |
+          $dir = New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\au-output"
+          'update_info.xml', 'Update-AUPackages.md', 'Update-History.md' |
+              Where-Object { Test-Path $_ } | ForEach-Object { Copy-Item $_ $dir }
+          $auTemp = Join-Path $env:TEMP 'chocolatey\au'
+          if (Test-Path $auTemp) { Copy-Item $auTemp (Join-Path $dir 'au_temp') -Recurse }
+
+      - name: Upload AU output
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: au-output
+          path: ${{ runner.temp }}/au-output
+          if-no-files-found: ignore
