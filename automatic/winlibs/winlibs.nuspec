@@ -9,7 +9,6 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://winlibs.com/#license</licenseUrl>
     <projectUrl>https://winlibs.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/winlibs.png</iconUrl>
     <description><![CDATA[WinLibs is a ready-made set of free C, C++ and Fortran compilers for Windows. It doesn't need MSYS2 or Cygwin.
 
 * GCC 16.2.0 with MinGW-w64 14.0.0
