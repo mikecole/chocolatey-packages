@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>vesktop</id>
+    <version>1.7.3</version>
+    <title>Vesktop Discord Client</title>
+    <authors>Vendicated</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Vencord/Vesktop/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://vesktop.dev/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@cf60ba9c12d0502891065858b376650c7471b367/icons/vesktop.png</iconUrl>
+    <description><![CDATA[Vesktop is a desktop app for Discord that isn't made by Discord. It comes with Vencord, which adds plugins and themes.
+
+* Starts faster and uses less memory than the official app
+* Has more than 100 plugins, and themes
+* Blocks Discord's tracking
+* Shares the screen with sound
+* Has hotkeys that work in other apps, such as push to talk
+
+### Notes
+
+- Discord's terms don't allow changed clients. The project says that it doesn't know of anyone who was banned for using Vencord, but you use it at your own risk.
+- It is installed for the current user only, and can update itself.
+- You can use it next to the official Discord app.
+- Uninstalling it leaves your settings in `%APPDATA%\vesktop`.
+]]></description>
+    <summary>A lighter desktop app for Discord with Vencord included.</summary>
+    <releaseNotes>https://github.com/Vencord/Vesktop/releases/tag/v1.7.3</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/vesktop</packageSourceUrl>
+    <copyright>Copyright (c) Vendicated and Vencord contributors</copyright>
+    <projectSourceUrl>https://github.com/Vencord/Vesktop</projectSourceUrl>
+    <docsUrl>https://github.com/Vencord/Vesktop/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/Vencord/Vesktop/issues</bugTrackerUrl>
+    <tags>vesktop discord vencord client chat voice plugins themes electron foss</tags>
+  </metadata>
+</package>
