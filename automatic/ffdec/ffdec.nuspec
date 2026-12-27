@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>ffdec</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/jindrapetrik/jpexs-decompiler/blob/master/license.txt</licenseUrl>
     <projectUrl>https://github.com/jindrapetrik/jpexs-decompiler</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/ffdec.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@5b94373b760631068b0c0a8097c0351b4ca0f203/icons/ffdec.png</iconUrl>
     <description><![CDATA[JPEXS Free Flash Decompiler (FFDec) shows what is inside Flash files, and lets you change it.
 
 * Extracts images, sounds, videos, fonts, texts and scripts

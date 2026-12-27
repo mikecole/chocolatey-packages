@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>mediamtx</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/bluenviron/mediamtx/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://mediamtx.org/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/mediamtx.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@70c0daa7f1ab108cb6ee1afd9c1b839ef8877ef2/icons/mediamtx.png</iconUrl>
     <description><![CDATA[MediaMTX is a server for live video and audio. Cameras and programs such as OBS Studio, FFmpeg and GStreamer send streams to it, and players, browsers and other programs read them.
 
 * Works with RTSP, RTMP, SRT, WebRTC, HLS and other protocols, and converts between them

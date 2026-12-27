@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>redisinsight</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/redis/RedisInsight/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://redis.io/insight/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/redisinsight.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@719128ba4b3890fab8e4349b8a9f9b8589801ccb/icons/redisinsight.png</iconUrl>
     <description><![CDATA[Redis Insight is the official desktop app for Redis databases.
 
 * Browses, filters and edits keys, with support for JSON, hashes, lists, sets, streams and more

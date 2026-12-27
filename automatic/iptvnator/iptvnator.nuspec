@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>iptvnator</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/4gray/iptvnator/blob/master/LICENSE.md</licenseUrl>
     <projectUrl>https://4gray.github.io/iptvnator/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/iptvnator.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@0fe2f149c44e42880c9786e1fc7d0db1a5273334/icons/iptvnator.png</iconUrl>
     <description><![CDATA[IPTVnator plays internet TV from sources that you add yourself. It is only a player: it doesn't come with channels, playlists or subscriptions, and it doesn't sell them.
 
 * Opens M3U and M3U8 playlists from a file or a web address, Xtream Codes accounts and Stalker portals
