@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>win32yank</id>
+    <version>0.1.1</version>
+    <title>win32yank Clipboard Tool</title>
+    <authors>Rui Abreu Ferreira</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/equalsraf/win32yank/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/equalsraf/win32yank</projectUrl>
+    <description><![CDATA[win32yank is a small command-line tool for the Windows clipboard. Neovim can use it to copy and paste, also in the Windows Subsystem for Linux (WSL).
+
+* Show what is on the clipboard: `win32yank -o`
+* Put text on the clipboard: `echo hello | win32yank -i`
+
+Add `--crlf` to `-i` to write Windows line endings, and `--lf` to `-o` to get Linux line endings.
+]]></description>
+    <summary>Reads and writes the Windows clipboard from the command line, for example for Neovim.</summary>
+    <releaseNotes>https://github.com/equalsraf/win32yank/releases/tag/v0.1.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/win32yank</packageSourceUrl>
+    <copyright>Copyright (c) 2015 Rui Abreu Ferreira</copyright>
+    <docsUrl>https://github.com/equalsraf/win32yank#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/equalsraf/win32yank/issues</bugTrackerUrl>
+    <tags>win32yank clipboard neovim vim wsl cli copy paste foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.40.33810" />
+    </dependencies>
+  </metadata>
+</package>
