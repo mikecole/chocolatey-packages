@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>generaluser-gs</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/mrbumpy409/GeneralUser-GS/blob/main/documentation/LICENSE.txt</licenseUrl>
     <projectUrl>https://www.schristiancollins.com/generaluser</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/generaluser-gs.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@d7b79bfbaddeefcbcb96fccf7c956cffbe497266/icons/generaluser-gs.png</iconUrl>
     <description><![CDATA[GeneralUser GS is a SoundFont: a set of instrument sounds for playing and composing MIDI music, and for the music in retro games. It works with General MIDI and Roland GS files, and has 261 instrument presets and 13 drum kits in only about 31 MB.
 
 You need a program that can use SoundFonts, such as FluidSynth, VLC or a game emulator.

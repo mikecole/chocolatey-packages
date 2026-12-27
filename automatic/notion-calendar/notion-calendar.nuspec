@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>notion-calendar</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.notion.com/notion/Terms-and-Privacy-28ffdd083dc3473e9c2da6ec011b58ac</licenseUrl>
     <projectUrl>https://www.notion.com/product/calendar</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/notion-calendar.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9358d7a2a03b46630cc48868ddcf0f6a4d1ddd0b/icons/notion-calendar.png</iconUrl>
     <description><![CDATA[Notion Calendar shows your calendars in one place, together with the dates in your Notion workspace. Join meetings from the app, share your availability, and open the Notion pages that belong to an event.
 
 Notion Calendar is proprietary software, and free to use. You need an account to sign in.

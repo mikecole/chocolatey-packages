@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>btop4win</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/aristocratos/btop4win/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://github.com/aristocratos/btop4win</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/btop4win.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@065b6d66d8515d94859d1f23ac10d7b219864ad5/icons/btop4win.png</iconUrl>
     <description><![CDATA[btop++ for Windows shows how busy your computer is, in the terminal. It has live graphs for the processor, memory, disks and network, and lists of processes and services that you can filter, sort and stop. It works with the keyboard and the mouse, and comes with many color themes.
 
 Start it with `btop` or `btop4win`.

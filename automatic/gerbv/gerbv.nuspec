@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>gerbv</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/gerbv/gerbv/blob/develop/COPYING</licenseUrl>
     <projectUrl>https://gerbv.github.io/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/gerbv.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3fe5931232348034f50950f3d596d25e961148a4/icons/gerbv.png</iconUrl>
     <description><![CDATA[Gerbv is a viewer for the files used to manufacture printed circuit boards (PCBs). It opens:
 
 * Gerber RS-274X files (RS-274D is not supported)

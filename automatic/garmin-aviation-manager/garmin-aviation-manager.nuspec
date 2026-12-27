@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>garmin-aviation-manager</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.garmin.com/en-US/legal/terms-of-use/</licenseUrl>
     <projectUrl>https://fly.garmin.com/fly-garmin/garmin-aviation-database-manager/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/garmin-aviation-manager.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@80121bb6c6476eb42f3952f805cbe74d97e7b51b/icons/garmin-aviation-manager.png</iconUrl>
     <description><![CDATA[Garmin Aviation Database Manager updates the databases of Garmin avionics and portable aviation devices. It downloads the updates that you've bought from flyGarmin and guides you through installing them. It also shows a calendar of update cycles and can handle a fleet of aircraft.
 
 You need a Garmin account and a supported device. The databases are sold by flyGarmin.

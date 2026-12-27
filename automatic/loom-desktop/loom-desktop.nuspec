@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>loom-desktop</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.loom.com/terms</licenseUrl>
     <projectUrl>https://www.loom.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/loom-desktop.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@28b92dd700e9706f98a0ca8bd9543c4fff162b83/icons/loom-desktop.png</iconUrl>
     <description><![CDATA[Loom records your screen, camera and voice, and shares the recording as a link.
 
 ### Notes

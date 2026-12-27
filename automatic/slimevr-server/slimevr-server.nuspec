@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>slimevr-server</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/SlimeVR/SlimeVR-Server/blob/main/LICENSE-MIT</licenseUrl>
     <projectUrl>https://slimevr.dev/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/slimevr-server.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@032f01ffb55d29ac45153c4576eb51dce9b2b85f/icons/slimevr-server.png</iconUrl>
     <description><![CDATA[SlimeVR Server receives the movements of SlimeVR trackers, which are worn on the body, and works out your pose from them. It passes the pose on to SteamVR and other programs, for full-body tracking in virtual reality and for motion capture.
 
 ### Notes

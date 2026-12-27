@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>cpio</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</licenseUrl>
     <projectUrl>https://gnuwin32.sourceforge.net/packages/cpio.htm</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/cpio.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7d0be94a23f57e2b66786f9050e46d7082922db7/icons/cpio.png</iconUrl>
     <description><![CDATA[GNU cpio copies files into and out of cpio and tar archives. It reads and writes the binary, old ASCII, new ASCII, crc, HPUX, old tar and POSIX.1 tar formats.
 
 For example, `cpio -t < archive.cpio` lists an archive, and `cpio -idm < archive.cpio` extracts it. In PowerShell, run such commands through `cmd /c`, because PowerShell has no `<`. This old version may print "Function not implemented" for each file that it extracts, but still extracts them.

@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>apache-spark-package</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.apache.org/licenses/LICENSE-2.0</licenseUrl>
     <projectUrl>https://spark.apache.org/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/apache-spark-package.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@19752b2f10f6b556f767dce466dce3d067db5d08/icons/apache-spark-package.png</iconUrl>
     <description><![CDATA[Apache Spark is an engine for large-scale data processing. It has APIs for Scala, Java, Python and R, and tools for SQL, machine learning, graphs and streaming. It runs on one computer or on a cluster.
 
 ### Notes

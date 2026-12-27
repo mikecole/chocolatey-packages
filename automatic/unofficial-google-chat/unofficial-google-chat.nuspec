@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>unofficial-google-chat</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/squalou/google-chat-linux/blob/master/package.json</licenseUrl>
     <projectUrl>https://github.com/squalou/google-chat-linux</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/unofficial-google-chat.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@cbc1042a04c9303354c15f381568bf65f1a3198b/icons/unofficial-google-chat.png</iconUrl>
     <description><![CDATA[An unofficial desktop app for Google Chat. It opens the Google Chat website in its own window, and adds a tray icon, desktop notifications and custom styles. Despite its name, google-chat-linux, it also runs on Windows.
 
 It isn't made or endorsed by Google. It's free and open-source software, licensed under the WTFPL.
@@ -26,7 +26,6 @@ It isn't made or endorsed by Google. It's free and open-source software, license
     <releaseNotes>https://github.com/squalou/google-chat-linux/releases</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/unofficial-google-chat</packageSourceUrl>
     <copyright>google-chat-linux contributors</copyright>
-    <projectSourceUrl>https://github.com/squalou/google-chat-linux</projectSourceUrl>
     <docsUrl>https://github.com/squalou/google-chat-linux#readme</docsUrl>
     <bugTrackerUrl>https://github.com/squalou/google-chat-linux/issues</bugTrackerUrl>
     <tags>unofficial-google-chat google-chat chat messaging electron foss</tags>

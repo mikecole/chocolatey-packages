@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>libusb-win32</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/mcuee/libusb-win32/blob/master/libusb/installer_license.txt</licenseUrl>
     <projectUrl>https://github.com/mcuee/libusb-win32</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/libusb-win32.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@70c144fed5d2d491de976a293a57ccd10c2efcd6/icons/libusb-win32.png</iconUrl>
     <description><![CDATA[libusb-win32 lets programs use many USB devices directly, through the libusb 0.1 API. It consists of a signed kernel driver (`libusb0.sys`) and a library (`libusb0.dll`). Older programs for programmers, measuring devices and microcontroller boards often need it.
 
 ### Notes

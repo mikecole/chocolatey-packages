@@ -8,9 +8,9 @@
     <authors>Citrix Systems</authors>
     <owners>Mike Cole</owners>
     <projectUrl>http://www.gotomeeting.com</projectUrl>
-    <iconUrl>https://rawcdn.githack.com/mikecole/chocolatey-packages/3df290ec3a72798bded3ba8b739f4198405490b3/icons/gotomeeting.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3918a9c6d4ce0441d7aef9229a628d0f35f1ee28/icons/gotomeeting.png</iconUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <description>GoToMeeting is a conferencing and online meeting tool.</description>
+    <description>GoToMeeting is a conferencing and online meeting tool. Hosting your own meetings needs a paid plan, after a 14-day free trial.</description>
     <summary>GotoMeeting - Online Meetings Made Easy</summary>
     <releaseNotes>https://community.logmein.com/t5/GoToMeeting-News/bg-p/GoToMeeting-Release-Notes/label-name/release%20notes</releaseNotes>
     <copyright>Citrix Online, LLC</copyright>

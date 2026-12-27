@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>ashampoo-burning-studio</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.ashampoo.com/en-us/terms</licenseUrl>
     <projectUrl>https://www.ashampoo.com/en-us/burning-studio-free</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/ashampoo-burning-studio.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c3593b51d5398607f8a8f3cf98d1bfdbda0d0c8b/icons/ashampoo-burning-studio.png</iconUrl>
     <description><![CDATA[Ashampoo Burning Studio FREE burns CDs, DVDs and Blu-ray discs.
 
 * Burn data discs, and add to or erase rewritable ones

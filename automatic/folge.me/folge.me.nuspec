@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>folge.me</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://folge.me/eula</licenseUrl>
     <projectUrl>https://folge.me/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/folge.me.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@71eb91a1d2e3db4c23a317cc806e08a091ef1306/icons/folge.me.png</iconUrl>
     <description><![CDATA[Folge helps you make step-by-step guides. It takes a screenshot at every click while you do a task. You then edit the steps, annotate the pictures, and export the guide to a format like PDF, Word or HTML.
 
 Folge is proprietary software. The free version has limited features, and a one-time paid license unlocks the rest.

@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>http://www.resplendence.com/licensing</licenseUrl>
     <projectUrl>http://www.resplendence.com/whocrashed</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/whocrashed.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3918a9c6d4ce0441d7aef9229a628d0f35f1ee28/icons/whocrashed.png</iconUrl>
     <description>
         #### Note:
         The Free edition is only available for home use. Business users must purchase a professional license.

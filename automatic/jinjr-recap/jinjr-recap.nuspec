@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>jinjr-recap</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/ItsRealDennis/jinjr-recap/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://jinjr.vercel.app/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/jinjr-recap.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ae9a625f96d5df4942b4c84ddffe1c85d9ff43b8/icons/jinjr-recap.png</iconUrl>
     <description><![CDATA[Jinjr Recap turns a YouTube video that has captions into a short summary, key points with clickable times, or a simple explanation. It can also show just the transcript.
 
 Jinjr Recap is free and open-source software, licensed under the MIT license.

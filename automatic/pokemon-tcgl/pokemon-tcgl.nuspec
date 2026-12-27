@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>pokemon-tcgl</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.pokemon.com/us/terms-of-use/</licenseUrl>
     <projectUrl>https://tcg.pokemon.com/en-us/tcgl/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/pokemon-tcgl.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@0f4febce0340a7a4eec4daaa991cb52eb5b6d7a3/icons/pokemon-tcgl.png</iconUrl>
     <description><![CDATA[Pokémon Trading Card Game Live (Pokémon TCG Live) is the official video game version of the Pokémon Trading Card Game. You can build decks and play against others online, on Windows, Mac, Android and iOS. It's free to play.
 
 ## Package notes

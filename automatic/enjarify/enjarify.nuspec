@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>enjarify</id>
@@ -22,7 +22,6 @@ This creates `yourapp-enjarify.jar` in the current folder.
     <summary>Translates Android's Dalvik bytecode to Java bytecode.</summary>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/enjarify</packageSourceUrl>
     <copyright>Copyright 2015 Google Inc.</copyright>
-    <projectSourceUrl>https://github.com/Storyyeller/enjarify</projectSourceUrl>
     <docsUrl>https://github.com/Storyyeller/enjarify#readme</docsUrl>
     <bugTrackerUrl>https://github.com/Storyyeller/enjarify/issues</bugTrackerUrl>
     <tags>enjarify android dalvik dex apk jar java bytecode cli foss</tags>

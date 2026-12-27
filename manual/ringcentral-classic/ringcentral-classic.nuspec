@@ -20,7 +20,7 @@
     <mailingListUrl>https://community.ringcentral.com</mailingListUrl>
     <releaseNotes>https://support.ringcentral.com/release-notes.html</releaseNotes>
     <dependencies>
-      <dependency id="ringcentral" />
+      <dependency id="ringcentral" version="26.4.3012" />
     </dependencies>
   </metadata>
   <files />

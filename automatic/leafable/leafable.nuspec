@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>leafable</id>
@@ -7,9 +7,9 @@
     <authors>Hi Daydream</authors>
     <owners>cole.mike</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <licenseUrl>https://hidaydream.cloud/leafable/en/</licenseUrl>
+    <licenseUrl>https://hidaydream.cloud/legal/terms/en/</licenseUrl>
     <projectUrl>https://hidaydream.cloud/leafable/en/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/leafable.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@888ea434b24ce0ed95cd47bb8b11af31f5f02624/icons/leafable.png</iconUrl>
     <description><![CDATA[Leafable is a PDF app that works like Preview on a Mac. Open a PDF to read it, or drag PDFs and photos into its sidebar to combine them. You can reorder, rotate, delete and extract pages, compress files, highlight, add notes, sign, and fill in forms. It works on your own computer, without uploading your files.
 
 The core features are free of charge. The optional Leafable Pro, a one-time purchase, adds editing a PDF's own text and converting to Word with the layout kept. Leafable is not open source.

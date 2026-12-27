@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>integerscaler</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://tanalin.com/en/projects/integer-scaler/</licenseUrl>
     <projectUrl>https://tanalin.com/en/projects/integer-scaler/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/integerscaler.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@1527f6f048796b66cb710183f4e62ffa72704ef7/icons/integerscaler.png</iconUrl>
     <description><![CDATA[IntegerScaler enlarges games that run in a window by a whole number (2x, 3x and so on), so every pixel stays a sharp square instead of being blurred. That helps with pixel art, old games, and Full HD games on a 4K screen.
 
 Switch the game to windowed mode and press Alt+F11. If that doesn't work in a game, press Ctrl+Alt+F11 and switch back to the game within five seconds.

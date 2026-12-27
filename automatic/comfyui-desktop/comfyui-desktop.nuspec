@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>comfyui-desktop</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/Comfy-Org/Comfy-Desktop/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://github.com/Comfy-Org/Comfy-Desktop</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/comfyui-desktop.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9758c4a74446da7db12cfa892f486dce82639a85/icons/comfyui-desktop.png</iconUrl>
     <description><![CDATA[Comfy Desktop is the official desktop app for ComfyUI, a program that makes images, video and audio with AI models. You build your workflow by connecting blocks. The app installs ComfyUI with everything it needs, can keep several versions side by side, and updates them.
 
 ### Notes

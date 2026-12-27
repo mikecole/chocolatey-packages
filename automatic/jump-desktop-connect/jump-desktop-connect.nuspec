@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>jump-desktop-connect</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.jumpdesktop.com/terms.html</licenseUrl>
     <projectUrl>https://www.jumpdesktop.com/connect/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/jump-desktop-connect.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@1c1528149fcbab6067eb7a0a0e3e2fa99a9c9666/icons/jump-desktop-connect.png</iconUrl>
     <description><![CDATA[Jump Desktop Connect sets up a computer for remote access, so that you can reach it from another computer, a phone or a tablet with Jump Desktop.
 
 To control this computer from elsewhere, install this package on it. To control other computers from this one, install the `jump-desktop` package.

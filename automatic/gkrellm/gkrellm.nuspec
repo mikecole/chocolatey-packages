@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>gkrellm</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.gnu.org/licenses/gpl-3.0.html</licenseUrl>
     <projectUrl>https://www.srcbox.net/projects/gkrellm/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/gkrellm.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@11da67f7d19d87f03f6a0c31bfe6792e1a720307/icons/gkrellm.png</iconUrl>
     <description><![CDATA[GKrellM shows a stack of small system monitors in one narrow window: processor, processes, disk, network, memory, uptime and more. Themes can make it match your desktop. It can also show the monitors of another computer that runs the GKrellM server.
 
 This is the Windows version, which differs a little from the one for Unix:
@@ -27,7 +27,6 @@ GKrellM is free and open-source software, licensed under the GPL-3.0 license.
     <releaseNotes>https://www.srcbox.net/projects/gkrellm/</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/gkrellm</packageSourceUrl>
     <copyright>Bill Wilson, Stefan Gehn</copyright>
-    <projectSourceUrl>https://www.srcbox.net/projects/gkrellm/</projectSourceUrl>
     <docsUrl>https://www.srcbox.net/projects/gkrellm/</docsUrl>
     <tags>gkrellm system-monitor cpu network disk monitoring gtk admin foss</tags>
   </metadata>

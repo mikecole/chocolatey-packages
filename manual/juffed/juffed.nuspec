@@ -9,7 +9,7 @@
     <owners>Mike Cole</owners>
     <licenseUrl>http://juffed.com/en/license.html</licenseUrl>
     <projectUrl>http://juffed.com/en/index.html</projectUrl>
-    <iconUrl>https://rawcdn.githack.com/mikecole/chocolatey-packages/8c00dc6e655e87501d9bd6d73786a794b68fd690/icons/juffed.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3918a9c6d4ce0441d7aef9229a628d0f35f1ee28/icons/juffed.png</iconUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <description>
 JuffEd is a free, cross-platform text editor for programmers and advanced users. Has syntax highlighting for many languages, code folding,

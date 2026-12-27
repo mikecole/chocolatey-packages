@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>universal-android-debloater</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/universal-android-debloater.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@72b6a7e7dcf46888af82b845ce9ebb078a78bcc1/icons/universal-android-debloater.png</iconUrl>
     <description><![CDATA[Universal Android Debloater Next Generation (UAD-ng) removes unnecessary and obscure system apps from Android devices over ADB, without root. This aims to improve privacy and efficiency (energy, speed, memory), and can improve security by reducing the attack surface.
 
 UAD-ng is a detached fork of the original [Universal Android Debloater](https://github.com/0x192/universal-android-debloater), which is no longer developed. See the [wiki](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/wiki) for a usage guide.
@@ -26,12 +26,11 @@ UAD-ng is a detached fork of the original [Universal Android Debloater](https://
     <releaseNotes>https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/releases</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/universal-android-debloater</packageSourceUrl>
     <copyright>Universal Debloater Alliance and contributors</copyright>
-    <projectSourceUrl>https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation</projectSourceUrl>
     <docsUrl>https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/wiki</docsUrl>
     <bugTrackerUrl>https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues</bugTrackerUrl>
     <tags>android debloat adb privacy uad uad-ng portable foss</tags>
     <dependencies>
-      <dependency id="adb" />
+      <dependency id="adb" version="37.0.0" />
     </dependencies>
   </metadata>
 </package>

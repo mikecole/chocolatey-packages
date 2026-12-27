@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>pano-scrobbler</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/kawaiiDango/pano-scrobbler/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://github.com/kawaiiDango/pano-scrobbler</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/pano-scrobbler.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@af07210ba33b1da704b7c5f6bab31ff1f5e2d01e/icons/pano-scrobbler.png</iconUrl>
     <description><![CDATA[Pano Scrobbler keeps track of the music you play on your PC, and sends it to Last.fm, Libre.fm, ListenBrainz and other services, or to a file. It works with every player and browser that shows its music in Windows' media controls. You can also see your charts and history in it, correct song details automatically and block songs.
 
 ### Package parameters

@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>medal.tv</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://medal.tv/terms</licenseUrl>
     <projectUrl>https://medal.tv/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/medal.tv.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f1d1d11d9008bcf8e0f44c0eb24112fdefb69dc0/icons/medal.tv.png</iconUrl>
     <description><![CDATA[Medal records your games in the background and lets you save the last moments as a clip with a hotkey. You can then edit the clips and share them.
 
 * Clip what just happened with a hotkey, or record whole sessions

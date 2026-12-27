@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>frostymodmanager</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/CadeEvs/FrostyToolsuite/blob/v1.0.6.3/README.md#license</licenseUrl>
     <projectUrl>https://github.com/CadeEvs/FrostyToolsuite</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/frostymodmanager.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f833385372cb181ac1a76b9801f4ac5931b7200b/icons/frostymodmanager.png</iconUrl>
     <description><![CDATA[Frosty Mod Manager applies mods to games that run on DICE's Frostbite engine, such as Battlefield, Dragon Age: Inquisition, Mass Effect: Andromeda, Mirror's Edge Catalyst, Need for Speed and Star Wars Battlefront, and launches the game with them.
 
 This version is free to use under the CC BY-NC-ND 4.0 license. The project has since moved its source code to the GPL-3.0.
@@ -29,7 +29,6 @@ No games or mods are included. Using mods in online games may break the game's r
     <releaseNotes>https://github.com/CadeEvs/FrostyToolsuite/releases</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/frostymodmanager</packageSourceUrl>
     <copyright>CadeEvs, Frosty Tool Suite contributors</copyright>
-    <projectSourceUrl>https://github.com/CadeEvs/FrostyToolsuite</projectSourceUrl>
     <docsUrl>https://github.com/CadeEvs/FrostyToolsuite</docsUrl>
     <bugTrackerUrl>https://github.com/CadeEvs/FrostyToolsuite/issues</bugTrackerUrl>
     <tags>frosty frostymodmanager frostbite game mods mod-manager portable admin</tags>

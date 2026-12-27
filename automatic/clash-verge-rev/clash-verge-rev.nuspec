@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>clash-verge-rev</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/clash-verge-rev/clash-verge-rev/blob/dev/LICENSE</licenseUrl>
     <projectUrl>https://github.com/clash-verge-rev/clash-verge-rev</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/clash-verge-rev.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c95cc397937fa1be864a0e97f4c0eeef4a484766/icons/clash-verge-rev.png</iconUrl>
     <description><![CDATA[Clash Verge Rev is a desktop app for the Clash Meta (mihomo) proxy. It manages proxy profiles, rules and connections, and can set the Windows system proxy or send all traffic through a virtual network adapter (TUN mode). It continues the Clash Verge project.
 
 ### Notes

@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>subsync</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/sc0ty/subsync/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://subsync.online/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/subsync.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@54ab9ab69fa20e5bef7821fb6d8b5db456823243/icons/subsync.png</iconUrl>
     <description><![CDATA[Subtitle Speech Synchronizer (subsync) fixes the timing of subtitles. It listens to the speech in a video, or compares with other subtitles that do have the right timing, and adjusts yours to match. It also handles subtitles and audio in different languages.
 
 subsync is free and open-source software, licensed under the GPL-3.0 license.

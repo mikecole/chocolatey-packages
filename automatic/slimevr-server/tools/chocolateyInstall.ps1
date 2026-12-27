@@ -40,10 +40,11 @@ Install-ChocolateyZipPackage @java
 $jre = Get-ChildItem $java.unzipLocation -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'bin\java.exe') } | Select-Object -First 1
 if (-not $jre) { throw 'java.exe not found in the Java archive' }
 Move-Item $jre.FullName (Join-Path $server.unzipLocation 'jre')
-Remove-Item $java.unzipLocation -Recurse -Force
+Remove-Item $java.unzipLocation -Recurse -Force -ErrorAction SilentlyContinue
 
-# No shims, just a Start menu shortcut
-Get-ChildItem $toolsDir -Filter '*.exe' -Recurse | ForEach-Object { New-Item "$($_.FullName).ignore" -ItemType File -Force | Out-Null }
+# No shims, just a Start menu shortcut. Search only this folder: the java folder can still be in use for
+# a moment, for example by an antivirus program, and then reading it fails.
+Get-ChildItem $server.unzipLocation -Filter '*.exe' -Recurse | ForEach-Object { New-Item "$($_.FullName).ignore" -ItemType File -Force | Out-Null }
 $shortcut = Join-Path ([Environment]::GetFolderPath('CommonPrograms')) 'SlimeVR Server.lnk'
 Install-ChocolateyShortcut -ShortcutFilePath $shortcut -TargetPath $exe -WorkingDirectory $server.unzipLocation
 

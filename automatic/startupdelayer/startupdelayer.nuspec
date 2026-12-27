@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>startupdelayer</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://startupdelayer.com/terms/</licenseUrl>
     <projectUrl>https://startupdelayer.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/startupdelayer.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@41c84035b9b97e7b76bb68865c2030f261f5494f/icons/startupdelayer.png</iconUrl>
     <description><![CDATA[Startup Delayer controls which apps open with Windows, and when. It can delay, reorder and disable them, so that Windows is ready to use sooner.
 
 ### Notes

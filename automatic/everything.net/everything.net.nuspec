@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>everything.net</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/stax76/Everything.NET/blob/master/License.txt</licenseUrl>
     <projectUrl>https://github.com/stax76/Everything.NET</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/everything.net.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3bc0ab8a438ff90ac32ad4987bc1bbdbb7af06bf/icons/everything.net.png</iconUrl>
     <description><![CDATA[Everything.NET is a frontend with a dark mode for [Everything](https://www.voidtools.com/), which finds files and folders by name right away. Everything itself must be running.
 
 ### Notes

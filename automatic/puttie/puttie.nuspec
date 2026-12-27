@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>puttie</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/lalbornoz/PuTTie/blob/master/LICENCE</licenseUrl>
     <projectUrl>https://github.com/lalbornoz/PuTTie</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/puttie.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@da4112304dfa95078ee0cf26e7fea11dc6eb4d6a/icons/puttie.png</iconUrl>
     <description><![CDATA[PuTTie is a fork of PuTTY, the SSH and Telnet client. It adds background images, transparency, clickable links, a search in the window and other features.
 
 ### Notes

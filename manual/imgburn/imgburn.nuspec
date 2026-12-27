@@ -18,7 +18,7 @@
     <releaseNotes>http://www.imgburn.com/index.php?act=changelog</releaseNotes>
     <copyright>Lightning UK</copyright>
     <docsUrl>http://www.imgburn.com/index.php?act=guides</docsUrl>
-    <iconUrl>http://rawcdn.githack.com/mikecole/chocolatey-packages/0a31f062cb8f0cdacd72c368853839e3a090e0dd/icons/imgburn.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3918a9c6d4ce0441d7aef9229a628d0f35f1ee28/icons/imgburn.png</iconUrl>
   </metadata>
   <files>
     <file src="tools\**" target="tools" />

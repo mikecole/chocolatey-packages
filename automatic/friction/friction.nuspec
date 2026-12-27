@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>friction</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/friction2d/friction/blob/main/LICENSE.md</licenseUrl>
     <projectUrl>https://friction.graphics</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/friction.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@340bbb919b0a298c756fcb9e85888919f13f3a4d/icons/friction.png</iconUrl>
     <description><![CDATA[Friction is a powerful and versatile motion graphics application that allows you to create vector and raster animations for web and video.
 
 Friction is free and open-source software, licensed under the GPL-3.0. It is based on [enve](https://github.com/MaurycyLiebner/enve).

@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>cyberghost-vpn</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.cyberghostvpn.com/terms</licenseUrl>
     <projectUrl>https://www.cyberghostvpn.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/cyberghost-vpn.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@df81e9e12cdbb054cc965cc096a2c3f2b10da6d4/icons/cyberghost-vpn.png</iconUrl>
     <description><![CDATA[CyberGhost VPN encrypts your internet connection and hides your IP address, using servers in many countries.
 
 ### Notes

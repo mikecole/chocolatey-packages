@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>soundux</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/Soundux/Soundux/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://soundux.rocks/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/soundux.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9838546cc8f1effbe6131c8f38335fcfc5293d84/icons/soundux.png</iconUrl>
     <description><![CDATA[Soundux is a soundboard with a simple interface. Add folders of sounds, then play them with a click or a hotkey, to your own speakers and to the people you're talking to.
 
 Soundux is free and open-source software, licensed under the GPL-3.0 license.

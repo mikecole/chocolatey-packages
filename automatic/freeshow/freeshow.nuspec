@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>freeshow</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/ChurchApps/FreeShow/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://github.com/ChurchApps/FreeShow</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/freeshow.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@37512dbddeea4cc655bf4cc95b3a84aa6c8c51bd/icons/freeshow.png</iconUrl>
     <description><![CDATA[FreeShow is a presentation program that makes it easy to show text on a big screen. Churches and other venues use it for song lyrics, Bible verses, slides and media. It has a stage display and remote control, and can import shows from other programs.
 
 ### Notes

@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>docker-sandboxes</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.docker.com/legal/docker-subscription-service-agreement/</licenseUrl>
     <projectUrl>https://docs.docker.com/sandboxes/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/docker-sandboxes.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@56f99368d10ef5da36e038127612a208bc0332a8/icons/docker-sandboxes.png</iconUrl>
     <description><![CDATA[Docker Sandboxes gives AI coding agents, such as Claude Code, Codex, Copilot and Cursor, their own small virtual machine to work in. The agent can install software and run containers there, and you decide which files, network addresses and credentials it can use. You don't need Docker Desktop.
 
 Open a new terminal after the installation and start with `sbx login`.

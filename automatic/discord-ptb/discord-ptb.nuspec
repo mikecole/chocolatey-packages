@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>discord-ptb</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://discord.com/terms</licenseUrl>
     <projectUrl>https://discord.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/discord-ptb.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7a5df7667213159935fb18f5a6612ebea0731cf9/icons/discord-ptb.png</iconUrl>
     <description><![CDATA[Discord PTB is the public test version of Discord, the voice, video and text chat app. It gets new features and fixes before the normal version, and can have more bugs.
 
 ### Notes

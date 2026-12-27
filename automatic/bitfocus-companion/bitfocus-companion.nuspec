@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>bitfocus-companion</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/bitfocus/companion/blob/main/LICENSE.md</licenseUrl>
     <projectUrl>https://bitfocus.io/companion</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/bitfocus-companion.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@0e304af23b8f4d3c621f9d045eeb9e7d56ba6ddb/icons/bitfocus-companion.png</iconUrl>
     <description><![CDATA[Companion turns an Elgato Stream Deck and other control surfaces into a control panel for live events. Its buttons can control hundreds of devices and programs, such as video switchers, OBS, vMix, PowerPoint, projectors, cameras and lighting. Without a Stream Deck, you can press the same buttons in a web browser.
 
 Companion runs in the background, and you set it up in your browser.

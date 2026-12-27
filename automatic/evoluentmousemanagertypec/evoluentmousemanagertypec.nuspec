@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>evoluentmousemanagertypec</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://evoluent.com/support/download/</licenseUrl>
     <projectUrl>https://evoluent.com/support/download/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/evoluentmousemanagertypec.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3bc0ab8a438ff90ac32ad4987bc1bbdbb7af06bf/icons/evoluentmousemanagertypec.png</iconUrl>
     <description><![CDATA[Evoluent Mouse Manager customizes the buttons and the wheel of the Evoluent VerticalMouse, for example to assign keyboard shortcuts, clicks and other actions to them, with different settings for each program.
 
 ### Notes

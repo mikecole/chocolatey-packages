@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>nixos-wsl</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/nix-community/NixOS-WSL/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://github.com/nix-community/NixOS-WSL</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/nixos-wsl.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ce88d747889735ae002b9f31c4fa0ecd0a82f008/icons/nixos-wsl.png</iconUrl>
     <description><![CDATA[NixOS-WSL lets you run NixOS, the Linux distribution you set up through one configuration, on the Windows Subsystem for Linux (WSL).
 
 NixOS-WSL is free and open-source software, licensed under the Apache-2.0 license.
@@ -33,7 +33,6 @@ NixOS-WSL is free and open-source software, licensed under the Apache-2.0 licens
     <releaseNotes>https://github.com/nix-community/NixOS-WSL/releases</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/nixos-wsl</packageSourceUrl>
     <copyright>NixOS-WSL contributors</copyright>
-    <projectSourceUrl>https://github.com/nix-community/NixOS-WSL</projectSourceUrl>
     <docsUrl>https://nix-community.github.io/NixOS-WSL/</docsUrl>
     <bugTrackerUrl>https://github.com/nix-community/NixOS-WSL/issues</bugTrackerUrl>
     <tags>nixos-wsl nixos nix wsl linux distro foss</tags>

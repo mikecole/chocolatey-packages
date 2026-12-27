@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>qsynth</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/rncbc/qsynth/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://qsynth.sourceforge.io/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/qsynth.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@b61ed203841c673b465a399c7c95a4832cf7414e/icons/qsynth.png</iconUrl>
     <description><![CDATA[Qsynth is a graphical interface for FluidSynth, a software synthesizer that plays MIDI with SoundFont files. Use it to load SoundFonts, adjust reverb, chorus and gain, and run several synthesizer engines at once.
 
 Qsynth is free and open-source software, licensed under the GPL-2.0 or later.

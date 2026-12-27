@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>loopmidi</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.tobias-erichsen.de/software/loopmidi.html</licenseUrl>
     <projectUrl>https://www.tobias-erichsen.de/software/loopmidi.html</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/loopmidi.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@1ae45248861e16d173796d7085fd0b24789c5bb7/icons/loopmidi.png</iconUrl>
     <description><![CDATA[loopMIDI makes virtual MIDI ports, so that music programs on the same computer can send MIDI to each other without a cable or a MIDI interface. Create a port in loopMIDI, then choose it as the output in one program and as the input in another.
 
 The ports exist while loopMIDI is running, and only for your own user account. Closing its window leaves it running in the notification area.

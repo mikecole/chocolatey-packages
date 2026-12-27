@@ -11,7 +11,7 @@
     <projectUrl>http://www.dvdflick.net/</projectUrl>
     <copyright>Copyright 2006-2009 Dennis Meuwissen</copyright>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/363cce04/icons/dvdflick.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3918a9c6d4ce0441d7aef9229a628d0f35f1ee28/icons/dvdflick.png</iconUrl>
     <tags>dvd video</tags>
     <summary>DVD authoring tool</summary>
     <description>

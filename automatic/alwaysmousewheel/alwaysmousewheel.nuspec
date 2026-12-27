@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>alwaysmousewheel</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.softwareok.com/?seite=Microsoft/AlwaysMouseWheel/Eula</licenseUrl>
     <projectUrl>https://www.softwareok.com/?seite=Microsoft/AlwaysMouseWheel</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/alwaysmousewheel.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7b8271164af48aef17ca2c5f21dedb0f582936f2/icons/alwaysmousewheel.png</iconUrl>
     <description><![CDATA[AlwaysMouseWheel makes the mouse wheel scroll the window that's under the pointer, even when you're working in another window. You don't have to click a window first to scroll it.
 
 AlwaysMouseWheel is freeware by Nenad Hrg.

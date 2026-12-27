@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>zowe-cli</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/zowe/zowe-cli/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://www.zowe.org/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/zowe-cli.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@68644491c93eabb410265ec928c075fc2a25fba0/icons/zowe-cli.png</iconUrl>
     <description><![CDATA[Zowe CLI works with IBM z/OS mainframes from the command line. It can submit jobs and read their output, manage data sets and Unix files, and issue TSO and console commands. You can use it in scripts and add plug-ins.
 
 Zowe is a project of the Open Mainframe Project. It's free and open-source software, licensed under the EPL-2.0 license.

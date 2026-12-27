@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>officeconnect</id>
@@ -8,7 +8,7 @@
     <owners>cole.mike</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <projectUrl>https://adaptiveplanning.doc.workday.com/r/0BUDwnxyZl6BbmOU9di~AA/root</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/officeconnect.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@46953dab00c054778de274e404576b11c5369f07/icons/officeconnect.png</iconUrl>
     <description><![CDATA[OfficeConnect is an add-in for Microsoft Excel, Word and PowerPoint that connects to Workday Adaptive Planning. You can build reports with your Adaptive Planning data in Office documents, and refresh them when the data changes.
 
 ## Package notes

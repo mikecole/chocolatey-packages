@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>rocq-platform</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/rocq-prover/platform/blob/main/README.md</licenseUrl>
     <projectUrl>https://rocq-prover.org/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/rocq-platform.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@df0de028cf2df5e31ecab6e32595dc1e01b57101/icons/rocq-platform.png</iconUrl>
     <description><![CDATA[Rocq, known as Coq until version 9, is an interactive proof assistant. You write definitions, programs and theorems in its language, and it checks the proofs.
 
 The Rocq Platform is the Rocq team's distribution of it: the Rocq prover, the RocqIDE editor, the language servers for VS Code, and a tested set of libraries and plugins such as Mathematical Components, Stdlib, Equations, Iris, Interval and Elpi.

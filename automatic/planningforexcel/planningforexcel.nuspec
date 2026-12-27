@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>planningforexcel</id>
@@ -8,7 +8,7 @@
     <owners>cole.mike</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <projectUrl>https://adaptiveplanning.doc.workday.com/r/0BUDwnxyZl6BbmOU9di~AA/K0f~obSBNFPAhewCwv~smw</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/planningforexcel.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@1f7703b4cf289dd42bdeee8eb31c74c9da4d731c/icons/planningforexcel.png</iconUrl>
     <description><![CDATA[Planning for Excel is an add-in for Microsoft Excel that connects to Workday Adaptive Planning. You can open your Adaptive Planning sheets in Excel, edit them there, and submit the changes.
 
 ## Package notes

@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>send-anywhere</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://send-anywhere.com/terms</licenseUrl>
     <projectUrl>https://send-anywhere.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/send-anywhere.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@0f26fdb3475343fda3b390a1463a50162b0f4de8/icons/send-anywhere.png</iconUrl>
     <description><![CDATA[Send Anywhere sends files of any type to your other devices or to other people. Give the other device a six-digit key, or share a link. The files are sent as they are, without changing them.
 
 ## Package notes

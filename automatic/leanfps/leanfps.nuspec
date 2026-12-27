@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>leanfps</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/Jamailar/leanfps/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://leanfps.com/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/leanfps.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@acb60532d3f99d08c298e8ef6f19c6773042b1de/icons/leanfps.png</iconUrl>
     <description><![CDATA[LeanFPS adjusts Windows while you play a game, with settings such as the power plan, processor core parking and process priority. It measures your frame rate in every session, so you can see whether a change helped. It saves each setting's previous value and can put it back.
 
 LeanFPS is free and open-source software, licensed under the MIT license. Some extra features need a paid Pro license.

@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>llama-cpp</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/ggml-org/llama.cpp/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://github.com/ggml-org/llama.cpp</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/llama-cpp.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7afadf9660d88a80af6b5cac365991b34f4a46ba/icons/llama-cpp.png</iconUrl>
     <description><![CDATA[llama.cpp runs large language models (LLMs) on your own computer. You can chat with a model in the terminal, or start a server with a web page and an API like OpenAI's. It uses models in the GGUF format, and can download them from Hugging Face.
 
 Chat with a model:

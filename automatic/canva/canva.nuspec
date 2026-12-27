@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>canva</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.canva.com/policies/terms-of-use/</licenseUrl>
     <projectUrl>https://www.canva.com/download/windows/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/canva.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@8c885c7e5cfa2260fa1a67917bb874794c2341ba/icons/canva.png</iconUrl>
     <description><![CDATA[Canva is a design tool for people without design training. Start from a template or an empty page, and make social media posts, presentations, posters, documents, videos and more by dragging text, photos and shapes into place. You can work on a design together with others.
 
 ### Notes

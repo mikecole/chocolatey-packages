@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>exist-db</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/eXist-db/exist/blob/develop/LICENSE</licenseUrl>
     <projectUrl>https://exist-db.org/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/exist-db.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c5730036a66aae252e855315339af99ae99c21b4/icons/exist-db.png</iconUrl>
     <description><![CDATA[eXist-db is a database for XML documents, and a platform for building applications with them. You query it with XQuery, and it includes a web dashboard, a browser-based editor (eXide) and REST and WebDAV access.
 
 eXist-db is free and open-source software, licensed under the LGPL-2.1.

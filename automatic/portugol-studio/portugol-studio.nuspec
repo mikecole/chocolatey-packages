@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>portugol-studio</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/UNIVALI-LITE/Portugol-Studio/blob/master/LICENSE.md</licenseUrl>
     <projectUrl>https://univali-lite.github.io/Portugol-Studio/</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/portugol-studio.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@60104be23727988ff0608c74b4293bb953a4292f/icons/portugol-studio.png</iconUrl>
     <description><![CDATA[Portugol Studio is an environment for learning to program, for Portuguese speakers. Programs are written in Portugol, a simple language with Portuguese keywords. It includes an editor, a debugger, examples and help. The program itself is in Portuguese.
 
 *Portugol Studio é um ambiente para aprender a programar em português, com editor, depurador, exemplos e ajuda.*

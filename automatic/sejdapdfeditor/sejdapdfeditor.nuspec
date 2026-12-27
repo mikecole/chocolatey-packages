@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>sejdapdfeditor</id>
@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.sejda.com/eula</licenseUrl>
     <projectUrl>https://www.sejda.com/desktop</projectUrl>
-    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/sejdapdfeditor.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@db47201d248aabfbd5f2f4fec0f45873f0121043/icons/sejdapdfeditor.png</iconUrl>
     <description><![CDATA[Sejda PDF Desktop edits PDF files on your own computer, without uploading them. Change text and images, fill in and sign forms, merge, split, compress, convert and OCR documents.
 
 It's free to use with daily limits: 3 tasks a day, for documents of up to 50 MB or 200 pages. A paid license removes the limits.
