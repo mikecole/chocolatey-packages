@@ -21,11 +21,16 @@ Remove-Item -LiteralPath $packageArgs.fileFullPath -Force
 $new = @(Get-ChildItem -LiteralPath $unpacked -Directory)
 if ($new.Count -ne 1 -or -not (Test-Path -LiteralPath (Join-Path $new[0].FullName 'Umi-OCR.exe'))) { throw 'The download has unexpected contents' }
 
-$running = Get-Process Umi-OCR, RapidOCR-json -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$folder\*" }
-if ($running) {
-  Write-Warning 'Closing Umi-OCR. Start it again afterwards.'
-  $running | Stop-Process -Force
-  $running | Wait-Process -Timeout 15 -ErrorAction SilentlyContinue
+# Close a running Umi-OCR. Windows can keep the program file locked for a moment after that
+$program = Join-Path $folder 'Umi-OCR.exe'
+for ($i = 0; Test-Path -LiteralPath $program; $i++) {
+  $running = Get-Process Umi-OCR, RapidOCR-json -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$folder\*" }
+  if ($running) {
+    Write-Warning 'Closing Umi-OCR.'
+    $running | Stop-Process -Force -ErrorAction SilentlyContinue
+    $running | Wait-Process -Timeout 15 -ErrorAction SilentlyContinue
+  }
+  try { Remove-Item -LiteralPath $program -Force } catch { if ($i -ge 15) { throw } else { Start-Sleep -Seconds 1 } }
 }
 
 # Remove the previous version, but keep the settings, logs and plugins
