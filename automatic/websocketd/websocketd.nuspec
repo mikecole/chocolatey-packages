@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>websocketd</id>
+    <version>0.4.1</version>
+    <title>websocketd WebSocket Server</title>
+    <authors>Joe Walnes and the websocketd authors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/joewalnes/websocketd/blob/main/LICENSE</licenseUrl>
+    <projectUrl>http://websocketd.com/</projectUrl>
+    <description><![CDATA[websocketd makes a command line program available over a WebSocket. Your program only has to read and write lines of text, in any programming language.
+
+* Starts your program for each connection, and stops it when the connection closes
+* Sends each line that your program writes to the browser, and the other way around
+* Can also serve web pages and CGI scripts
+* Has a test page, where you can try your program in the browser
+* Supports encrypted connections
+
+### Usage
+
+`websocketd --port=8080 python count.py` makes the program `count.py` available at `ws://localhost:8080/`.
+
+`websocketd --port=8080 --devconsole python count.py` also adds the test page, at http://localhost:8080.
+
+### Notes
+
+- **Security:** by default, other computers on the network and any web page that you open can connect to it and run your program. `--address=127.0.0.1` limits it to your own computer, and `--sameorigin=true` to its own web pages.
+- Python can hold back its output. Use `python -u`, or `print(..., flush=True)` in your program.
+- Version 0.4.1 is from 2021.
+]]></description>
+    <summary>Turns any command line program into a WebSocket server.</summary>
+    <releaseNotes>https://github.com/joewalnes/websocketd/releases/tag/v0.4.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/websocketd</packageSourceUrl>
+    <copyright>Copyright (c) 2014 Joe Walnes and the websocketd authors</copyright>
+    <projectSourceUrl>https://github.com/joewalnes/websocketd</projectSourceUrl>
+    <docsUrl>https://github.com/joewalnes/websocketd/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/joewalnes/websocketd/issues</bugTrackerUrl>
+    <tags>websocketd websocket server stdin stdout scripts cli developer-tools foss</tags>
+  </metadata>
+</package>

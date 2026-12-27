@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>grpcurl</id>
+    <version>1.9.4</version>
+    <title>gRPCurl Command Line Client</title>
+    <authors>Fullstory</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/fullstorydev/grpcurl/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/fullstorydev/grpcurl</projectUrl>
+    <description><![CDATA[gRPCurl is a command line tool for gRPC servers. These use a binary format that tools like curl can't read, so gRPCurl converts your messages from and to JSON.
+
+* Calls any method of a server, including those that stream data
+* Lists the services and methods of a server, and describes their messages
+* Gets that information from the server, from `.proto` files or from protoset files
+* Supports TLS, client certificates and your own headers
+
+### Usage
+
+`grpcurl -plaintext localhost:50051 list` shows the services of a server without encryption.
+
+`grpcurl -plaintext localhost:50051 describe helloworld.Greeter` describes a service.
+
+`grpcurl -d @ -plaintext localhost:50051 helloworld.Greeter/SayHello < message.json` calls a method with the message in a file.
+
+### Notes
+
+- To list services without `.proto` files, the server must support reflection.
+- Windows PowerShell removes the quotes from JSON on the command line. Put the message in a file or pipe it to `grpcurl -d @`.
+]]></description>
+    <summary>Calls gRPC servers from the command line, like curl does for websites.</summary>
+    <releaseNotes>https://github.com/fullstorydev/grpcurl/releases/tag/v1.9.4</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/grpcurl</packageSourceUrl>
+    <copyright>Copyright (c) 2017 Fullstory, Inc</copyright>
+    <docsUrl>https://github.com/fullstorydev/grpcurl/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/fullstorydev/grpcurl/issues</bugTrackerUrl>
+    <tags>grpcurl grpc curl protobuf api testing cli developer-tools foss</tags>
+  </metadata>
+</package>

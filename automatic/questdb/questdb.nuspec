@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>questdb</id>
+    <version>10.4.0</version>
+    <title>QuestDB Time Series Database</title>
+    <authors>QuestDB</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/questdb/questdb/blob/master/LICENSE.txt</licenseUrl>
+    <projectUrl>https://questdb.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/questdb.png</iconUrl>
+    <description><![CDATA[QuestDB is a database for time series, such as prices, measurements and logs. It takes in a lot of data quickly, and you query it with SQL.
+
+* Has a web page for running queries, drawing charts and importing CSV files
+* Adds SQL commands for working with time, such as `SAMPLE BY` and `ASOF JOIN`
+* Works with programs and libraries for PostgreSQL
+* Takes in data over HTTP and TCP with the InfluxDB Line Protocol
+* Reads and writes Parquet files
+
+### Usage
+
+`questdb -d C:\questdb` starts the database, and keeps its data and settings in `C:\questdb`. Open http://localhost:9000 to use it, and press `Ctrl+C` to stop it.
+
+`questdb install -d C:\questdb` sets it up as a Windows service that starts with the computer, and `questdb start` starts it. Run these as administrator. `questdb stop` and `questdb remove` stop and remove the service.
+
+### Notes
+
+- **Always choose a folder with `-d`.** Without it, QuestDB makes a folder `qdbroot` in the current folder. For the service, use a full path without spaces.
+- **Security:** by default, its web page has no login, and other computers on the network can use the database, unless your firewall blocks that. You can change this in `conf\server.conf` in your data folder.
+- **Privacy:** it collects data about how it is used. `telemetry.enabled=false` in `conf\server.conf` turns that off.
+- It comes with its own Java, so you don't need to install that.
+- The package doesn't set up the service by itself. An upgrade restarts the service if you have set it up, and uninstalling the package removes it.
+- Uninstalling it leaves your data folder.
+]]></description>
+    <summary>A fast SQL database for data with timestamps.</summary>
+    <releaseNotes>https://github.com/questdb/questdb/releases/tag/10.4.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/questdb</packageSourceUrl>
+    <copyright>Copyright (c) QuestDB</copyright>
+    <projectSourceUrl>https://github.com/questdb/questdb</projectSourceUrl>
+    <docsUrl>https://questdb.com/docs/</docsUrl>
+    <bugTrackerUrl>https://github.com/questdb/questdb/issues</bugTrackerUrl>
+    <tags>questdb database time-series sql timeseries analytics market-data server foss</tags>
+  </metadata>
+</package>
