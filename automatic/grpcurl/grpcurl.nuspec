@@ -28,7 +28,7 @@
 ### Notes
 
 - To list services without `.proto` files, the server must support reflection.
-- Windows PowerShell removes the quotes from JSON on the command line. Put the message in a file or pipe it to `grpcurl -d @`.
+- Windows PowerShell removes the quotes from JSON on the command line, and doesn't support `<`. Put the message in a file, and use the last command above in the Command Prompt.
 ]]></description>
     <summary>Calls gRPC servers from the command line, like curl does for websites.</summary>
     <releaseNotes>https://github.com/fullstorydev/grpcurl/releases/tag/v1.9.4</releaseNotes>
