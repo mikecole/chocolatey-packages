@@ -31,7 +31,10 @@ foreach ($extension in $types.Keys) {
   $type = $types[$extension]
   $key = Get-Item -LiteralPath "$classes\$extension" -ErrorAction SilentlyContinue
   if ($key -and $key.GetValue('') -eq $type -and -not (Test-Path -LiteralPath "$classes\$type")) {
-    Remove-ItemProperty -LiteralPath $key.PSPath -Name '(default)' -ErrorAction SilentlyContinue
-    Remove-ItemProperty -LiteralPath $key.PSPath -Name "$($type)_backup" -ErrorAction SilentlyContinue
+    # Remove-ItemProperty can't remove a default value
+    $writable = $key.OpenSubKey('', $true)
+    $writable.DeleteValue('', $false)
+    $writable.DeleteValue("$($type)_backup", $false)
+    $writable.Close()
   }
 }
