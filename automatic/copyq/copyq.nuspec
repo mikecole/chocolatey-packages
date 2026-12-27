@@ -34,6 +34,7 @@ An upgrade keeps the choices you made before, so you don't have to repeat these 
 - An upgrade closes CopyQ. Start it again afterwards.
 - The package doesn't start CopyQ after the installation, as earlier versions did.
 - The `/ToggleShortcut` parameter of earlier versions is gone. You can set a shortcut in CopyQ under File > Preferences > Shortcuts.
+- CopyQ hides its window in screenshots and shared screens, to protect what you copied. You can turn that off in its preferences.
 - CopyQ keeps what you copy on your computer, and that can include passwords. Uninstalling it leaves your history and settings in `%APPDATA%\copyq`.
 ]]></description>
     <summary>A clipboard manager that keeps a searchable history, with editing and scripting features.</summary>
