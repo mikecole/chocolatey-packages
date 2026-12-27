@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>voicebox</id>
+    <version>0.7.3</version>
+    <title>Voicebox AI Voice Studio</title>
+    <authors>Jamie Pine</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/jamiepine/voicebox/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://voicebox.sh/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@762a7eb1d976265d6d3381dd7e285954100e92d3/icons/voicebox.png</iconUrl>
+    <description><![CDATA[Voicebox is a voice studio that runs AI models on your own computer instead of in the cloud.
+
+* Generates speech from text in 23 languages, with a choice of speech engines
+* Clones a voice from a short recording, or uses one of the ready-made voices
+* Types what you say into any app, with a global hotkey
+* Combines several voices into conversations, podcasts and audiobooks
+* Can be used by other programs and AI agents through a local API and MCP
+
+### Notes
+
+- The download is about 570 MB. The AI models are not included: the app downloads each one when you first use it, from about 350 MB to 8 GB.
+- It needs 8 GB of memory. It works without a graphics card, but an NVIDIA card makes it much faster.
+- Only clone voices that you have permission to use. See the project's [rules for responsible use](https://github.com/jamiepine/voicebox/blob/main/RESPONSIBLE_USE.md).
+- It is installed for all users, and can update itself.
+- Uninstalling it leaves your voices and recordings in `%APPDATA%`, and the models in `%USERPROFILE%\.cache\huggingface`.
+]]></description>
+    <summary>Generates speech, clones voices and turns speech into text, all on your own computer.</summary>
+    <releaseNotes>https://github.com/jamiepine/voicebox/releases/tag/v0.7.3</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/voicebox</packageSourceUrl>
+    <copyright>Copyright (c) 2026 Voicebox Contributors</copyright>
+    <projectSourceUrl>https://github.com/jamiepine/voicebox</projectSourceUrl>
+    <docsUrl>https://github.com/jamiepine/voicebox/tree/main/docs/content/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/jamiepine/voicebox/issues</bugTrackerUrl>
+    <tags>voicebox text-to-speech tts voice-cloning speech-to-text dictation ai local whisper foss</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="109.0" />
+    </dependencies>
+  </metadata>
+</package>
