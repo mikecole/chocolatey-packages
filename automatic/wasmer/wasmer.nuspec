@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>wasmer</id>
+    <version>7.6.0</version>
+    <title>Wasmer WebAssembly Runtime</title>
+    <authors>Wasmer, Inc.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/wasmerio/wasmer/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://wasmer.io/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f03b09c1a116f39f6d6c39d4f5b82580a502f06b/icons/wasmer.png</iconUrl>
+    <description><![CDATA[Wasmer runs programs that were compiled to WebAssembly. They run in a sandbox, and can only use the files and the network that you allow.
+
+* Runs `.wasm` files, and packages from the Wasmer registry
+* Starts quickly, and uses little memory
+* Has Python, Bash and other programs that are ready to run
+* Can turn a WebAssembly program into a Windows program
+* Has a C library for using it in your own apps
+
+### Usage
+
+`wasmer run my-program.wasm` runs a program.
+
+`wasmer run python/python -- -c "print('Hello')"` downloads Python from the registry and runs it.
+
+### Notes
+
+- Open a new terminal after the installation, so that it finds `wasmer`.
+- It needs about 800 MB of disk space, most of it for the library for your own apps.
+- **Privacy:** Wasmer sends usage data to its makers. `wasmer config set telemetry.enabled false` turns that off.
+- Update it with `choco upgrade wasmer` and not with `wasmer self-update`, which Chocolatey doesn't know about.
+- Uninstalling it leaves your settings and downloaded packages in `%USERPROFILE%\.wasmer`.
+]]></description>
+    <summary>Runs WebAssembly programs in a sandbox, from the command line.</summary>
+    <releaseNotes>https://github.com/wasmerio/wasmer/releases/tag/v7.6.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/wasmer</packageSourceUrl>
+    <copyright>Copyright (c) 2019-present Wasmer, Inc. and its affiliates</copyright>
+    <projectSourceUrl>https://github.com/wasmerio/wasmer</projectSourceUrl>
+    <docsUrl>https://docs.wasmer.io/</docsUrl>
+    <bugTrackerUrl>https://github.com/wasmerio/wasmer/issues</bugTrackerUrl>
+    <tags>wasmer webassembly wasm wasi wasix runtime sandbox cli developer-tools foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.44.35211" />
+    </dependencies>
+  </metadata>
+</package>
