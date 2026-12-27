@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>rexuiz</id>
-    <version>2.5.5.260531</version>
+    <version>2.5.6.261227</version>
     <title>Rexuiz</title>
     <authors>kasymovga, Rexuiz contributors</authors>
     <owners>cole.mike</owners>

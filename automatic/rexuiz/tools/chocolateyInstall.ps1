@@ -1,12 +1,12 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 
 $packageArgs = @{
   packageName    = 'rexuiz'
   unzipLocation  = $toolsDir
   # Has both the 64-bit and the 32-bit game, but this package only sets up the 64-bit one
-  url64bit       = 'https://sourceforge.net/projects/rexuiz/files/Rexuiz-2.5.5-260531.zip/download'
-  checksum64     = '93a2039174df3b2aed5f697e0b5793ef69b650a9b8e05554ef0235b3aa3bb8b9'
+  url64bit       = 'https://sourceforge.net/projects/rexuiz/files/Rexuiz-2.5.6-261227.zip/download'
+  checksum64     = 'f9fe7ee89ada86bdc96a29ca48e5238431021c0058c97e5b5a4ad8fe712945ab'
   checksumType64 = 'sha256'
 }
 

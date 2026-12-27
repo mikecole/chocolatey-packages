@@ -3,8 +3,8 @@
 $packageArgs = @{
   packageName    = 'leanfps'
   fileType       = 'exe'
-  url64bit       = 'https://dl.leanfps.com/windows/0.5.1/LeanFPS-Setup-0.5.1.exe'
-  checksum64     = '05910de3b24e8aa5d5b8e804ddedb81c808431dc366ce31e4d7a83b015eba82a'
+  url64bit       = 'https://dl.leanfps.com/windows/0.6.0/LeanFPS-Setup-0.6.0.exe'
+  checksum64     = 'b0df787a458b2f3ab8da02194f3865487496d2ac3f131f06076256d122e87f17'
   checksumType64 = 'sha256'
   silentArgs     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-'
   validExitCodes = @(0)
