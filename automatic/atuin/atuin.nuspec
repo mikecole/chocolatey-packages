@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>atuin</id>
+    <version>18.29.0</version>
+    <title>Atuin Shell History</title>
+    <authors>Atuin, Inc.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/atuinsh/atuin/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://atuin.sh/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/atuin.png</iconUrl>
+    <description><![CDATA[Atuin replaces the history of your shell with a database that you can search. Press Ctrl+R to find a command that you ran before.
+
+* Remembers when and where a command ran, how long it took and whether it worked
+* Filters by folder, computer or session
+* Can sync the history between computers, encrypted from end to end
+* Can also keep and search the sessions of AI coding agents
+* Works with PowerShell, Nushell, Bash, Zsh and other shells
+
+### Usage
+
+Run this once after the installation, then open a new PowerShell window:
+
+`atuin setup`
+
+It asks what you want to use, and adds Atuin to your PowerShell profile. This package doesn't change your profile itself.
+
+### Notes
+
+- You don't need an account. Only the sync needs one.
+- An upgrade or uninstall stops Atuin's background service, if you turned that on.
+- Uninstalling it leaves your history and the line in your PowerShell profile. Remove the line with `atuin init` from the profile yourself.
+]]></description>
+    <summary>Keeps your shell history in a database, with a better search and optional sync.</summary>
+    <releaseNotes>https://github.com/atuinsh/atuin/releases/tag/v18.29.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/atuin</packageSourceUrl>
+    <copyright>Copyright (c) 2026 Atuin, Inc.</copyright>
+    <projectSourceUrl>https://github.com/atuinsh/atuin</projectSourceUrl>
+    <docsUrl>https://docs.atuin.sh/latest/</docsUrl>
+    <bugTrackerUrl>https://github.com/atuinsh/atuin/issues</bugTrackerUrl>
+    <tags>atuin shell history search powershell terminal sync ctrl-r cli foss</tags>
+  </metadata>
+</package>

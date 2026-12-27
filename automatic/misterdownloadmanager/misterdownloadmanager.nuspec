@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>misterdownloadmanager</id>
+    <version>0.6.1</version>
+    <title>Mister Download Manager</title>
+    <authors>Ahmed Nefzaoui</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/anefzaoui/misterdownloadmanager/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://misterdownloadmanager.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/misterdownloadmanager.png</iconUrl>
+    <description><![CDATA[Mister Download Manager (MDM) downloads files with several connections at once, and continues downloads that were interrupted. Its window looks like that of Internet Download Manager.
+
+* Takes over downloads from Chrome, Edge, Firefox and other browsers with an extension
+* Downloads videos from web pages
+* Downloads and seeds torrents
+* Has categories, queues, a schedule and speed limits
+* Is available in 87 languages
+
+### Notes
+
+- It is installed for all users, and can update itself.
+- To take over downloads, it needs its extension in your browser. The app helps you add it.
+- `.torrent` files and magnet links open with it afterwards, unless you chose another app for them.
+- It doesn't start with Windows. You can turn that on in its options.
+- Only download what you have the rights to.
+- Uninstalling it leaves your download list and settings in `%APPDATA%\misterdownloadmanager`. Your downloaded files are not touched.
+]]></description>
+    <summary>A free download manager for files, videos and torrents, with browser extensions.</summary>
+    <releaseNotes>https://github.com/anefzaoui/misterdownloadmanager/releases/tag/v0.6.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/misterdownloadmanager</packageSourceUrl>
+    <copyright>Copyright (C) 2026 Ahmed Nefzaoui</copyright>
+    <projectSourceUrl>https://github.com/anefzaoui/misterdownloadmanager</projectSourceUrl>
+    <docsUrl>https://github.com/anefzaoui/misterdownloadmanager/blob/main/docs/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/anefzaoui/misterdownloadmanager/issues</bugTrackerUrl>
+    <tags>misterdownloadmanager mdm download-manager downloads torrent video accelerator browser foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.40.33810" />
+    </dependencies>
+  </metadata>
+</package>

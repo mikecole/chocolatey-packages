@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>mdbook</id>
+    <version>0.5.4</version>
+    <title>mdBook (Markdown to Book)</title>
+    <authors>Mathieu David, Michael-F-Bryan, Matt Ickstadt</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/rust-lang/mdBook/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/rust-lang/mdBook</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/mdbook.png</iconUrl>
+    <description><![CDATA[mdBook turns a folder of Markdown files into a website with chapters, search and themes. The Rust project uses it for its own books, such as The Rust Programming Language.
+
+* Has a table of contents, built-in search, and light and dark themes
+* Highlights code in many languages
+* Shows a live preview that updates when you save a file
+* Can be extended with preprocessors and other output formats
+
+### Usage
+
+`mdbook init my-book` makes a new book.
+
+`mdbook serve my-book --open` shows it in your browser while you write.
+
+`mdbook build my-book` makes the website.
+
+### Notes
+
+- An upgrade or uninstall stops a running `mdbook serve`.
+]]></description>
+    <summary>Makes online books and documentation from Markdown files.</summary>
+    <releaseNotes>https://github.com/rust-lang/mdBook/releases/tag/v0.5.4</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/mdbook</packageSourceUrl>
+    <copyright>Copyright (c) The mdBook contributors</copyright>
+    <docsUrl>https://rust-lang.github.io/mdBook/</docsUrl>
+    <bugTrackerUrl>https://github.com/rust-lang/mdBook/issues</bugTrackerUrl>
+    <tags>mdbook markdown book documentation static-site rust gitbook cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>

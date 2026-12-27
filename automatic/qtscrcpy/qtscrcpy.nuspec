@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>qtscrcpy</id>
+    <version>4.2.1</version>
+    <title>QtScrcpy Android Mirroring</title>
+    <authors>barry-ran</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/barry-ran/QtScrcpy/blob/dev/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/barry-ran/QtScrcpy</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/qtscrcpy.png</iconUrl>
+    <description><![CDATA[QtScrcpy shows and controls Android phones and tablets over USB or the network. It is based on scrcpy, and adds a window with all the options.
+
+* Controls the device with mouse and keyboard
+* Maps keys to touches, for example for games
+* Controls several devices at once
+* Records the screen and takes screenshots
+* Installs apps and copies files by drag and drop
+* Doesn't need root, and leaves nothing installed on the device
+
+### Notes
+
+- Turn on USB debugging in the developer options of the device first.
+- It is added to the Start menu for all users, and `QtScrcpy` works on the command line.
+- ADB is included. An upgrade or uninstall stops QtScrcpy and its ADB.
+- Settings and your own key maps are in `%APPDATA%\QtScrcpy`. Uninstalling it leaves them there.
+]]></description>
+    <summary>Shows the screen of an Android device on your computer, and controls it.</summary>
+    <releaseNotes>https://github.com/barry-ran/QtScrcpy/releases/tag/v4.2.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/qtscrcpy</packageSourceUrl>
+    <copyright>Copyright (C) 2019-2025 Rankun</copyright>
+    <docsUrl>https://github.com/barry-ran/QtScrcpy/blob/dev/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/barry-ran/QtScrcpy/issues</bugTrackerUrl>
+    <tags>qtscrcpy android screen-mirroring scrcpy remote-control phone adb games foss</tags>
+  </metadata>
+</package>

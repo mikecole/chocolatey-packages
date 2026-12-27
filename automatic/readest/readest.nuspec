@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>readest</id>
+    <version>0.12.26</version>
+    <title>Readest Ebook Reader</title>
+    <authors>Readest</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/readest/readest/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://readest.com/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/readest.png</iconUrl>
+    <description><![CDATA[Readest opens ebooks in EPUB, MOBI, AZW3, FB2, CBZ, PDF, TXT and other formats, and keeps them in a library.
+
+* Lets you change fonts, layout and colors, and read in pages or by scrolling
+* Highlights text, and adds bookmarks and notes
+* Searches in a book or in the whole library
+* Looks up words, and translates sentences or whole books
+* Reads books aloud
+* Shows two books side by side
+* Connects to OPDS catalogs, Calibre and KOReader
+
+### Notes
+
+- It is installed for all users, and can update itself.
+- EPUB, MOBI, AZW, AZW3 and FB2 files open with it afterwards, unless you chose another app for them.
+- You don't need an account. An account syncs your books and notes with your other devices.
+- It can't open books with copy protection (DRM).
+- Uninstalling it leaves your library and settings.
+]]></description>
+    <summary>An ebook reader with a library, notes and highlights, and sync between devices.</summary>
+    <releaseNotes>https://github.com/readest/readest/releases/tag/v0.12.26</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/readest</packageSourceUrl>
+    <copyright>Copyright (c) Readest</copyright>
+    <projectSourceUrl>https://github.com/readest/readest</projectSourceUrl>
+    <docsUrl>https://github.com/readest/readest/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/readest/readest/issues</bugTrackerUrl>
+    <tags>readest ebook reader epub pdf mobi azw3 books library annotations foss</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="109.0" />
+    </dependencies>
+  </metadata>
+</package>
