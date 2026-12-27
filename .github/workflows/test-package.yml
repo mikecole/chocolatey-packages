@@ -57,86 +57,9 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          $ErrorActionPreference = 'Continue'; $ProgressPreference = 'SilentlyContinue'
-          $src = Get-Content .github\scripts\Test-Package.ps1 -Raw
-          $OutputDir = "$env:RUNNER_TEMP\test-package"; mkdir $OutputDir -Force | Out-Null; $w = "$env:RUNNER_TEMP\w"; mkdir $w -Force | Out-Null
-          $ast = [System.Management.Automation.Language.Parser]::ParseInput($src, [ref]$null, [ref]$null)
-          $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -match 'Screenshot' }, $true) | ForEach-Object { Invoke-Expression $_.Extent.Text }
-          function Keys { Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName | ForEach-Object { "$($_.DisplayName) | $($_.DisplayVersion) | $($_.UninstallString) | $($_.QuietUninstallString)" } }
-          function Info($f) { Get-Item $f | ForEach-Object { "$($_.Name) $($_.Length) ver=$($_.VersionInfo.FileVersion) prod=$($_.VersionInfo.ProductName) sig=$((Get-AuthenticodeSignature $_.FullName).SignerCertificate.Subject) sha256=$((Get-FileHash $_.FullName).Hash)" } }
-          "PROBE start z $env:LAUNCH"
-          $ErrorActionPreference = 'Continue'; $ProgressPreference='SilentlyContinue'; $id=$env:LAUNCH; $c='C:\ProgramData\chocolatey'
-          $G='https://github.com'
-          $cfg=@{
-           'seelen-ui'=@("$G/eythaann/Seelen-UI/releases/download/v2.8.13/Seelen.UI_2.8.13_x64-setup.exe",'/S','Seelen|slu-','https://seelen.io/apps/seelen-ui')
-           'wasmtime'=@('','','wasmtime','https://wasmtime.dev/ https://docs.wasmtime.dev/')
-           'tinygo'=@('','','tinygo','https://tinygo.org/ https://tinygo.org/docs/ https://tinygo.org/docs/reference/microcontrollers/')
-           'ast-grep'=@('','','ast-grep|\\sg\.','https://ast-grep.github.io/ https://ast-grep.github.io/guide/introduction.html')
-           'electerm'=@("$G/electerm/electerm/releases/download/v6.6.6/electerm-6.6.6-win-x64-installer.exe",'/S /currentuser','electerm','https://electerm.org/ https://github.com/electerm/electerm/wiki')
-           'archisteamfarm'=@('','','ArchiSteam','https://github.com/JustArchiNET/ArchiSteamFarm/wiki https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ')
-           'broot'=@('','','broot','https://dystroy.org/broot/ https://dystroy.org/broot/install/')
-           'koboldcpp'=@('','','kobold','https://koboldcpp.net/ https://github.com/LostRuins/koboldcpp/wiki')
-           'git-cliff'=@('','','git-cliff','https://git-cliff.org/ https://git-cliff.org/docs/')
-           'rnote'=@("$G/flxzt/rnote/releases/download/v0.14.1/rnote-win-installer-0.14.1-x86_64.exe",'/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ALLUSERS','Rnote','https://rnote.flxzt.net/')
-           'buf'=@('','','\\buf\b|^buf$','https://buf.build/ https://buf.build/docs/cli/')
-           'mailpit'=@('','','mailpit','https://mailpit.axllent.org/ https://mailpit.axllent.org/docs/')
-           'dufs'=@('','','dufs','')
-           'stranslate'=@("$G/STranslate/STranslate/releases/download/v2.0.11/STranslate-win-Setup.exe",'--silent','STranslate','https://stranslate.zggsong.com/')
-           'vesktop'=@("$G/Vencord/Vesktop/releases/download/v1.7.2/Vesktop-Setup-1.7.2.exe",'/S /currentuser','Vesktop','https://vesktop.dev/')
-          }[$id]; $rx=$cfg[2]
-          foreach ($u in $cfg[3] -split ' ' | Where-Object { $_ }) { try { "URL $((Invoke-WebRequest $u -UseBasicParsing -TimeoutSec 20).StatusCode) $u" } catch { "URL BAD $u $($_.Exception.Message)" } }
-          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
-          function Shot($n) { $r=[Windows.Forms.Screen]::PrimaryScreen.Bounds; $m=New-Object Drawing.Bitmap $r.Width,$r.Height; [Drawing.Graphics]::FromImage($m).CopyFromScreen(0,0,0,0,$m.Size); $m.Save("$pwd\u.png"); $x=[Convert]::ToBase64String([IO.File]::ReadAllBytes("$pwd\u.png")); "B64START $n"; for($i=0;$i -lt $x.Length;$i+=4000){ "B64 " + $x.Substring($i,[Math]::Min(4000,$x.Length-$i)) }; "B64END" }
-          function State { Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*','HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' -ea 0 | Where-Object { $_.DisplayName -match $rx } | ForEach-Object { "  KEY $($_.DisplayName) | $($_.DisplayVersion) | $($_.PSPath -replace '.*::HKEY_','' -replace 'SOFTWARE.*Uninstall','') | $($_.UninstallString)" }
-           'C:\Users\Public\Desktop',"$HOME\Desktop",'C:\ProgramData\Microsoft\Windows\Start Menu\Programs',"$env:APPDATA\Microsoft\Windows\Start Menu\Programs" | ForEach-Object { Get-ChildItem $_ -Recurse -Filter *.lnk -ea 0 } | Where-Object FullName -match $rx | ForEach-Object { "  LNK $($_.FullName) -> $((New-Object -Com WScript.Shell).CreateShortcut($_.FullName).TargetPath)" }
-           'C:\','C:\Program Files','C:\Program Files (x86)',"$env:LOCALAPPDATA\Programs",$env:LOCALAPPDATA,$env:APPDATA,$HOME | ForEach-Object { Get-ChildItem $_ -Directory -Force -ea 0 } | Where-Object Name -match $rx | ForEach-Object { "  DIR $($_.FullName) $((Get-ChildItem $_.FullName -Recurse -File -Force -ea 0 | Measure-Object).Count) files" }
-           foreach ($r in 'HKLM:\SOFTWARE','HKLM:\SOFTWARE\WOW6432Node','HKCU:\SOFTWARE') { Get-ChildItem $r -ea 0 | Where-Object { $_.PSChildName -match $rx -or "$($_.GetValue('InstallLocation'))" -match $rx } | ForEach-Object { "  REG $($_.Name) $($_.GetValue('InstallLocation'))" } }
-           foreach ($r in [Microsoft.Win32.Registry]::CurrentUser,[Microsoft.Win32.Registry]::LocalMachine) { $q=$r.OpenSubKey('Software\Classes'); foreach ($n in $q.GetSubKeyNames()) { $k=$q.OpenSubKey("$n\shell\open\command"); if ($k) { if ("$($k.GetValue(''))" -match $rx) { "  CLS $($r.Name)\$n" }; $k.Close() } } }
-           Get-ScheduledTask -ea 0 | Where-Object { $_.TaskName -match $rx -or $_.TaskPath -match $rx } | ForEach-Object { "  TASK $($_.TaskPath)$($_.TaskName) $($_.State)" }; Get-Service -ea 0 | Where-Object Name -match $rx | ForEach-Object { "  SVC $($_.Name) $($_.Status)" }
-           Get-Process | Where-Object { $_.Path -match $rx -or $_.ProcessName -match $rx } | Group-Object Path | ForEach-Object { "  RUN $($_.Count)x $($_.Name)" } }
-          function Ci($a) { $t=Get-Date; $o = cmd /c "choco $a -y --no-progress 2>&1"; $o | Select-String 'WARNING|ERROR|Stopping|already installed|successful|failed|not recognized' | Select-Object -First 12 | ForEach-Object { "  $_" }; "RC $LASTEXITCODE $([int]((Get-Date)-$t).TotalSeconds)s : $a" }
-          function P { [Environment]::GetEnvironmentVariable('Path','Machine') }
-          function Assoc { foreach ($e in '.epub','.mobi','.azw','.azw3','.fb2','.rbooks','.pdf','.txt','.md','.cbz','.torrent','magnet','.sql','.db','.sqlite','.sqlite3','.duckdb','ssh','telnet','rdp','vnc','electerm','.vv','.rnote','discord','seelen-ui.uri','.slu','.sluk') { $k=[Microsoft.Win32.Registry]::ClassesRoot.OpenSubKey($e); if ($k) { "  ASSOC $e = $($k.GetValue('')) [$($k.GetSubKeyNames() -join ',')]" } } }
-          Get-ChildItem "$c\lib\*.extension","$c\extensions\*" -ea 0 | Remove-Item -Recurse -Force
-          foreach ($x in 'vcredist140','7zip.install','apache-httpd','bazel','composer','imagemagick','imagemagick.app','InnoSetup','julia','KB2999226','KB3033929','KB3035131','php','R.Project') { Remove-Item "$c\lib\$x" -Recurse -Force -ea 0 }
-          $p0=P; Assoc
-          choco pack automatic\$id\$id.nuspec -r | Select-Object -Last 1
-          $src='-s ".;https://community.chocolatey.org/api/v2/"'
-          Ci "install $id $src"; State; Assoc; "PATHADD $(Compare-Object ($p0 -split ';') ((P) -split ';') | ForEach-Object { $_.SideIndicator+$_.InputObject })"
-          $env:Path=(P)+';'+[Environment]::GetEnvironmentVariable('Path','User')
-          function Term($f,$text) { Set-Content $f $text; (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Process cmd.exe "/k $f"; Start-Sleep 9 }
-          function Web($u,$n,$w=12) { (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Process msedge "--no-first-run --app=$u"; Start-Sleep $w; Shot $n; Get-Process msedge -ea 0 | Stop-Process -Force }
-          function Http($u) { try { "HTTP $((Invoke-WebRequest $u -UseBasicParsing -TimeoutSec 15).StatusCode) $u" } catch { "HTTP $u $($_.Exception.Message)" } }
-          "SHIMS $((Get-ChildItem $c\bin -Filter *.exe | Where-Object LastWriteTime -gt (Get-Date).AddMinutes(-9)).Name -join ' ')"
-          switch ($id) {
-           'wasmtime' { (Get-Command wasmtime).Source; md C:\wt | Out-Null; [IO.File]::WriteAllText('C:\wt\hello.wat','(module (import "wasi_snapshot_preview1" "fd_write" (func $w (param i32 i32 i32 i32) (result i32))) (memory (export "memory") 1) (data (i32.const 8) "Hello from WebAssembly\n") (func (export "_start") (i32.store (i32.const 0) (i32.const 8)) (i32.store (i32.const 4) (i32.const 23)) (drop (call $w (i32.const 1) (i32.const 0) (i32.const 1) (i32.const 40)))))'); [IO.File]::WriteAllText('C:\wt\add.wat','(module (func (export "add") (param i32 i32) (result i32) (i32.add (local.get 0) (local.get 1))))')
-             Term C:\wt\t.cmd "@cls`r`n@cd /d C:\wt`r`nwasmtime --version`r`nwasmtime hello.wat`r`nwasmtime run --invoke add add.wat 40 2`r`nwasmtime compile hello.wat`r`ndir /b"; wasmtime C:\wt\hello.wat; Shot a }
-           'tinygo' { (Get-Command tinygo).Source; "GO $(go version)"; md C:\tg | Out-Null; [IO.File]::WriteAllText('C:\tg\main.go',"package main`n`nimport `"fmt`"`n`nfunc main() {`n`tfmt.Println(`"Hello from TinyGo`")`n}`n"); Set-Location C:\tg; go mod init hello 2>&1 | Out-Null
-             tinygo version; tinygo build -o main.wasm -target=wasip1 main.go; "WASM $LASTEXITCODE $((Get-Item main.wasm -ea 0).Length)"; tinygo build -o main.exe main.go; "EXE $LASTEXITCODE"; .\main.exe; tinygo build -o blink.uf2 -target=pico examples/blinky1; "PICO $LASTEXITCODE $((Get-Item blink.uf2 -ea 0).Length)"
-             Term C:\tg\t.cmd "@cls`r`n@cd /d C:\tg`r`ntinygo version`r`ntype main.go`r`ntinygo run main.go`r`ntinygo build -size short -o blink.uf2 -target=pico examples/blinky1"; Start-Sleep 40; Shot a; Set-Location $env:GITHUB_WORKSPACE; "DU $([int]((Get-ChildItem "$c\lib\tinygo" -Recurse -File | Measure-Object Length -Sum).Sum/1MB)) MB" }
-           'ast-grep' { (Get-Command ast-grep).Source; (Get-Command sg).Source; md C:\ag | Out-Null; [IO.File]::WriteAllText('C:\ag\app.js',"var name = 'Ann'`nconsole.log(name)`nfunction hello(who) {`n  var text = 'Hello ' + who`n  console.log(`n    text`n  )`n}`n"); Term C:\ag\t.cmd "@cls`r`n@cd /d C:\ag`r`nast-grep --version`r`nast-grep --pattern `"console.log(`$A)`" --lang js`r`nast-grep --pattern `"var `$A = `$B`" --rewrite `"let `$A = `$B`" --lang js"; sg --version; Shot a }
-           'archisteamfarm' { (Get-Command ArchiSteamFarm).Source; $l='C:\ProgramData\Microsoft\Windows\Start Menu\Programs\ArchiSteamFarm.lnk'; (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Process $l; Start-Sleep 45; State; Get-Process | Where-Object MainWindowTitle | ForEach-Object { "WIN $($_.ProcessName) | $($_.MainWindowTitle)" }; Get-ChildItem "$env:APPDATA\ArchiSteamFarm" -Recurse | ForEach-Object { "  F $($_.FullName)" }; Get-Content "$env:APPDATA\ArchiSteamFarm\config\ASF.json"; Get-Content "$env:APPDATA\ArchiSteamFarm\log.txt" -ea 0 | Select-Object -Last 25 | ForEach-Object { "  LOG $_" }; Get-ChildItem "$c\lib\archisteamfarm\tools\app" -Recurse -File | Where-Object LastWriteTime -gt (Get-Date).AddMinutes(-2) | ForEach-Object { "  NEW $($_.FullName)" }; Http http://localhost:1242/; Shot b; Web http://localhost:1242 a 15 }
-           'broot' { (Get-Command broot).Source; broot --version; Term C:\br.cmd "@cls`r`n@cd /d $env:GITHUB_WORKSPACE\automatic`r`n@broot --sizes"; Shot b; $ws=New-Object -ComObject WScript.Shell; $ws.SendKeys('n'); $ws.SendKeys('{ENTER}'); Start-Sleep 5; Shot a; $ws.SendKeys('nuspec'); Start-Sleep 4; Shot d; Get-ChildItem $env:APPDATA\dystroy -Recurse -ea 0 | ForEach-Object { "  F $($_.FullName)" }; "FILES $((Get-ChildItem $c\lib\broot\tools -Recurse -File).FullName -join ' ')" }
-           'koboldcpp' { (Get-Command koboldcpp).Source; koboldcpp --version 2>&1 | Select-Object -Last 2; (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Process 'C:\ProgramData\Microsoft\Windows\Start Menu\Programs\KoboldCpp.lnk'; Start-Sleep 50; State; Get-Process | Where-Object MainWindowTitle | ForEach-Object { "WIN $($_.ProcessName) | $($_.MainWindowTitle)" }; Shot a }
-           'git-cliff' { (Get-Command git-cliff).Source; md C:\gc | Out-Null; Set-Location C:\gc; git init -q; git config user.name Ann; git config user.email ann@example.com; foreach ($m in 'feat: add a search field','fix: open files with spaces in their name','docs: explain the settings') { git commit -q --allow-empty -m $m }; git tag v1.0.0; foreach ($m in 'feat: add a dark theme','fix: keep the window size') { git commit -q --allow-empty -m $m }; git cliff | Select-Object -First 12; Set-Location $env:GITHUB_WORKSPACE; Term C:\gc\t.cmd "@cls`r`n@cd /d C:\gc`r`n@set LESS=FRX`r`ngit cliff --version`r`ngit cliff --bump"; Shot a }
-           'buf' { (Get-Command buf).Source; md C:\bf | Out-Null; [IO.File]::WriteAllText('C:\bf\pet.proto',"syntax = `"proto3`";`npackage shop.v1;`nmessage Pet {`n  string Name = 1;`n    int32 age = 2;`n}`n"); Term C:\bf\t.cmd "@cls`r`n@cd /d C:\bf`r`nbuf --version`r`nbuf config init`r`nbuf lint`r`nbuf format"; buf build C:\bf -o C:\bf\i.binpb; "BUILD $LASTEXITCODE"; Shot a }
-           'mailpit' { (Get-Command mailpit).Source; mailpit version; Start-Process mailpit -WindowStyle Hidden; Start-Sleep 5; Send-MailMessage -SmtpServer localhost -Port 1025 -From 'shop@example.com' -To 'ann@example.com' -Subject 'Welcome to the shop' -Body '<h1>Welcome</h1><p>Your account is ready.</p>' -BodyAsHtml; Send-MailMessage -SmtpServer localhost -Port 1025 -From 'shop@example.com' -To 'bob@example.com' -Subject 'Your order has shipped' -Body 'It arrives tomorrow.'; State; Http http://localhost:8025/api/v1/info; Get-NetTCPConnection -State Listen -ea 0 | Where-Object LocalPort -in 8025,1025 | ForEach-Object { "  LISTEN $($_.LocalAddress):$($_.LocalPort)" }; Web http://localhost:8025 a }
-           'dufs' { (Get-Command dufs).Source; dufs --version; Start-Process dufs "-A `"$env:GITHUB_WORKSPACE\icons`" -b 127.0.0.1" -WindowStyle Hidden; Start-Sleep 4; State; Http http://localhost:5000/; Web http://localhost:5000 a }
-           'rnote' { "FONTS $((Get-ChildItem C:\Windows\Fonts | Where-Object Name -match 'Grape|Dyslexic|TT2020|Virgil').Name -join ' ')"; "CLI $((Get-Command rnote-cli -ea 0).Source)"; rnote-cli --version; "UPATH $([Environment]::GetEnvironmentVariable('Path','User'))"; (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Process 'C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Rnote.lnk'; Start-Sleep 25; State; Get-Process | Where-Object MainWindowTitle | ForEach-Object { "WIN $($_.ProcessName) | $($_.MainWindowTitle)" }; Shot a }
-           default { $l=Get-ChildItem 'C:\ProgramData\Microsoft\Windows\Start Menu\Programs',"$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter *.lnk | Where-Object Name -match $rx | Select-Object -First 1; "RUNNING $((Get-Process | Where-Object Path -match $rx).Name -join ' ')"; (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Process $l.FullName; Start-Sleep 30; State; Assoc; Get-Process | Where-Object MainWindowTitle | ForEach-Object { "WIN $($_.ProcessName) | $($_.MainWindowTitle)" }; Shot a; Start-Sleep 20; Shot b
-             "  RUNKEY $((Get-Item HKCU:\Software\Microsoft\Windows\CurrentVersion\Run -ea 0).Property -join ',')"; Get-NetFirewallRule -ea 0 | Where-Object DisplayName -match $rx | ForEach-Object { "  FW $($_.DisplayName)" } }
-          }
-          '== forced reinstall while running'
-          Ci "install $id $src --force"; State
-          '== uninstall'
-          Ci "uninstall $id"; Start-Sleep 5; State; Assoc; "PATH same $((P) -eq $p0) len $($p0.Length) $((P).Length)"; "LIB $(Test-Path "$c\lib\$id") BIN $((Get-ChildItem $c\bin | Where-Object Name -match "$rx").Name)"
-          if ($cfg[0]) { '== old version by hand, then the package'
-            $f="$env:TEMP\old\$(Split-Path $cfg[0] -Leaf)"; md "$env:TEMP\old" -Force | Out-Null; & curl.exe -sLo $f $cfg[0]
-            if ($f -like '*.msi') { Start-Process msiexec "/i `"$f`" /qn $($cfg[1])" -Wait } else { Start-Process $f $cfg[1] -Wait; Start-Sleep 5 }; State
-            Ci "install $id $src"; State; if ($id -eq 'navidrome') { Get-Content "$env:ProgramFiles\Navidrome\navidrome.ini"; Get-Service navidrome* | ForEach-Object { "  SVC $($_.Name) $($_.Status)" }; try { "HTTP $((Invoke-WebRequest http://localhost:4777/ -UseBasicParsing -TimeoutSec 15).StatusCode)" } catch { "HTTP $($_.Exception.Message)" } }; Ci "uninstall $id"; Start-Sleep 4; State; Assoc }
-          if ($id -in 'ast-grep','git-cliff') { '== x86'; Ci "install $id --x86 $src"; State; & $id --version; Ci "uninstall $id"; State }
-          'PROBE END'
-          exit 0
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
 
       - name: Upload screenshots and logs
         if: always()
