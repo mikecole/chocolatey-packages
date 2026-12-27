@@ -18,8 +18,9 @@
       8. Compares the machine with how it was before the install. Fails if an uninstall entry, a
          shortcut, the package's lib folder or a folder with program files (.exe or .dll) is left.
          Other left-over folders are only a warning, because some apps keep settings there on purpose.
-    Before that, it removes the Chocolatey extensions that come with GitHub's runners. The package
-    verifier doesn't have them, so a package that uses one without depending on it has to fail here.
+    Before all of that, it removes the Chocolatey extensions that come with GitHub's runners. The
+    package verifier doesn't have them, so a package that uses one without depending on it has to
+    fail here.
     The package's direct dependencies are installed before the comparison starts, because they
     stay installed when the package is uninstalled.
     Screenshots and the Chocolatey log go to $OutputDir for upload as an artifact. Each screenshot
@@ -161,15 +162,25 @@ function Start-InstalledApp([string[]] $ShortcutsBefore) {
 }
 
 function Remove-RunnerExtensions {
-    # Deletes the folders instead of using choco uninstall, which would also want to remove the
-    # preinstalled packages that depend on an extension. Both folders have to go: with only the
-    # lib folder left, Chocolatey thinks an extension is installed and doesn't put it back for a
-    # package that depends on it.
-    $folders = @(Get-ChildItem -Path (Join-Path $env:ChocolateyInstall 'lib') -Directory -Filter '*.extension' -ErrorAction SilentlyContinue)
-    $folders += @(Get-ChildItem -Path (Join-Path $env:ChocolateyInstall 'extensions') -Directory -ErrorAction SilentlyContinue)
-    $folders | Remove-Item -Recurse -Force
-    $names = @($folders | ForEach-Object { $_.Name -replace '\.extension$' } | Sort-Object -Unique)
-    if ($names) { Write-Summary "- Removed the runner's own Chocolatey extensions: $($names -join ', ')" }
+    # The preinstalled packages that depend on an extension have to go too, or Chocolatey can't
+    # resolve their dependencies and refuses every install. choco uninstall would uninstall their
+    # software as well, so this only makes Chocolatey forget them. Packages that need them, or an
+    # extension, get them installed again as on a clean machine.
+    $lib = Join-Path $env:ChocolateyInstall 'lib'
+    $installed = @{}
+    foreach ($file in Get-ChildItem -Path "$lib\*\*.nuspec") {
+        [xml] $spec = Get-Content -Path $file.FullName -Raw
+        $installed[$file.Directory.Name] = @($spec.SelectNodes("//*[local-name()='dependency']") | ForEach-Object { $_.id })
+    }
+    $remove = @($installed.Keys | Where-Object { $_ -like '*.extension' })
+    do {
+        $dependents = @($installed.Keys | Where-Object { $_ -notin $remove -and ($installed[$_] | Where-Object { $_ -in $remove }) })
+        $remove += $dependents
+    } while ($dependents)
+
+    foreach ($name in $remove) { Remove-Item (Join-Path $lib $name) -Recurse -Force }
+    Get-ChildItem -Path (Join-Path $env:ChocolateyInstall 'extensions') -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
+    if ($remove) { Write-Summary "- Made Chocolatey forget the runner's own extensions and the packages that need them: $(($remove | Sort-Object) -join ', ')" }
 }
 
 function Invoke-ChocoWithTimeout([string] $Arguments, [string] $Label) {
