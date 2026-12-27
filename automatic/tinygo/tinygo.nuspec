@@ -26,6 +26,7 @@
 ### Notes
 
 - TinyGo needs Go, so the package installs that too. Each version of TinyGo works with certain versions of Go: 0.45 works with Go 1.26 and 1.27.
+- To make WebAssembly programs, it also needs `wasm-opt`, which the Windows version doesn't include. Get it from [Binaryen](https://github.com/WebAssembly/binaryen/releases), and add its folder to your PATH.
 - It takes about 1.5 GB of space.
 - Some boards need extra tools to write programs to them. The [documentation](https://tinygo.org/docs/reference/microcontrollers/) says which.
 ]]></description>
