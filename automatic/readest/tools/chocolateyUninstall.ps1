@@ -44,6 +44,6 @@ foreach ($extension in $types.Keys) {
 # Readest adds its own readest: links for the current user when it runs, and the uninstaller leaves them behind
 $link = 'HKCU:\Software\Classes\readest'
 $command = Get-Item -LiteralPath "$link\shell\open\command" -ErrorAction SilentlyContinue
-if ($command -and $command.GetValue('') -match '^"?(.+?\.exe)' -and -not (Test-Path -LiteralPath $Matches[1])) {
+if ($command -and $command.GetValue('') -match '^"?(.+?\\readest\.exe)' -and -not (Test-Path -LiteralPath $Matches[1])) {
   Remove-Item -LiteralPath $link -Recurse -Force
 }

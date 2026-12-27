@@ -15,6 +15,6 @@ Uninstall-ChocolateyPackage -PackageName 'dbx' -FileType 'msi' -SilentArgs "$($k
 # DBX adds its own dbx: links for the current user when it runs, and the uninstaller leaves them behind
 $link = 'HKCU:\Software\Classes\dbx'
 $command = Get-Item -LiteralPath "$link\shell\open\command" -ErrorAction SilentlyContinue
-if ($command -and $command.GetValue('') -match '^"?(.+?\.exe)' -and -not (Test-Path -LiteralPath $Matches[1])) {
+if ($command -and $command.GetValue('') -match '^"?(.+?\\dbx\.exe)' -and -not (Test-Path -LiteralPath $Matches[1])) {
   Remove-Item -LiteralPath $link -Recurse -Force
 }

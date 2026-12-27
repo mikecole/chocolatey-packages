@@ -30,10 +30,11 @@ You can also change the settings later in `C:\Program Files\Navidrome\navidrome.
 
 ### Notes
 
-- Upgrades keep these three settings as they were at the first installation.
+- Upgrades keep `navidrome.ini` as it is.
 - FFmpeg is included.
 - Create the administrator account soon: until then, anyone who can reach the server can do it.
-- Uninstalling it leaves its database in `C:\ProgramData\Navidrome`. Your music is not touched.
+- It collects anonymous usage data. The page where you create the account says how to turn that off.
+- Uninstalling it leaves `navidrome.ini`, and the database in `C:\ProgramData\Navidrome`. If you install it again, it uses them. Your music is not touched.
 ]]></description>
     <summary>A music server to listen to your own collection from a browser or phone.</summary>
     <releaseNotes>https://github.com/navidrome/navidrome/releases/tag/v0.66.0</releaseNotes>
