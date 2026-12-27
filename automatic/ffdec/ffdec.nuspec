@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>ffdec</id>
+    <version>26.6.0</version>
+    <title>JPEXS Free Flash Decompiler</title>
+    <authors>JPEXS</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/jindrapetrik/jpexs-decompiler/blob/master/license.txt</licenseUrl>
+    <projectUrl>https://github.com/jindrapetrik/jpexs-decompiler</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@5b94373b760631068b0c0a8097c0351b4ca0f203/icons/ffdec.png</iconUrl>
+    <description><![CDATA[JPEXS Free Flash Decompiler (FFDec) shows what is inside Flash files, and lets you change it.
+
+* Extracts images, sounds, videos, fonts, texts and scripts
+* Shows and edits ActionScript code
+* Replaces images, texts, sounds and fonts
+* Converts SWF files to FLA and other formats
+* Plays SWF files with its own viewer
+
+`ffdec-cli` does the same from the command line. Run `ffdec-cli --help` for the options.
+
+### Notes
+
+- It needs Java, so the package installs Temurin 21 with it.
+- It is installed for all users, and adds an "Open with FFDec" option for `.swf` and similar files. An icon is added to the desktop.
+- Only change or extract files that you have the rights to.
+- Uninstalling it leaves your settings in `%APPDATA%\JPEXS\FFDec`.
+]]></description>
+    <summary>Opens, edits and extracts the contents of Flash (SWF) files.</summary>
+    <releaseNotes>https://github.com/jindrapetrik/jpexs-decompiler/releases/tag/version26.6.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/ffdec</packageSourceUrl>
+    <copyright>Copyright (c) 2010-2026 JPEXS</copyright>
+    <docsUrl>https://github.com/jindrapetrik/jpexs-decompiler/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/jindrapetrik/jpexs-decompiler/issues</bugTrackerUrl>
+    <tags>ffdec jpexs flash decompiler swf actionscript editor extract fla foss</tags>
+    <dependencies>
+      <dependency id="temurin21jre" version="21.0" />
+    </dependencies>
+  </metadata>
+</package>
