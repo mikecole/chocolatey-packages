@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>umi-ocr</id>
+    <version>2.1.5</version>
+    <title>Umi-OCR Text Recognition</title>
+    <authors>hiroi-sora</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/hiroi-sora/Umi-OCR/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/hiroi-sora/Umi-OCR</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@03804ffc1b1c9980bd9c55dd2f76d287c3356b38/icons/umi-ocr.png</iconUrl>
+    <description><![CDATA[Umi-OCR turns pictures of text into text that you can copy. Everything happens on your own computer.
+
+* Reads text from a part of the screen, with a keyboard shortcut
+* Reads many images at once, and saves the text to a file
+* Reads scanned PDF files, and can make them searchable
+* Can ignore parts of a page, such as watermarks and headers
+* Reads and makes QR codes and barcodes
+* Can be used by other programs, on the command line and over HTTP
+
+### Notes
+
+- This package has the RapidOCR engine, which works on most computers. It recognizes English, Chinese, Japanese, Korean and Russian.
+- Umi-OCR keeps its settings next to the program, so the package puts it in Chocolatey's tools folder, normally `C:\tools\Umi-OCR`.
+- An upgrade closes a running Umi-OCR, and keeps your settings and plugins.
+- **Uninstalling it also removes your settings and plugins.** Files that you saved elsewhere stay.
+- Command line: `& C:\tools\Umi-OCR\Umi-OCR.exe --help`
+]]></description>
+    <summary>Recognizes text in screenshots, images and PDF files, without an internet connection.</summary>
+    <releaseNotes>https://github.com/hiroi-sora/Umi-OCR/releases/tag/v2.1.5</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/umi-ocr</packageSourceUrl>
+    <copyright>Copyright (c) 2023 hiroi-sora</copyright>
+    <docsUrl>https://github.com/hiroi-sora/Umi-OCR/blob/main/README_en.md</docsUrl>
+    <bugTrackerUrl>https://github.com/hiroi-sora/Umi-OCR/issues</bugTrackerUrl>
+    <tags>umi-ocr ocr text-recognition screenshot pdf qr-code offline rapidocr batch foss</tags>
+  </metadata>
+</package>
