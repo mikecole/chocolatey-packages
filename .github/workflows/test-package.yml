@@ -57,55 +57,9 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          $ErrorActionPreference = 'Continue'; $ProgressPreference = 'SilentlyContinue'
-          $src = Get-Content .github\scripts\Test-Package.ps1 -Raw
-          $OutputDir = "$env:RUNNER_TEMP\test-package"; mkdir $OutputDir -Force | Out-Null; $w = "$env:RUNNER_TEMP\w"; mkdir $w -Force | Out-Null
-          $ast = [System.Management.Automation.Language.Parser]::ParseInput($src, [ref]$null, [ref]$null)
-          $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -match 'Screenshot' }, $true) | ForEach-Object { Invoke-Expression $_.Extent.Text }
-          function Keys { Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName | ForEach-Object { "$($_.DisplayName) | $($_.DisplayVersion) | $($_.UninstallString) | $($_.QuietUninstallString)" } }
-          function Info($f) { Get-Item $f | ForEach-Object { "$($_.Name) $($_.Length) ver=$($_.VersionInfo.FileVersion) prod=$($_.VersionInfo.ProductName) sig=$((Get-AuthenticodeSignature $_.FullName).SignerCertificate.Subject) sha256=$((Get-FileHash $_.FullName).Hash)" } }
-          "PROBE start z $env:LAUNCH"
-          $ErrorActionPreference = 'Continue'; $ProgressPreference='SilentlyContinue'
-          $id,$old = $env:LAUNCH -split ' '; $c='C:\ProgramData\chocolatey'; $L="$c\lib\$id"
-          function NoExt { Get-ChildItem "$c\extensions" -ErrorAction Ignore | Remove-Item -Recurse -Force }
-          function Keys { Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*','HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction Ignore | Where-Object { $_.DisplayName -match 'CopyQ|HFSExpl|Contact Sync|BeeBEEP|Java ' } | ForEach-Object { "KEY $($_.DisplayName) | $($_.PSPath -replace '.*::HKEY_','') | $($_.UninstallString) | $($_.'Inno Setup: Selected Tasks')" } }
-          function Links { 'C:\Users\Public\Desktop',"$HOME\Desktop",'C:\ProgramData\Microsoft\Windows\Start Menu\Programs',"$env:APPDATA\Microsoft\Windows\Start Menu\Programs" | ForEach-Object { Get-ChildItem $_ -Recurse -Filter *.lnk -ErrorAction Ignore } | Where-Object { $_.FullName -match 'copyq|hfs|contact sync|beebeep|Resource Viewer' } | ForEach-Object { "LNK $($_.FullName) -> $((New-Object -Com WScript.Shell).CreateShortcut($_.FullName).TargetPath)" } }
-          function Wins { Get-Process | Where-Object { $_.MainWindowTitle -and $_.ProcessName -match 'copyq|hfs|contact|beebeep|java' } | ForEach-Object { "WIN $($_.ProcessName) | $($_.MainWindowTitle) | $($_.Path)" } }
-          function Ci($a) { $t=Get-Date; $o = cmd /c "choco $a -y --no-progress 2>&1"; $o | Select-String 'WARNING|ERROR|Removing|Closing|successful|failed|not recognized|Exit' | Select-Object -First 14 | ForEach-Object { "  $_" }; "RC $LASTEXITCODE $([int]((Get-Date)-$t).TotalSeconds)s : $a" }
-          $sp0=[Environment]::GetEnvironmentVariable('Path','Machine')
-          choco pack automatic\$id\$id.nuspec -r | Select-Object -Last 1
-          Ci "install $id --version $old"; Keys; Links; Wins
-          switch ($id) {
-           'copyq' { Start-Sleep 4; $q=(Get-Process copyq -ea 0 | Select-Object -First 1).Path; "OLD running $q"; & $q add probe-marker; Start-Sleep 2 }
-           'beebeep' { $e=(Get-ChildItem $L -Recurse -Filter beeBEEP.exe)[0].FullName; $p=Start-Process $e -PassThru; Start-Sleep 12; Wins; Stop-Process $p.Id -Force; Get-ChildItem $L,$env:LOCALAPPDATA,$env:APPDATA -Recurse -File -ErrorAction Ignore | Where-Object { $_.LastWriteTime -gt (Get-Date).AddSeconds(-20) -and $_.FullName -match 'beebeep|mastroddi' } | ForEach-Object { "DATA $($_.FullName)" }; Set-Content "$(Split-Path $e)\usermarker.txt" x }
-           'winlibs' { Get-ChildItem "$L\tools" | ForEach-Object Name }
-          }
-          NoExt
-          Ci "upgrade $id -s `".;https://community.chocolatey.org/api/v2/`""; Keys; Links; "AFTER running: $((Get-Process copyq,beebeep,hfsexplorer -ea 0).Path)"
-          $env:Path=[Environment]::GetEnvironmentVariable('Path','Machine')+';'+[Environment]::GetEnvironmentVariable('Path','User')
-          switch ($id) {
-           'copyq' { "OLDDIR $(Test-Path 'C:\Program Files (x86)\CopyQ')"; $d='C:\Program Files\CopyQ'; "DLLS $((Get-ChildItem $d -Filter *.dll).Name -join ' ')"; Start-Process "$d\copyq.exe"; Start-Sleep 6; "ITEM $(& "$d\copyq.exe" read 0 1 2 | Out-String)"; "TABS $(& "$d\copyq.exe" version | Out-String)"; Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\copyq.exe' | ForEach-Object { "APP $($_.'(default)')" }; Start-Process copyq -ArgumentList 'show'; Start-Sleep 3; Wins }
-           'hfsexplorer' { "JH $env:JAVA_HOME"; Get-ChildItem 'HKLM:\SOFTWARE\WOW6432Node\JavaSoft' -Recurse -ea 0 | ForEach-Object { "J $($_.Name) $($_.GetValue('JavaHome'))" }; Get-ItemProperty 'Registry::HKEY_CLASSES_ROOT\.dmg','Registry::HKEY_CLASSES_ROOT\CatacombaeHFSExplorer.DMGFile\shell\open\command' | ForEach-Object { "CLS $($_.'(default)')" }; Start-Process 'C:\Program Files (x86)\HFSExplorer\bin\hfsexplorer.exe'; Start-Sleep 12; Wins; Get-Process hfsexplorer -ea 0 | ForEach-Object { "MOD $(($_.Modules | Where-Object ModuleName -match 'jvm').FileName)" }; $env:JAVA_HOME=''; }
-           'go-contact-sync-mod' { $x=(Get-ChildItem 'C:\Program Files (x86)\GO Contact Sync Mod' -Filter GOContactSync.exe).FullName; "EXE $x $((Get-Item $x).VersionInfo.FileVersion)"; Start-Process $x; Start-Sleep 12; Wins; Get-Process | Where-Object MainWindowTitle | ForEach-Object { "ANYWIN $($_.ProcessName) | $($_.MainWindowTitle)" } }
-           'beebeep' { "MARK $((Get-ChildItem $L -Recurse -File).FullName -join ' ; ')"; Start-Process 'C:\Program Files\BeeBEEP\beebeep.exe'; Start-Sleep 12; Wins; Get-NetFirewallRule -DisplayName 'BeeBEEP*' | ForEach-Object { "FW $($_.DisplayName) $($_.Profile) $($_.Action)" } }
-           'winlibs' { Get-ChildItem "$L\tools" | ForEach-Object Name; $s=Get-ChildItem "$L\tools" -Recurse -File | Measure-Object Length -Sum; "SIZE $([math]::Round($s.Sum/1GB,2)) GB $($s.Count)"; "SHIMS $((Get-ChildItem "$c\bin" -Filter *.exe | Where-Object LastWriteTime -gt (Get-Date).AddMinutes(-15)).Name)"
-             $env:Path="$L\tools\mingw64\bin;$env:SystemRoot\System32"; Set-Content a.c '#include <stdio.h>
-          int main(){puts("HELLO");return 0;}'; Set-Content b.cpp '#include <iostream>
-          #include <thread>
-          int main(){std::thread t([]{std::cout<<"HELLOCPP"<<std::endl;});t.join();}'
-             gcc a.c -o a1.exe; .\a1.exe; g++ -static b.cpp -o b1.exe; .\b1.exe; clang a.c -o a2.exe; .\a2.exe; foreach($n in 'gcc','clang','gdb','cmake','ninja','mingw32-make','ccache','lldb','ld.lld','nasm','yasm','doxygen','jwasm','gfortran'){ "$n : $(& $n --version 2>&1 | Select-Object -First 1)" }
-             $env:Path=[Environment]::GetEnvironmentVariable('Path','Machine') }
-           'win32yank' { cmd /c 'echo hello| win32yank -i'; "GOT [$((win32yank -o) -join '/')]"; "one`ntwo" | win32yank -i --crlf; "GOT [$((win32yank -o --lf) -join '/')]"; "SHIM $((Get-Command win32yank).Source)"; Get-ChildItem "$L\tools" | ForEach-Object Name }
-           'helm-docs' { helm-docs --version; New-Item ch -ItemType Directory -Force | Out-Null; Set-Content ch\Chart.yaml "apiVersion: v2`nname: ch`nversion: 0.1.0"; Set-Content ch\values.yaml "# -- how many`nreplicas: 1"; helm-docs --dry-run -c ch; Get-ChildItem "$L\tools","$env:TEMP\helm-docs","$env:TEMP\chocolatey\helm-docs" -ea 0 | ForEach-Object Name; $f=(Get-ChildItem "$L\tools" -Filter *.exe)[0].FullName; $b=[IO.File]::ReadAllBytes($f); "MACHINE $('{0:x}' -f [BitConverter]::ToUInt16($b,[BitConverter]::ToInt32($b,60)+4))" }
-          }
-          Ci "install $id -s `".;https://community.chocolatey.org/api/v2/`" --force"
-          "APPWIN"; Wins
-          Ci "uninstall $id"; Keys; Links
-          "LEFT $((Get-ChildItem $L -Recurse -ea 0).FullName -join ' ; ') | $('C:\Program Files\CopyQ','C:\Program Files (x86)\CopyQ','C:\Program Files (x86)\HFSExplorer','C:\Program Files\BeeBEEP','C:\Program Files (x86)\GO Contact Sync Mod' | Where-Object { Test-Path $_ }) dmg=$(Test-Path 'Registry::HKEY_CLASSES_ROOT\.dmg')"
-          "RUN left: $((Get-Process copyq,beebeep,hfsexplorer,GOContactSync -ea 0).Path)"
-          $sp1=[Environment]::GetEnvironmentVariable('Path','Machine'); "PATH same: $($sp0 -eq $sp1)"; Compare-Object ($sp0 -split ';') ($sp1 -split ';') | ForEach-Object { "PDIFF $($_.SideIndicator) $($_.InputObject)" }
-          'PROBE END'
-          exit 0
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
 
       - name: Upload screenshots and logs
         if: always()
