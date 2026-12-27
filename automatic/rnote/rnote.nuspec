@@ -21,7 +21,8 @@
 
 ### Notes
 
-- It is installed for all users. `rnote-cli` exports and checks notes on the command line.
+- It is installed for all users.
+- Close Rnote before you upgrade it. The upgrade stops with a message while it is open, so that you don't lose notes that aren't saved.
 - Newer versions can open older files, but not always the other way around.
 - Uninstalling it leaves your notes and settings, and four fonts that it installs.
 ]]></description>

@@ -8,14 +8,13 @@ $packageArgs = @{
   url64bit       = 'https://github.com/flxzt/rnote/releases/download/v0.14.2/rnote-win-installer-0.14.2-x86_64.exe'
   checksum64     = 'fc91a686a7cd1f85040b0d7b06343386bbda0101bcf6bec15a22bc8c31fd26cd'
   checksumType64 = 'sha256'
-  # !addtopath: the installer would only change the PATH of the current user
-  silentArgs     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /ALLUSERS /MERGETASKS="!addtopath"'
+  silentArgs     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /ALLUSERS'
   validExitCodes = @(0)
   softwareName   = 'Rnote*'
 }
 
-Install-ChocolateyPackage @packageArgs
+# The installer can't replace files that are in use, and closing Rnote could lose notes that aren't saved
+if (Get-Process 'rnote' -ErrorAction SilentlyContinue) { throw 'Rnote is running. Save your notes, close Rnote and try again.' }
+Get-Process 'gdbus' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like '*\Rnote\bin\gdbus.exe' } | Stop-Process -Force -ErrorAction SilentlyContinue
 
-$folder = Get-UninstallRegistryKey -SoftwareName 'Rnote*' | Where-Object { $_.PSPath -match 'HKEY_LOCAL_MACHINE' } | Select-Object -First 1 -ExpandProperty InstallLocation
-$cli = if ($folder) { Join-Path $folder 'bin\rnote-cli.exe' }
-if ($cli -and (Test-Path -LiteralPath $cli)) { Install-BinFile -Name 'rnote-cli' -Path $cli }
+Install-ChocolateyPackage @packageArgs
