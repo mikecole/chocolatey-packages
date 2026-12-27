@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>hfsexplorer</id>
+    <version>2026.4.9</version>
+    <title>HFSExplorer (Install)</title>
+    <authors>Erik Larsson</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/unsound/hfsexplorer/blob/master/dist/LICENSE.txt</licenseUrl>
+    <projectUrl>https://www.catacombae.org/hfsexplorer/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/hfsexplorer.png</iconUrl>
+    <description><![CDATA[HFSExplorer reads disks and disk images from a Mac. You can browse HFS, HFS+ and HFSX volumes and copy files from them to your computer.
+
+* Opens internal and external Mac disks
+* Opens `.dmg` and `.sparsebundle` disk images, also encrypted ones
+* Shows details of the file system and its files
+* Can save a disk image as a raw file
+
+### Notes
+
+- It only reads. You can't change files on a Mac disk with it.
+- It doesn't read APFS, which Macs have used for their own disk since 2017.
+- To open a disk, run HFSExplorer as administrator. Disk images don't need that.
+- It needs 32-bit Java, so the package also installs Oracle Java 8. Oracle's license allows personal use for free, but most business use needs a subscription.
+- The installer opens `.dmg` files with HFSExplorer.
+]]></description>
+    <summary>Reads Mac disks and .dmg disk images on Windows.</summary>
+    <releaseNotes>https://github.com/unsound/hfsexplorer/releases/tag/hfsexplorer-2026.4.9</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/hfsexplorer</packageSourceUrl>
+    <copyright>Copyright (c) Erik Larsson</copyright>
+    <projectSourceUrl>https://github.com/unsound/hfsexplorer</projectSourceUrl>
+    <docsUrl>https://github.com/unsound/hfsexplorer#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/unsound/hfsexplorer/issues</bugTrackerUrl>
+    <tags>hfsexplorer hfs hfs+ hfsx mac macos dmg sparsebundle disk-image filesystem extract foss</tags>
+    <dependencies>
+      <dependency id="jre8" version="8.0.431" />
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>copyq</id>
+    <version>17.0.0</version>
+    <title>CopyQ Clipboard Manager</title>
+    <authors>Lukas Holecek</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/hluk/CopyQ/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://hluk.github.io/CopyQ/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/copyq.png</iconUrl>
+    <description><![CDATA[CopyQ remembers what you copy and keeps it in tabs, so you can find it later and paste it into any app.
+
+* Stores text, HTML, images and other formats
+* Lets you search, sort, edit and tag items, and add notes to them
+* Pastes with a keyboard shortcut, from the tray icon or from the main window
+* Has shortcuts for the whole system that run commands you can change
+* Can ignore what you copy from certain windows, or text that you choose
+* Can be controlled from the command line and with scripts
+
+### Package parameters
+
+- `/NoStartup`: don't start CopyQ when you sign in to Windows
+- `/NoDesktopIcon`: don't add an icon to the desktop
+
+For example: `choco install copyq --params "/NoStartup /NoDesktopIcon"`
+
+An upgrade keeps the choices you made before, so you don't have to repeat these parameters.
+
+### Notes
+
+- CopyQ is 64-bit only now. The package removes an older 32-bit version first. Your clipboard history and settings are kept.
+- An upgrade closes CopyQ. Start it again afterwards.
+- The package doesn't start CopyQ after the installation, as earlier versions did.
+- The `/ToggleShortcut` parameter of earlier versions is gone. You can set a shortcut in CopyQ under File > Preferences > Shortcuts.
+- CopyQ keeps what you copy on your computer, and that can include passwords. Uninstalling it leaves your history and settings in `%APPDATA%\copyq`.
+]]></description>
+    <summary>A clipboard manager that keeps a searchable history, with editing and scripting features.</summary>
+    <releaseNotes>https://github.com/hluk/CopyQ/releases/tag/v17.0.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/copyq</packageSourceUrl>
+    <copyright>Copyright (c) 2009-2026 Lukas Holecek</copyright>
+    <projectSourceUrl>https://github.com/hluk/CopyQ</projectSourceUrl>
+    <docsUrl>https://copyq.readthedocs.io/</docsUrl>
+    <bugTrackerUrl>https://github.com/hluk/CopyQ/issues</bugTrackerUrl>
+    <tags>copyq clipboard clipboard-manager clipboard-history copy paste productivity foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.40.33810" />
+    </dependencies>
+  </metadata>
+</package>

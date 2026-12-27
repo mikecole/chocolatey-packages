@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>helm-docs</id>
+    <version>1.16.1</version>
+    <title>Helm Docs</title>
+    <authors>John Norwood</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/norwoodj/helm-docs/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/norwoodj/helm-docs</projectUrl>
+    <description><![CDATA[helm-docs writes a README for your Helm charts. It reads the chart's metadata and the comments in `values.yaml`, and turns them into a Markdown file with a table of all values.
+
+* Works on one chart or on a whole folder of charts
+* Lets you change the layout with your own `README.md.gotmpl` template
+* Can run before each commit with pre-commit
+
+Run `helm-docs` in the folder with your charts, or `helm-docs --dry-run` to only show the result. You don't need Helm itself.
+]]></description>
+    <summary>Writes Markdown documentation for Helm charts.</summary>
+    <releaseNotes>https://github.com/norwoodj/helm-docs/releases/tag/v1.16.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/helm-docs</packageSourceUrl>
+    <copyright>Copyright (c) John Norwood</copyright>
+    <docsUrl>https://github.com/norwoodj/helm-docs#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/norwoodj/helm-docs/issues</bugTrackerUrl>
+    <tags>helm-docs helm kubernetes charts documentation markdown cli foss</tags>
+  </metadata>
+</package>
