@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>tracy</id>
+    <version>0.15.1</version>
+    <title>Tracy Profiler</title>
+    <authors>Bartosz Taudul</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/wolfpld/tracy/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/wolfpld/tracy</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@0909f1f0b267a44989bc178d2b76090b1a9a9db9/icons/tracy.png</iconUrl>
+    <description><![CDATA[Tracy is a profiler for games and other programs. You add its library to your program, and it shows you live what the program does and how long that takes.
+
+* Shows the work of the processor and the graphics card on a timeline, for each frame and thread
+* Tracks memory use, locks and context switches
+* Finds the slowest parts, and compares two recordings
+* Works over the network, so the program can run on another device
+* Supports C, C++, Lua, Python and Fortran, and other languages through other projects
+
+### Usage
+
+Open Tracy from the Start menu, start your program, and choose Connect.
+
+`tracy-capture -o my-game.tracy` records without a window. `tracy-profiler my-game.tracy` opens the recording.
+
+`tracy-csvexport my-game.tracy` prints the statistics as CSV, and `tracy-import-chrome trace.json my-game.tracy` converts a Chrome trace.
+
+### Notes
+
+- **Use the same version of Tracy in your program.** Different versions often can't talk to each other. To stay on one version, use `choco pin add -n=tracy`.
+- The package has the programs that show the recordings. Get the library for your own program from [the project](https://github.com/wolfpld/tracy).
+- It needs a graphics card with a driver that supports OpenGL.
+- Uninstalling it leaves your settings in `%APPDATA%\tracy`.
+]]></description>
+    <summary>Shows what your game or app spends its time on, with nanosecond precision.</summary>
+    <releaseNotes>https://github.com/wolfpld/tracy/releases/tag/v0.15.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/tracy</packageSourceUrl>
+    <copyright>Copyright (c) 2017-2026 Bartosz Taudul</copyright>
+    <docsUrl>https://github.com/wolfpld/tracy/releases/latest/download/tracy.pdf</docsUrl>
+    <bugTrackerUrl>https://github.com/wolfpld/tracy/issues</bugTrackerUrl>
+    <tags>tracy profiler profiling performance games cpp gpu developer-tools foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.44.35211" />
+    </dependencies>
+  </metadata>
+</package>
