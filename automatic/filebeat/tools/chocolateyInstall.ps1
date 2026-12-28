@@ -52,7 +52,11 @@ Get-ChildItem -LiteralPath (Join-Path $tools 'modules.d') -Filter '*.yml' -File 
 
 # The script from Elastic also moves the data of older versions from C:\ProgramData\filebeat
 if (-not $service) { & (Join-Path $tools 'install-service-filebeat.ps1') | Out-String | Write-Verbose }
-if ($startType -in 'Manual', 'Disabled') { Set-Service -Name 'filebeat' -StartupType $startType }
+if ($startType -in 'Manual', 'Disabled') {
+  # The script from Elastic sets the start type in the background, so wait for that first
+  Start-Sleep -Seconds 4
+  Set-Service -Name 'filebeat' -StartupType $startType
+}
 
 if ($env:ChocolateyPreviousPackageVersion -match '^[1-7]\.') {
   if (-not $restored) { Write-Warning "The old package deleted your filebeat.yml and enabled modules. Put your own settings back into $tools" }
