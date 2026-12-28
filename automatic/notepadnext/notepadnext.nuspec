@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>notepadnext</id>
+    <version>0.15</version>
+    <title>Notepad Next</title>
+    <authors>Justin Dailey</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/dail8859/NotepadNext/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/dail8859/NotepadNext</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ce3be3d17a362c6479e1046d4761b44bdb1e7580/icons/notepadnext.png</iconUrl>
+    <description><![CDATA[Notepad Next is a new version of the text editor Notepad++, made by someone else. It looks and works almost the same, and it also runs on Linux and macOS.
+
+* Opens several files in tabs
+* Shows code in color for many programming languages
+* Finds and replaces text in all open files
+* Can edit in several places at the same time
+* Records and repeats macros
+
+### Notes
+
+- Its maker says that it still has bugs and unfinished parts, and that you shouldn't use it for critically important work.
+- It doesn't support the plugins of Notepad++.
+- It installs for all users, unless you already have it for your own account only. It adds "Edit with Notepad Next" to the right-click menu of files.
+- It can update itself.
+- Close it before you upgrade or uninstall it. The package doesn't close it for you, because you could lose changes that aren't saved.
+]]></description>
+    <summary>A text editor that works like Notepad++, for Windows, Linux and macOS.</summary>
+    <releaseNotes>https://github.com/dail8859/NotepadNext/releases/tag/v0.15</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/notepadnext</packageSourceUrl>
+    <copyright>Copyright 2019 Justin Dailey</copyright>
+    <docsUrl>https://github.com/dail8859/NotepadNext/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/dail8859/NotepadNext/issues</bugTrackerUrl>
+    <tags>notepadnext notepad-next text-editor editor notepad-plus-plus code cross-platform foss</tags>
+  </metadata>
+</package>
