@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>mayo</id>
+    <version>0.10.0</version>
+    <title>Mayo 3D CAD Viewer</title>
+    <authors>Fougue</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/fougue/mayo/blob/develop/LICENSE.txt</licenseUrl>
+    <projectUrl>https://github.com/fougue/mayo</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/mayo.png</iconUrl>
+    <description><![CDATA[Mayo opens 3D models from CAD programs and for 3D printing. You can look at them from all sides, measure them and save them in another format.
+
+* Opens STEP, IGES, STL, OBJ, glTF, 3MF, FBX, DXF, PLY and other formats
+* Saves models as STEP, IGES, STL, OBJ, glTF, PLY and other formats, or as a picture
+* Measures lengths, angles, circles and areas
+* Cuts through a model to show its inside, and pulls the parts of an assembly apart
+* Converts files from the command line
+
+### Usage
+
+Open Mayo from the Start menu, and open a file or drag it into the window.
+
+`mayo-conv part.step --export part.stl` converts a file on the command line.
+
+### Notes
+
+- It shows and converts models, but it can't change them.
+- It needs a graphics card with a driver that supports OpenGL.
+- Uninstalling it leaves your settings.
+]]></description>
+    <summary>Shows 3D models from CAD programs, and converts them to other formats.</summary>
+    <releaseNotes>https://github.com/fougue/mayo/releases/tag/v0.10.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/mayo</packageSourceUrl>
+    <copyright>Copyright (c) 2016, Fougue SAS</copyright>
+    <docsUrl>https://github.com/fougue/mayo/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/fougue/mayo/issues</bugTrackerUrl>
+    <tags>mayo cad 3d viewer converter step iges stl gltf obj 3d-printing foss</tags>
+  </metadata>
+</package>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>argo</id>
+    <version>4.1.8</version>
+    <title>Argo Workflows CLI</title>
+    <authors>The Argo Project</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/argoproj/argo-workflows/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://argo-workflows.readthedocs.io/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/argo.png</iconUrl>
+    <description><![CDATA[Argo Workflows runs jobs that consist of many steps on Kubernetes, such as data processing, machine learning and software builds. This package has its command line tool, `argo`.
+
+* Starts workflows, and shows their progress and their logs
+* Checks workflow files for errors before you use them
+* Stops, retries and repeats workflows
+* Manages workflow templates and workflows that run on a schedule
+
+### Usage
+
+`argo submit --watch my-workflow.yaml` starts a workflow and shows its progress.
+
+`argo list` shows the workflows, and `argo logs @latest` the output of the newest one.
+
+`argo lint --offline my-workflow.yaml` checks a file without a cluster.
+
+### Notes
+
+- It needs a Kubernetes cluster with Argo Workflows. It finds the cluster with the same settings as `kubectl`.
+- Use the same version as the one on your cluster if you can. To stay on one version, use `choco pin add -n=argo`.
+- For Argo CD, a different program of the same project, install [argocd-cli](https://community.chocolatey.org/packages/argocd-cli).
+]]></description>
+    <summary>Runs and manages Argo workflows on a Kubernetes cluster.</summary>
+    <releaseNotes>https://github.com/argoproj/argo-workflows/releases/tag/v4.1.8</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/argo</packageSourceUrl>
+    <copyright>Copyright (c) The Argo Project</copyright>
+    <projectSourceUrl>https://github.com/argoproj/argo-workflows</projectSourceUrl>
+    <docsUrl>https://argo-workflows.readthedocs.io/en/latest/walk-through/argo-cli/</docsUrl>
+    <bugTrackerUrl>https://github.com/argoproj/argo-workflows/issues</bugTrackerUrl>
+    <tags>argo argo-workflows kubernetes workflow pipeline ci-cd cncf devops cli foss</tags>
+  </metadata>
+</package>

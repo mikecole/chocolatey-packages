@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>coredns</id>
+    <version>1.15.0</version>
+    <title>CoreDNS Server</title>
+    <authors>The CoreDNS Authors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/coredns/coredns/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://coredns.io/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/coredns.png</iconUrl>
+    <description><![CDATA[CoreDNS is a DNS server, which turns names such as `example.com` into addresses. Each of its functions is a plugin, and you choose the ones that you need in a short settings file. Kubernetes uses it too.
+
+* Answers from your own zone files, or passes questions on to another DNS server
+* Keeps answers for a while, so that the next one is faster
+* Supports encrypted DNS, over TLS, HTTPS and QUIC
+* Can change questions and answers, block names, and add DNSSEC signatures
+* Writes a log, and has statistics for Prometheus
+
+### Usage
+
+Make a file `Corefile` with your settings. This one passes all questions on to another DNS server, and only answers your own computer:
+
+    .:53 {
+        bind 127.0.0.1
+        forward . 9.9.9.9
+        cache
+        log
+    }
+
+`coredns` starts the server with the `Corefile` in the current folder. `coredns -conf C:\dns\Corefile` uses another file.
+
+`nslookup example.com 127.0.0.1` tests it.
+
+### Notes
+
+- **Security:** without `bind`, other computers on the network can use the server too, unless your firewall blocks that.
+- Without a `Corefile`, it only answers with your own address, which is meant for testing.
+- If another program uses port 53, choose another port, for example `.:1053`.
+- The package doesn't set up a Windows service, and doesn't change the DNS settings of Windows. An upgrade stops a running CoreDNS.
+]]></description>
+    <summary>A DNS server that you put together from plugins.</summary>
+    <releaseNotes>https://github.com/coredns/coredns/releases/tag/v1.15.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/coredns</packageSourceUrl>
+    <copyright>Copyright (c) The CoreDNS Authors</copyright>
+    <projectSourceUrl>https://github.com/coredns/coredns</projectSourceUrl>
+    <docsUrl>https://coredns.io/manual/toc/</docsUrl>
+    <bugTrackerUrl>https://github.com/coredns/coredns/issues</bugTrackerUrl>
+    <tags>coredns dns dns-server nameserver kubernetes cncf doh dot server foss</tags>
+  </metadata>
+</package>

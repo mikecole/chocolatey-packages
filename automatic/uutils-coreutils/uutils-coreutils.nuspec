@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>uutils-coreutils</id>
+    <version>0.13.0</version>
+    <title>uutils coreutils (Rust)</title>
+    <authors>uutils developers</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/uutils/coreutils/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://uutils.org/coreutils/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/uutils-coreutils.png</iconUrl>
+    <description><![CDATA[uutils coreutils is a new version of the GNU coreutils, written in Rust. These are the basic commands of Linux for working with files and text, and Ubuntu uses this version too.
+
+* Has about 90 commands, such as `ls`, `cat`, `head`, `sort`, `wc`, `du` and `sha256sum`
+* Takes the same options as the GNU commands, so scripts work the same way on Windows and Linux
+* Shows a progress bar with `cp --progress` and `mv --progress`
+* Runs directly on Windows, without a Linux system
+
+### Usage
+
+`coreutils ls -la` runs a command. Put `coreutils` in front of its name.
+
+`coreutils --list` shows all commands, and `coreutils ls --help` the options of one.
+
+### Notes
+
+- **The commands don't work without `coreutils` in front**, because many of them have the same name as a Windows or PowerShell command, or as a command of another package.
+- To use the short names, make a function in your PowerShell profile, for example `function head { coreutils head @args }`.
+- Some options of the GNU commands are missing or work differently.
+- A few commands, such as `chmod`, only exist on Linux and macOS.
+]]></description>
+    <summary>The basic Linux commands, such as ls, cp and sort, for Windows.</summary>
+    <releaseNotes>https://github.com/uutils/coreutils/releases/tag/0.13.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/uutils-coreutils</packageSourceUrl>
+    <copyright>Copyright (c) uutils developers</copyright>
+    <projectSourceUrl>https://github.com/uutils/coreutils</projectSourceUrl>
+    <docsUrl>https://uutils.github.io/coreutils/docs/</docsUrl>
+    <bugTrackerUrl>https://github.com/uutils/coreutils/issues</bugTrackerUrl>
+    <tags>uutils-coreutils coreutils gnu unix linux ls cp rust command-line cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.44.35211" />
+    </dependencies>
+  </metadata>
+</package>

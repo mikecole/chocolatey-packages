@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>maestro</id>
+    <version>2.14.0</version>
+    <title>Maestro UI Testing CLI</title>
+    <authors>mobile.dev, Inc.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/mobile-dev-inc/Maestro/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://maestro.dev/</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/maestro.png</iconUrl>
+    <description><![CDATA[Maestro is a command line tool for testing apps. You write the steps of a test in a short text file, and Maestro does them in your app, like a person would.
+
+* Tests Android apps on an emulator or a phone, and websites in a browser
+* Works with apps made with React Native, Flutter and other frameworks
+* Waits by itself until the app has loaded, so tests fail less often for no reason
+* Runs a test again each time you change it
+* Lets AI coding tools control the app through its MCP server
+
+### Usage
+
+`maestro test my-test.yaml` runs a test. This is a small one:
+
+    url: https://example.com
+    ---
+    - launchApp
+    - assertVisible: "Example Domain"
+
+`maestro test --continuous my-test.yaml` runs it again after each change.
+
+### Notes
+
+- To test Android apps, you need an emulator or a phone with USB debugging, and [adb](https://community.chocolatey.org/packages/adb). To test websites, you need Chrome. The package installs neither.
+- It can't test iPhone apps on Windows.
+- **Privacy:** Maestro sends usage data to its makers. To turn that off, set the environment variable `MAESTRO_CLI_NO_ANALYTICS` to `1`.
+- The download is about 350 MB. Uninstalling it leaves your settings and test results in `%USERPROFILE%\.maestro`.
+]]></description>
+    <summary>Tests Android apps and websites with simple text files.</summary>
+    <releaseNotes>https://github.com/mobile-dev-inc/Maestro/releases/tag/cli-2.14.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/maestro</packageSourceUrl>
+    <copyright>Copyright (c) mobile.dev, Inc.</copyright>
+    <projectSourceUrl>https://github.com/mobile-dev-inc/Maestro</projectSourceUrl>
+    <docsUrl>https://docs.maestro.dev/</docsUrl>
+    <bugTrackerUrl>https://github.com/mobile-dev-inc/Maestro/issues</bugTrackerUrl>
+    <tags>maestro ui-testing e2e android web mobile automation testing yaml mcp cli foss</tags>
+    <dependencies>
+      <dependency id="temurin21jre" version="21.0" />
+    </dependencies>
+  </metadata>
+</package>
