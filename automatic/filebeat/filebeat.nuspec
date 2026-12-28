@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>filebeat</id>
+    <version>9.6.0</version>
+    <title>Elastic Filebeat</title>
+    <authors>Elasticsearch, Inc.</authors>
+    <owners>cole.mike, palethorper, bandwith, falkrist, williamtsoi</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.elastic.co/licensing/elastic-license</licenseUrl>
+    <projectUrl>https://www.elastic.co/beats/filebeat</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/filebeat.png</iconUrl>
+    <description><![CDATA[Filebeat reads log files and sends their new lines to Elasticsearch or Logstash. It runs in the background as a Windows service.
+
+* Remembers how far it has read, so it doesn't miss or repeat lines after a restart
+* Has ready-made modules for the logs of IIS, Apache, nginx, MySQL and many other programs
+* Can filter lines and add information before it sends them
+
+### Upgrading from 7.x
+
+**Back up your settings before you upgrade from version 7.15.1 or older of this package.** The old package deletes `filebeat.yml` and your enabled modules when it is upgraded, and the new one can't prevent that.
+
+Elastic doesn't support upgrading from 7.x straight to 9.x, and Filebeat 9 can't send data to Elasticsearch 7 or 8. If you still use one of those, stay on your version:
+
+    choco pin add --name=filebeat
+
+### Usage
+
+1. Edit `C:\ProgramData\chocolatey\lib\filebeat\tools\filebeat.yml`.
+2. Check it with `filebeat test config`.
+3. Start the service with `Start-Service filebeat`. After that, it starts with Windows.
+
+`filebeat modules enable iis` turns on a module, here the one for IIS.
+
+### Notes
+
+- Later upgrades keep your settings, and start the service again if it was running.
+- Filebeat keeps its data and its own logs in `C:\Program Files\Filebeat-Data`. If there is data from an older version in `C:\ProgramData\filebeat`, it is moved there.
+- Uninstalling leaves that folder, with your settings in `Settings`. The package uses them again if you reinstall it.
+- It needs a 64-bit Windows.
+]]></description>
+    <summary>Sends log files to Elasticsearch or Logstash.</summary>
+    <releaseNotes>https://github.com/elastic/beats/releases/tag/v9.6.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/filebeat</packageSourceUrl>
+    <copyright>Copyright (c) Elasticsearch, Inc.</copyright>
+    <projectSourceUrl>https://github.com/elastic/beats</projectSourceUrl>
+    <docsUrl>https://www.elastic.co/docs/reference/beats/filebeat</docsUrl>
+    <bugTrackerUrl>https://github.com/elastic/beats/issues</bugTrackerUrl>
+    <tags>filebeat elastic beats logs log-shipper elasticsearch logstash admin service</tags>
+  </metadata>
+</package>
