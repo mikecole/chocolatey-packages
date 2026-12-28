@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>electerm</id>
+    <version>6.8.6</version>
+    <title>electerm Terminal</title>
+    <authors>ZHAO Xudong</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/electerm/electerm/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://electerm.org/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@e29f6ca2c86b7a1fa6c52d581b0568556c21a57e/icons/electerm.png</iconUrl>
+    <description><![CDATA[electerm connects to other computers and devices, and keeps your connections as bookmarks.
+
+* Works with SSH, SFTP, FTP, Telnet, serial ports, RDP, VNC and Spice
+* Copies files between computers, and opens small remote files for editing with a double click
+* Has tabs, split windows, themes and quick commands
+* Supports SSH tunnels, jump hosts and Zmodem
+* Can sync bookmarks and settings with a service of your choice, such as GitHub or a WebDAV server
+
+### Notes
+
+- It is installed for all users, and tells you about new versions itself.
+- Its AI assistant is optional, and needs your own account or a local model.
+- Uninstalling it leaves your bookmarks and settings in `%APPDATA%\electerm`.
+]]></description>
+    <summary>A terminal and file manager for SSH, SFTP, Telnet, serial ports, RDP and VNC.</summary>
+    <releaseNotes>https://github.com/electerm/electerm/releases/tag/v6.8.6</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/electerm</packageSourceUrl>
+    <copyright>Copyright (c) 2017 ZHAO Xudong</copyright>
+    <projectSourceUrl>https://github.com/electerm/electerm</projectSourceUrl>
+    <docsUrl>https://github.com/electerm/electerm/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/electerm/electerm/issues</bugTrackerUrl>
+    <tags>electerm terminal ssh sftp ftp telnet serial rdp vnc spice client file-manager foss</tags>
+  </metadata>
+</package>
