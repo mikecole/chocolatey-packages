@@ -20,4 +20,9 @@ if ($running) {
 if ($isOurs -and (Get-ItemProperty $settings).ProxyEnable -eq 1) {
   Write-Warning 'Turning off the proxy server of ProxyPin in the Windows settings.'
   Set-ItemProperty $settings -Name ProxyEnable -Value 0
+
+  # Tell the running programs, and let this Chocolatey process read the setting again
+  $wininet = Add-Type -Name ProxyPinSettings -Namespace Chocolatey -PassThru -MemberDefinition '[DllImport("wininet.dll")] public static extern bool InternetSetOption(IntPtr handle, int option, IntPtr buffer, int length);'
+  foreach ($option in 39, 37) { $null = $wininet::InternetSetOption([IntPtr]::Zero, $option, [IntPtr]::Zero, 0) }
+  [Net.WebRequest]::DefaultWebProxy = [Net.WebRequest]::GetSystemWebProxy()
 }
