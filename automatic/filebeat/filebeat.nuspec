@@ -19,7 +19,7 @@
 
 ### Upgrading from 7.x
 
-**Back up your settings before you upgrade from version 7.15.1 or older of this package.** The old package deletes `filebeat.yml` and your enabled modules when it is upgraded, and the new one can't prevent that.
+**With Chocolatey 1.x, back up your settings before you upgrade from version 7.15.1 or older of this package.** The old package deletes `filebeat.yml` and your enabled modules when it is upgraded. With Chocolatey 2, a small helper package saves them first, and they are put back after the upgrade.
 
 Elastic doesn't support upgrading from 7.x straight to 9.x, and Filebeat 9 can't send data to Elasticsearch 7 or 8. If you still use one of those, stay on your version:
 
@@ -51,5 +51,8 @@ After that, the service starts with Windows. `.\filebeat modules enable iis` tur
     <docsUrl>https://www.elastic.co/docs/reference/beats/filebeat</docsUrl>
     <bugTrackerUrl>https://github.com/elastic/beats/issues</bugTrackerUrl>
     <tags>filebeat elastic beats logs log-shipper elasticsearch logstash admin service</tags>
+    <dependencies>
+      <dependency id="filebeat-settings-backup" version="1.0.0" />
+    </dependencies>
   </metadata>
 </package>
