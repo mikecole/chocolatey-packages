@@ -28,4 +28,8 @@ if ($keys | Where-Object { $_.PSPath -match 'HKEY_CURRENT_USER' }) { $packageArg
 # The installer can't replace files that are in use, and closing the app could lose changes that aren't saved
 if (Get-Process 'NotepadNext' -ErrorAction SilentlyContinue) { throw 'Notepad Next is running. Save your files, close Notepad Next and try again.' }
 
+# The installer starts the uninstaller of the previous version without waiting for it, and that can delete the new files. Without
+# this value it doesn't start it, and only empties the folder itself
+$keys | Remove-ItemProperty -Name 'QuietUninstallString' -ErrorAction SilentlyContinue
+
 Install-ChocolateyPackage @packageArgs
