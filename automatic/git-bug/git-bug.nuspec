@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>git-bug</id>
+    <version>0.12.0</version>
+    <title>Git-Bug Issue Tracker</title>
+    <authors>The git-bug authors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/git-bug/git-bug/blob/trunk/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/git-bug/git-bug</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3c9ef678ce7dd04e2c16df8e2e44d3f58c3def0a/icons/git-bug.png</iconUrl>
+    <description><![CDATA[git-bug keeps the bug reports of a project in its Git repository, next to the code. You can read and write them without a connection, and share them with push and pull.
+
+* Adds no files to your project
+* Has a command line, a terminal and a web interface
+* Copies issues from and to GitHub, GitLab and Jira, and from Launchpad
+* Keeps a full copy of all reports on your computer
+
+### Usage
+
+Run these in a Git repository:
+
+`git bug user new` creates your user, which you need once for each repository.
+
+`git bug bug new` opens your editor for a new report.
+
+`git bug bug` lists the reports, `git bug termui` shows them in the terminal and `git bug webui` in the browser.
+
+`git bug push` and `git bug pull` share them with others.
+]]></description>
+    <summary>A bug tracker inside your Git repository.</summary>
+    <releaseNotes>https://github.com/git-bug/git-bug/releases/tag/v0.12.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/git-bug</packageSourceUrl>
+    <copyright>Copyright (c) The git-bug authors</copyright>
+    <docsUrl>https://github.com/git-bug/git-bug/blob/trunk/doc/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/git-bug/git-bug/issues</bugTrackerUrl>
+    <tags>git-bug git bug-tracker issues offline distributed cli developer-tools foss</tags>
+    <dependencies>
+      <dependency id="git" version="2.0" />
+    </dependencies>
+  </metadata>
+</package>
