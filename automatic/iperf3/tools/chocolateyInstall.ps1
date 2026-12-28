@@ -1,6 +1,11 @@
 $ErrorActionPreference = 'Stop'
 $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 
+# The old package had no script to stop a running server before an update
+Get-Process iperf3 -ErrorAction SilentlyContinue |
+  Where-Object { $_.Path -like "$toolsDir\*" } |
+  Stop-Process -Force -ErrorAction SilentlyContinue
+
 $packageArgs = @{
   packageName    = 'iperf3'
   unzipLocation  = $toolsDir
