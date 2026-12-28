@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>ntfy</id>
+    <version>2.39.0</version>
+    <title>ntfy Push Notifications</title>
+    <authors>Philipp C. Heckel</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/binwiederhier/ntfy/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://ntfy.sh/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c89bd541343ea52a35f1e4af5884b6839f9e514f/icons/ntfy.png</iconUrl>
+    <description><![CDATA[ntfy (pronounced "notify") sends notifications to phones and computers. A script sends a message to a topic, and everyone who subscribed to that topic gets it.
+
+* Sends messages with a title, priority, tags, links and attachments
+* Can run a command for each message that it receives
+* Can tell you when a command or a program has finished
+* Has apps for Android and iOS, and a web app
+* Includes the server, so that you can run your own
+
+### Usage
+
+`ntfy publish mytopic "Backup finished"` sends a message.
+
+`ntfy subscribe mytopic` shows new messages while it runs.
+
+`ntfy serve` starts your own server.
+
+### Notes
+
+- It uses the public server ntfy.sh unless you choose another one. It is free with limits, and needs no account.
+- **Anyone who knows the name of a topic on the public server can read and send its messages.** Choose a name that is hard to guess, and don't send secrets.
+- The settings are in `%APPDATA%\ntfy\client.yml`, and those of the server in `%PROGRAMDATA%\ntfy\server.yml`. The package doesn't create these files, and doesn't install the server as a service.
+- An upgrade stops a running ntfy.
+]]></description>
+    <summary>Sends notifications to your phone or computer from scripts and the command line.</summary>
+    <releaseNotes>https://github.com/binwiederhier/ntfy/releases/tag/v2.39.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/ntfy</packageSourceUrl>
+    <copyright>Copyright 2021 Philipp C. Heckel</copyright>
+    <projectSourceUrl>https://github.com/binwiederhier/ntfy</projectSourceUrl>
+    <docsUrl>https://docs.ntfy.sh/</docsUrl>
+    <bugTrackerUrl>https://github.com/binwiederhier/ntfy/issues</bugTrackerUrl>
+    <tags>ntfy notifications push pubsub http alerts self-hosted server scripting cli foss</tags>
+  </metadata>
+</package>
