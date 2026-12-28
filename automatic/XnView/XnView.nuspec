@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>XnView</id>
+    <version>2.52.7</version>
+    <title>XnView Classic</title>
+    <authors>Pierre-Emmanuel Gougelet</authors>
+    <owners>geertserneels,digitalcardboard,cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.xnview.com/en/xnview/#downloads</licenseUrl>
+    <projectUrl>https://www.xnview.com/en/xnview/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/XnView.png</iconUrl>
+    <description><![CDATA[XnView Classic is a fast viewer, browser and converter for pictures.
+
+* Opens more than 500 picture formats, and saves many of them
+* Browses folders with thumbnails, and shows slideshows
+* Resizes, crops, rotates and adjusts pictures
+* Converts and renames many pictures at once
+* Shows and edits picture details such as EXIF and IPTC
+* Makes contact sheets and web pages from your pictures
+* Captures the screen
+
+### License
+
+XnView Classic is free for private and educational use, and for non-profit organizations. **Companies need to buy a license.**
+
+### Notes
+
+- This is the classic version. The newer XnView MP is in the package `xnviewmp`, and both can be installed side by side.
+- XnView Classic is a 32-bit program. It also runs on 64-bit Windows.
+- Uninstalling it keeps your settings in `%APPDATA%\XnView`.
+]]></description>
+    <summary>Views, organizes and converts pictures in more than 500 formats.</summary>
+    <releaseNotes>https://www.xnview.com/en/xnview/#changelog</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/XnView</packageSourceUrl>
+    <copyright>Copyright (C) Pierre-Emmanuel Gougelet</copyright>
+    <docsUrl>https://wiki.xnview.com/</docsUrl>
+    <mailingListUrl>https://newsgroup.xnview.com/</mailingListUrl>
+    <tags>xnview image picture photo graphics viewer browser converter thumbnails freeware admin</tags>
+  </metadata>
+</package>
