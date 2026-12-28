@@ -1,3 +1,4 @@
+Get-Content "$env:TEMP\rb-demo.txt" -ErrorAction SilentlyContinue | Write-Host
 Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object DisplayName -like 'Rclone*' | Format-List PSChildName, DisplayName, DisplayVersion, UninstallString | Out-String | Write-Host
 $exe = 'C:\Program Files\Rclone Browser\RcloneBrowser.exe'
 Get-ChildItem (Split-Path $exe) | Select-Object -ExpandProperty Name | Write-Host
