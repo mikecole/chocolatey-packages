@@ -1,4 +1,5 @@
 $ErrorActionPreference = 'Stop'
+. (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Definition) 'helpers.ps1')
 
 $packageArgs = @{
   packageName    = 'XnView'
@@ -10,4 +11,5 @@ $packageArgs = @{
   silentArgs     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-'
   validExitCodes = @(0)
 }
+Close-XnView
 Install-ChocolateyPackage @packageArgs

@@ -6,9 +6,11 @@ choco install XnView --version 2.52.2 -y --no-progress | Select-Object -Last 12 
 choco install XnView --version 2.52.2 -y --no-progress --force --ignore-checksums | Select-Object -Last 5 | Write-Host; Write-Host "exit $LASTEXITCODE"
 $exe='C:\Program Files (x86)\XnView\xnview.exe'
 7z x $exe -oico '.rsrc\*' -r -y | Out-Null
-Get-ChildItem ico -Recurse -File | Where-Object FullName -match 'ICON' | Sort-Object Length -Descending | Select-Object -First 8 | ForEach-Object { Write-Host "$($_.FullName) $($_.Length)" }
-$i=Get-ChildItem ico -Recurse -File | Where-Object FullName -match '\\ICON\\' | Sort-Object Length -Descending | Select-Object -First 1
-Write-Host 'BEGIN ICON'; [Convert]::ToBase64String([IO.File]::ReadAllBytes($i.FullName)) -split '(.{4000})' | Where-Object { $_ } | Write-Host; Write-Host 'END ICON'
+$n=0; foreach ($u in 'https://www.xnview.com/assets/img/app-xnview-512.png','http://www.xnview.com/assets/img/app-xnview-512.png','https://img.chocolatey.org/packages/XnView.2.52.2.png','https://community.chocolatey.org/content/packageimages/XnView.2.52.2.png') {
+  $n++; Write-Host (curl.exe -sL -A 'Mozilla/5.0' -m 30 -o "c$n" -w '%{http_code} %{content_type} %{size_download}' $u) $u
+  if ((Get-Item "c$n").Length -gt 2000 -and [IO.File]::ReadAllBytes("$pwd\c$n")[1] -eq 0x50) { Copy-Item "c$n" best } }
+Copy-Item ico\.rsrc\BITMAP\ABOUTICON.bmp about -ErrorAction SilentlyContinue
+foreach ($f in 'best','about') { if (Test-Path $f) { Write-Host "BEGIN $f"; [Convert]::ToBase64String([IO.File]::ReadAllBytes("$pwd\$f")) -split '(.{4000})' | Where-Object { $_ } | Write-Host; Write-Host "END $f" } }
 Get-ChildItem "$env:ProgramData\Microsoft\Windows\Start Menu\Programs","$env:PUBLIC\Desktop","$env:USERPROFILE\Desktop","$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter *.lnk | Where-Object FullName -like '*xn*' | Select-Object -Expand FullName | Write-Host
 $root="$env:GITHUB_WORKSPACE\automatic\XnView"
 if (Test-Path "$root\XnView.nuspec") {

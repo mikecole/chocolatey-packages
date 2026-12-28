@@ -1,4 +1,5 @@
 $ErrorActionPreference = 'Stop'
+. (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Definition) 'helpers.ps1')
 
 # The exact name, because XnView MP is a different program
 $keys = @(Get-UninstallRegistryKey -SoftwareName 'XnView' | Where-Object { $_.PSChildName -eq 'XnView_is1' })
@@ -14,5 +15,6 @@ foreach ($key in $keys) {
     silentArgs     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
     validExitCodes = @(0)
   }
+  Close-XnView
   Uninstall-ChocolateyPackage @packageArgs
 }

@@ -29,6 +29,7 @@ XnView Classic is free for private and educational use, and for non-profit organ
 
 - This is the classic version. The newer XnView MP is in the package `xnviewmp`, and both can be installed side by side.
 - XnView Classic is a 32-bit program. It also runs on 64-bit Windows.
+- Updating or uninstalling closes XnView. If it has unsaved changes, it stays open and the update stops with a message.
 - Uninstalling it keeps your settings in `%APPDATA%\XnView`.
 ]]></description>
     <summary>Views, organizes and converts pictures in more than 500 formats.</summary>
