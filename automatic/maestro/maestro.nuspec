@@ -21,12 +21,14 @@
 
 ### Usage
 
-`maestro test my-test.yaml` runs a test. This is a small one:
+`maestro test my-test.yaml` runs a test. This is a small one, for a website on your own computer:
 
-    url: https://example.com
+    url: http://localhost:8099
     ---
     - launchApp
-    - assertVisible: "Example Domain"
+    - assertVisible: "My little shop"
+    - tapOn: "Buy"
+    - assertVisible: "Thank you"
 
 `maestro test --continuous my-test.yaml` runs it again after each change.
 
