@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>ddns-go</id>
+    <version>6.18.5</version>
+    <title>DDNS-GO Dynamic DNS Client</title>
+    <authors>jeessy2</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/jeessy2/ddns-go/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/jeessy2/ddns-go</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@5956be588f7534759b1e8553e3f644adb6bdcbf9/icons/ddns-go.png</iconUrl>
+    <description><![CDATA[DDNS-GO finds out the public IP address of your internet connection, and updates the DNS records of your domain name when the address changes. You set it up on a web page.
+
+* Works with IPv4 and IPv6, and with several domain names at the same time
+* Supports Cloudflare, GoDaddy, Namecheap, Porkbun, Alibaba Cloud, Tencent Cloud, Huawei Cloud and other DNS providers
+* Checks the address every 5 minutes, or as often as you choose
+* Can call a webhook after an update
+* Can run as a Windows service
+
+### Usage
+
+`ddns-go` starts it. Open http://localhost:9876 in your browser, choose a user name and a password, and enter the details of your DNS provider.
+
+`ddns-go -s install` sets it up as a Windows service that starts with the computer. Run this as administrator. `ddns-go -s uninstall` removes the service.
+
+`ddns-go -l 127.0.0.1:9876` starts it so that only your own computer can open its web page. You can add this to `-s install` too.
+
+### Notes
+
+- **Security:** by default, other computers on the network can open its web page, unless your firewall blocks that. Choose your password right after the first start. DDNS-GO accepts a first password for 30 minutes, and then needs a restart.
+- The package doesn't set up the service by itself. An upgrade restarts the service if you have set it up, and uninstalling the package removes it.
+- Update it with `choco upgrade ddns-go` and not with `ddns-go -u`, which Chocolatey doesn't know about.
+- Uninstalling it leaves your settings in `%USERPROFILE%\.ddns_go_config.yaml`.
+]]></description>
+    <summary>Keeps your domain name pointed at your own computer when its IP address changes.</summary>
+    <releaseNotes>https://github.com/jeessy2/ddns-go/releases/tag/v6.18.5</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/ddns-go</packageSourceUrl>
+    <copyright>Copyright (c) 2020 jeessy</copyright>
+    <docsUrl>https://github.com/jeessy2/ddns-go/blob/master/README_EN.md</docsUrl>
+    <bugTrackerUrl>https://github.com/jeessy2/ddns-go/issues</bugTrackerUrl>
+    <tags>ddns-go ddns dynamic-dns dns cloudflare ipv6 domain service foss</tags>
+  </metadata>
+</package>
