@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>gopeed</id>
+    <version>2.0.0</version>
+    <title>Gopeed Download Manager</title>
+    <authors>monkeyWie</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/GopeedLab/gopeed/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://gopeed.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c7c22d1238aa010699584b53062cfb2ad27201f7/icons/gopeed.png</iconUrl>
+    <description><![CDATA[Gopeed downloads files with several connections at the same time.
+
+* Supports HTTP, FTP, BitTorrent, magnet links, ed2k and HLS video (`.m3u8`)
+* Pauses, resumes and sorts downloads, and continues them after a restart
+* Can take over downloads from Chrome, Edge and Firefox, with its browser extension
+* Can be extended for more sites
+* Can unpack archives by itself
+* Is available in more than 20 languages
+
+### Notes
+
+- **It is installed only for the user who runs the installation**, in `%LOCALAPPDATA%\Programs\gopeed`.
+- It can update itself.
+- When you start it, it becomes the app for magnet links and `.torrent` files. You can turn that off in its settings.
+- An upgrade closes a running Gopeed. Start it again afterwards.
+- Uninstalling it also removes its settings and its list of downloads. The downloaded files stay.
+]]></description>
+    <summary>A fast download manager for HTTP, FTP, BitTorrent, magnet, ed2k and HLS links.</summary>
+    <releaseNotes>https://github.com/GopeedLab/gopeed/releases/tag/v2.0.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/gopeed</packageSourceUrl>
+    <copyright>Copyright (c) monkeyWie</copyright>
+    <projectSourceUrl>https://github.com/GopeedLab/gopeed</projectSourceUrl>
+    <docsUrl>https://gopeed.com/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/GopeedLab/gopeed/issues</bugTrackerUrl>
+    <tags>gopeed download-manager downloader bittorrent torrent magnet ed2k hls m3u8 ftp http foss</tags>
+  </metadata>
+</package>
