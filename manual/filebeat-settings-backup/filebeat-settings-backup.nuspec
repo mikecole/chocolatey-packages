@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>filebeat-settings-backup</id>
+    <version>1.0.0</version>
+    <title>Settings backup for upgrades from Filebeat 7</title>
+    <authors>cole.mike</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectUrl>https://github.com/mikecole/chocolatey-packages/tree/master/manual/filebeat-settings-backup</projectUrl>
+    <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/filebeat.png</iconUrl>
+    <description><![CDATA[This is a helper for the [filebeat](https://community.chocolatey.org/packages/filebeat) package. You don't need to install it yourself.
+
+Version 7.15.1 and older of the `filebeat` package delete `filebeat.yml` and the enabled modules when they are upgraded. Chocolatey installs this helper before that happens, and it copies the settings to `C:\Program Files\Filebeat-Data\Settings`. The new `filebeat` package then puts them back.
+
+If there is no old version of the `filebeat` package on the computer, the helper does nothing.
+]]></description>
+    <summary>Saves your settings when you upgrade the filebeat package from version 7.</summary>
+    <releaseNotes>First version.</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/manual/filebeat-settings-backup</packageSourceUrl>
+    <bugTrackerUrl>https://github.com/mikecole/chocolatey-packages/issues</bugTrackerUrl>
+    <tags>filebeat elastic settings backup helper admin</tags>
+  </metadata>
+</package>

@@ -37,6 +37,9 @@ if ($ownConfig) { Move-Item -LiteralPath "$config.keep" -Destination $config -Fo
 $marker = Join-Path $settings 'service-was-running'
 $start = Test-Path -LiteralPath $marker
 if ($start) { Remove-Item -LiteralPath $marker -Force }
+$typeFile = Join-Path $settings 'service-start-type'
+$startType = if (Test-Path -LiteralPath $typeFile) { (Get-Content -LiteralPath $typeFile -Raw).Trim(); Remove-Item -LiteralPath $typeFile -Force }
+$restored = Test-Path -LiteralPath (Join-Path $settings 'filebeat.yml')
 if (Test-Path -LiteralPath $settings) {
   Get-ChildItem -LiteralPath $settings -Force | Copy-Item -Destination $tools -Recurse -Force
   Remove-Item -LiteralPath $settings -Recurse -Force
@@ -49,10 +52,11 @@ Get-ChildItem -LiteralPath (Join-Path $tools 'modules.d') -Filter '*.yml' -File 
 
 # The script from Elastic also moves the data of older versions from C:\ProgramData\filebeat
 if (-not $service) { & (Join-Path $tools 'install-service-filebeat.ps1') | Out-String | Write-Verbose }
+if ($startType -in 'Manual', 'Disabled') { Set-Service -Name 'filebeat' -StartupType $startType }
 
 if ($env:ChocolateyPreviousPackageVersion -match '^[1-7]\.') {
-  Write-Warning "The old package deleted your filebeat.yml and enabled modules. Put your own settings back into $tools"
-  Write-Warning "Filebeat 9 can't send data to Elasticsearch 7 or 8. Read https://www.elastic.co/docs/reference/beats/libbeat/upgrading before you start the service."
+  if (-not $restored) { Write-Warning "The old package deleted your filebeat.yml and enabled modules. Put your own settings back into $tools" }
+  Write-Warning "Filebeat 9 can't send data to Elasticsearch 7 or 8. Read https://www.elastic.co/docs/reference/beats/libbeat/upgrading"
 }
 
 if ($start) {

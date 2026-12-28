@@ -51,5 +51,8 @@ After that, the service starts with Windows. `.\filebeat modules enable iis` tur
     <docsUrl>https://www.elastic.co/docs/reference/beats/filebeat</docsUrl>
     <bugTrackerUrl>https://github.com/elastic/beats/issues</bugTrackerUrl>
     <tags>filebeat elastic beats logs log-shipper elasticsearch logstash admin service</tags>
+    <dependencies>
+      <dependency id="filebeat-settings-backup" version="1.0.0" />
+    </dependencies>
   </metadata>
 </package>
