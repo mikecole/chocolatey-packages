@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>pdfcpu</id>
+    <version>0.16.4</version>
+    <title>Pdfcpu PDF Tool</title>
+    <authors>Horst Rutter</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/pdfcpu/pdfcpu/blob/master/LICENSE.txt</licenseUrl>
+    <projectUrl>https://pdfcpu.io/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@83e4768e631a3f6bcfa0d489e765c24a61352478/icons/pdfcpu.png</iconUrl>
+    <description><![CDATA[pdfcpu works with PDF files on the command line. It doesn't need Adobe Acrobat or any other program.
+
+* Merges, splits, trims, rotates and crops files
+* Makes files smaller, and checks them for errors
+* Takes out pictures, fonts, pages and text
+* Adds passwords, stamps, watermarks and page numbers
+* Turns pictures into a PDF file
+* Fills in forms and checks signatures
+
+### Usage
+
+`pdfcpu merge all.pdf one.pdf two.pdf` puts two files together.
+
+`pdfcpu split all.pdf pages` saves each page in the folder `pages`, which must exist.
+
+`pdfcpu optimize big.pdf small.pdf` makes a file smaller.
+
+`pdfcpu info file.pdf` shows details of a file.
+
+`pdfcpu help` lists all commands.
+
+### Notes
+
+- Many commands change the file itself if you don't give a name for the result.
+- Its settings are in `%APPDATA%\pdfcpu`. Uninstalling the package leaves them.
+]]></description>
+    <summary>Changes PDF files from the command line.</summary>
+    <releaseNotes>https://github.com/pdfcpu/pdfcpu/releases/tag/v0.16.4</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/pdfcpu</packageSourceUrl>
+    <copyright>Copyright (c) The pdfcpu Authors</copyright>
+    <projectSourceUrl>https://github.com/pdfcpu/pdfcpu</projectSourceUrl>
+    <docsUrl>https://pdfcpu.io/getting_started/usage/</docsUrl>
+    <bugTrackerUrl>https://github.com/pdfcpu/pdfcpu/issues</bugTrackerUrl>
+    <tags>pdfcpu pdf merge split encrypt watermark forms cli foss</tags>
+  </metadata>
+</package>
