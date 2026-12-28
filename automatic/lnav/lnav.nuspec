@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>lnav</id>
+    <version>0.14.1</version>
+    <title>The Logfile Navigator</title>
+    <authors>Timothy Stack</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/tstack/lnav/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://lnav.org/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@0b5bcfabf3b95909b80ca029b8bfad8e135f8af5/icons/lnav.png</iconUrl>
+    <description><![CDATA[lnav shows log files in the terminal. It recognizes many formats by itself, and merges several files into one view that is sorted by time.
+
+* Marks errors and warnings, and jumps from one to the next
+* Shows new lines as they are written
+* Searches and filters with regular expressions
+* Answers questions about the log with SQL
+* Shows how many messages there were over time
+* Opens compressed files
+
+### Usage
+
+`lnav app.log server.log` opens two files as one.
+
+`lnav .` opens the files in the current folder.
+
+In lnav, press `e` for the next error, `/` to search, `i` for the histogram, `?` for help and `q` to quit.
+
+### Notes
+
+- Keep `lnav.exe` and `msys-2.0.dll` together if you copy the program.
+- Uninstalling it leaves your settings and history in `%APPDATA%\lnav`.
+]]></description>
+    <summary>Shows log files in the terminal, sorted by time and with errors marked.</summary>
+    <releaseNotes>https://github.com/tstack/lnav/releases/tag/v0.14.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/lnav</packageSourceUrl>
+    <copyright>Copyright (c) 2009-2025, Timothy Stack</copyright>
+    <projectSourceUrl>https://github.com/tstack/lnav</projectSourceUrl>
+    <docsUrl>https://docs.lnav.org/en/latest/</docsUrl>
+    <bugTrackerUrl>https://github.com/tstack/lnav/issues</bugTrackerUrl>
+    <tags>lnav log viewer logfile tail terminal tui sqlite cli foss</tags>
+  </metadata>
+</package>
