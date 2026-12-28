@@ -1,7 +1,8 @@
 $p = Start-Process easytier-core '--hostname server --network-name home --network-secret test -i 10.77.1.1' -PassThru -RedirectStandardOutput c1.log -RedirectStandardError e1.log
 Start-Sleep 10
 Check 'VPN address set' { [bool](Get-NetIPAddress -IPAddress 10.77.1.1 -ErrorAction SilentlyContinue) }
-$q = Start-Process easytier-core '--no-tun --hostname laptop --network-name home --network-secret test -i 10.77.1.2 -l tcp://0.0.0.0:12010 -r 15999 -p tcp://127.0.0.1:11010' -PassThru -RedirectStandardOutput c2.log -RedirectStandardError e2.log
+$ip = (Get-NetIPConfiguration | Where-Object IPv4DefaultGateway | Select-Object -First 1).IPv4Address.IPAddress
+$q = Start-Process easytier-core "--no-tun --hostname laptop --network-name home --network-secret test -i 10.77.1.2 -l tcp://0.0.0.0:12010 -r 15999 -p tcp://${ip}:11010" -PassThru -RedirectStandardOutput c2.log -RedirectStandardError e2.log
 Start-Sleep 14
 Run 'peer' { easytier-cli peer }
 Run 'peer of second' { easytier-cli -p 127.0.0.1:15999 peer }

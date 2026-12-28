@@ -31,6 +31,7 @@
 
 - **Security:** by default there is no password. Use `--bind 127.0.0.1` unless other computers need access, and see `--auth` for passwords.
 - By default, the data is gone when the server stops. See the documentation about checkpoints to keep it.
+- It may use up to 16 GB of memory for data. `--memory 1g` sets a lower limit.
 - It doesn't include a client. Use `redis-cli` or a different Redis client.
 - The package doesn't set up a Windows service. An upgrade stops a running server.
 ]]></description>

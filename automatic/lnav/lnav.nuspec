@@ -31,7 +31,7 @@ In lnav, press `e` for the next error, `/` to search, `i` for the histogram, `?`
 ### Notes
 
 - Keep `lnav.exe` and `msys-2.0.dll` together if you copy the program.
-- Uninstalling it leaves your settings and history in your user folder.
+- Uninstalling it leaves your settings and history in `%APPDATA%\lnav`.
 ]]></description>
     <summary>Shows log files in the terminal, sorted by time and with errors marked.</summary>
     <releaseNotes>https://github.com/tstack/lnav/releases/tag/v0.14.1</releaseNotes>
