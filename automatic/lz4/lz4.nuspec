@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>lz4</id>
+    <version>1.12.0</version>
+    <title>LZ4 Compression Tool</title>
+    <authors>Yann Collet</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/lz4/lz4/blob/dev/LICENSE</licenseUrl>
+    <projectUrl>https://lz4.org/</projectUrl>
+    <description><![CDATA[LZ4 makes files smaller, and is built for speed. The files become larger than with zip or 7-Zip, but compressing and unpacking takes much less time. This package has its command line tool, `lz4`.
+
+* Uses several processor cores at the same time
+* Has levels from very fast to small
+* Can compress many files, or a folder with all its files
+* Works in pipes with other programs
+* Has a benchmark, which measures the speed with your own files
+
+### Usage
+
+`lz4 backup.tar` makes the compressed file `backup.tar.lz4`.
+
+`lz4 -d backup.tar.lz4` unpacks it.
+
+`lz4 -9 backup.tar` makes a smaller file, but takes longer.
+
+`lz4 -t backup.tar.lz4` checks if the file is damaged.
+
+### Notes
+
+- It compresses each file separately, and doesn't put several files into one. Use `tar` for that first.
+- The library for your own programs isn't in this package.
+]]></description>
+    <summary>Compresses and unpacks files very quickly.</summary>
+    <releaseNotes>https://github.com/lz4/lz4/releases/tag/v1.12.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/lz4</packageSourceUrl>
+    <copyright>Copyright (c) 2011-present Yann Collet</copyright>
+    <projectSourceUrl>https://github.com/lz4/lz4</projectSourceUrl>
+    <docsUrl>https://github.com/lz4/lz4/blob/dev/programs/lz4.1.md</docsUrl>
+    <bugTrackerUrl>https://github.com/lz4/lz4/issues</bugTrackerUrl>
+    <tags>lz4 compression compress archive fast cli developer-tools foss</tags>
+  </metadata>
+</package>
