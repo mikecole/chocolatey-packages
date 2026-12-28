@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>vegeta</id>
+    <version>12.13.0</version>
+    <title>Vegeta HTTP Load Testing Tool</title>
+    <authors>Tomás Senart</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/tsenart/vegeta/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/tsenart/vegeta</projectUrl>
+    <description><![CDATA[Vegeta sends requests to a website or web service at a constant rate, and reports how it copes.
+
+* Shows response times, throughput and errors in a report
+* Draws charts of the response times
+* Can test many addresses at once, with your own headers and content
+* Can combine the results of tests from several computers
+* Works well with other command line tools
+
+### Usage
+
+In the Command Prompt:
+
+`echo GET http://localhost:8080/ | vegeta attack -duration=5s -rate=50 -output=results.bin`
+
+`vegeta report results.bin`
+
+`vegeta plot results.bin > plot.html`
+
+### Notes
+
+- Only test websites that are yours, or that you have permission to test.
+- In Windows PowerShell, use `-output` instead of `>` or a pipe for the results, because PowerShell changes the data.
+]]></description>
+    <summary>Tests how well a website or web service handles many requests.</summary>
+    <releaseNotes>https://github.com/tsenart/vegeta/releases/tag/v12.13.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/vegeta</packageSourceUrl>
+    <copyright>Copyright (c) 2013-2023 Tomás Senart</copyright>
+    <docsUrl>https://github.com/tsenart/vegeta/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/tsenart/vegeta/issues</bugTrackerUrl>
+    <tags>vegeta http load-testing benchmark performance stress-testing developer-tools cli foss</tags>
+  </metadata>
+</package>
