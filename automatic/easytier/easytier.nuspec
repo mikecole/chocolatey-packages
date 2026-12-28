@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/EasyTier/EasyTier/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://easytier.cn/en/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/easytier.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/easytier.png</iconUrl>
     <description><![CDATA[EasyTier joins computers in different places to one private network. They connect to each other directly where possible, so you don't need a central server.
 
 * Finds a way through most routers without changes to their settings

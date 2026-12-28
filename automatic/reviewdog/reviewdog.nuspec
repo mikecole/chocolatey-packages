@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/reviewdog/reviewdog/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://github.com/reviewdog/reviewdog</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/reviewdog.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/reviewdog.png</iconUrl>
     <description><![CDATA[reviewdog takes the output of tools that check code, and shows only what concerns your latest changes. On a build server, it posts these findings as review comments.
 
 * Works with every tool that prints a file, a line and a message

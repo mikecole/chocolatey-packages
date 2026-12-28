@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/dlvhdr/gh-dash/blob/main/LICENSE.txt</licenseUrl>
     <projectUrl>https://gh-dash.dev/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/gh-dash.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/gh-dash.png</iconUrl>
     <description><![CDATA[gh-dash shows your GitHub pull requests and issues in the terminal, in sections that you choose yourself.
 
 * Shows pull requests and issues of one or more repositories, sorted into sections

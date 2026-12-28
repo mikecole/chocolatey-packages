@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/PRQL/prql/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://prql-lang.org/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/prqlc.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/prqlc.png</iconUrl>
     <description><![CDATA[PRQL is a language for asking questions of a database, in steps that you read from top to bottom. prqlc is its compiler, which turns PRQL into SQL for your database.
 
 * Writes SQL for PostgreSQL, MySQL, SQLite, SQL Server, DuckDB, BigQuery and others

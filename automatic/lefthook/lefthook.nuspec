@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/evilmartians/lefthook/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://lefthook.dev/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/lefthook.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/lefthook.png</iconUrl>
     <description><![CDATA[Lefthook runs commands for you when you use Git, for example a check of your code before each commit. The commands are in a file of the project, so everyone on a team has the same ones.
 
 * Runs several commands at the same time

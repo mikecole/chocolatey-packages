@@ -1,6 +1,11 @@
 @echo off
+if "%~1"=="" (
+  powershell -NoProfile -Command "(New-Object -ComObject Shell.Application).MinimizeAll()"
+  start conhost.exe cmd /c ""%~f0" x"
+  exit
+)
 chcp 65001 >nul
-mode con: cols=118 lines=42
+mode con: cols=116 lines=40
 title miniserve
 set W=%TEMP%\demo-miniserve
 if exist "%W%" rmdir /s /q "%W%"

@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/Kareadita/Kavita/blob/develop/LICENSE</licenseUrl>
     <projectUrl>https://www.kavitareader.com/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/kavita.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/kavita.png</iconUrl>
     <description><![CDATA[Kavita is a server for your comics, manga and books. You run it on your own computer, and read on any device with a browser.
 
 * Reads CBZ, CBR, ZIP, RAR, 7z, EPUB and PDF files, and folders with pictures

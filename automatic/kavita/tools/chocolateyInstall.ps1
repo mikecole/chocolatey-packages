@@ -31,6 +31,15 @@ if (-not (Test-Path -LiteralPath (Join-Path $program 'Kavita.exe'))) { throw 'Th
 # package folder, and never touch that folder
 $items = @(Get-ChildItem -LiteralPath $program -Force | Where-Object { $_.Name -ne 'config' })
 New-Item -ItemType Directory -Path $folder -Force | Out-Null
+
+# Remove the files of the previous version, because some have the version number in their name
+$list = Join-Path $folder 'chocolatey-files.txt'
+if (Test-Path -LiteralPath $list) {
+  foreach ($name in Get-Content -LiteralPath $list -Encoding UTF8) {
+    $target = Join-Path $folder $name
+    if ($name -and $name -ne 'config' -and (Test-Path -LiteralPath $target)) { Remove-Item -LiteralPath $target -Recurse -Force }
+  }
+}
 foreach ($item in $items) {
   $target = Join-Path $folder $item.Name
   if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Recurse -Force }
@@ -38,7 +47,8 @@ foreach ($item in $items) {
 }
 Remove-Item -LiteralPath $unpacked -Recurse -Force
 
-# For the uninstall script
+# For the next version and the uninstall script
+Set-Content -LiteralPath $list -Value $items.Name -Encoding UTF8
 Set-Content -LiteralPath (Join-Path $tools 'installed.txt') -Value (@($folder) + $items.Name) -Encoding UTF8
 
 # It only finds its files when it starts in its own folder

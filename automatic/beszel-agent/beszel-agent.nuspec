@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/henrygd/beszel/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://beszel.dev/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/beszel-agent.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/beszel-agent.png</iconUrl>
     <description><![CDATA[Beszel shows how busy your servers are, on a web page that you host yourself. This is the agent, which runs on each computer that you want to watch and sends its numbers to the server (Beszel calls it the hub).
 
 * Reports the use of the processor, memory, disks and network

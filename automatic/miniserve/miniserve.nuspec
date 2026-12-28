@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/svenstaro/miniserve/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://github.com/svenstaro/miniserve</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/miniserve.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/miniserve.png</iconUrl>
     <description><![CDATA[miniserve shares a folder or a file through a small web server. Others open it in their browser, without any extra program.
 
 * Shows folders as a page that you can sort

@@ -1,12 +1,12 @@
-Run 'version' { easytier-core --version }
-$p = Background easytier-core @('--network-name','home','--network-secret','test','-i','10.77.1.1')
-Start-Sleep 12
-Get-NetAdapter | Format-Table Name, InterfaceDescription, Status | Out-String | Write-Host
-Get-NetIPAddress -AddressFamily IPv4 | Format-Table IPAddress, InterfaceAlias | Out-String | Write-Host
-Check 'VPN address set' { [bool](Get-NetIPAddress -IPAddress 10.77.1.1 -ErrorAction SilentlyContinue) }
-Run 'peer' { easytier-cli peer }
-$q = Background easytier-core @('--no-tun','--network-name','home','--network-secret','test','-i','10.77.1.2','--listeners','tcp://127.0.0.1:12010','--rpc-portal','127.0.0.1:15999','-p','tcp://127.0.0.1:11010')
+$p = Start-Process easytier-core '--hostname server --network-name home --network-secret test -i 10.77.1.1' -PassThru -RedirectStandardOutput c1.log -RedirectStandardError e1.log
 Start-Sleep 10
-Run 'peer with two' { easytier-cli peer }
+Check 'VPN address set' { [bool](Get-NetIPAddress -IPAddress 10.77.1.1 -ErrorAction SilentlyContinue) }
+$q = Start-Process easytier-core '--no-tun --hostname laptop --network-name home --network-secret test -i 10.77.1.2 -l tcp://0.0.0.0:12010 -r 15999 -p tcp://127.0.0.1:11010' -PassThru -RedirectStandardOutput c2.log -RedirectStandardError e2.log
+Start-Sleep 14
+Run 'peer' { easytier-cli peer }
+Run 'peer of second' { easytier-cli -p 127.0.0.1:15999 peer }
 Check 'second computer connected' { (easytier-cli peer | Out-String) -match '10\.77\.1\.2' }
 Run 'ping' { ping -n 2 10.77.1.2 }
+Write-Host 'LOG 1'; Get-Content c1.log, e1.log | Select-Object -Last 25 | ForEach-Object { "$_".Substring(0, [Math]::Min(200, "$_".Length)) } | Write-Host
+Write-Host 'LOG 2'; Get-Content c2.log, e2.log | Select-Object -Last 40 | ForEach-Object { "$_".Substring(0, [Math]::Min(200, "$_".Length)) } | Write-Host
+Run 'help' { easytier-core --help | Select-String -Pattern '^  -d|^  -p|^  -l|^  -r|--dhcp' }

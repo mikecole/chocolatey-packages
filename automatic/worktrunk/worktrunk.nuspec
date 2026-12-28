@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/max-sixty/worktrunk/blob/main/LICENSE-MIT</licenseUrl>
     <projectUrl>https://worktrunk.dev/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/worktrunk.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/worktrunk.png</iconUrl>
     <description><![CDATA[Worktrunk manages Git worktrees, which let you have several branches of a project open in separate folders. It is made for working on many changes at once, for example with AI agents.
 
 * Creates a branch with its folder, and switches between them by branch name

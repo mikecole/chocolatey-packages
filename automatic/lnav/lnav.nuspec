@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/tstack/lnav/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://lnav.org/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/lnav.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/lnav.png</iconUrl>
     <description><![CDATA[lnav shows log files in the terminal. It recognizes many formats by itself, and merges several files into one view that is sorted by time.
 
 * Marks errors and warnings, and jumps from one to the next

@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/git-bug/git-bug/blob/trunk/LICENSE</licenseUrl>
     <projectUrl>https://github.com/git-bug/git-bug</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/git-bug.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/git-bug.png</iconUrl>
     <description><![CDATA[git-bug keeps the bug reports of a project in its Git repository, next to the code. You can read and write them without a connection, and share them with push and pull.
 
 * Adds no files to your project
@@ -24,9 +24,9 @@ Run these in a Git repository:
 
 `git bug user new` creates your user, which you need once for each repository.
 
-`git bug add` opens your editor for a new report.
+`git bug bug new` opens your editor for a new report.
 
-`git bug` lists the reports, `git bug termui` shows them in the terminal and `git bug webui` in the browser.
+`git bug bug` lists the reports, `git bug termui` shows them in the terminal and `git bug webui` in the browser.
 
 `git bug push` and `git bug pull` share them with others.
 ]]></description>

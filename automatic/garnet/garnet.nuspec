@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/microsoft/garnet/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://microsoft.github.io/garnet/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/garnet.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/garnet.png</iconUrl>
     <description><![CDATA[Garnet is a server from Microsoft that keeps data in memory, so that programs can get at it quickly. It speaks the same language as Redis, so most programs and libraries for Redis work with it.
 
 * Handles many connections at once with short response times

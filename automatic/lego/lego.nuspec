@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/go-acme/lego/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://go-acme.github.io/lego/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/lego.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/lego.png</iconUrl>
     <description><![CDATA[lego gets certificates for websites from Let's Encrypt and other providers that use the ACME protocol, and renews them.
 
 * Proves that a domain is yours with a web server or a DNS record

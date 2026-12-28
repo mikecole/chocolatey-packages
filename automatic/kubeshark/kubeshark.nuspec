@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/kubeshark/kubeshark/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://www.kubeshark.com/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/kubeshark.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/kubeshark.png</iconUrl>
     <description><![CDATA[Kubeshark shows the network traffic between the programs in a Kubernetes cluster, much like Wireshark does for a computer. This is its command line program, which puts Kubeshark into your cluster and opens its web page.
 
 * Shows requests and answers of HTTP, gRPC, Redis, Kafka, DNS and other protocols
