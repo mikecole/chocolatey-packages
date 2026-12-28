@@ -1,0 +1,4 @@
+pre-commit:
+  jobs:
+    - name: no conflict markers
+      run: git diff --cached --check

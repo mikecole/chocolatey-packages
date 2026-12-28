@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>easytier</id>
+    <version>2.7.2</version>
+    <title>EasyTier Mesh VPN</title>
+    <authors>EasyTier</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/EasyTier/EasyTier/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://easytier.cn/en/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/easytier.png</iconUrl>
+    <description><![CDATA[EasyTier joins computers in different places to one private network. They connect to each other directly where possible, so you don't need a central server.
+
+* Finds a way through most routers without changes to their settings
+* Encrypts the connections
+* Can give access to other devices in the network of a computer
+* Works together with WireGuard programs
+* Also runs on Linux, macOS, FreeBSD and Android
+
+### Usage
+
+Open a terminal as administrator on each computer, and use the same name and secret everywhere:
+
+`easytier-core -d --network-name home --network-secret SECRET -p tcp://192.0.2.10:11010`
+
+The address after `-p` is that of a computer in the network which the others can reach. Leave it out on that computer.
+
+`easytier-cli peer` lists the connected computers.
+
+### Notes
+
+- This is the version for the command line. The graphical version is a separate download on the project's website.
+- `easytier-core` needs administrator rights, because it adds a network adapter. With `--no-tun` it works without one, but can then only forward traffic.
+- The package doesn't set up a Windows service. An upgrade stops EasyTier, and with it the connections.
+]]></description>
+    <summary>Connects your computers to a private network of their own, without a central server.</summary>
+    <releaseNotes>https://github.com/EasyTier/EasyTier/releases/tag/v2.7.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/easytier</packageSourceUrl>
+    <copyright>Copyright (c) EasyTier contributors</copyright>
+    <projectSourceUrl>https://github.com/EasyTier/EasyTier</projectSourceUrl>
+    <docsUrl>https://github.com/EasyTier/EasyTier/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/EasyTier/EasyTier/issues</bugTrackerUrl>
+    <tags>easytier vpn mesh network p2p nat-traversal wireguard cli foss</tags>
+  </metadata>
+</package>

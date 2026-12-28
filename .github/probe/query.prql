@@ -1,0 +1,4 @@
+from employees
+filter country == "USA"
+sort {-salary}
+take 10

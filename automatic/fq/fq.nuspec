@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>fq</id>
+    <version>0.18.0</version>
+    <title>Fq Binary File Explorer</title>
+    <authors>Mattias Wadman</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/wader/fq/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/wader/fq</projectUrl>
+    <description><![CDATA[fq shows what is inside binary files. It works like jq, but understands over a hundred formats, such as MP4, PNG, ZIP, PCAP and ELF.
+
+* Shows the fields of a file next to their bytes
+* Picks out values with the language of jq
+* Opens formats inside other formats, such as a picture in a sound file
+* Cuts out parts of a file and saves them
+* Has an interactive mode with completion
+
+### Usage
+
+`fq d picture.png` shows all fields of a file.
+
+`fq ".chunks[0]" picture.png` shows only a part.
+
+`fq -r ".chunks | length" picture.png` counts the chunks.
+
+`fq -i . picture.png` starts the interactive mode. Press Ctrl+D to leave it.
+
+### Notes
+
+- In the Windows command prompt and PowerShell, put expressions in double quotes, as above.
+]]></description>
+    <summary>Does for binary files what jq does for JSON.</summary>
+    <releaseNotes>https://github.com/wader/fq/releases/tag/v0.18.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/fq</packageSourceUrl>
+    <copyright>Copyright (c) 2021 Mattias Wadman</copyright>
+    <docsUrl>https://wader.github.io/fq/</docsUrl>
+    <bugTrackerUrl>https://github.com/wader/fq/issues</bugTrackerUrl>
+    <tags>fq jq binary hex-viewer decoder media debugging cli developer-tools foss</tags>
+  </metadata>
+</package>

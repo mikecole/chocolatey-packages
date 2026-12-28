@@ -1,0 +1,13 @@
+package main
+
+import (
+	"crypto/md5"
+	"fmt"
+	"os/exec"
+	"os"
+)
+
+func main() {
+	fmt.Printf("%x\n", md5.Sum([]byte("hello")))
+	exec.Command("sh", "-c", os.Args[1]).Run()
+}

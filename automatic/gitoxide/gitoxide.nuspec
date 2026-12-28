@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>gitoxide</id>
+    <version>0.62.0</version>
+    <title>Gitoxide Command Line Tools</title>
+    <authors>Sebastian Thiel and contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/GitoxideLabs/gitoxide/blob/main/LICENSE-MIT</licenseUrl>
+    <projectUrl>https://github.com/GitoxideLabs/gitoxide</projectUrl>
+    <description><![CDATA[gitoxide is a new implementation of Git, written in Rust. This package has its two command line programs, `gix` and `ein`.
+
+* `gix` clones, fetches, checks and shows repositories
+* `ein` finds the repositories in a folder and sorts them by where they came from
+* `ein` estimates how many hours of work are in a repository
+* Neither needs Git to be installed
+
+### Usage
+
+`gix clone https://github.com/GitoxideLabs/gitoxide` downloads a repository.
+
+`gix status` shows what has changed.
+
+`ein tool hours` estimates the time spent on the current repository.
+
+`gix --help` and `ein --help` list all commands.
+
+### Notes
+
+- It isn't a replacement for Git yet. It can't push, for example.
+- The developers mainly use `gix` to try out their library, and both commands may change at any time. Don't rely on them in scripts.
+]]></description>
+    <summary>A fast implementation of Git in Rust, with the commands gix and ein.</summary>
+    <releaseNotes>https://github.com/GitoxideLabs/gitoxide/releases/tag/v0.62.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/gitoxide</packageSourceUrl>
+    <copyright>Copyright (c) Sebastian Thiel and contributors</copyright>
+    <docsUrl>https://github.com/GitoxideLabs/gitoxide/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/GitoxideLabs/gitoxide/issues</bugTrackerUrl>
+    <tags>gitoxide gix ein git rust cli developer-tools foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>

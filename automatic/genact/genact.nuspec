@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>genact</id>
+    <version>1.6.0</version>
+    <title>Genact Activity Generator</title>
+    <authors>Sven-Hendrik Haase</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/svenstaro/genact/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/svenstaro/genact</projectUrl>
+    <description><![CDATA[genact fills your terminal with convincing nonsense, so that you look busy. It only prints text and doesn't do any of the work that it shows.
+
+* Pretends to compile programs, download files, start servers, mine cryptocurrency and more
+* Runs all scenes in random order, or only those that you choose
+* Can run faster or slower
+* Can stop after some time or a number of scenes
+
+### Usage
+
+`genact` runs until you press Ctrl+C.
+
+`genact --list-modules` lists the scenes.
+
+`genact -m cargo -m terraform` only runs these two.
+
+`genact --exit-after-time 10min` stops after ten minutes.
+]]></description>
+    <summary>Pretends to be busy with very important work.</summary>
+    <releaseNotes>https://github.com/svenstaro/genact/releases/tag/v1.6.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/genact</packageSourceUrl>
+    <copyright>Copyright (c) 2020 Sven-Hendrik Haase</copyright>
+    <docsUrl>https://github.com/svenstaro/genact/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/svenstaro/genact/issues</bugTrackerUrl>
+    <tags>genact fun terminal prank fake-activity cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>

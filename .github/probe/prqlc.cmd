@@ -1,0 +1,13 @@
+@echo off
+chcp 65001 >nul
+mode con: cols=118 lines=42
+title prqlc
+set W=%TEMP%\demo-prqlc
+if exist "%W%" rmdir /s /q "%W%"
+mkdir "%W%"
+cd /d "%W%"
+copy /y "%~dp0query.prql" . >nul
+type query.prql
+echo.
+prqlc compile query.prql
+pause >nul

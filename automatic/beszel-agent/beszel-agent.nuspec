@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>beszel-agent</id>
+    <version>0.21.2</version>
+    <title>Beszel Monitoring Agent</title>
+    <authors>henrygd</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/henrygd/beszel/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://beszel.dev/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/beszel-agent.png</iconUrl>
+    <description><![CDATA[Beszel shows how busy your servers are, on a web page that you host yourself. This is the agent, which runs on each computer that you want to watch and sends its numbers to the server (Beszel calls it the hub).
+
+* Reports the use of the processor, memory, disks and network
+* Reports temperatures, graphics cards and the health of disks
+* Lists Docker containers with the resources that each one uses
+* Needs little memory itself
+
+### Usage
+
+Choose Add System on the web page of your hub, and copy the public key that it shows. Then start the agent with it:
+
+`beszel-agent -key "ssh-ed25519 AAAA..."`
+
+The hub then connects to port 45876 of this computer. If it can't reach that port, the agent can connect to the hub instead:
+
+`beszel-agent -key "ssh-ed25519 AAAA..." -url https://beszel.example.com -token TOKEN`
+
+`beszel-agent health` tells whether the agent is running.
+
+### Notes
+
+- This package has only the agent. You also need a Beszel hub, on this computer or a different one.
+- The package doesn't set up a Windows service or a firewall rule. The agent runs until you close its window.
+- An upgrade stops a running agent, so start it again afterwards.
+]]></description>
+    <summary>Reports the load of a computer to a Beszel monitoring server.</summary>
+    <releaseNotes>https://github.com/henrygd/beszel/releases/tag/v0.21.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/beszel-agent</packageSourceUrl>
+    <copyright>Copyright (c) 2024 henrygd</copyright>
+    <projectSourceUrl>https://github.com/henrygd/beszel</projectSourceUrl>
+    <docsUrl>https://beszel.dev/guide/agent-installation</docsUrl>
+    <bugTrackerUrl>https://github.com/henrygd/beszel/issues</bugTrackerUrl>
+    <tags>beszel-agent beszel monitoring server metrics docker self-hosted cli foss</tags>
+  </metadata>
+</package>

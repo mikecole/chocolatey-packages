@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>miniserve</id>
+    <version>0.35.0</version>
+    <title>Miniserve File Server</title>
+    <authors>Sven-Hendrik Haase</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/svenstaro/miniserve/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/svenstaro/miniserve</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/miniserve.png</iconUrl>
+    <description><![CDATA[miniserve shares a folder or a file through a small web server. Others open it in their browser, without any extra program.
+
+* Shows folders as a page that you can sort
+* Can ask for a user name and password
+* Can let others upload files
+* Offers whole folders as one download
+* Shows a QR code for opening the page on a phone
+
+### Usage
+
+`miniserve .` shares the current folder on port 8080. Press Ctrl+C to stop.
+
+`miniserve -i 127.0.0.1 -p 3000 .` uses port 3000, and only this computer can open it.
+
+`miniserve --auth joe:secret C:\Share` asks for a name and password.
+
+`miniserve --upload-files C:\Share` lets others upload files.
+
+### Notes
+
+- **Security:** by default, everyone on your network can open the shared files, unless your firewall blocks that. The connection isn't encrypted, unless you give it a certificate.
+]]></description>
+    <summary>Shares a folder over HTTP with a single command.</summary>
+    <releaseNotes>https://github.com/svenstaro/miniserve/releases/tag/v0.35.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/miniserve</packageSourceUrl>
+    <copyright>Copyright (c) 2018 Sven-Hendrik Haase</copyright>
+    <docsUrl>https://github.com/svenstaro/miniserve/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/svenstaro/miniserve/issues</bugTrackerUrl>
+    <tags>miniserve http web-server file-sharing upload cli foss</tags>
+  </metadata>
+</package>

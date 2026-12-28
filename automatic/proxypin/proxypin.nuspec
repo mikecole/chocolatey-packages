@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>proxypin</id>
+    <version>1.4.2</version>
+    <title>ProxyPin HTTP Debugger</title>
+    <authors>wanghongenpin</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/wanghongenpin/proxypin/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/wanghongenpin/proxypin</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/proxypin.png</iconUrl>
+    <description><![CDATA[ProxyPin shows the web requests that programs on your computer or phone send, and the answers that they get. It is meant for developers who want to see what an app does.
+
+* Shows HTTP and HTTPS requests as they happen, with search and filters
+* Connects a phone by scanning a QR code
+* Changes, redirects or blocks requests with rules or JavaScript
+* Keeps a history, and reads and writes HAR files
+* Has small tools for encoding, regular expressions and QR codes
+
+### Usage
+
+Open ProxyPin from the Start menu. It starts to record when it opens. To see the contents of HTTPS requests, turn on HTTPS and install its certificate from the HTTPS menu.
+
+### Notes
+
+- **Security:** programs that trust the certificate can no longer tell whether a website is genuine while ProxyPin handles the traffic. Only install it on computers that you use for testing, and remove it from the Windows certificate store when you no longer need it.
+- While it records, ProxyPin sets itself as the proxy server of Windows. If you have no internet after it was ended by force, turn the proxy server off in the Windows settings.
+- Uninstalling it leaves your settings, history and the certificate.
+]]></description>
+    <summary>Shows and changes the web requests of your programs and phone.</summary>
+    <releaseNotes>https://github.com/wanghongenpin/proxypin/releases/tag/v1.4.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/proxypin</packageSourceUrl>
+    <copyright>Copyright (c) wanghongenpin</copyright>
+    <docsUrl>https://github.com/wanghongenpin/proxypin/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/wanghongenpin/proxypin/issues</bugTrackerUrl>
+    <tags>proxypin http https proxy debugging traffic capture developer-tools foss</tags>
+  </metadata>
+</package>

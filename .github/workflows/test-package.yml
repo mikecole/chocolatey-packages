@@ -40,6 +40,8 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
+  issues: read
 
 jobs:
   test:
@@ -56,10 +58,17 @@ jobs:
           TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
+          GH_TOKEN: ${{ inputs.package == 'gh-dash' && github.token || '' }}
         run: |
           ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
             -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
             -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
+
+      - name: Probe
+        if: always()
+        shell: powershell
+        timeout-minutes: 20
+        run: ./.github/probe/Probe.ps1 -Id ${{ inputs.package }}
 
       - name: Upload screenshots and logs
         if: always()

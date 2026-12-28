@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>reviewdog</id>
+    <version>0.21.3</version>
+    <title>Reviewdog Code Review Tool</title>
+    <authors>haya14busa</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/reviewdog/reviewdog/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/reviewdog/reviewdog</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/reviewdog.png</iconUrl>
+    <description><![CDATA[reviewdog takes the output of tools that check code, and shows only what concerns your latest changes. On a build server, it posts these findings as review comments.
+
+* Works with every tool that prints a file, a line and a message
+* Knows the output of many tools, such as ESLint, golint and ShellCheck
+* Posts comments on GitHub, GitLab, Bitbucket, Gitea and Gerrit
+* Can suggest a fix that you accept with a click
+* Works on your own computer too
+
+### Usage
+
+`golint ./... | reviewdog -f=golint -diff="git diff main"` shows what golint found in the changes since the branch main.
+
+`mytool | reviewdog -efm="%f:%l:%c: %m" -diff="git diff main"` reads the output of any other tool.
+
+`reviewdog -list` lists the formats that it knows.
+
+### Notes
+
+- You need Git for finding out what changed, and the tools that check your code. They aren't installed with this package.
+- To post comments, it needs an access token. See the documentation.
+- In a batch file, write `%%f` instead of `%f`.
+]]></description>
+    <summary>Posts the findings of code checkers as comments on pull requests.</summary>
+    <releaseNotes>https://github.com/reviewdog/reviewdog/releases/tag/v0.21.3</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/reviewdog</packageSourceUrl>
+    <copyright>Copyright (c) 2016 haya14busa</copyright>
+    <docsUrl>https://github.com/reviewdog/reviewdog/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/reviewdog/reviewdog/issues</bugTrackerUrl>
+    <tags>reviewdog code-review lint github gitlab ci cli developer-tools foss</tags>
+  </metadata>
+</package>

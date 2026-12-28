@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>kavita</id>
+    <version>0.9.2</version>
+    <title>Kavita Reading Server</title>
+    <authors>Kareadita</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Kareadita/Kavita/blob/develop/LICENSE</licenseUrl>
+    <projectUrl>https://www.kavitareader.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c9867922bfba900109b6d29c80c92583025d58d1/icons/kavita.png</iconUrl>
+    <description><![CDATA[Kavita is a server for your comics, manga and books. You run it on your own computer, and read on any device with a browser.
+
+* Reads CBZ, CBR, ZIP, RAR, 7z, EPUB and PDF files, and folders with pictures
+* Remembers how far you have read, on all devices
+* Has separate accounts for family and friends, with age limits
+* Sorts your library into collections and reading lists
+* Works with many reading apps, and with Kobo e-readers
+
+### Usage
+
+Open Kavita from the Start menu. Its window with messages must stay open. Then open http://localhost:5000 in your browser, create the first account and add the folders with your files.
+
+### Notes
+
+- **Security:** by default, other computers on the network can open its web page, unless your firewall blocks that. Create the first account right after you start it.
+- Kavita is installed in the folder `C:\tools\Kavita` (more exactly, in the folder `Kavita` where Chocolatey keeps tools). Its accounts and settings are in the folder `config` there. Upgrades keep that folder, and so does uninstalling. Make a backup of it before an upgrade.
+- The package doesn't set up a Windows service. An upgrade stops a running server.
+- Kavita is still beta software, according to its developers.
+]]></description>
+    <summary>A server for reading your comics, manga and books in the browser.</summary>
+    <releaseNotes>https://github.com/Kareadita/Kavita/releases/tag/v0.9.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/kavita</packageSourceUrl>
+    <copyright>Copyright (c) Kareadita</copyright>
+    <projectSourceUrl>https://github.com/Kareadita/Kavita</projectSourceUrl>
+    <docsUrl>https://wiki.kavitareader.com/</docsUrl>
+    <bugTrackerUrl>https://github.com/Kareadita/Kavita/issues</bugTrackerUrl>
+    <tags>kavita reader comics manga ebooks epub self-hosted media-server foss</tags>
+  </metadata>
+</package>

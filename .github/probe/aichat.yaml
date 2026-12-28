@@ -1,0 +1,7 @@
+model: local:demo
+clients:
+  - type: openai-compatible
+    name: local
+    api_base: http://127.0.0.1:8111/v1
+    models:
+      - name: demo
