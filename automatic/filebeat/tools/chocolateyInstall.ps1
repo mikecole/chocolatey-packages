@@ -56,8 +56,11 @@ if ($env:ChocolateyPreviousPackageVersion -match '^[1-7]\.') {
 }
 
 if ($start) {
-  try { Start-Service -Name 'filebeat' }
-  catch { Write-Warning "The Filebeat service didn't start. Check your settings with: & '$(Join-Path $tools 'filebeat.exe')' test config" }
+  # With a mistake in the settings, the service starts and stops again after a few seconds
+  try { Start-Service -Name 'filebeat'; Start-Sleep -Seconds 8 } catch { Write-Verbose "$_" }
+  if ((Get-Service -Name 'filebeat').Status -ne 'Running') {
+    Write-Warning "The Filebeat service didn't stay on. To see why, go to $tools and run: .\filebeat -e"
+  }
 } else {
   Write-Host "Edit $config and then start the service with: Start-Service filebeat"
 }
