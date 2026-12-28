@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://www.xnview.com/en/xnview/#downloads</licenseUrl>
     <projectUrl>https://www.xnview.com/en/xnview/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f275cb48350dd491c2bb931763f6d4650488e5a6/icons/XnView.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@b46f510edab18f74aa6dd68ddcc1ffaf17e0fbee/icons/XnView.png</iconUrl>
     <description><![CDATA[XnView Classic is a fast viewer, browser and converter for pictures.
 
 * Opens more than 500 picture formats, and saves many of them

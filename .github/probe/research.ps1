@@ -17,10 +17,7 @@ function V { Write-Host "installed: $((Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432N
 $exe='C:\Program Files (x86)\XnView\xnview.exe'
 curl.exe -sL -o old.exe https://download.xnview.com/versions/XnView_Classic/XnView_Classic-2.52.2-win-full.exe
 Start-Process .\old.exe '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-' -Wait; V
-$r=Start-Process $exe -PassThru; Start-Sleep 6; $r.Refresh(); Write-Host "first start: main window $($r.MainWindowHandle) '$($r.MainWindowTitle)'"; Windows $r.Id
-foreach ($k in 1..4) { if (-not $r.HasExited) { Write-Host "CloseMainWindow: $($r.CloseMainWindow())"; Start-Sleep 4; $r.Refresh(); if (-not $r.HasExited) { Windows $r.Id } } }
-if (-not $r.HasExited) { $r.Kill() }; Start-Sleep 1
-$r=Start-Process $exe -PassThru; Start-Sleep 6; $r.Refresh(); Write-Host "second start: '$($r.MainWindowTitle)'"; Windows $r.Id
+$r=Start-Process $exe -PassThru; Start-Sleep 6; Windows $r.Id
 New-Item pk -ItemType Directory -Force | Out-Null; choco pack "$env:GITHUB_WORKSPACE\automatic\XnView\XnView.nuspec" --outputdirectory pk | Out-Null
 $src="$pwd\pk;https://community.chocolatey.org/api/v2/"
 Write-Host '== upgrade while running'
