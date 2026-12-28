@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>prqlc</id>
+    <version>0.13.14</version>
+    <title>PRQL Compiler</title>
+    <authors>PRQL Developers</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/PRQL/prql/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://prql-lang.org/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@78e13da93a9e142e2dc5cf3f077aad945de02d06/icons/prqlc.png</iconUrl>
+    <description><![CDATA[PRQL is a language for asking questions of a database, in steps that you read from top to bottom. prqlc is its compiler, which turns PRQL into SQL for your database.
+
+* Writes SQL for PostgreSQL, MySQL, SQLite, SQL Server, DuckDB, BigQuery and others
+* Has variables and functions, so you don't have to repeat yourself
+* Formats PRQL files
+* Points at the place of a mistake
+
+### Usage
+
+Save this as `query.prql`:
+
+    from employees
+    filter country == "USA"
+    sort {-salary}
+    take 10
+
+`prqlc compile query.prql` shows the SQL for it.
+
+`prqlc compile --target sql.postgres query.prql query.sql` writes SQL for PostgreSQL to a file.
+
+`prqlc fmt query.prql` formats the file.
+
+### Notes
+
+- It only writes the SQL. To run it, use the program of your database.
+]]></description>
+    <summary>Turns PRQL, a simpler language for databases, into SQL.</summary>
+    <releaseNotes>https://github.com/PRQL/prql/releases/tag/0.13.14</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/prqlc</packageSourceUrl>
+    <copyright>Copyright (c) PRQL Developers</copyright>
+    <projectSourceUrl>https://github.com/PRQL/prql</projectSourceUrl>
+    <docsUrl>https://prql-lang.org/book/</docsUrl>
+    <bugTrackerUrl>https://github.com/PRQL/prql/issues</bugTrackerUrl>
+    <tags>prqlc prql sql compiler database query cli developer-tools foss</tags>
+  </metadata>
+</package>
