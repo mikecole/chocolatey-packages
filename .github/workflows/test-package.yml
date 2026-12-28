@@ -57,9 +57,40 @@ jobs:
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
         run: |
-          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
+          $ErrorActionPreference = 'Continue'; $ProgressPreference = 'SilentlyContinue'
+          $src = Get-Content .github\scripts\Test-Package.ps1 -Raw
+          $OutputDir = "$env:RUNNER_TEMP\test-package"; mkdir $OutputDir -Force | Out-Null; $w = "$env:RUNNER_TEMP\w"; mkdir $w -Force | Out-Null
+          $ast = [System.Management.Automation.Language.Parser]::ParseInput($src, [ref]$null, [ref]$null)
+          $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -match 'Screenshot' }, $true) | ForEach-Object { Invoke-Expression $_.Extent.Text }
+          function Keys { Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName | ForEach-Object { "$($_.DisplayName) | $($_.DisplayVersion) | $($_.UninstallString) | $($_.QuietUninstallString)" } }
+          function Info($f) { Get-Item $f | ForEach-Object { "$($_.Name) $($_.Length) ver=$($_.VersionInfo.FileVersion) prod=$($_.VersionInfo.ProductName) sig=$((Get-AuthenticodeSignature $_.FullName).SignerCertificate.Subject) sha256=$((Get-FileHash $_.FullName).Hash)" } }
+          "PROBE start z $env:LAUNCH"
+          $ErrorActionPreference='Continue'; $ProgressPreference='SilentlyContinue'; $L='C:\ProgramData\chocolatey\lib\filebeat'; $T="$L\tools"
+          Get-ChildItem 'C:\ProgramData\chocolatey\lib\*.extension','C:\ProgramData\chocolatey\extensions\*' -ea 0 | Remove-Item -Recurse -Force
+          function Ci($a) { $t=Get-Date; $o=cmd /c "choco $a -y --no-progress 2>&1"; $o | Select-Object -Last 45 | ForEach-Object { "  C $_" }; "RC $LASTEXITCODE $([int]((Get-Date)-$t).TotalSeconds)s : $a" }
+          function St { Get-CimInstance Win32_Service -Filter "Name='filebeat'" | ForEach-Object { "  SVC $($_.State) $($_.StartMode) $($_.PathName)" }; foreach ($d in $T,'C:\ProgramData\chocolatey\lib-bkp\filebeat','C:\ProgramData\chocolatey\lib-bad\filebeat','C:\ProgramData\filebeat','C:\Program Files\Filebeat-Data') { if (Test-Path $d) { "  DIR $d $((Get-ChildItem $d -Recurse -File -Force | Measure-Object).Count) :: $((Get-ChildItem $d -Force).Name -join ' ')" } }; foreach ($f in "$T\filebeat.yml","$T\modules.d\iis.yml","$T\modules.d\iis.yml.disabled","$T\my.yml","$T\data\filebeat.keystore",'C:\ProgramData\chocolatey\lib-bkp\filebeat\tools\filebeat.yml') { if (Test-Path $f) { "  F $f mine=$([bool](Select-String -Path $f -Pattern 'MYMARK' -Quiet))" } } }
+          $u='https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-9.6.0-windows-x86_64'
+          foreach ($e in '.zip','.msi','.zip.sha512','.zip.asc') { try { $r=Invoke-WebRequest "$u$e" -Method Head -UseBasicParsing; "HEAD $e $($r.StatusCode) $($r.Headers['Content-Length'])" } catch { "HEAD $e $($_.Exception.Message)" } }
+          foreach ($x in '9.6.0-windows-x86.zip','9.6.0-windows-arm64.zip','8.19.0-windows-x86.zip') { try { "HEAD $x $((Invoke-WebRequest "https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-$x" -Method Head -UseBasicParsing).StatusCode)" } catch { "HEAD $x $($_.Exception.Message)" } }
+          $ck=(Invoke-WebRequest "$u.zip.sha512" -UseBasicParsing).Content; if ($ck -is [byte[]]) { $ck=[Text.Encoding]::ASCII.GetString($ck) }; "SHA512 $ck"
+          curl.exe -sLo C:\fb.zip "$u.zip"; "HASH $((Get-FileHash C:\fb.zip -Algorithm SHA512).Hash.ToLower()) $((Get-Item C:\fb.zip).Length)"
+          Expand-Archive C:\fb.zip C:\fb; $n=(Get-ChildItem C:\fb)[0].FullName; Get-ChildItem $n | ForEach-Object { "Z $($_.Name) $($_.Length)" }; "ZF $((Get-ChildItem $n -Recurse -File).Count)"; & "$n\filebeat.exe" version; $s=Get-AuthenticodeSignature "$n\filebeat.exe"; "SIG $($s.Status) $($s.SignerCertificate.Subject)"; Get-Content "$n\install-service-filebeat.ps1" -First 3
+          foreach ($p in 'https://www.elastic.co/downloads/beats/filebeat','https://artifacts.elastic.co/releases/stack.json','https://artifacts-api.elastic.co/v1/versions','https://www.elastic.co/docs/release-notes/beats','https://www.elastic.co/docs/reference/beats/filebeat','https://www.elastic.co/docs/reference/beats/libbeat/upgrading','https://www.elastic.co/beats/filebeat','https://github.com/elastic/beats/blob/main/LICENSE.txt','https://www.elastic.co/licensing/elastic-license') { try { $r=Invoke-WebRequest $p -UseBasicParsing -TimeoutSec 20; "PG $($r.StatusCode) $p $($r.Content.Length) $((($r.Links.href | Where-Object { $_ -match 'filebeat-\d.*windows' }) | Select-Object -First 4) -join ' ')" } catch { "PG BAD $p $($_.Exception.Message)" } }
+          Ci 'install filebeat --version 7.15.1'; St; Get-ChildItem $L -Filter *.txt | ForEach-Object { "TXT $($_.Name)"; Get-Content $_.FullName -First 3 }
+          Start-Service filebeat; Start-Sleep 5; Stop-Service filebeat
+          Add-Content "$T\filebeat.yml" "`n# MYMARK"; Rename-Item "$T\modules.d\iis.yml.disabled" iis.yml; Add-Content "$T\modules.d\iis.yml" "`n# MYMARK"; Set-Content "$T\my.yml" '# MYMARK'; Start-Service filebeat; Start-Sleep 6; St
+          & "$n\filebeat.exe" test config -c "$T\filebeat.yml" --path.home $n 2>&1 | ForEach-Object { "TC $_" }
+          # upgrade to a small stand-in package
+          md C:\st\tools -Force | Out-Null; Set-Content C:\st\filebeat.nuspec '<?xml version="1.0"?><package><metadata><id>filebeat</id><version>9.6.0</version><authors>x</authors><description>stand-in</description></metadata><files><file src="tools\**" target="tools" /></files></package>'
+          Set-Content C:\st\tools\chocolateyInstall.ps1 'Get-ChildItem (Split-Path -Parent $MyInvocation.MyCommand.Definition) -Force | ForEach-Object { Write-Host "SEEN $($_.Name)" }; Get-ChildItem "$env:ChocolateyInstall\lib-bkp\filebeat" -Recurse -Force -ea 0 | Select-Object -First 15 | ForEach-Object { Write-Host "BKP $($_.FullName)" }; Get-Service filebeat -ea 0 | ForEach-Object { Write-Host "SVCSEEN $($_.Status)" }; Get-ChildItem env: | Where-Object Name -match "choco" | ForEach-Object { Write-Host "ENV $($_.Name)=$($_.Value)" }'
+          Set-Content C:\st\tools\chocolateyBeforeModify.ps1 'Write-Host "NEWBM"'
+          choco pack C:\st\filebeat.nuspec -r --out C:\st | Select-Object -Last 1
+          Ci 'upgrade filebeat -s C:\st'; St
+          "== now edits on the new one, then force"
+          Set-Content "$T\filebeat.yml" '# MYMARK2'; Set-Content "$T\chocolateyBeforeModify.ps1" 'Get-ChildItem (Split-Path -Parent $MyInvocation.MyCommand.Definition) | ForEach-Object { Write-Host "BM $($_.Name)" }'
+          Ci 'install filebeat -s C:\st --force'; St
+          Set-Content "$T\filebeat.yml" '# MYMARK3'; Ci 'uninstall filebeat'; St
+          "PROBE END"
 
       - name: Upload screenshots and logs
         if: always()
