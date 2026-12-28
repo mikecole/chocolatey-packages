@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>migrate</id>
+    <version>4.20.1</version>
+    <title>golang-migrate Database Migrations</title>
+    <authors>Matthias Kadenbach, Dale Hui</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/golang-migrate/migrate/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/golang-migrate/migrate</projectUrl>
+    <description><![CDATA[This tool, also called golang-migrate, updates the structure of a database step by step. Each step is a file with the change, and one that undoes it.
+
+* Remembers which steps a database already has, and applies the missing ones in the right order
+* Can go back to an earlier step
+* Works with PostgreSQL, MySQL, MariaDB, SQL Server, MongoDB, CockroachDB, ClickHouse, Cassandra and more
+* Reads the steps from a folder, or from GitHub, GitLab, Bitbucket, Amazon S3 or Google Cloud Storage
+
+### Usage
+
+`migrate create -ext sql -dir migrations -seq create_users` makes the two files of a new step.
+
+`migrate -path migrations -database "postgres://localhost:5432/mydb" up` applies all missing steps.
+
+`migrate -path migrations -database "postgres://localhost:5432/mydb" down 1` undoes the last step.
+
+### Notes
+
+- Special characters in the user name or password of the database address have to be [URL-encoded](https://github.com/golang-migrate/migrate/blob/master/README.md#database-urls).
+- This version can't open SQLite databases.
+]]></description>
+    <summary>Applies changes to the structure of a database in the right order.</summary>
+    <releaseNotes>https://github.com/golang-migrate/migrate/releases/tag/v4.20.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/migrate</packageSourceUrl>
+    <copyright>Copyright (c) 2016 Matthias Kadenbach, 2018 Dale Hui</copyright>
+    <docsUrl>https://github.com/golang-migrate/migrate/blob/master/cmd/migrate/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/golang-migrate/migrate/issues</bugTrackerUrl>
+    <tags>migrate golang-migrate database migrations sql postgres mysql sqlserver mongodb cli foss</tags>
+  </metadata>
+</package>
