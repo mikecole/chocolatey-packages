@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>folo</id>
+    <version>1.19.0</version>
+    <title>Folo RSS Reader</title>
+    <authors>Folo Team</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/RSSNext/Folo/blob/dev/LICENSE</licenseUrl>
+    <projectUrl>https://folo.is/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7869cabb345d456f2f6195bb91a7a5e8f7fd701a/icons/folo.png</iconUrl>
+    <description><![CDATA[Folo is an RSS reader for everything you follow, with optional AI features.
+
+* Collects blogs, news sites, newsletters, podcasts, video channels and social feeds in one timeline
+* Can summarize and translate articles, and answer questions about them
+* Lets you share lists of feeds, and find lists from others
+* Keeps your feeds and what you read the same on all your devices
+* Is also available on the web, and for phones
+
+### Notes
+
+- Saving your feeds online and the AI features need a Folo account. Some features need a paid plan.
+- It is only installed for the current user, and updates itself.
+- An upgrade closes a running Folo.
+- Uninstalling it leaves your settings in `%APPDATA%\Folo`.
+]]></description>
+    <summary>An RSS reader that brings blogs, news, podcasts and videos together in one timeline.</summary>
+    <releaseNotes>https://github.com/RSSNext/Folo/releases/tag/desktop/v1.19.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/folo</packageSourceUrl>
+    <copyright>Copyright (c) 2026 Folo Team</copyright>
+    <projectSourceUrl>https://github.com/RSSNext/Folo</projectSourceUrl>
+    <docsUrl>https://github.com/RSSNext/Folo/blob/dev/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/RSSNext/Folo/issues</bugTrackerUrl>
+    <tags>folo follow rss reader feeds news newsletters podcasts ai foss</tags>
+  </metadata>
+</package>
