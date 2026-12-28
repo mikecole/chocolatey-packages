@@ -26,6 +26,7 @@
 ### Notes
 
 - This package also installs `rclone`.
+- After the very first start, click **Refresh** or start the program again to see the storage services that you already set up in rclone.
 - Version 1.8.0 is from 2020. Up to version 1.2, this package had the original Rclone Browser by Martins Mozeiko, which this version continues.
 - The program is now installed in Program Files and has a Start menu shortcut. The command `RcloneBrowser` of the old package is gone.
 - Updating or uninstalling closes Rclone Browser. If transfers are still running, the update stops with a message.
