@@ -25,7 +25,7 @@ if (Test-Path -LiteralPath $list) {
   Get-ChildItem -LiteralPath $tools -Recurse -File -Force | ForEach-Object {
     $name = $_.FullName.Substring($tools.Length + 1)
     if ($name -eq 'filebeat.yml') { $own = (Get-FileHash -LiteralPath $_.FullName).Hash -ne (Get-FileHash -LiteralPath $default).Hash }
-    else { $own = -not $known[$name] -and $name -notmatch '^(chocolatey\w+\.ps1|filebeat\.exe\.\w+)$' }
+    else { $own = -not $known[$name] -and $name -notmatch '^(chocolatey\w+\.ps1|filebeat\.exe\.\w+|logs\\.*)$' }
     if ($own) {
       $target = Join-Path $settings $name
       New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null

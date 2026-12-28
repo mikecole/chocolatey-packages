@@ -27,11 +27,14 @@ Elastic doesn't support upgrading from 7.x straight to 9.x, and Filebeat 9 can't
 
 ### Usage
 
-1. Edit `C:\ProgramData\chocolatey\lib\filebeat\tools\filebeat.yml`.
-2. Check it with `filebeat test config`.
-3. Start the service with `Start-Service filebeat`. After that, it starts with Windows.
+Open PowerShell as an administrator and go to the folder of Filebeat, because its commands look for the settings in the current folder:
 
-`filebeat modules enable iis` turns on a module, here the one for IIS.
+    cd C:\ProgramData\chocolatey\lib\filebeat\tools
+    notepad filebeat.yml
+    .\filebeat test config
+    Start-Service filebeat
+
+After that, the service starts with Windows. `.\filebeat modules enable iis` turns on a module, here the one for IIS.
 
 ### Notes
 

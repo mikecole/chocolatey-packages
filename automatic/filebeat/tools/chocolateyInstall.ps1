@@ -57,7 +57,7 @@ if ($env:ChocolateyPreviousPackageVersion -match '^[1-7]\.') {
 
 if ($start) {
   try { Start-Service -Name 'filebeat' }
-  catch { Write-Warning "The Filebeat service didn't start. Check your settings with: filebeat test config" }
+  catch { Write-Warning "The Filebeat service didn't start. Check your settings with: & '$(Join-Path $tools 'filebeat.exe')' test config" }
 } else {
   Write-Host "Edit $config and then start the service with: Start-Service filebeat"
 }
