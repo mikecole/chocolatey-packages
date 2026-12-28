@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>ty</id>
+    <version>1.5.0</version>
+    <title>ty Python Type Checker</title>
+    <authors>Astral Software Inc.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/astral-sh/ty/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://docs.astral.sh/ty/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@73ba88a32acaf858ed26a9d75054b86643f1ec1d/icons/ty.png</iconUrl>
+    <description><![CDATA[ty finds type errors in Python code, such as a function that gets text where it needs a number. It comes from the makers of uv and Ruff.
+
+* Checks large projects much faster than mypy and Pyright
+* Explains each problem, and shows the code that it is about
+* Can be added to a project step by step, because it also works with code that has few type hints
+* Lets you choose how strict each rule is
+* Has a language server for editors such as VS Code, PyCharm and Neovim
+
+### Usage
+
+`ty check` checks the project in the current folder.
+
+`ty check --watch` checks it again after each change.
+
+### Notes
+
+- It uses the packages in the virtual environment of your project, `.venv`, if there is one.
+- It works without Python, but it needs the packages that your code uses to check them.
+- New versions can find new errors in the same code.
+]]></description>
+    <summary>A very fast type checker and language server for Python.</summary>
+    <releaseNotes>https://github.com/astral-sh/ty/releases/tag/1.5.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/ty</packageSourceUrl>
+    <copyright>Copyright (c) 2025 Astral Software Inc.</copyright>
+    <projectSourceUrl>https://github.com/astral-sh/ty</projectSourceUrl>
+    <docsUrl>https://docs.astral.sh/ty/type-checking/</docsUrl>
+    <bugTrackerUrl>https://github.com/astral-sh/ty/issues</bugTrackerUrl>
+    <tags>ty python type-checker typing language-server lsp astral developer-tools cli foss</tags>
+  </metadata>
+</package>
