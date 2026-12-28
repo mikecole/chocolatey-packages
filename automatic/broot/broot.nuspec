@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>broot</id>
+    <version>1.63.0</version>
+    <title>broot File Navigator</title>
+    <authors>Denys Seguret (Canop)</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Canop/broot/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://dystroy.org/broot/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@185f325d3cb0621fc338c0a19e1667fa075c0e5e/icons/broot.png</iconUrl>
+    <description><![CDATA[broot gives an overview of a folder, even a big one, and lets you move through it with a few keys.
+
+* Finds files and folders while you type, by name or by content
+* Leaves out files that Git ignores, and shows them when you ask
+* Shows previews of text and images
+* Copies, moves and deletes files, with two panels if you like
+* Shows sizes, dates and the Git status
+
+### Usage
+
+Run `broot` once after the installation. It asks whether to add the function `br` to your PowerShell profile. With `br`, Alt+Enter goes to the selected folder and leaves broot.
+
+`br -s` also shows the sizes of files and folders.
+
+### Notes
+
+- Use Windows Terminal or another modern terminal.
+- Your settings are in `%APPDATA%\dystroy\broot`. Uninstalling broot leaves them, and the line in your PowerShell profile.
+]]></description>
+    <summary>Shows folders as a tree in the terminal, and finds files while you type.</summary>
+    <releaseNotes>https://github.com/Canop/broot/releases/tag/v1.63.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/broot</packageSourceUrl>
+    <copyright>Copyright (c) 2018 Canop</copyright>
+    <projectSourceUrl>https://github.com/Canop/broot</projectSourceUrl>
+    <docsUrl>https://dystroy.org/broot/install/</docsUrl>
+    <bugTrackerUrl>https://github.com/Canop/broot/issues</bugTrackerUrl>
+    <tags>broot file-manager tree directory navigation search terminal rust cli foss</tags>
+  </metadata>
+</package>
