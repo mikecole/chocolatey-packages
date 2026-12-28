@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>gosec</id>
+    <version>2.31.0</version>
+    <title>Gosec Security Checker for Go</title>
+    <authors>securego</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/securego/gosec/blob/master/LICENSE.txt</licenseUrl>
+    <projectUrl>https://github.com/securego/gosec</projectUrl>
+    <description><![CDATA[gosec looks for security problems in the source code of Go programs, such as passwords in the code or weak encryption.
+
+* Has rules for passwords, injections, file access, encryption, TLS settings and more
+* Follows data from the user to dangerous functions
+* Shows the place of each problem, how serious it is and how sure gosec is
+* Writes reports as text, JSON, YAML, HTML, SARIF and other formats
+* Can turn rules on and off, or skip a line with a comment
+
+### Usage
+
+Run these in the folder of a Go module:
+
+`gosec ./...` checks the whole module.
+
+`gosec -exclude=G104 ./...` leaves out a rule.
+
+`gosec -fmt=html -out=results.html ./...` writes a report.
+
+### Notes
+
+- It uses Go to load your code, so the package installs Go too.
+- It can't find every problem, and some findings are harmless.
+]]></description>
+    <summary>Finds security problems in Go code.</summary>
+    <releaseNotes>https://github.com/securego/gosec/releases/tag/v2.31.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/gosec</packageSourceUrl>
+    <copyright>Copyright (c) securego</copyright>
+    <docsUrl>https://github.com/securego/gosec/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/securego/gosec/issues</bugTrackerUrl>
+    <tags>gosec golang security static-analysis linter sast cli developer-tools foss</tags>
+    <dependencies>
+      <dependency id="golang" version="1.24.0" />
+    </dependencies>
+  </metadata>
+</package>
