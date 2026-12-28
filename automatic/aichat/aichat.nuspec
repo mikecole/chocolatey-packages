@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>aichat</id>
+    <version>0.30.0</version>
+    <title>AIChat Command Line Client</title>
+    <authors>sigoden</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/sigoden/aichat/blob/main/LICENSE-MIT</licenseUrl>
+    <projectUrl>https://github.com/sigoden/aichat</projectUrl>
+    <description><![CDATA[aichat lets you use AI models from many companies in the terminal, or models that run on your own computer.
+
+* Works with OpenAI, Claude, Gemini, Mistral, Groq, Ollama and many others
+* Answers a single question, or has a conversation
+* Reads files, folders, websites and the output of other programs
+* Suggests a command for what you want to do, and runs it if you agree
+* Answers questions about your own documents
+
+### Usage
+
+Run `aichat` for the first time to choose a provider and enter your key. After that:
+
+`aichat "What is a symbolic link?"` answers a question.
+
+`aichat -f report.txt "Summarize this"` includes a file.
+
+`aichat -e "show the five largest files here"` suggests a command.
+
+`aichat` without a question starts a conversation. `.help` lists its commands, and `.exit` ends it.
+
+### Notes
+
+- You need a key from an AI provider, which often costs money, or a program such as Ollama. What you enter is sent to that provider.
+- Your key is saved as plain text in `%APPDATA%\aichat`. Uninstalling the package leaves that folder.
+]]></description>
+    <summary>Talks to AI models from the command line.</summary>
+    <releaseNotes>https://github.com/sigoden/aichat/releases/tag/v0.30.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/aichat</packageSourceUrl>
+    <copyright>Copyright (c) sigoden</copyright>
+    <docsUrl>https://github.com/sigoden/aichat/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/sigoden/aichat/issues</bugTrackerUrl>
+    <tags>aichat ai llm chat openai claude gemini ollama terminal cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
