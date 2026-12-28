@@ -8,6 +8,7 @@
     <authors>cole.mike</authors>
     <owners>cole.mike</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/mikecole/chocolatey-packages/blob/master/LICENSE.md</licenseUrl>
     <projectUrl>https://github.com/mikecole/chocolatey-packages/tree/master/manual/filebeat-settings-backup</projectUrl>
     <iconUrl>https://cdn.statically.io/gh/mikecole/chocolatey-packages/master/icons/filebeat.png</iconUrl>
     <description><![CDATA[This is a helper for the [filebeat](https://community.chocolatey.org/packages/filebeat) package. You don't need to install it yourself.
