@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>gh-dash</id>
+    <version>4.28.1</version>
+    <title>DASH for GitHub</title>
+    <authors>Dolev Hadar</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/dlvhdr/gh-dash/blob/main/LICENSE.txt</licenseUrl>
+    <projectUrl>https://gh-dash.dev/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@b2669db4a51c108bee0429218be11ec0dbdc22ba/icons/gh-dash.png</iconUrl>
+    <description><![CDATA[gh-dash shows your GitHub pull requests and issues in the terminal, in sections that you choose yourself.
+
+* Shows pull requests and issues of one or more repositories, sorted into sections
+* Shows the description, checks and comments next to the list
+* Reviews, comments, checks out, merges and closes with a key
+* Can be changed in a settings file, with your own searches, keys and colors
+
+### Usage
+
+Log in to GitHub once with `gh auth login`, and then run `gh-dash`. Press `?` to see the keys, and `q` to quit.
+
+`gh-dash --config FILE` uses a different settings file.
+
+### Notes
+
+- It uses the GitHub command line client `gh`, which is installed with it.
+- `gh extension install dlvhdr/gh-dash` is another way to install it, for use as `gh dash`. This package has the separate command `gh-dash`.
+- Some views need extra programs, such as delta for showing changes.
+]]></description>
+    <summary>A dashboard for GitHub pull requests and issues in the terminal.</summary>
+    <releaseNotes>https://github.com/dlvhdr/gh-dash/releases/tag/v4.28.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/gh-dash</packageSourceUrl>
+    <copyright>Copyright (c) 2025 Dolev Hadar</copyright>
+    <projectSourceUrl>https://github.com/dlvhdr/gh-dash</projectSourceUrl>
+    <docsUrl>https://gh-dash.dev/getting-started/</docsUrl>
+    <bugTrackerUrl>https://github.com/dlvhdr/gh-dash/issues</bugTrackerUrl>
+    <tags>gh-dash github dashboard pull-requests issues tui terminal cli foss</tags>
+    <dependencies>
+      <dependency id="gh" version="2.0" />
+    </dependencies>
+  </metadata>
+</package>
