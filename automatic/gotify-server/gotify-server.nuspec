@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>gotify-server</id>
+    <version>3.2.0</version>
+    <title>Gotify Notification Server</title>
+    <authors>Gotify</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/gotify/server/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://gotify.net/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@03eea4e401c158984b1018ecb8ddf661e891fed8/icons/gotify-server.png</iconUrl>
+    <description><![CDATA[Gotify is a server that you run yourself. Your scripts and programs send messages to it, and you see them on its web page or in its Android app right away.
+
+* Takes messages with a simple web request, for example from `curl`
+* Shows new messages in the browser as soon as they come in
+* Has separate users, and a separate key for each program that sends messages
+* Can be extended with plugins
+* Works with SQLite, MySQL and PostgreSQL
+
+### Usage
+
+Make a folder for its data, and open a terminal in it. `gotify-server` starts the server. Open http://localhost in your browser, and log in as `admin` with the password `admin`.
+
+Create an application on the page Apps, and use its key to send a message:
+
+`curl "http://localhost/message?token=KEY" -F "title=Backup" -F "message=The backup is ready"`
+
+### Notes
+
+- **Security:** change the password right after the first login. By default, other computers on the network can open its web page, unless your firewall blocks that.
+- **It keeps its messages in a folder `data` in the current folder**, so always start it in the same folder.
+- If another program uses port 80, choose a different one with the environment variable `GOTIFY_SERVER_PORT`, or in a file `gotify-server.env` in the current folder.
+- The package doesn't set up a Windows service. An upgrade stops a running server.
+- Version 3 has other settings than version 2.
+]]></description>
+    <summary>A server for sending messages to yourself, from your own scripts and programs.</summary>
+    <releaseNotes>https://github.com/gotify/server/releases/tag/v3.2.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/gotify-server</packageSourceUrl>
+    <copyright>Copyright (c) 2018 jmattheis</copyright>
+    <projectSourceUrl>https://github.com/gotify/server</projectSourceUrl>
+    <docsUrl>https://gotify.net/docs/</docsUrl>
+    <bugTrackerUrl>https://github.com/gotify/server/issues</bugTrackerUrl>
+    <tags>gotify-server gotify notifications push messages self-hosted websocket server foss</tags>
+  </metadata>
+</package>
