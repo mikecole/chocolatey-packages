@@ -6,7 +6,9 @@ Import-Module Chocolatey-AU
 $series = '3.14'
 
 $latestRelease = 'https://api.github.com/repos/winpython/winpython/releases/latest'
-$assetPattern = "^WinPython64-($([regex]::Escape($series))(\.\d+)+)dot\.zip$"
+# WinPython reissues a release as "_post1" with updated add-on packages. The Python version stays the
+# same, so it counts as the same version here and isn't published again.
+$assetPattern = "^WinPython64-($([regex]::Escape($series))(\.\d+)+)dot(_post\d+)?\.zip$"
 
 function global:au_SearchReplace {
     @{
