@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>solidity</id>
+    <version>0.9.0</version>
+    <title>Solidity Compiler (solc)</title>
+    <authors>The Solidity Authors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/argotorg/solidity/blob/develop/LICENSE.txt</licenseUrl>
+    <projectUrl>https://soliditylang.org/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@be6a8a61f949e4f4597d2df8ad1905d541d487ba/icons/solidity.png</iconUrl>
+    <description><![CDATA[Solidity is a programming language for smart contracts, which run on Ethereum and other blockchains that are compatible with it. This package has its command line compiler, `solc`.
+
+* Turns Solidity code into the bytecode that the blockchain runs
+* Makes the ABI, which describes how other programs can use the contract
+* Can optimize the code, and estimate what it costs to run
+* Works with other tools through its JSON input and output
+
+### Usage
+
+`solc --bin --abi -o output MyContract.sol` compiles a contract and saves the result in the folder `output`.
+
+`solc --help` shows all options.
+
+### Notes
+
+- New versions can change the language. A contract says which versions it works with, in its `pragma solidity` line.
+]]></description>
+    <summary>The compiler of Solidity, a language for writing smart contracts.</summary>
+    <releaseNotes>https://github.com/argotorg/solidity/releases/tag/v0.9.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/solidity</packageSourceUrl>
+    <copyright>Copyright (c) The Solidity Authors</copyright>
+    <projectSourceUrl>https://github.com/argotorg/solidity</projectSourceUrl>
+    <docsUrl>https://docs.soliditylang.org/</docsUrl>
+    <bugTrackerUrl>https://github.com/argotorg/solidity/issues</bugTrackerUrl>
+    <tags>solidity solc compiler ethereum smart-contracts evm blockchain cli foss</tags>
+  </metadata>
+</package>
