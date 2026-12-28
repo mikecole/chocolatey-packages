@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>go2rtc</id>
+    <version>1.11.0</version>
+    <title>go2rtc Camera Streaming</title>
+    <authors>Alexey Khit</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/AlexxIT/go2rtc/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://go2rtc.org/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@711b701fb60a02d8a415b5da7c31a2957c39bf99/icons/go2rtc.png</iconUrl>
+    <description><![CDATA[go2rtc is a server that takes the video of your cameras and passes it on to browsers and other programs, in the format that they need.
+
+* Works with cameras that use RTSP, ONVIF, HomeKit and many other formats, and with USB cameras
+* Shows live video in the browser almost without delay
+* Lets you talk through cameras that support it
+* Connects to a camera once, also when several people watch it
+* Works with Home Assistant
+
+### Usage
+
+Make a folder for its settings, and open a terminal in it. `go2rtc` starts the server, and http://localhost:1984 opens its web page. There you can add cameras and watch them.
+
+`go2rtc -c C:\cameras\go2rtc.yaml` uses a settings file in another folder.
+
+### Notes
+
+- **Security:** by default, everyone on your network can open its web page and watch your cameras, unless your firewall blocks that. People who can open the page can also run programs on your computer. Never make it available on the internet. Its [documentation](https://github.com/AlexxIT/go2rtc/blob/master/README.md#security) explains how to limit access.
+- It keeps its settings in `go2rtc.yaml` in the current folder.
+- To convert video between formats, and for USB cameras, it needs [FFmpeg](https://community.chocolatey.org/packages/ffmpeg), which this package doesn't install.
+- The package doesn't set up a Windows service. An upgrade stops a running go2rtc.
+]]></description>
+    <summary>Shows your security cameras in the browser, with very little delay.</summary>
+    <releaseNotes>https://github.com/AlexxIT/go2rtc/releases/tag/v1.11.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/go2rtc</packageSourceUrl>
+    <copyright>Copyright (c) 2022 Alexey Khit</copyright>
+    <projectSourceUrl>https://github.com/AlexxIT/go2rtc</projectSourceUrl>
+    <docsUrl>https://github.com/AlexxIT/go2rtc/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/AlexxIT/go2rtc/issues</bugTrackerUrl>
+    <tags>go2rtc camera streaming rtsp webrtc homekit onvif ip-camera home-assistant server foss</tags>
+  </metadata>
+</package>
