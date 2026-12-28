@@ -23,3 +23,6 @@ $key = $keys[0].PSPath
 Uninstall-ChocolateyPackage -PackageName 'notepadnext' -FileType 'exe' -SilentArgs "$scope /S" -ValidExitCodes @(0) -File $uninstaller
 for ($i = 0; $i -lt 180 -and ((Test-Path -LiteralPath $uninstaller) -or (Test-Path -LiteralPath $key)); $i++) { Start-Sleep -Seconds 1 }
 if (Test-Path -LiteralPath $uninstaller) { throw "The Notepad Next uninstaller did not finish: $uninstaller is still there" }
+
+# The installer saves there whether the app updates itself, and the uninstaller leaves it behind. The settings are somewhere else
+if ($scope -eq '/allusers') { Remove-Item -LiteralPath 'HKLM:\SOFTWARE\NotepadNext' -Recurse -Force -ErrorAction SilentlyContinue }

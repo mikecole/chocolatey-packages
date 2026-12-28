@@ -23,7 +23,7 @@
 
 - Its maker says that it still has bugs and unfinished parts, and that you shouldn't use it for critically important work.
 - It doesn't support the plugins of Notepad++.
-- It installs for all users, and adds "Edit with Notepad Next" to the right-click menu of files.
+- It installs for all users, unless you already have it for your own account only. It adds "Edit with Notepad Next" to the right-click menu of files.
 - It can update itself.
 - Close it before you upgrade or uninstall it. The package doesn't close it for you, because you could lose changes that aren't saved.
 ]]></description>

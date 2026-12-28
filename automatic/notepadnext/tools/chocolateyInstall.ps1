@@ -22,6 +22,9 @@ if ($installed -and $installed -ge [version] '0.15' -and -not $env:ChocolateyFor
   return
 }
 
+# Update a copy that is installed for the current user only where it is, instead of adding a second one
+if ($keys | Where-Object { $_.PSPath -match 'HKEY_CURRENT_USER' }) { $packageArgs.silentArgs = $packageArgs.silentArgs -replace '/allusers', '/currentuser' }
+
 # The installer can't replace files that are in use, and closing the app could lose changes that aren't saved
 if (Get-Process 'NotepadNext' -ErrorAction SilentlyContinue) { throw 'Notepad Next is running. Save your files, close Notepad Next and try again.' }
 
