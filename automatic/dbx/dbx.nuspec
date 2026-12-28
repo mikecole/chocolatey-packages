@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>dbx</id>
+    <version>0.6.85</version>
+    <title>DBX Database Client</title>
+    <authors>t8y2</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/t8y2/dbx/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/t8y2/dbx</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@1b62bfc196c85634a05f31c8edc3fb5d2a5541fe/icons/dbx.png</iconUrl>
+    <description><![CDATA[DBX connects to databases and shows, edits and queries their data in one app. It doesn't need Java.
+
+* Works with MySQL, PostgreSQL, SQLite, DuckDB, SQL Server, Oracle, MongoDB, Redis and many others
+* Has an SQL editor with suggestions, and a grid to edit data
+* Has consoles for message queues such as Kafka and RabbitMQ
+* Can write and explain queries with an AI service of your choice, or a local model
+* Lets AI agents use your connections through MCP
+
+### Notes
+
+- It is installed for all users, and can update itself.
+- The AI features are optional, and need your own account or a local model.
+- Database files and `.sql` files can be opened with it.
+- Uninstalling it leaves your connections and settings.
+]]></description>
+    <summary>A small desktop client for more than 100 kinds of databases.</summary>
+    <releaseNotes>https://github.com/t8y2/dbx/releases/tag/v0.6.85</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/dbx</packageSourceUrl>
+    <copyright>Copyright (c) t8y2</copyright>
+    <docsUrl>https://dbxio.com/en/docs/what-is-dbx</docsUrl>
+    <bugTrackerUrl>https://github.com/t8y2/dbx/issues</bugTrackerUrl>
+    <tags>dbx database sql client gui mysql postgresql sqlite redis mongodb duckdb mcp foss</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="109.0" />
+    </dependencies>
+  </metadata>
+</package>
