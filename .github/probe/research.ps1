@@ -1,11 +1,11 @@
 # Test only: update both packages from the gallery's versions, while they run
-$ProgressPreference='SilentlyContinue'; [Console]::OutputEncoding=[Text.Encoding]::UTF8
+$ErrorActionPreference='Continue'; $ProgressPreference='SilentlyContinue'; [Console]::OutputEncoding=[Text.Encoding]::UTF8
 Set-Location $env:TEMP; New-Item pk -ItemType Directory -Force | Out-Null
 $src="$pwd\pk;https://community.chocolatey.org/api/v2/"
 foreach ($i in 'iperf3','rclonebrowser') {
   Write-Host "== $i"
   choco pack "$env:GITHUB_WORKSPACE\automatic\$i\$i.nuspec" --outputdirectory pk | Out-Null
-  $old = @{iperf3='3.20.0';rclonebrowser='1.2'}[$i]
+  $old = @{iperf3='3.16.0';rclonebrowser='1.2'}[$i]
   choco install $i --version $old -y --no-progress | Select-Object -Last 6 | Write-Host; Write-Host "old exit $LASTEXITCODE"
   Get-Content "$env:ChocolateyInstall\lib\$i\$i.nuspec" | Write-Host
   Get-ChildItem "$env:ChocolateyInstall\lib\$i" -Recurse -Filter *.exe | ForEach-Object FullName | Write-Host
