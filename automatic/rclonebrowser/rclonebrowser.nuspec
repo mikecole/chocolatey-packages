@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>rclonebrowser</id>
+    <version>1.8.0</version>
+    <title>Rclone Browser</title>
+    <authors>kapitainsky, Martins Mozeiko</authors>
+    <owners>cole.mike, digitalcardboard</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/kapitainsky/RcloneBrowser/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/kapitainsky/RcloneBrowser</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@24f3436b9b4140cb2a268d27c23dad57504a182e/icons/rclonebrowser.png</iconUrl>
+    <description><![CDATA[Rclone Browser is a graphical interface for [rclone](https://rclone.org/), the command line program that manages files in cloud storage.
+
+* Browses the files of every storage service that you set up in rclone, including encrypted ones
+* Uses rclone's own configuration file
+* Opens several services at once in tabs
+* Uploads, downloads, renames and deletes files and folders, also by dragging them from File Explorer
+* Runs several transfers in the background
+* Saves transfers as tasks, so that you can run them again
+* Plays media files in a player such as mpv without downloading them first
+* Shows the size of a folder, and exports a list of its files
+* Has a dark mode
+
+### Notes
+
+- This package also installs `rclone`.
+- Version 1.8.0 is from 2020. Up to version 1.2, this package had the original Rclone Browser by Martins Mozeiko, which this version continues.
+- The program is now installed in Program Files and has a Start menu shortcut. The command `RcloneBrowser` of the old package is gone.
+- Updating or uninstalling closes Rclone Browser. If transfers are still running, the update stops with a message.
+- Uninstalling keeps your settings and the configuration of rclone.
+]]></description>
+    <summary>A graphical interface for rclone, to manage files in cloud storage.</summary>
+    <releaseNotes>https://github.com/kapitainsky/RcloneBrowser/releases/tag/1.8.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/rclonebrowser</packageSourceUrl>
+    <copyright>Copyright (c) 2019-2020 kapitainsky, Copyright (c) 2017 Martins Mozeiko</copyright>
+    <docsUrl>https://github.com/kapitainsky/RcloneBrowser/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/kapitainsky/RcloneBrowser/issues</bugTrackerUrl>
+    <tags>rclonebrowser rclone cloud storage sync gui file-manager foss</tags>
+    <dependencies>
+      <dependency id="rclone" version="1.51.0" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

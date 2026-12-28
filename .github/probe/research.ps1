@@ -1,32 +1,22 @@
-# Test only: the icon, and closing XnView before an update
+# Test only: update both packages from the gallery's versions, while they run
 $ProgressPreference='SilentlyContinue'; [Console]::OutputEncoding=[Text.Encoding]::UTF8
-Set-Location $env:TEMP
-curl.exe -sL -A 'Mozilla/5.0' -m 30 -o best https://www.xnview.com/assets/img/app-xnview-512.png
-Write-Host 'BEGIN best'; [Convert]::ToBase64String([IO.File]::ReadAllBytes("$pwd\best")) -split '(.{4000})' | Where-Object { $_ } | Write-Host; Write-Host 'END best'
-Add-Type -Namespace W -Name U -MemberDefinition @'
-public delegate bool P(IntPtr h, IntPtr l);
-[DllImport("user32.dll")] public static extern bool EnumWindows(P p, IntPtr l);
-[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint p);
-[DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
-[DllImport("user32.dll")] public static extern bool IsWindowEnabled(IntPtr h);
-[DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, System.Text.StringBuilder s, int n);
-[DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetClassName(IntPtr h, System.Text.StringBuilder s, int n);
-'@
-function Windows($id) { $script:o=@(); [W.U]::EnumWindows({ param($h,$l) $q=[uint32]0; [void][W.U]::GetWindowThreadProcessId($h,[ref]$q); if ($q -eq $id -and [W.U]::IsWindowVisible($h)) { $t=New-Object Text.StringBuilder 200; $c=New-Object Text.StringBuilder 200; [void][W.U]::GetWindowText($h,$t,200); [void][W.U]::GetClassName($h,$c,200); $script:o+="  $h [$c] '$t' enabled $([W.U]::IsWindowEnabled($h))" }; $true }, [IntPtr]::Zero) | Out-Null; $script:o | Write-Host }
-function V { Write-Host "installed: $((Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\XnView_is1' -ErrorAction SilentlyContinue).DisplayVersion), running: $([bool](Get-Process xnview -ErrorAction SilentlyContinue))" }
-$exe='C:\Program Files (x86)\XnView\xnview.exe'
-curl.exe -sL -o old.exe https://download.xnview.com/versions/XnView_Classic/XnView_Classic-2.52.2-win-full.exe
-Start-Process .\old.exe '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-' -Wait; V
-$r=Start-Process $exe -PassThru; Start-Sleep 6; Windows $r.Id
-New-Item pk -ItemType Directory -Force | Out-Null; choco pack "$env:GITHUB_WORKSPACE\automatic\XnView\XnView.nuspec" --outputdirectory pk | Out-Null
+Set-Location $env:TEMP; New-Item pk -ItemType Directory -Force | Out-Null
 $src="$pwd\pk;https://community.chocolatey.org/api/v2/"
-Write-Host '== upgrade while running'
-choco upgrade XnView -y --no-progress --source $src | Select-Object -Last 14 | Write-Host; Write-Host "exit $LASTEXITCODE"; V
-Get-Process xnview -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1
-choco upgrade XnView -y --no-progress --source $src | Select-Object -Last 4 | Write-Host; Write-Host "exit $LASTEXITCODE"; V
-Write-Host '== uninstall next to XnView MP, while running'
-$r=Start-Process $exe -PassThru; Start-Sleep 6; Windows $r.Id
-$f='HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\XnViewMP_is1'; New-Item $f -Force | Out-Null; Set-ItemProperty $f DisplayName 'XnViewMP 1.9.0'; Set-ItemProperty $f UninstallString '"C:\none.exe"'
-choco uninstall XnView -y | Select-Object -Last 10 | Write-Host; Write-Host "exit $LASTEXITCODE"; V
-Write-Host "MP entry kept: $(Test-Path $f); folder left: $(Test-Path 'C:\Program Files (x86)\XnView')"
+foreach ($i in 'iperf3','rclonebrowser') {
+  Write-Host "== $i"
+  choco pack "$env:GITHUB_WORKSPACE\automatic\$i\$i.nuspec" --outputdirectory pk | Out-Null
+  $old = @{iperf3='3.20.0';rclonebrowser='1.2'}[$i]
+  choco install $i --version $old -y --no-progress | Select-Object -Last 6 | Write-Host; Write-Host "old exit $LASTEXITCODE"
+  Get-Content "$env:ChocolateyInstall\lib\$i\$i.nuspec" | Write-Host
+  Get-ChildItem "$env:ChocolateyInstall\lib\$i" -Recurse -Filter *.exe | ForEach-Object FullName | Write-Host
+  $p = if ($i -eq 'iperf3') { Start-Process iperf3 '-s' -PassThru -WindowStyle Hidden } else { Start-Process (Get-ChildItem "$env:ChocolateyInstall\lib\$i" -Recurse -Filter RcloneBrowser.exe)[0].FullName -PassThru }
+  Start-Sleep 5; Write-Host "running: $((Get-Process $i -ErrorAction SilentlyContinue).Path)"
+  choco upgrade $i -y --no-progress --source $src | Select-Object -Last 25 | Write-Host; Write-Host "upgrade while running exit $LASTEXITCODE"
+  Write-Host "still running: $([bool](Get-Process $i -ErrorAction SilentlyContinue))"
+  Get-Process $i -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1
+  choco upgrade $i -y --no-progress --source $src | Select-Object -Last 8 | Write-Host; Write-Host "upgrade again exit $LASTEXITCODE"
+  choco list $i | Write-Host; Get-ChildItem "$env:ChocolateyInstall\lib\$i" -Recurse -File | ForEach-Object FullName | Write-Host
+}
+iperf3 -v
+Write-Host "command of the old package left: $(Test-Path "$env:ChocolateyInstall\bin\RcloneBrowser.exe")"
 exit 0
