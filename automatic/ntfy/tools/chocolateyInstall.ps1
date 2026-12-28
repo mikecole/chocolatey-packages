@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'ntfy is only available for 64-bit Windows.' }
 
@@ -9,8 +9,8 @@ Get-ChildItem -LiteralPath $tools -Directory -Filter 'ntfy_*' | Remove-Item -Rec
 
 $packageArgs = @{
   packageName    = 'ntfy'
-  url64bit       = 'https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_windows_amd64.zip'
-  checksum64     = '2c1384fcc59da87ef18a4032908f29f01dd94d8a2f5d4a51f3b12e7a427bcaad'
+  url64bit       = 'https://github.com/binwiederhier/ntfy/releases/download/v2.40.0/ntfy_2.40.0_windows_amd64.zip'
+  checksum64     = 'e024886827a7d5024186c5db7d2930050792c1773b654f4045a1e2a83daf5fdb'
   checksumType64 = 'sha256'
   unzipLocation  = $tools
 }

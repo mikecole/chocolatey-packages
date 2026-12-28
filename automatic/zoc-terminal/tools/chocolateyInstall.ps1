@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 . "$toolsDir\helpers.ps1"
@@ -6,8 +6,8 @@ Assert-ZocClosed
 
 $packageArgs = @{
   packageName    = 'zoc-terminal'
-  url64bit       = 'https://www.emtec.com/downloads/zoc/zoc9051_x64.exe'
-  checksum64     = '99a6cc5ef1ff72e04dd0f147302207381659ccbbf9ddde15c683d25c6c4d0062'
+  url64bit       = 'https://www.emtec.com/downloads/zoc/zoc9052_x64.exe'
+  checksum64     = 'ec9b8dbb85d41ace2029d648de90d4f0a413201b4fe21deb208844972f9c97c6'
   checksumType64 = 'sha256'
   fileFullPath   = "$toolsDir\zocsetup.exe"
 }

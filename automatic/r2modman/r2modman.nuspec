@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>r2modman</id>
-    <version>3.2.22</version>
+    <version>3.2.23</version>
     <title>r2modman Mod Manager</title>
     <authors>ebkr</authors>
     <owners>cole.mike</owners>
@@ -27,7 +27,7 @@
 - Uninstalling it leaves your profiles and mods in `%APPDATA%\r2modmanPlus-local`.
 ]]></description>
     <summary>A mod manager for games on Thunderstore, such as Risk of Rain 2 and Valheim.</summary>
-    <releaseNotes>https://github.com/ebkr/r2modmanPlus/releases/tag/v3.2.22</releaseNotes>
+    <releaseNotes>https://github.com/ebkr/r2modmanPlus/releases/tag/v3.2.23</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/r2modman</packageSourceUrl>
     <copyright>Copyright (c) 2020 Cade Ayres</copyright>
     <docsUrl>https://github.com/ebkr/r2modmanPlus/wiki</docsUrl>

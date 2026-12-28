@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>zoc-terminal</id>
-    <version>9.5.1</version>
+    <version>9.5.2</version>
     <title>ZOC Terminal</title>
     <authors>EmTec, Markus Schmidt</authors>
     <owners>cole.mike</owners>
@@ -20,7 +20,7 @@ ZOC is commercial software. You can try it before you buy a license.
 * Downloads and runs the official 64-bit setup program without prompts, with its default settings.
 * Close ZOC before you upgrade or uninstall it.
 * Uninstalling keeps your own files, such as the address book, in the "ZOC9 Files" folder in Documents.
-* Package version 9.5.1 is ZOC 9.05.1.
+* Package version 9.5.2 is ZOC 9.05.2.
 ]]></description>
     <summary>SSH, Telnet and serial terminal emulator</summary>
     <releaseNotes>https://www.emtec.com/zoc/versionhistory.html</releaseNotes>

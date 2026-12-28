@@ -1,11 +1,11 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 
 $packageArgs = @{
   packageName    = 'blender-launcher'
   unzipLocation  = $toolsDir
-  url64bit       = 'https://github.com/Victor-IX/Blender-Launcher-V2/releases/download/v2.8.3/Blender_Launcher_v2.8.3_Windows_x64.zip'
-  checksum64     = 'bd33f73a54275e7cb3feafd3c28909b9b3128141eea326c61a3c6e0e4c27d30a'
+  url64bit       = 'https://github.com/Victor-IX/Blender-Launcher-V2/releases/download/v2.9.0/Blender_Launcher_v2.9.0_Windows_x64.zip'
+  checksum64     = '2fbba6b559e042b379f35eb702df9167f0f88d6c1f28a67be97c01980a221b1c'
   checksumType64 = 'sha256'
 }
 

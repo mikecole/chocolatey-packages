@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>folo</id>
-    <version>1.19.0</version>
+    <version>1.20.0</version>
     <title>Folo RSS Reader</title>
     <authors>Folo Team</authors>
     <owners>cole.mike</owners>
@@ -27,7 +27,7 @@
 - Uninstalling it leaves your settings in `%APPDATA%\Folo`.
 ]]></description>
     <summary>An RSS reader that brings blogs, news, podcasts and videos together in one timeline.</summary>
-    <releaseNotes>https://github.com/RSSNext/Folo/releases/tag/desktop/v1.19.0</releaseNotes>
+    <releaseNotes>https://github.com/RSSNext/Folo/releases/tag/desktop/v1.20.0</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/folo</packageSourceUrl>
     <copyright>Copyright (c) 2026 Folo Team</copyright>
     <projectSourceUrl>https://github.com/RSSNext/Folo</projectSourceUrl>

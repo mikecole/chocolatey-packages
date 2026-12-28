@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>electerm</id>
-    <version>6.8.6</version>
+    <version>7.0.6</version>
     <title>electerm Terminal</title>
     <authors>ZHAO Xudong</authors>
     <owners>cole.mike</owners>
@@ -26,7 +26,7 @@
 - Uninstalling it leaves your bookmarks and settings in `%APPDATA%\electerm`.
 ]]></description>
     <summary>A terminal and file manager for SSH, SFTP, Telnet, serial ports, RDP and VNC.</summary>
-    <releaseNotes>https://github.com/electerm/electerm/releases/tag/v6.8.6</releaseNotes>
+    <releaseNotes>https://github.com/electerm/electerm/releases/tag/v7.0.6</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/electerm</packageSourceUrl>
     <copyright>Copyright (c) 2017 ZHAO Xudong</copyright>
     <projectSourceUrl>https://github.com/electerm/electerm</projectSourceUrl>

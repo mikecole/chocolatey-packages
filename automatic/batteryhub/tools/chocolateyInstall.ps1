@@ -6,8 +6,8 @@ $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $packageArgs = @{
   packageName    = 'batteryhub'
   unzipLocation  = $toolsDir
-  url64bit       = 'https://github.com/BigTiger12688/BatteryHub/releases/download/V1.2.0/BatteryHub-1.2.0-windows-x64.zip'
-  checksum64     = 'd4e5bf5a49279aabe58bcaa6a6cc6a3570325d65bb858bb32905cc45d8004a5d'
+  url64bit       = 'https://github.com/BigTiger12688/BatteryHub/releases/download/V1.3.0/BatteryHub-1.3.0-windows-x64.zip'
+  checksum64     = '8b4c532892c6b74342eb033d502bad66bddebf040ea1cd9f7929ef6c95614231'
   checksumType64 = 'sha256'
 }
 
