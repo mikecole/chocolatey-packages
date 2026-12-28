@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>archisteamfarm</id>
+    <version>7.0.0.12</version>
+    <title>ArchiSteamFarm (ASF)</title>
+    <authors>JustArchi</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/LICENSE.txt</licenseUrl>
+    <projectUrl>https://github.com/JustArchiNET/ArchiSteamFarm</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7dcf2216cd4c544d71961d7446830b6e4ef27a02/icons/archisteamfarm.png</iconUrl>
+    <description><![CDATA[ArchiSteamFarm (ASF) gets the trading cards that your Steam games can still drop, without downloading or starting the games.
+
+* Works with several Steam accounts at the same time
+* Doesn't need the Steam app
+* Can accept trades and gifts, and redeem game keys
+* Can work as a Steam authenticator
+* Has a web page to control it, and can be extended with plugins
+
+### Usage
+
+Start ArchiSteamFarm from the Start menu, or with `ArchiSteamFarm` on the command line. Then open <http://localhost:1242> in a browser on the same computer to add your Steam account.
+
+### Notes
+
+- This package keeps the settings, logs and your own plugins in `%APPDATA%\ArchiSteamFarm`. Set the environment variable `ASF_PATH` to use another folder.
+- The package turns off ASF's own updates for new settings, because Chocolatey updates it. An upgrade stops a running ASF. Start it again afterwards.
+- The settings contain the logins of your Steam accounts, so don't share them.
+- ASF is not made by Valve. Its [FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ) explains how it relates to Steam's rules.
+- Uninstalling it leaves your settings.
+]]></description>
+    <summary>Collects Steam trading cards from your games by itself, for one or more accounts.</summary>
+    <releaseNotes>https://github.com/JustArchiNET/ArchiSteamFarm/releases/tag/7.0.0.12</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/archisteamfarm</packageSourceUrl>
+    <copyright>Copyright (c) 2015-2026 JustArchi</copyright>
+    <docsUrl>https://github.com/JustArchiNET/ArchiSteamFarm/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/JustArchiNET/ArchiSteamFarm/issues</bugTrackerUrl>
+    <tags>archisteamfarm asf steam trading-cards idle bot automation games foss</tags>
+  </metadata>
+</package>
