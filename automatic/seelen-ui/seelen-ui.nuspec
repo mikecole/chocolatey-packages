@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>seelen-ui</id>
+    <version>2.9.0</version>
+    <title>Seelen UI Desktop Environment</title>
+    <authors>eythaann</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/eythaann/Seelen-UI/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://seelen.io/apps/seelen-ui</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7647d630343fc1afbd30d12b80b53b1f19e6c4da/icons/seelen-ui.png</iconUrl>
+    <description><![CDATA[Seelen UI changes how the Windows desktop looks and works.
+
+* Has a toolbar and a dock in place of the taskbar
+* Arranges windows next to each other (tiling), with keyboard shortcuts
+* Has an app launcher, media controls and desktop widgets
+* Takes its accent color from your wallpaper
+* Can be changed with themes and widgets from other users
+* Is available in more than 70 languages
+
+### Notes
+
+- Start Seelen UI from the Start menu after the installation. Your taskbar stays as it is until then.
+- It hides the Windows taskbar while it runs, and shows it again when you quit.
+- It needs Microsoft Edge and its WebView2 runtime.
+- It is installed for all users, and can update itself.
+- An upgrade closes a running Seelen UI. Start it again afterwards.
+- Uninstalling it leaves your settings in `%APPDATA%`.
+]]></description>
+    <summary>Replaces the Windows taskbar with a dock, a toolbar and other parts that you can customize.</summary>
+    <releaseNotes>https://github.com/eythaann/Seelen-UI/releases/tag/v2.9.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/seelen-ui</packageSourceUrl>
+    <copyright>Copyright (c) 2024 Seelen</copyright>
+    <projectSourceUrl>https://github.com/eythaann/Seelen-UI</projectSourceUrl>
+    <docsUrl>https://github.com/eythaann/Seelen-UI/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/eythaann/Seelen-UI/issues</bugTrackerUrl>
+    <tags>seelen-ui desktop customization dock taskbar tiling window-manager launcher widgets themes foss</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="109.0" />
+    </dependencies>
+  </metadata>
+</package>
