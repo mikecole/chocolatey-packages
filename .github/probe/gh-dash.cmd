@@ -20,5 +20,6 @@ echo issuesSections:
 echo   - title: Issues
 echo     filters: repo:mikecole/chocolatey-packages is:open
 )>dash.yml
-gh-dash --config dash.yml
+mode con: cols=116 lines=30
+gh-dash --debug --config dash.yml
 pause >nul
