@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>kubeshark</id>
+    <version>53.7.0</version>
+    <title>Kubeshark Traffic Viewer for Kubernetes</title>
+    <authors>Kubeshark</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/kubeshark/kubeshark/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://www.kubeshark.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@a2187d7565c99d754bf8bf27780a84996285f0e7/icons/kubeshark.png</iconUrl>
+    <description><![CDATA[Kubeshark shows the network traffic between the programs in a Kubernetes cluster, much like Wireshark does for a computer. This is its command line program, which puts Kubeshark into your cluster and opens its web page.
+
+* Shows requests and answers of HTTP, gRPC, Redis, Kafka, DNS and other protocols
+* Can show encrypted traffic without access to the keys
+* Draws a map of which services talk to each other
+* Saves traffic for programs such as Wireshark
+* Can answer questions of AI assistants about the traffic
+
+### Usage
+
+`kubeshark tap` installs Kubeshark in the cluster that `kubectl` uses, and opens its web page.
+
+`kubeshark tap -n NAMESPACE` only looks at one namespace.
+
+`kubeshark clean` removes it from the cluster again.
+
+### Notes
+
+- You need a Kubernetes cluster, and the rights to install programs there that can see all of its traffic.
+- The traffic can contain passwords and personal data.
+- Uninstalling the package doesn't remove Kubeshark from your cluster. Run `kubeshark clean` first.
+]]></description>
+    <summary>Records and shows the network traffic inside a Kubernetes cluster.</summary>
+    <releaseNotes>https://github.com/kubeshark/kubeshark/releases/tag/v53.7.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/kubeshark</packageSourceUrl>
+    <copyright>Copyright 2022 Kubeshark</copyright>
+    <projectSourceUrl>https://github.com/kubeshark/kubeshark</projectSourceUrl>
+    <docsUrl>https://docs.kubeshark.com/</docsUrl>
+    <bugTrackerUrl>https://github.com/kubeshark/kubeshark/issues</bugTrackerUrl>
+    <tags>kubeshark kubernetes network traffic capture pcap ebpf cli foss</tags>
+  </metadata>
+</package>
