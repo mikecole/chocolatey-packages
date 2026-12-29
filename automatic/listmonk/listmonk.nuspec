@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>listmonk</id>
+    <version>6.2.0</version>
+    <title>listmonk Newsletter Manager</title>
+    <authors>Kailash Nadh</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/knadh/listmonk/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://listmonk.app/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f463b5d04d8e8e8835561dd681cdd8d0ff01f6e6/icons/listmonk.png</iconUrl>
+    <description><![CDATA[listmonk is a server for newsletters and mailing lists. You manage the subscribers and write the messages in the browser, and it sends them through your mail server.
+
+* Handles lists with millions of subscribers
+* Lets people subscribe, confirm and unsubscribe on public pages
+* Sends newsletters from templates, and single messages for other programs
+* Shows how many people opened a message and clicked its links
+* Can be controlled by other programs through an API
+
+### Usage
+
+listmonk needs a PostgreSQL database, version 12 or newer. This package doesn't install it.
+
+`listmonk --new-config` creates the file `config.toml` in the current folder. Enter the address and password of your database there.
+
+`listmonk --install` creates the tables in the database.
+
+`listmonk` starts the server. Then open http://localhost:9000 and create the first user. Press Ctrl+C to stop it.
+
+### Notes
+
+- After an upgrade, make a backup of the database and run `listmonk --upgrade` in the folder with your `config.toml`.
+- It needs the access data of a mail server to send messages.
+- The package doesn't set up a Windows service. An upgrade stops a running server.
+- Uninstalling it leaves your `config.toml` and the database.
+]]></description>
+    <summary>A server for newsletters and mailing lists, with a web page to manage them.</summary>
+    <releaseNotes>https://github.com/knadh/listmonk/releases/tag/v6.2.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/listmonk</packageSourceUrl>
+    <copyright>Copyright (c) Kailash Nadh and the listmonk contributors</copyright>
+    <projectSourceUrl>https://github.com/knadh/listmonk</projectSourceUrl>
+    <docsUrl>https://listmonk.app/docs/</docsUrl>
+    <bugTrackerUrl>https://github.com/knadh/listmonk/issues</bugTrackerUrl>
+    <tags>listmonk newsletter mailing-list email self-hosted server postgresql campaigns foss</tags>
+  </metadata>
+</package>
