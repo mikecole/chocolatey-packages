@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>garnet</id>
+    <version>2.2.15</version>
+    <title>Garnet Cache Server</title>
+    <authors>Microsoft</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/microsoft/garnet/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://microsoft.github.io/garnet/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@b63ae083cb7377fe479010975332ee6c6ca81aea/icons/garnet.png</iconUrl>
+    <description><![CDATA[Garnet is a server from Microsoft that keeps data in memory, so that programs can get at it quickly. It speaks the same language as Redis, so most programs and libraries for Redis work with it.
+
+* Handles many connections at once with short response times
+* Knows strings, lists, sets, sorted sets, hashes and other kinds of data
+* Can move data to disk when memory runs out
+* Runs Lua scripts, and can be extended in C#
+* Can spread the data over several servers
+
+### Usage
+
+`GarnetServer` starts the server on port 6379. Press Ctrl+C to stop it.
+
+`GarnetServer --bind 127.0.0.1 --port 7000` uses a different port, and only accepts connections from this computer.
+
+`GarnetServer --help` lists all options.
+
+### Notes
+
+- **Security:** by default there is no password. Use `--bind 127.0.0.1` unless other computers need access, and see `--auth` for passwords.
+- By default, the data is gone when the server stops. See the documentation about checkpoints to keep it.
+- It may use up to 16 GB of memory for data. `--memory 1g` sets a lower limit.
+- It doesn't include a client. Use `redis-cli` or a different Redis client.
+- The package doesn't set up a Windows service. An upgrade stops a running server.
+]]></description>
+    <summary>A fast cache server from Microsoft that works with Redis clients.</summary>
+    <releaseNotes>https://github.com/microsoft/garnet/releases/tag/v2.2.15</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/garnet</packageSourceUrl>
+    <copyright>Copyright (c) Microsoft Corporation</copyright>
+    <projectSourceUrl>https://github.com/microsoft/garnet</projectSourceUrl>
+    <docsUrl>https://microsoft.github.io/garnet/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/microsoft/garnet/issues</bugTrackerUrl>
+    <tags>garnet cache redis resp server database key-value dotnet foss</tags>
+    <dependencies>
+      <dependency id="dotnet-10.0-runtime" version="10.0.0" />
+    </dependencies>
+  </metadata>
+</package>
