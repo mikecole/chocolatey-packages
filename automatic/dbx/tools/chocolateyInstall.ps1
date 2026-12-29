@@ -1,12 +1,12 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'DBX is only available for 64-bit Windows.' }
 
 $packageArgs = @{
   packageName    = 'dbx'
   fileType       = 'msi'
-  url64bit       = 'https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85_x64_en-US.msi'
-  checksum64     = '354c61de4fa2b88b74aac95b6767030b6b608732a29325dd6634ab5a7f3cc207'
+  url64bit       = 'https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86_x64_en-US.msi'
+  checksum64     = '305ecb1c5423b0ad667a10ee37bd6ddab27c078da76f5e3918555133a03bc2b5'
   checksumType64 = 'sha256'
   silentArgs     = "/qn /norestart /l*v `"$env:TEMP\dbx.$env:ChocolateyPackageVersion.log`""
   validExitCodes = @(0, 1641, 3010)
@@ -17,7 +17,7 @@ $packageArgs = @{
 [array] $keys = Get-UninstallRegistryKey -SoftwareName $packageArgs.softwareName
 $installed = $keys | Where-Object { $_.DisplayVersion -match '^\d+(\.\d+)+$' } | ForEach-Object { [version] $_.DisplayVersion } |
   Sort-Object -Descending | Select-Object -First 1
-if ($installed -and $installed -ge [version] '0.6.85' -and -not $env:ChocolateyForce) {
+if ($installed -and $installed -ge [version] '0.6.86' -and -not $env:ChocolateyForce) {
   Write-Host "DBX $installed is already installed."
   return
 }

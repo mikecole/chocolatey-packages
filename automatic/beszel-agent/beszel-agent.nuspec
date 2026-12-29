@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>beszel-agent</id>
-    <version>0.21.2</version>
+    <version>0.22.0</version>
     <title>Beszel Monitoring Agent</title>
     <authors>henrygd</authors>
     <owners>cole.mike</owners>
@@ -37,7 +37,7 @@ The hub then connects to port 45876 of this computer. If it can't reach that por
 - An upgrade stops a running agent, so start it again afterwards.
 ]]></description>
     <summary>Reports the load of a computer to a Beszel monitoring server.</summary>
-    <releaseNotes>https://github.com/henrygd/beszel/releases/tag/v0.21.2</releaseNotes>
+    <releaseNotes>https://github.com/henrygd/beszel/releases/tag/v0.22.0</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/beszel-agent</packageSourceUrl>
     <copyright>Copyright (c) 2024 henrygd</copyright>
     <projectSourceUrl>https://github.com/henrygd/beszel</projectSourceUrl>

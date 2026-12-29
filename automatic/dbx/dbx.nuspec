@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>dbx</id>
-    <version>0.6.85</version>
+    <version>0.6.86</version>
     <title>DBX Database Client</title>
     <authors>t8y2</authors>
     <owners>cole.mike</owners>
@@ -27,7 +27,7 @@
 - Uninstalling it leaves your connections and settings.
 ]]></description>
     <summary>A small desktop client for more than 100 kinds of databases.</summary>
-    <releaseNotes>https://github.com/t8y2/dbx/releases/tag/v0.6.85</releaseNotes>
+    <releaseNotes>https://github.com/t8y2/dbx/releases/tag/v0.6.86</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/dbx</packageSourceUrl>
     <copyright>Copyright (c) t8y2</copyright>
     <docsUrl>https://dbxio.com/en/docs/what-is-dbx</docsUrl>
