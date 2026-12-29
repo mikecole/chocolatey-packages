@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>spacetimedb</id>
+    <version>2.19.0</version>
+    <title>SpacetimeDB Database and Server</title>
+    <authors>Clockwork Labs</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/clockworklabs/SpacetimeDB/blob/master/LICENSE.txt</licenseUrl>
+    <projectUrl>https://spacetimedb.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ee37656020aaf2e9dcc75d08876266e21cf6ad77/icons/spacetimedb.png</iconUrl>
+    <description><![CDATA[SpacetimeDB is a database that is also a server. You put the logic of your app into the database, and the clients connect to it directly and see changes at once. It is made for games, chats and other apps that many people use at the same time.
+
+* Runs your code inside the database, written in Rust, C#, TypeScript or C++
+* Sends changes to all connected clients
+* Has client libraries for web apps, Unity, Unreal Engine and Rust
+* Runs on your own computer or in the cloud service of the makers
+
+### Usage
+
+`spacetime start` starts a server on your computer, at `http://localhost:3000`. Press Ctrl+C to stop it.
+
+`spacetime dev --template chat-react-ts` creates a project from a template and publishes it after each change.
+
+`spacetime help` lists all commands.
+
+### Notes
+
+- The command is `spacetime`.
+- You also need the tools of your programming language, such as Rust, the .NET SDK or Node.js.
+- The cloud service needs an account.
+- The source code is available, but the license limits its use in production to one server, and doesn't allow offering it as a database service.
+- Upgrade it with Chocolatey. `spacetime version` doesn't work, because it belongs to the makers' own installer.
+- **Security:** `spacetime start` also listens for other computers in your network. Use `spacetime start --listen-addr 127.0.0.1:3000` to prevent that.
+- An upgrade stops a running server. Uninstalling it leaves your data in `%LOCALAPPDATA%\SpacetimeDB`.
+]]></description>
+    <summary>A database that runs the logic of your app and sends changes to all clients.</summary>
+    <releaseNotes>https://github.com/clockworklabs/SpacetimeDB/releases/tag/v2.19.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/spacetimedb</packageSourceUrl>
+    <copyright>(c) 2023 Clockwork Laboratories, Inc.</copyright>
+    <projectSourceUrl>https://github.com/clockworklabs/SpacetimeDB</projectSourceUrl>
+    <docsUrl>https://spacetimedb.com/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/clockworklabs/SpacetimeDB/issues</bugTrackerUrl>
+    <tags>spacetimedb spacetime database server realtime multiplayer games rust csharp typescript</tags>
+  </metadata>
+</package>
