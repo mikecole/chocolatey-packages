@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>lima</id>
+    <version>2.3.2</version>
+    <title>Lima Linux Machines</title>
+    <authors>The Lima Authors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/lima-vm/lima/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://lima-vm.io/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@0136b06ba699d9ffea21d0db6240524a32fd3b9b/icons/lima.png</iconUrl>
+    <description><![CDATA[Lima runs Linux in a virtual machine that is easy to set up from the command line. It shares files with the machine and forwards its network ports.
+
+* Has templates for Ubuntu, Debian, Fedora, Alpine and other distributions
+* Has templates with Docker, Podman, containerd or Kubernetes
+* Runs several machines next to each other
+* Describes each machine in a text file, so that others can create the same one
+
+### Usage
+
+`limactl start --name=default template:experimental/wsl2` creates a machine with WSL2 and starts it.
+
+`lima uname -a` runs a command in it, and `lima` opens a shell.
+
+`limactl list` lists the machines, and `limactl stop` stops the default one.
+
+`limactl create --list-templates` lists the templates.
+
+### Notes
+
+- It needs WSL2 or [QEMU](https://community.chocolatey.org/packages/qemu), which this package doesn't install. `wsl --install --no-distribution` sets up WSL2.
+- Lima is mostly used on macOS and Linux. Its makers call the support for WSL2 experimental, and most other templates need QEMU.
+- Stop your machines with `limactl stop` before you upgrade, because an upgrade ends Lima.
+- Uninstalling it leaves the machines in `%USERPROFILE%\.lima`. Delete them with `limactl delete` first if you don't need them.
+]]></description>
+    <summary>Runs Linux in virtual machines, with shared files and forwarded ports.</summary>
+    <releaseNotes>https://github.com/lima-vm/lima/releases/tag/v2.3.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/lima</packageSourceUrl>
+    <copyright>Copyright The Lima Authors</copyright>
+    <projectSourceUrl>https://github.com/lima-vm/lima</projectSourceUrl>
+    <docsUrl>https://lima-vm.io/docs/</docsUrl>
+    <bugTrackerUrl>https://github.com/lima-vm/lima/issues</bugTrackerUrl>
+    <tags>lima limactl linux virtual-machine vm wsl2 containers containerd docker cli foss</tags>
+  </metadata>
+</package>
