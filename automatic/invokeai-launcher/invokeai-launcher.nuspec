@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>invokeai-launcher</id>
+    <version>1.9.0.1</version>
+    <title>Invoke Community Edition Launcher (InvokeAI)</title>
+    <authors>Invoke</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/invoke-ai/launcher/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/invoke-ai/launcher</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@89f802f4455a326ed98a8849fa0c691baf8662db/icons/invokeai-launcher.png</iconUrl>
+    <description><![CDATA[Invoke creates and edits images with AI on your own computer. This package installs its launcher, which installs Invoke, starts it and keeps it up to date.
+
+* Creates images from a description
+* Changes parts of an image, or extends it, on a canvas
+* Combines steps into workflows that you can reuse
+* Works with Stable Diffusion, FLUX and other models
+
+### Usage
+
+Open Invoke Community Edition from the Start menu. The launcher asks for a folder, and then downloads Invoke with its own Python. After that, you choose the models in Invoke.
+
+### Notes
+
+- Invoke needs a graphics card with enough memory for the model that you use. Invoke and its models take many GB of disk space.
+- The launcher is only installed for the current user, and can update itself.
+- An upgrade closes a running launcher, and Invoke with it.
+- Uninstalling it leaves the folder with Invoke, your images and the models.
+- Version 1.9.0-post.1 of the launcher is 1.9.0.1 here.
+]]></description>
+    <summary>Installs, starts and updates Invoke, which creates images with AI on your own computer.</summary>
+    <releaseNotes>https://github.com/invoke-ai/launcher/releases/tag/v1.9.0-post.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/invokeai-launcher</packageSourceUrl>
+    <copyright>Copyright Invoke and the InvokeAI contributors</copyright>
+    <docsUrl>https://invoke-ai.github.io/InvokeAI/</docsUrl>
+    <bugTrackerUrl>https://github.com/invoke-ai/launcher/issues</bugTrackerUrl>
+    <tags>invokeai invoke launcher ai image-generation stable-diffusion flux text-to-image foss</tags>
+  </metadata>
+</package>
