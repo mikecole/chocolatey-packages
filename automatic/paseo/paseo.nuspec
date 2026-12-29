@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>paseo</id>
+    <version>0.23.0</version>
+    <title>Paseo for Coding Agents</title>
+    <authors>Mohamed Boudra</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/getpaseo/paseo/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://paseo.sh/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@35e6f3d8ac16e2accba0250001f24c05b71d737a/icons/paseo.png</iconUrl>
+    <description><![CDATA[Paseo runs several AI coding agents at once and shows in one window what each of them is doing. You can also follow and steer them from your phone.
+
+* Works with the agents you already use, such as Claude Code, Codex, Copilot, OpenCode and Cursor
+* Gives each task its own copy of the project, so that agents don't overwrite each other's work
+* Shows the changes, and merges them
+* Has terminals and a browser next to the agent
+* Connects to agents on other computers
+
+### Notes
+
+- The agents are not part of the package. You need to install them and log in yourself.
+- Agents can change files and run commands on your computer.
+- It is only installed for the current user, and updates itself.
+- An upgrade closes a running Paseo, and the agents in it.
+- Uninstalling it leaves your settings in `%USERPROFILE%\.paseo` and `%APPDATA%\Paseo`.
+]]></description>
+    <summary>Runs several AI coding agents at once, on your computer and from your phone.</summary>
+    <releaseNotes>https://github.com/getpaseo/paseo/releases/tag/v0.23.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/paseo</packageSourceUrl>
+    <copyright>Copyright (c) 2025-present Mohamed Boudra</copyright>
+    <projectSourceUrl>https://github.com/getpaseo/paseo</projectSourceUrl>
+    <docsUrl>https://paseo.sh/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/getpaseo/paseo/issues</bugTrackerUrl>
+    <tags>paseo ai agents coding claude-code codex opencode copilot worktree developer-tools foss</tags>
+  </metadata>
+</package>
