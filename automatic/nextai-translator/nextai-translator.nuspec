@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>nextai-translator</id>
+    <version>0.6.87</version>
+    <title>NextAI Translator (OpenAI Translator)</title>
+    <authors>yetone</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/nextai-translator/nextai-translator/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/nextai-translator/nextai-translator</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@327b6b7253a5e9addec35126ad37402ac0cff35b/icons/nextai-translator.png</iconUrl>
+    <description><![CDATA[NextAI Translator translates text with an AI service of your choice. It can also improve the wording of a text or summarize it. Its former name is OpenAI Translator.
+
+* Translates between 55 languages
+* Translates text that you select in other programs, or text in a screenshot
+* Works with OpenAI, Claude, Gemini, DeepSeek, Azure, local models with Ollama and many other services
+* Reads texts aloud
+* Collects words that you want to learn
+* Lets you add your own actions
+
+### Notes
+
+- You need an API key from an AI service, or Ollama on your computer. Most services cost money. Your text is sent to the service that you choose.
+- It is only installed for the current user, and can update itself.
+- An upgrade closes a running NextAI Translator.
+- Uninstalling it leaves your settings and words.
+]]></description>
+    <summary>Translates, improves and summarizes text with an AI service of your choice.</summary>
+    <releaseNotes>https://github.com/nextai-translator/nextai-translator/releases/tag/v0.6.87</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/nextai-translator</packageSourceUrl>
+    <copyright>Copyright yetone and the NextAI Translator contributors</copyright>
+    <docsUrl>https://github.com/nextai-translator/nextai-translator/tree/main/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/nextai-translator/nextai-translator/issues</bugTrackerUrl>
+    <tags>nextai-translator openai-translator translator translation ai chatgpt ocr foss</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="100.0.1185.36" />
+    </dependencies>
+  </metadata>
+</package>
