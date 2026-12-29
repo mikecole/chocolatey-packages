@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>arthas</id>
+    <version>4.3.6</version>
+    <title>Arthas Java Diagnostics</title>
+    <authors>Alibaba</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/alibaba/arthas/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://arthas.aliyun.com/en/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@03b1299c6875e7cb283b6e4ac6a65141986bed25/icons/arthas.png</iconUrl>
+    <description><![CDATA[Arthas looks inside a running Java program. It helps to find the cause of a problem without changing the code or restarting the program.
+
+* Shows threads, memory use and settings of the program
+* Shows the arguments, results and errors of a method each time it is called
+* Finds out which part of a method is slow
+* Turns loaded classes back into source code
+* Works in the terminal and in the browser
+
+### Usage
+
+`arthas` lists the Java programs on your computer and connects to the one that you choose.
+
+`arthas 1234` connects to the program with the process number 1234.
+
+After that, `dashboard` shows an overview, `help` lists the commands, and `stop` ends Arthas.
+
+### Notes
+
+- Run it as the same user as the Java program. Programs that run as administrator need an administrator terminal.
+- End Arthas with `stop`, and not only with `quit`. Otherwise it stays in the Java program, and the package can't be upgraded until that program ends.
+- **Security:** while it is connected, other programs on your computer can use Arthas too, on ports 3658 and 8563.
+]]></description>
+    <summary>Finds problems in running Java programs without a restart.</summary>
+    <releaseNotes>https://github.com/alibaba/arthas/releases/tag/arthas-all-4.3.6</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/arthas</packageSourceUrl>
+    <copyright>Copyright 2018 Alibaba Group</copyright>
+    <projectSourceUrl>https://github.com/alibaba/arthas</projectSourceUrl>
+    <docsUrl>https://arthas.aliyun.com/en/doc/</docsUrl>
+    <bugTrackerUrl>https://github.com/alibaba/arthas/issues</bugTrackerUrl>
+    <tags>arthas java jvm diagnostics profiler debugging troubleshooting cli foss</tags>
+    <dependencies>
+      <dependency id="temurin21" version="21.0" />
+    </dependencies>
+  </metadata>
+</package>
