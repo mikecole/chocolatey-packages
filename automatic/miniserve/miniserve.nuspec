@@ -32,6 +32,7 @@
 ### Notes
 
 - **Security:** by default, everyone on your network can open the shared files, unless your firewall blocks that. The connection isn't encrypted, unless you give it a certificate.
+- **Virus warnings:** some scanners flag `miniserve.exe`. The author compresses it with UPX, and [says that this is probably the cause of these false alarms](https://github.com/svenstaro/miniserve/issues/1464). The package checks that the download is the original file from the author's release.
 ]]></description>
     <summary>Shares a folder over HTTP with a single command.</summary>
     <releaseNotes>https://github.com/svenstaro/miniserve/releases/tag/v0.35.0</releaseNotes>
