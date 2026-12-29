@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>cava</id>
+    <version>1.0.0</version>
+    <title>CAVA Audio Visualizer</title>
+    <authors>Karl Stavestrand</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/karlstav/cava/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/karlstav/cava</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@58d8950862a4f1aa2dbd18a0d5fe7838f0a1d07a/icons/cava.png</iconUrl>
+    <description><![CDATA[CAVA shows the sound that your computer plays as moving bars in the terminal.
+
+* Follows any program that plays sound
+* Has settings for the colors, the number of bars and how fast they move
+* Can show the bars in a window instead of the terminal
+
+### Usage
+
+`cava` starts it. If the terminal was open during the installation, open a new one first.
+
+While it runs, the arrow keys change the height and width of the bars, F and B change the colors, and Q ends it.
+
+### Notes
+
+- It needs a sound output, such as speakers or headphones. Without one, it closes right away.
+- The settings are in `%USERPROFILE%\.config\cava\config`. CAVA creates this file on the first start.
+- It is only installed for the current user.
+- An upgrade closes a running CAVA.
+- Uninstalling it leaves your settings.
+]]></description>
+    <summary>Shows the sound that your computer plays as bars in the terminal.</summary>
+    <releaseNotes>https://github.com/karlstav/cava/releases/tag/1.0.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/cava</packageSourceUrl>
+    <copyright>Copyright (c) 2015 Karl Stavestrand</copyright>
+    <docsUrl>https://github.com/karlstav/cava/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/karlstav/cava/issues</bugTrackerUrl>
+    <tags>cava audio visualizer spectrum music terminal cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.40" />
+    </dependencies>
+  </metadata>
+</package>
