@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>lefthook</id>
+    <version>2.3.3</version>
+    <title>Lefthook Git Hooks Manager</title>
+    <authors>Evil Martians</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/evilmartians/lefthook/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://lefthook.dev/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@b335c3d27409e51256c488c796a40903c7b7482b/icons/lefthook.png</iconUrl>
+    <description><![CDATA[Lefthook runs commands for you when you use Git, for example a check of your code before each commit. The commands are in a file of the project, so everyone on a team has the same ones.
+
+* Runs several commands at the same time
+* Passes only the changed files to a command, or those with a certain name
+* Can be used with projects in every language
+* Doesn't need Node.js or a different runtime
+* Lets each person skip or add commands
+
+### Usage
+
+Create a file `lefthook.yml` in your Git repository:
+
+    pre-commit:
+      jobs:
+        - name: no conflict markers
+          run: git diff --cached --check
+
+`lefthook install` turns it on for the repository. The command then runs before each commit.
+
+`lefthook run pre-commit` runs it by hand, and `lefthook uninstall` turns it off.
+
+### Notes
+
+- Run `lefthook uninstall` in your repositories before you uninstall the package.
+]]></description>
+    <summary>Runs checks and other commands when you commit or push with Git.</summary>
+    <releaseNotes>https://github.com/evilmartians/lefthook/releases/tag/v2.3.3</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/lefthook</packageSourceUrl>
+    <copyright>Copyright (c) 2019 Arkweid</copyright>
+    <projectSourceUrl>https://github.com/evilmartians/lefthook</projectSourceUrl>
+    <docsUrl>https://lefthook.dev/configuration/</docsUrl>
+    <bugTrackerUrl>https://github.com/evilmartians/lefthook/issues</bugTrackerUrl>
+    <tags>lefthook git hooks pre-commit pre-push automation cli developer-tools foss</tags>
+    <dependencies>
+      <dependency id="git" version="2.31" />
+    </dependencies>
+  </metadata>
+</package>
