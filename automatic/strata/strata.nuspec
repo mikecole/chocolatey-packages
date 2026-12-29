@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>strata</id>
+    <version>0.2.45</version>
+    <title>Strata Local AI</title>
+    <authors>Niko1221</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Niko1221/Strata/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/Niko1221/Strata</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@6b4d64f601b27039d4417c579317a803b939428c/icons/strata.png</iconUrl>
+    <description><![CDATA[Strata runs AI models on your own computer. You can chat, write code and work with images without an account or a subscription.
+
+* Suggests models that fit your graphics card and memory
+* Keeps the chats and models on your computer
+* Shows files and a preview of web pages next to the chat
+* Works with coding tools such as Claude Code, Codex CLI and OpenCode, through an API on your computer
+
+### Usage
+
+Open Strata from the Start menu. On the first start, it downloads the engine for your graphics card. Then choose a model to download.
+
+### Notes
+
+- It needs a supported graphics card from NVIDIA or AMD, and a processor with AVX2. Models take from about 10 GB to more than 100 GB of disk space.
+- It is only installed for the current user, and can update itself.
+- An upgrade closes a running Strata.
+- Uninstalling it leaves your chats, the engine and the models.
+]]></description>
+    <summary>Chat, code and work with images using AI models on your own computer.</summary>
+    <releaseNotes>https://github.com/Niko1221/Strata/releases/tag/v0.2.45</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/strata</packageSourceUrl>
+    <copyright>Copyright (c) 2026 Niko1221 and the Strata contributors</copyright>
+    <docsUrl>https://github.com/Niko1221/Strata/tree/main/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/Niko1221/Strata/issues</bugTrackerUrl>
+    <tags>strata ai llm local chat coding gguf openai-api foss</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="100.0.1185.36" />
+    </dependencies>
+  </metadata>
+</package>
