@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>open-webui</id>
+    <version>0.1.4</version>
+    <title>Open WebUI Desktop</title>
+    <authors>Open WebUI</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/open-webui/desktop/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://openwebui.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@86fda1fe1fade1c454566fb19866e2007d8b16c2/icons/open-webui.png</iconUrl>
+    <description><![CDATA[Open WebUI is a chat page for AI models. This is its desktop app, which installs Open WebUI on your computer and starts it for you.
+
+* Chats with models that run on your computer, or with those of online services
+* Answers questions about your own files
+* Keeps the chats on your computer
+* Keeps Open WebUI up to date
+
+### Usage
+
+Open the app from the Start menu and click Get Started. It then downloads Open WebUI and opens it.
+
+### Notes
+
+- The first start needs an internet connection and at least 5 GB of disk space. Models need more.
+- If you choose an online service, your messages are sent there. Most of them need an API key and cost money.
+- The app is only installed for the current user, and can update itself.
+- An upgrade closes the running app.
+- Uninstalling it leaves Open WebUI, your chats and the models. You can remove them in the settings of the app first.
+]]></description>
+    <summary>A desktop app that installs and runs Open WebUI, a chat page for AI models.</summary>
+    <releaseNotes>https://github.com/open-webui/desktop/releases/tag/v0.1.4</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/open-webui</packageSourceUrl>
+    <copyright>Copyright Open WebUI</copyright>
+    <projectSourceUrl>https://github.com/open-webui/desktop</projectSourceUrl>
+    <docsUrl>https://docs.openwebui.com/</docsUrl>
+    <bugTrackerUrl>https://github.com/open-webui/desktop/issues</bugTrackerUrl>
+    <tags>open-webui openwebui ai chat llm ollama llama-cpp openai self-hosted foss</tags>
+  </metadata>
+</package>
