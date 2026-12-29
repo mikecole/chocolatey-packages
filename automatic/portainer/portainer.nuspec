@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>portainer</id>
+    <version>2.45.6</version>
+    <title>Portainer Community Edition</title>
+    <authors>Portainer.io</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/portainer/portainer/blob/develop/LICENSE</licenseUrl>
+    <projectUrl>https://www.portainer.io/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@b00bb0c965d9941ab3610de609a01ca938123fac/icons/portainer.png</iconUrl>
+    <description><![CDATA[Portainer is a web page for managing containers. This is the free Community Edition.
+
+* Starts, stops and removes containers, images, volumes and networks
+* Shows logs and statistics, and opens a console in a container
+* Sets up several containers at once from a Compose file
+* Works with Docker, Docker Swarm, Podman and Kubernetes
+* Manages other computers over the network
+
+### Usage
+
+`portainer --data C:\portainer-data` starts the server and saves its data in that folder. Press Ctrl+C to stop it.
+
+Then open https://localhost:9443 and create the first user. The browser warns about the certificate, because Portainer made it itself. If the page asks for a setup token, you find it in the output of the server.
+
+`portainer --help` lists all options.
+
+### Notes
+
+- The package doesn't install Docker. Most people run Portainer as a container instead. This package is for running it directly on Windows.
+- Without `--data`, it saves its data in `C:\data`.
+- **Security:** other computers in your network can reach the page. Create the first user right after the first start, or use `--bind-https 127.0.0.1:9443`.
+- Its makers don't recommend the Community Edition for business or production use.
+- The package doesn't set up a Windows service. An upgrade stops a running server.
+- Uninstalling it leaves your data.
+]]></description>
+    <summary>A web page for managing Docker and Kubernetes containers.</summary>
+    <releaseNotes>https://github.com/portainer/portainer/releases/tag/2.45.6</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/portainer</packageSourceUrl>
+    <copyright>Copyright (c) 2018 Portainer.io</copyright>
+    <projectSourceUrl>https://github.com/portainer/portainer</projectSourceUrl>
+    <docsUrl>https://docs.portainer.io/</docsUrl>
+    <bugTrackerUrl>https://github.com/portainer/portainer/issues</bugTrackerUrl>
+    <tags>portainer docker containers kubernetes podman swarm compose web-ui server foss</tags>
+  </metadata>
+</package>
