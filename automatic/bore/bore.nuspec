@@ -26,7 +26,7 @@
 ### Notes
 
 - **Security:** everyone who finds the address can use the port while bore is running. bore itself doesn't encrypt the traffic.
-- **Virus warnings:** some scanners flag `bore.exe`. The author [says that they can see why a proxy tool gets flagged, and that the files are built with public scripts](https://github.com/ekzhang/bore/issues/167). The package checks that the download is the original file from the author's release.
+- **Virus warnings:** many scanners flag `bore.exe`, and Microsoft Defender is one of them, so it can block or delete the program. Several call it a proxy or tunnel tool that can be misused, and some call it a trojan. The author [says that they can see why a proxy tool gets flagged, and that the files are built with public scripts](https://github.com/ekzhang/bore/issues/167). The package checks that the download is the original file from the author's release.
 ]]></description>
     <summary>Makes a port of your computer available on the internet.</summary>
     <releaseNotes>https://github.com/ekzhang/bore/releases/tag/v0.6.0</releaseNotes>
