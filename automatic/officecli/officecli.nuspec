@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>officecli</id>
+    <version>1.0.169</version>
+    <title>OfficeCLI for Word, Excel and PowerPoint</title>
+    <authors>iOfficeAI</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/iOfficeAI/OfficeCLI/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://officecli.ai/</projectUrl>
+    <description><![CDATA[OfficeCLI creates, reads and changes Word, Excel and PowerPoint files from the command line. It is made for AI agents, but also works in scripts. It doesn't need Microsoft Office.
+
+* Creates .docx, .xlsx and .pptx files
+* Reads and changes texts, tables, formulas, charts, pictures and styles
+* Shows a file as a web page or picture, so an agent can check its work
+* Makes many changes at once
+* Works as an MCP server
+
+### Usage
+
+`officecli create deck.pptx` creates an empty presentation.
+
+`officecli add deck.pptx / --type slide --prop title="Hello"` adds a slide.
+
+`officecli view deck.pptx outline` lists the contents.
+
+`officecli watch deck.pptx` shows it in the browser while you change it.
+
+`officecli close deck.pptx` saves and closes the file.
+
+### Notes
+
+- By default, OfficeCLI updates itself, and copies itself into your user profile and its instructions into the settings of your AI agents. The package turns that off with the environment variables `OFFICECLI_SKIP_UPDATE` and `OFFICECLI_NO_AUTO_INSTALL`. Open a new terminal after the installation, so that they are used.
+- `officecli install` still sets up your AI agents if you want that. It also puts a second copy of the program into `%LOCALAPPDATA%\OfficeCli`, which this package doesn't upgrade or remove.
+- An upgrade stops a running OfficeCLI. Close your files with `officecli close` first.
+]]></description>
+    <summary>Creates and changes Word, Excel and PowerPoint files from the command line.</summary>
+    <releaseNotes>https://github.com/iOfficeAI/OfficeCLI/releases/tag/v1.0.169</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/officecli</packageSourceUrl>
+    <copyright>Copyright 2026 OfficeCLI</copyright>
+    <projectSourceUrl>https://github.com/iOfficeAI/OfficeCLI</projectSourceUrl>
+    <docsUrl>https://github.com/iOfficeAI/OfficeCLI/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/iOfficeAI/OfficeCLI/issues</bugTrackerUrl>
+    <tags>officecli office word excel powerpoint docx xlsx pptx ai agents mcp cli foss</tags>
+  </metadata>
+</package>
