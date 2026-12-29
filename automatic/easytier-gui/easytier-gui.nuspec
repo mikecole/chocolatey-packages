@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>easytier-gui</id>
+    <version>2.7.2</version>
+    <title>EasyTier Desktop App</title>
+    <authors>EasyTier</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/EasyTier/EasyTier/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://easytier.cn/en/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c08e6c4e764619570d75ac8800b64c18441955a7/icons/easytier-gui.png</iconUrl>
+    <description><![CDATA[EasyTier joins computers in different places to one private network. They connect to each other directly where possible, so you don't need a central server. This is the version with a window.
+
+* Finds a way through most routers without changes to their settings
+* Encrypts the connections
+* Shows the connected computers and how they are connected
+* Manages several networks
+* Also runs on Linux, macOS, FreeBSD and Android
+
+### Usage
+
+Enter the same network name and secret on each computer, and the address of a computer that the others can reach. Then start the network.
+
+### Notes
+
+- It asks for administrator rights, because it adds a network adapter.
+- For the command line, there is the package [easytier](https://community.chocolatey.org/packages/easytier). You don't need both.
+- It is only installed for the current user.
+- An upgrade closes a running EasyTier, and with it the connections.
+- Uninstalling it leaves your settings.
+]]></description>
+    <summary>Connects your computers to a private network of their own, with a window to manage it.</summary>
+    <releaseNotes>https://github.com/EasyTier/EasyTier/releases/tag/v2.7.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/easytier-gui</packageSourceUrl>
+    <copyright>Copyright (c) EasyTier contributors</copyright>
+    <projectSourceUrl>https://github.com/EasyTier/EasyTier</projectSourceUrl>
+    <docsUrl>https://github.com/EasyTier/EasyTier/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/EasyTier/EasyTier/issues</bugTrackerUrl>
+    <tags>easytier easytier-gui vpn mesh network p2p nat-traversal wireguard foss</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="100.0.1185.36" />
+    </dependencies>
+  </metadata>
+</package>
