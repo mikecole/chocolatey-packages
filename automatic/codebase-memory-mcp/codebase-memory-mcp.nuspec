@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>codebase-memory-mcp</id>
+    <version>0.13.0</version>
+    <title>Codebase Memory MCP Server</title>
+    <authors>DeusData</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/DeusData/codebase-memory-mcp/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://deusdata.github.io/codebase-memory-mcp/</projectUrl>
+    <description><![CDATA[codebase-memory-mcp gives AI coding agents a map of your source code. The agent asks the map where something is and what depends on it, instead of reading file after file.
+
+* Knows functions, classes, calls and routes in many programming languages
+* Also covers documentation and files for Docker, Kubernetes and Terraform
+* Shows what a change could affect
+* Shows the map in the browser with CBM Lens (beta)
+* Works on your computer, without an account or an API key
+
+### Usage
+
+`codebase-memory-mcp install --skip-binary` connects it to the coding agents on your computer. Add `--dry-run` to only see what that would change. Restart your agent and ask it to index the project.
+
+`codebase-memory-mcp daemon start --open` opens CBM Lens in the browser.
+
+### Notes
+
+- Without `--skip-binary`, `install` puts a second copy of the program into `%USERPROFILE%\.local\bin`, which this package doesn't upgrade or remove.
+- Upgrade it with Chocolatey, and not with `codebase-memory-mcp update`. An upgrade stops a running codebase-memory-mcp, so restart your agents afterwards.
+- To disconnect it from your agents before you uninstall the package, run `codebase-memory-mcp uninstall --dir $env:ChocolateyInstall\lib\codebase-memory-mcp\tools` in PowerShell as administrator. This also removes the program file.
+- Uninstalling the package leaves the maps in `%USERPROFILE%\.cache\codebase-memory-mcp`.
+- **Virus warnings:** some virus scanners flag the program. Its makers say that this is a [false alarm](https://github.com/DeusData/codebase-memory-mcp/blob/main/SECURITY.md#antivirus-false-positives). The package downloads the official file from GitHub and checks its checksum.
+]]></description>
+    <summary>Gives AI coding agents a map of your source code.</summary>
+    <releaseNotes>https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.13.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/codebase-memory-mcp</packageSourceUrl>
+    <copyright>Copyright (c) 2025 DeusData</copyright>
+    <projectSourceUrl>https://github.com/DeusData/codebase-memory-mcp</projectSourceUrl>
+    <docsUrl>https://github.com/DeusData/codebase-memory-mcp/tree/main/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/DeusData/codebase-memory-mcp/issues</bugTrackerUrl>
+    <tags>codebase-memory-mcp mcp ai agents code-search knowledge-graph developer-tools cli foss</tags>
+  </metadata>
+</package>
