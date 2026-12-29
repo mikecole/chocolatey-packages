@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>winhance</id>
+    <version>26.12.20</version>
+    <title>Winhance Windows Enhancement Utility</title>
+    <authors>Marco du Plessis</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/memstechtips/Winhance/blob/main/LICENSE.txt</licenseUrl>
+    <projectUrl>https://winhance.net/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ad4bbc4794ea819d46f1d78b1d3810e4bef17eae/icons/winhance.png</iconUrl>
+    <description><![CDATA[Winhance removes unwanted apps from Windows and changes its settings in one place. It explains each setting before you change it.
+
+* Removes apps that come with Windows, and installs them again if you want them back
+* Installs common programs with WinGet
+* Changes settings for privacy, updates, power, games, sound and notifications
+* Changes the look of the taskbar, the Start menu and the Explorer
+* Saves your choices in a file for the next PC
+* Creates answer files and ISO files for installing Windows
+
+### Notes
+
+- It is made for Windows 10 and 11.
+- **Take care:** it changes Windows itself and can remove parts of it. Make a restore point first, and only change what you understand.
+- Uninstalling Winhance doesn't undo the changes that you made with it. Undo them in the app first.
+- The source code is available, and everyone can use it for free, but the license doesn't allow competing products.
+- An upgrade closes a running Winhance.
+]]></description>
+    <summary>Removes unwanted apps from Windows and changes its settings in one place.</summary>
+    <releaseNotes>https://github.com/memstechtips/Winhance/releases/tag/v26.12.20</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/winhance</packageSourceUrl>
+    <copyright>Copyright (c) 2025 Marco du Plessis</copyright>
+    <projectSourceUrl>https://github.com/memstechtips/Winhance</projectSourceUrl>
+    <docsUrl>https://winhance.net/docs/</docsUrl>
+    <bugTrackerUrl>https://github.com/memstechtips/Winhance/issues</bugTrackerUrl>
+    <tags>winhance windows debloat optimize customize privacy tweaks settings admin</tags>
+  </metadata>
+</package>
