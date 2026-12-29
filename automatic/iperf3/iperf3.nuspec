@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>iperf3</id>
+    <version>3.22.2</version>
+    <title>iPerf3 Network Speed Test</title>
+    <authors>ESnet, Lawrence Berkeley National Laboratory</authors>
+    <owners>cole.mike, digitalcardboard</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/esnet/iperf/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://software.es.net/iperf/</projectUrl>
+    <description><![CDATA[iPerf3 measures how much data a network can carry. It runs on two computers, one as the server and the other as the client, and reports the speed, the packet loss and other values of the connection between them.
+
+* Tests TCP and UDP, with IPv4 and IPv6
+* Sends in either direction, or in both at the same time
+* Uses several connections at once
+* Lets you set the duration, buffer sizes and target speed
+* Gives the results as text or JSON
+
+### Usage
+
+Run `iperf3 -s` on one computer, and `iperf3 -c <name or address of the server>` on the other. Add `-R` to test the other direction.
+
+### Notes
+
+- The iPerf developers don't make programs for Windows. This package uses the [Windows builds by ar51an](https://github.com/ar51an/iperf3-win-builds). Up to version 3.20.0, it used those from files.budman.pw.
+- 64-bit only. It doesn't have the optional login feature, which needs OpenSSL.
+- Windows Firewall can block the server, which uses port 5201.
+- Updating or uninstalling the package stops an iPerf3 that is running from it.
+- iPerf3 can't connect to an iPerf 2 server. The package `iperf2` has that version.
+]]></description>
+    <summary>Measures the speed of a network connection between two computers.</summary>
+    <releaseNotes>https://github.com/ar51an/iperf3-win-builds/releases/tag/3.22.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/iperf3</packageSourceUrl>
+    <copyright>Copyright (c) 2014-2026, The Regents of the University of California, through Lawrence Berkeley National Laboratory</copyright>
+    <projectSourceUrl>https://github.com/esnet/iperf</projectSourceUrl>
+    <docsUrl>https://software.es.net/iperf/invoking.html</docsUrl>
+    <bugTrackerUrl>https://github.com/esnet/iperf/issues</bugTrackerUrl>
+    <tags>iperf3 iperf network speed bandwidth throughput test tcp udp cli foss</tags>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
