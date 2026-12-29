@@ -21,9 +21,9 @@
 
 ### Usage
 
-`lego run --email you@example.com --domains example.com --http` gets a certificate through port 80 of this computer.
+`lego run --email YOUR_EMAIL --domains example.com --http` gets a certificate through port 80 of this computer.
 
-`lego run --email you@example.com --domains "*.example.com" --dns cloudflare` uses DNS. `lego dnshelp` lists the providers, and `lego dnshelp -c cloudflare` the settings of one.
+`lego run --email YOUR_EMAIL --domains "*.example.com" --dns cloudflare` uses DNS. `lego dnshelp` lists the providers, and `lego dnshelp -c cloudflare` the settings of one.
 
 The same command renews the certificate when it is time, so you can run it with the Windows Task Scheduler.
 
