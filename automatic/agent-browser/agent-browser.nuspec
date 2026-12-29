@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>agent-browser</id>
+    <version>0.45.1</version>
+    <title>Agent Browser CLI</title>
+    <authors>Vercel</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/vercel-labs/agent-browser/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://agent-browser.dev/</projectUrl>
+    <description><![CDATA[agent-browser lets AI agents use a web browser from the command line. Each command does one step, such as opening a page or clicking a button.
+
+* Describes a page as short text, with a name for each link, button and field
+* Clicks, types, scrolls, fills in forms and uploads files
+* Takes screenshots, saves PDF files and records videos
+* Keeps logins in separate sessions
+* Comes with instructions that agents can read, and works as an MCP server
+
+### Usage
+
+`agent-browser open example.com` opens a page in the background.
+
+`agent-browser snapshot -i` lists the links, buttons and fields, such as `@e1`.
+
+`agent-browser click @e1` clicks the first one.
+
+`agent-browser close` closes the browser.
+
+`agent-browser skills get core` shows the instructions for agents.
+
+### Notes
+
+- It uses Google Chrome if that is installed. Otherwise, run `agent-browser install` once to download a browser.
+- **Security:** a web page can contain text that tries to mislead an agent. See the security page of the documentation for how to limit what it may do.
+- Upgrade it with Chocolatey, and not with `agent-browser upgrade`. An upgrade stops a running agent-browser.
+]]></description>
+    <summary>Lets AI agents use a web browser from the command line.</summary>
+    <releaseNotes>https://github.com/vercel-labs/agent-browser/releases/tag/v0.45.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/agent-browser</packageSourceUrl>
+    <copyright>Copyright 2025 Vercel Inc.</copyright>
+    <projectSourceUrl>https://github.com/vercel-labs/agent-browser</projectSourceUrl>
+    <docsUrl>https://agent-browser.dev/</docsUrl>
+    <bugTrackerUrl>https://github.com/vercel-labs/agent-browser/issues</bugTrackerUrl>
+    <tags>agent-browser browser automation ai agents chrome mcp cli foss</tags>
+  </metadata>
+</package>
