@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>multica</id>
+    <version>0.19.0</version>
+    <title>Multica Agent Workspace</title>
+    <authors>Multica</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/multica-ai/multica/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://multica.ai/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@4bcdc1a21c6b3b92d6362e30578462041aad0f45/icons/multica.png</iconUrl>
+    <description><![CDATA[Multica is a shared board for people and AI coding agents. You give an agent a task as you would give it to a colleague, and review its work on the same board.
+
+* Works with the agents you already use, such as Claude Code, Codex, Cursor and Copilot
+* Runs the agents on your own computer, with their own logins
+* Shows what each run did and what it cost
+* Repeats tasks on a schedule
+* Works with your own Multica server too
+
+### Notes
+
+- You need a Multica account, or your own server. The agents are not part of the package.
+- Agents can change files and run commands on your computer.
+- The source code is available, but the license limits offering Multica as a service to others.
+- It is only installed for the current user, and updates itself.
+- An upgrade closes a running Multica.
+- Uninstalling it leaves your settings in `%USERPROFILE%\.multica` and `%APPDATA%\Multica`.
+]]></description>
+    <summary>A shared board for people and AI coding agents.</summary>
+    <releaseNotes>https://github.com/multica-ai/multica/releases/tag/v0.19.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/multica</packageSourceUrl>
+    <copyright>Copyright 2025-2026 Index Labs (Hong Kong) Limited</copyright>
+    <projectSourceUrl>https://github.com/multica-ai/multica</projectSourceUrl>
+    <docsUrl>https://multica.ai/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/multica-ai/multica/issues</bugTrackerUrl>
+    <tags>multica ai agents coding project-management kanban claude-code codex</tags>
+  </metadata>
+</package>
