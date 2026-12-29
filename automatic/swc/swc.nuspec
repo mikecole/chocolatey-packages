@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>swc</id>
+    <version>1.16.32</version>
+    <title>SWC Speedy Web Compiler</title>
+    <authors>swc-project</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/swc-project/swc/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://swc.rs/</projectUrl>
+    <description><![CDATA[SWC turns TypeScript and modern JavaScript into JavaScript that browsers and Node.js can run. It is written in Rust and is much faster than older tools for this.
+
+* Compiles TypeScript, JSX and new JavaScript features
+* Makes files smaller for the web
+* Compiles whole folders, and again after each change
+* Reads its settings from a `.swcrc` file
+
+### Usage
+
+`swc compile app.ts --out-file app.js` compiles a file.
+
+`swc compile src --out-dir dist` compiles a folder.
+
+`swc compile --help` lists all options.
+
+### Notes
+
+- This is the program for the command line. It doesn't need Node.js. For projects that use npm, install `@swc/core` with npm instead.
+- It doesn't check types. Use the TypeScript compiler for that.
+- `swc --version` shows the version number of an internal part, which differs from the version of SWC.
+]]></description>
+    <summary>A fast compiler for TypeScript and JavaScript.</summary>
+    <releaseNotes>https://github.com/swc-project/swc/releases/tag/v1.16.32</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/swc</packageSourceUrl>
+    <copyright>Copyright 2024 SWC contributors.</copyright>
+    <projectSourceUrl>https://github.com/swc-project/swc</projectSourceUrl>
+    <docsUrl>https://swc.rs/docs/getting-started</docsUrl>
+    <bugTrackerUrl>https://github.com/swc-project/swc/issues</bugTrackerUrl>
+    <tags>swc typescript javascript compiler transpiler jsx minifier rust cli foss</tags>
+  </metadata>
+</package>
