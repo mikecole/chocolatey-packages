@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>stalwart</id>
+    <version>1.4.0</version>
+    <title>Stalwart Mail and Collaboration Server</title>
+    <authors>Stalwart Labs</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/stalwartlabs/stalwart/blob/main/LICENSES/AGPL-3.0-only.txt</licenseUrl>
+    <projectUrl>https://stalw.art/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@1304b97fd3dd3920858e210462da47d02e2fc282/icons/stalwart.png</iconUrl>
+    <description><![CDATA[Stalwart is a server for email, calendars, contacts and files. It does the work of several separate mail programs, and you set it up in the browser.
+
+* Works with common mail apps through IMAP, POP3, SMTP and JMAP, and with Outlook and phones through the protocols of Microsoft Exchange
+* Shares calendars, contacts and files through CalDAV, CardDAV and WebDAV
+* Filters spam and fake senders
+* Can encrypt the stored mail
+* Gets its certificates by itself
+
+### Usage
+
+`stalwart --config C:\stalwart\config.json` starts the server. Press Ctrl+C to stop it.
+
+On the first start, that file doesn't exist yet. The server then shows a temporary password in the terminal. Open http://localhost:8080/admin and use the password to finish the setup.
+
+### Notes
+
+- To receive mail, you need a domain and a server that others can reach on the internet.
+- The first start downloads the web page for the setup from the makers' GitHub releases.
+- **Security:** until the setup is finished, other computers in your network can open its page too.
+- Most features are free and open source (AGPL 3.0). Some need a paid Enterprise license.
+- The package doesn't set up a Windows service. An upgrade stops a running server.
+- Read the release notes and make a backup before you upgrade. You can't go back to an older version.
+- Uninstalling it leaves your configuration and mail.
+]]></description>
+    <summary>A server for email, calendars, contacts and files.</summary>
+    <releaseNotes>https://github.com/stalwartlabs/stalwart/releases/tag/v1.4.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/stalwart</packageSourceUrl>
+    <copyright>Copyright (c) 2020 Stalwart Labs</copyright>
+    <projectSourceUrl>https://github.com/stalwartlabs/stalwart</projectSourceUrl>
+    <docsUrl>https://stalw.art/docs/</docsUrl>
+    <bugTrackerUrl>https://github.com/stalwartlabs/stalwart/issues</bugTrackerUrl>
+    <tags>stalwart mail-server email imap smtp jmap caldav carddav self-hosted server</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.40" />
+    </dependencies>
+  </metadata>
+</package>
