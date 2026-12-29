@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>worktrunk</id>
+    <version>0.85.1</version>
+    <title>Worktrunk Git Worktree Manager</title>
+    <authors>Maximilian Roos</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/max-sixty/worktrunk/blob/main/LICENSE-MIT</licenseUrl>
+    <projectUrl>https://worktrunk.dev/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@2c4ef3c17c797f6b7b82fe6e77a9a3d0a8949008/icons/worktrunk.png</iconUrl>
+    <description><![CDATA[Worktrunk manages Git worktrees, which let you have several branches of a project open in separate folders. It is made for working on many changes at once, for example with AI agents.
+
+* Creates a branch with its folder, and switches between them by branch name
+* Lists all worktrees with their changes and commits
+* Merges a branch and removes its folder in one step
+* Runs your own commands when a worktree is created or merged
+
+### Usage
+
+Run these in a Git repository:
+
+`git-wt switch --create my-feature` creates a branch with a folder of its own.
+
+`git-wt list` shows all worktrees.
+
+`git-wt remove my-feature` removes the folder, and the branch if it has been merged.
+
+To let `git-wt switch` change the folder of your terminal, run `git-wt config shell install` once and open a new terminal.
+
+### Notes
+
+- **The command is `git-wt`, not `wt` as in the documentation**, because `wt` opens Windows Terminal.
+- After `git-wt config shell install`, a few lines stay in your PowerShell profile when you uninstall the package. `git-wt config shell uninstall` removes them.
+]]></description>
+    <summary>Makes Git worktrees as easy to use as branches.</summary>
+    <releaseNotes>https://github.com/max-sixty/worktrunk/releases/tag/v0.85.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/worktrunk</packageSourceUrl>
+    <copyright>Copyright (c) 2025 Maximilian Roos</copyright>
+    <projectSourceUrl>https://github.com/max-sixty/worktrunk</projectSourceUrl>
+    <docsUrl>https://worktrunk.dev/worktrunk/</docsUrl>
+    <bugTrackerUrl>https://github.com/max-sixty/worktrunk/issues</bugTrackerUrl>
+    <tags>worktrunk git worktree branches ai-agents cli developer-tools foss</tags>
+    <dependencies>
+      <dependency id="git" version="2.0" />
+    </dependencies>
+  </metadata>
+</package>
