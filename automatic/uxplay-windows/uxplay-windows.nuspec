@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>uxplay-windows</id>
+    <version>2.0.0.1736</version>
+    <title>UxPlay AirPlay Receiver</title>
+    <authors>leapbtw</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/leapbtw/uxplay-windows/blob/x64/docs/LICENSE.rtf</licenseUrl>
+    <projectUrl>https://github.com/leapbtw/uxplay-windows</projectUrl>
+    <description><![CDATA[uxplay-windows shows the screen of an iPhone, iPad or Mac on your PC with AirPlay. It can also play their music. The Apple devices need no extra app.
+
+* Appears in the list for screen mirroring on Apple devices in the same network
+* Works from an icon in the notification area
+* Can start together with Windows
+* Uses the open source program UxPlay
+
+### Usage
+
+Open uxplay-windows from the Start menu, and allow it in the Windows firewall if Windows asks. The app also asks to install its Bonjour service, which lets Apple devices find it, so click Yes. Then choose `uxplay-windows` under Screen Mirroring on your Apple device.
+
+Click its icon in the notification area for the settings, and right-click it to restart or quit it.
+
+### Notes
+
+- Uninstalling it also removes the Bonjour service, if it is the one from this app.
+- Both devices must be in the same network.
+- Protected videos, such as those of Apple TV+ or Netflix, can't be mirrored.
+- The program is not signed, so Windows can show a warning about it.
+- An upgrade closes a running uxplay-windows.
+- Uninstalling it leaves your settings in `%APPDATA%\leapbtw`.
+]]></description>
+    <summary>Shows the screen of an iPhone, iPad or Mac on your PC with AirPlay.</summary>
+    <releaseNotes>https://github.com/leapbtw/uxplay-windows/releases/tag/2.0.0.1736</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/uxplay-windows</packageSourceUrl>
+    <copyright>Copyright leapbtw and the UxPlay contributors</copyright>
+    <docsUrl>https://github.com/leapbtw/uxplay-windows/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/leapbtw/uxplay-windows/issues</bugTrackerUrl>
+    <tags>uxplay uxplay-windows airplay screen-mirroring iphone ipad mac receiver foss</tags>
+  </metadata>
+</package>
