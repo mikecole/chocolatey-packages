@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>optimizerduck</id>
+    <version>2.30.0</version>
+    <title>optimizerDuck (Portable)</title>
+    <authors>itsfatduck</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/itsfatduck/optimizerDuck/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/itsfatduck/optimizerDuck</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@fae835dc02f9b19b8c61d958025dea6be85c9145/icons/optimizerduck.png</iconUrl>
+    <description><![CDATA[optimizerDuck collects Windows settings for performance and privacy in one app. For each change, it explains what it does and how risky it is before you apply it.
+
+* Turns off telemetry, advertising and AI features of Windows
+* Adjusts power, graphics and background service settings
+* Changes the taskbar, the desktop and File Explorer
+* Manages startup apps and scheduled tasks
+* Removes preinstalled apps and unneeded files
+
+### Notes
+
+- **It changes Windows settings.** Make a system restore point before you use it.
+- It needs administrator rights each time it starts.
+- Undo your changes in the app before you uninstall this package. Uninstalling it doesn't undo them.
+- The data for undoing changes stays in `%LOCALAPPDATA%\optimizerDuck` after an uninstall.
+- Use Chocolatey for updates, and not the update link in the app.
+]]></description>
+    <summary>Changes Windows settings for performance and privacy, and can undo the changes.</summary>
+    <releaseNotes>https://github.com/itsfatduck/optimizerDuck/releases/tag/v2.30.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/optimizerduck</packageSourceUrl>
+    <copyright>Copyright (c) 2026 fatDuck</copyright>
+    <docsUrl>https://github.com/itsfatduck/optimizerDuck/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/itsfatduck/optimizerDuck/issues</bugTrackerUrl>
+    <tags>optimizerduck windows optimizer tweaks privacy telemetry debloat startup cleanup foss</tags>
+  </metadata>
+</package>
