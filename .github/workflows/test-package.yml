@@ -48,20 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Probe
-        if: inputs.package == 'probe'
-        shell: powershell
-        run: |
-          $u = 'https://closest-dl.techpowerup.com/files/NVCleanstall_1.19.0.exe'
-          foreach ($ua in 'chocolatey command line', 'winget-cli WindowsPackageManager/1.12.350 DesktopAppInstaller/Microsoft.DesktopAppInstaller v1.27.350.0') {
-            Write-Host "=== UA [$ua]"
-            curl.exe -sSL -m 60 -A "$ua" -o probe.bin -w '%{http_code} %{content_type} %{size_download} %{url_effective}\n' $u
-            if (Test-Path probe.bin) { (Get-FileHash probe.bin).Hash; Remove-Item probe.bin }
-          }
-          exit 0
-
       - name: Test ${{ inputs.package }}
-        if: inputs.package != 'probe'
         shell: powershell
         env:
           PACKAGE: ${{ inputs.package }}
