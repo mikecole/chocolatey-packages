@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>wsa-sideloader</id>
+    <version>1.4.10</version>
+    <title>WSA Sideloader (Install)</title>
+    <authors>infinitepower18</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/infinitepower18/WSA-Sideloader/blob/main/license.txt</licenseUrl>
+    <projectUrl>https://github.com/infinitepower18/WSA-Sideloader</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@d654ec50ef589ce03dfc2292b5ef7063054b6725/icons/wsa-sideloader.png</iconUrl>
+    <description><![CDATA[WSA Sideloader installs Android apps from files on your computer in Windows Subsystem for Android (WSA).
+
+* Installs APK, XAPK, APKM and APKS files
+* Installs a file from File Explorer or a web browser
+* Shows the permissions of an app before you install it
+* Opens the list of installed Android apps
+
+### Notes
+
+- **It needs Windows Subsystem for Android, which Microsoft has discontinued.** This package doesn't install it. The [project page](https://github.com/infinitepower18/WSA-Sideloader#getting-started) explains where to find it.
+- Turn on developer mode in the settings of WSA first.
+- This package installs the app for all users.
+- Uninstalling it leaves the settings in `%LOCALAPPDATA%\WSA Sideloader`.
+]]></description>
+    <summary>Installs Android apps from APK files in Windows Subsystem for Android.</summary>
+    <releaseNotes>https://github.com/infinitepower18/WSA-Sideloader/releases/tag/v1.4.10</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/wsa-sideloader</packageSourceUrl>
+    <copyright>Copyright (c) infinitepower18</copyright>
+    <docsUrl>https://github.com/infinitepower18/WSA-Sideloader/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/infinitepower18/WSA-Sideloader/issues</bugTrackerUrl>
+    <tags>wsa-sideloader wsa android apk xapk sideload subsystem adb foss</tags>
+  </metadata>
+</package>
