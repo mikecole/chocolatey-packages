@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>luau</id>
+    <version>0.751</version>
+    <title>Luau Programming Language</title>
+    <authors>Roblox Corporation</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/luau-lang/luau/blob/master/LICENSE.txt</licenseUrl>
+    <projectUrl>https://luau.org/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@a756615f292d3fb7bb0341371c543da0db28ad13/icons/luau.png</iconUrl>
+    <description><![CDATA[Luau is a scripting language that comes from Lua 5.1. It is quicker, and can check types. Roblox made it for its games, but it also works without Roblox.
+
+* `luau` runs scripts, and has a prompt for trying things out
+* `luau-analyze` finds mistakes in scripts without running them
+* `luau-compile` and `luau-ast` show how Luau understands a script
+
+### Usage
+
+`luau hello.luau` runs a script.
+
+`luau` opens the prompt.
+
+`luau-analyze hello.luau` checks a script. Put `--!strict` in its first line to have all types checked.
+
+### Notes
+
+- Scripts can't read or write files, because Luau is meant to be built into other programs.
+- For making Roblox games, use Roblox Studio, which has Luau built in.
+]]></description>
+    <summary>A quick scripting language based on Lua, with types.</summary>
+    <releaseNotes>https://github.com/luau-lang/luau/releases/tag/0.751</releaseNotes>
+    <projectSourceUrl>https://github.com/luau-lang/luau</projectSourceUrl>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/luau</packageSourceUrl>
+    <copyright>Copyright (c) 2019-2026 Roblox Corporation, Copyright (c) 1994-2019 Lua.org, PUC-Rio.</copyright>
+    <docsUrl>https://luau.org/getting-started</docsUrl>
+    <bugTrackerUrl>https://github.com/luau-lang/luau/issues</bugTrackerUrl>
+    <tags>luau lua programming-language scripting roblox type-checker cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.52.37029" />
+    </dependencies>
+  </metadata>
+</package>
