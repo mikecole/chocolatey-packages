@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>snowshot</id>
+    <version>1.10.0</version>
+    <title>Snow Shot Screenshot Tool</title>
+    <authors>mg-chao</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/mg-chao/snow-shot/blob/main/LICENSE.md</licenseUrl>
+    <projectUrl>https://github.com/mg-chao/snow-shot</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@4bec073e8bd8c6343cbe6023e0dc1da991dda7a8/icons/snowshot.png</iconUrl>
+    <description><![CDATA[Snow Shot takes screenshots and records the screen.
+
+* Captures an area, a window, the whole screen or a long page while it scrolls
+* Adds arrows, shapes, text, numbers and blur
+* Keeps a picture on top of other windows, for looking something up
+* Reads text and QR codes from pictures, without the internet
+* Records videos with sound, and animated pictures such as GIF
+* Has menus in English and Chinese
+
+### Notes
+
+- It stays next to the clock after you start it. Choose your own keyboard shortcuts in its settings.
+- Translation and AI features are optional, and use online services.
+- It is installed for all users, and can update itself.
+- An upgrade or uninstall closes the app, so save your work first.
+]]></description>
+    <summary>Takes screenshots and records the screen.</summary>
+    <releaseNotes>https://github.com/mg-chao/snow-shot/releases/tag/v1.10.0_snow-shot</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/snowshot</packageSourceUrl>
+    <copyright>Copyright (c) 2025-2026 mg-chao</copyright>
+    <docsUrl>https://github.com/mg-chao/snow-shot/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/mg-chao/snow-shot/issues</bugTrackerUrl>
+    <tags>snowshot screenshot screen-recorder ocr annotation scrolling-capture gif foss</tags>
+  </metadata>
+</package>
