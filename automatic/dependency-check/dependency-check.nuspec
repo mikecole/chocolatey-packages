@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>dependency-check</id>
+    <version>13.1.0</version>
+    <title>OWASP Dependency-Check</title>
+    <authors>Jeremy Long</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/dependency-check/DependencyCheck/blob/main/LICENSE.txt</licenseUrl>
+    <projectUrl>https://github.com/dependency-check/DependencyCheck</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@8d6d6c6875fe1abd6043ca3298d892b0f36fa77d/icons/dependency-check.png</iconUrl>
+    <description><![CDATA[OWASP Dependency-Check looks at the libraries that a project uses, and reports the ones that have publicly known security problems.
+
+* Works best for Java and .NET projects, and supports several other languages
+* Compares the libraries with the National Vulnerability Database (NVD)
+* Writes reports as HTML, JSON, XML, CSV, SARIF and JUnit files
+* Can fail a build if a problem is too serious
+* Can skip findings that don't apply to you
+
+### Usage
+
+`dependency-check --project "My App" --scan "C:\Projects\app\lib" --nvdApiKey KEY` checks a folder and writes `dependency-check-report.html` to the current folder.
+
+`dependency-check --help` shows the options.
+
+### Notes
+
+- The first run downloads the whole vulnerability database. Get a free API key from the NVD for that, because it is extremely slow without one.
+- The database is stored in `%LOCALAPPDATA%\dependency-check\data`, and stays there after an uninstall. Use `--data` to choose another folder.
+- It compares names and versions, so it can report a library by mistake or miss one.
+- It needs Java 11 or later. The package installs Java 21.
+]]></description>
+    <summary>Finds libraries with known security problems.</summary>
+    <releaseNotes>https://github.com/dependency-check/DependencyCheck/releases/tag/v13.1.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/dependency-check</packageSourceUrl>
+    <copyright>Copyright (c) 2012-2026 Jeremy Long</copyright>
+    <docsUrl>https://github.com/dependency-check/DependencyCheck/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/dependency-check/DependencyCheck/issues</bugTrackerUrl>
+    <tags>dependency-check owasp security sca vulnerabilities cve java scanner cli foss</tags>
+    <dependencies>
+      <dependency id="temurin21jre" version="21.0" />
+    </dependencies>
+  </metadata>
+</package>
