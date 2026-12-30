@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>ttyd</id>
+    <version>1.7.7</version>
+    <title>ttyd Web Terminal</title>
+    <authors>Shuanglei Tao</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/tsl0922/ttyd/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/tsl0922/ttyd</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@b5d0a92c28fc4484355ea99bfc0f0ae39fdcec0d/icons/ttyd.png</iconUrl>
+    <description><![CDATA[ttyd shows a command line program in a web browser. You can use it to open a terminal on another computer, or to let others watch your terminal.
+
+* Runs any command, such as `cmd` or PowerShell
+* Shows the program without letting anyone type, unless you allow it
+* Can ask for a user name and a password, and supports SSL
+* Shows Chinese, Japanese and Korean characters, and images
+* Can send and receive files
+
+### Usage
+
+`ttyd -w . -i 127.0.0.1 -W cmd` opens a command prompt at http://localhost:7681 for this computer only. Without `-W`, the page only shows the terminal.
+
+`ttyd -w . -W -c USER:PASSWORD powershell` lets others on your network use PowerShell, after they enter the password.
+
+### Notes
+
+- **Security:** without `-i`, other computers can open the page. With `-W`, they can then run commands as you. Always set a password, and use SSL if you share it outside your own network.
+- On Windows, ttyd 1.7.7 needs a folder to start in, such as `-w .` for the current one. Otherwise, the page only shows "Press Enter to Reconnect".
+- An upgrade stops a running ttyd.
+]]></description>
+    <summary>Shows a command line program in the web browser.</summary>
+    <releaseNotes>https://github.com/tsl0922/ttyd/releases/tag/1.7.7</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/ttyd</packageSourceUrl>
+    <copyright>Copyright (c) 2016-2022 Shuanglei Tao</copyright>
+    <docsUrl>https://github.com/tsl0922/ttyd/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/tsl0922/ttyd/issues</bugTrackerUrl>
+    <tags>ttyd terminal web browser remote server console cli foss</tags>
+  </metadata>
+</package>
