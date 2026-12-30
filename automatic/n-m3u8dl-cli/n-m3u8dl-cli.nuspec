@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>n-m3u8dl-cli</id>
+    <version>3.0.2</version>
+    <title>N_m3u8DL-CLI m3u8 Downloader</title>
+    <authors>nilaoda</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/nilaoda/N_m3u8DL-CLI/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/nilaoda/N_m3u8DL-CLI</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9f58d4003085a7d95983efff60faafe3da36f047/icons/n-m3u8dl-cli.png</iconUrl>
+    <description><![CDATA[N_m3u8DL-CLI is a command line downloader for m3u8 (HLS) streams. It downloads the parts of a stream and joins them into one MP4 or TS file.
+
+* Downloads from a link or a local m3u8 file
+* Decrypts AES-128 encrypted streams
+* Downloads with several threads, and can limit the speed
+* Resumes downloads that were interrupted
+* Can record live streams (beta)
+
+### Usage
+
+`N_m3u8DL-CLI "<link to the m3u8 file>" --saveName video` saves the video in the `Downloads` folder of your current folder.
+
+`N_m3u8DL-CLI` without arguments asks you for the link and options. `N_m3u8DL-CLI --help` lists the options.
+
+### Notes
+
+- The package installs [FFmpeg](https://community.chocolatey.org/packages/ffmpeg), which the program needs.
+- The program writes its logs next to itself, so the package lets all users write to that `Logs` folder.
+- The program's own update check is turned off. Use `choco upgrade n-m3u8dl-cli`.
+- The author now only maintains it, and develops its successor, [N_m3u8DL-RE](https://github.com/nilaoda/N_m3u8DL-RE).
+]]></description>
+    <summary>Downloads m3u8 (HLS) streams to a video file, from the command line.</summary>
+    <releaseNotes>https://github.com/nilaoda/N_m3u8DL-CLI/releases/tag/3.0.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/n-m3u8dl-cli</packageSourceUrl>
+    <copyright>Copyright (c) 2019 nilaoda</copyright>
+    <docsUrl>https://nilaoda.github.io/N_m3u8DL-CLI/</docsUrl>
+    <bugTrackerUrl>https://github.com/nilaoda/N_m3u8DL-CLI/issues</bugTrackerUrl>
+    <tags>n-m3u8dl-cli m3u8 hls downloader video stream ffmpeg cli foss</tags>
+    <dependencies>
+      <dependency id="ffmpeg" version="7.0" />
+    </dependencies>
+  </metadata>
+</package>
