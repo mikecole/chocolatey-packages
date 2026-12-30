@@ -9,6 +9,7 @@
     <owners>cole.mike</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <projectUrl>https://www.techpowerup.com/nvcleanstall/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@242d4eb465f6aba96cb091aeb02cc0755c8bb11d/icons/nvcleanstall.png</iconUrl>
     <description><![CDATA[NVCleanstall customizes the NVIDIA GeForce driver package by leaving out the components that you don't need or want, such as telemetry. That keeps things tidy, and uses less disk space and memory.
 
 ## Package notes
