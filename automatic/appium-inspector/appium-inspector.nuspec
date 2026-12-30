@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>appium-inspector</id>
+    <version>2026.12.1</version>
+    <title>Appium Inspector for App Testing</title>
+    <authors>Appium Developers</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/appium/appium-inspector/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/appium/appium-inspector</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@d784617b907412899ef69f7958da613de20b08ec/icons/appium-inspector.png</iconUrl>
+    <description><![CDATA[Appium Inspector shows how the screen of an app is built, so that you can write automated tests for it with Appium. It works with phone apps, desktop apps and websites.
+
+* Shows a picture of the app next to a list of all buttons, fields and other parts
+* Suggests ways to find each part in a test
+* Can tap, type, swipe and run other commands in the app
+* Can record what you do as test code
+* Works with your own Appium server and with several cloud services
+
+### Notes
+
+- **It needs an Appium server**, which isn't part of this package. Install Node.js, then run `npm install -g appium`, install a driver such as `appium driver install uiautomator2`, and start it with `appium`.
+- It is installed for all users, and tells you about new versions itself.
+]]></description>
+    <summary>Shows the parts of an app for automated tests.</summary>
+    <releaseNotes>https://github.com/appium/appium-inspector/releases/tag/v2026.12.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/appium-inspector</packageSourceUrl>
+    <copyright>Copyright (c) Appium Developers</copyright>
+    <docsUrl>https://github.com/appium/appium-inspector/tree/main/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/appium/appium-inspector/issues</bugTrackerUrl>
+    <tags>appium-inspector appium testing automation mobile android ios inspector gui foss</tags>
+  </metadata>
+</package>
