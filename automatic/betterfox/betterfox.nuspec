@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>betterfox</id>
+    <version>154.0</version>
+    <title>Betterfox user.js for Firefox</title>
+    <authors>yokoffing</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/yokoffing/Betterfox/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/yokoffing/Betterfox</projectUrl>
+    <description><![CDATA[Betterfox is a list of settings (`user.js`) that makes Firefox faster, more private and less cluttered, without breaking websites. It also has versions for Zen and Waterfox.
+
+This package puts the `user.js` into your browser profile. Restart the browser afterwards.
+
+## Package parameters
+
+* `/Browser:` - `firefox` (default), `zen` or `waterfox`, or several with commas between them
+* `/Profile:` - the names of the profiles to use, with commas between them (default: the browser's default profile)
+* `/AllProfiles` - use all profiles of the chosen browsers
+
+Example: `choco install betterfox --params "'/Browser:firefox,zen /AllProfiles'"`
+
+## Package notes
+
+* It only changes profiles of the user who runs Chocolatey. The browser has to be installed and started once before, because that creates the profile. If there is no profile yet, the package only shows a warning.
+* **Your own settings:** put them in a file called `user-overrides.js` in the profile folder. The package adds them to the end of `user.js`, so they win. After changing that file, run `choco install betterfox --force`.
+* If the profile already has a `user.js`, it is kept as `user.js.before-betterfox`, and uninstalling puts it back.
+* If you edit the installed `user.js`, an upgrade or uninstall keeps your edited file as `user.js.edited`.
+* An upgrade updates all profiles that already have Betterfox from this package.
+* **Uninstalling removes the file, but doesn't undo the settings,** because the browser saves them in the profile. Reset them in `about:config`, or [back up your profile](https://github.com/yokoffing/Betterfox/wiki/Backup) before you install.
+]]></description>
+    <summary>Settings that make Firefox faster, more private and less cluttered</summary>
+    <releaseNotes>https://github.com/yokoffing/Betterfox/releases/tag/154.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/betterfox</packageSourceUrl>
+    <copyright>Copyright (c) 2020 yokoffing</copyright>
+    <projectSourceUrl>https://github.com/yokoffing/Betterfox/tree/main</projectSourceUrl>
+    <docsUrl>https://github.com/yokoffing/Betterfox/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/yokoffing/Betterfox/issues</bugTrackerUrl>
+    <tags>betterfox firefox zen waterfox user.js privacy performance settings</tags>
+  </metadata>
+</package>

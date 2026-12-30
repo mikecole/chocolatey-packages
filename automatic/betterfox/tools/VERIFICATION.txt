@@ -1,0 +1,18 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+The three .user.js files are unmodified copies of the official files. To check them:
+
+1. Download the files:
+   firefox.user.js: https://raw.githubusercontent.com/yokoffing/Betterfox/154.0/user.js
+   zen.user.js: https://raw.githubusercontent.com/yokoffing/Betterfox/154.0/zen/user.js
+   waterfox.user.js: https://raw.githubusercontent.com/yokoffing/Betterfox/154.0/waterfox/user.js
+2. Get their checksums with: Get-FileHash <file> -Algorithm SHA256
+3. Compare them with these:
+
+   firefox checksum: 38a971c7b15225987baf26dd98b884bfb114531b4f6a8f2e0e281fb0352d5240
+   zen checksum: f30668acebabca36a8eafdbddc284180ba776f4e2ae6dc8eefddf9868203df51
+   waterfox checksum: 7d381064951b555d9bcd60437d3b64f0f928cb019f310aa0f18f5ae1bf4eefca
+
+LICENSE.txt was copied from https://github.com/yokoffing/Betterfox/blob/main/LICENSE
