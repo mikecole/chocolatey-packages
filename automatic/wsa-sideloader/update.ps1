@@ -18,9 +18,12 @@ function global:au_GetLatest {
     if ($release.tag_name -notmatch '^v(\d+\.\d+\.\d+)$') { throw "Unexpected tag: $($release.tag_name)" }
     $version = $Matches[1]
     $asset = $release.assets | Where-Object { $_.name -eq "WSASideloader_$($version)_x64.exe" }
-    if ($asset.digest -notmatch '^sha256:([0-9a-f]{64})$') { throw "No installer with a checksum in $($release.tag_name)" }
+    if (-not $asset) { throw "No x64 installer in $($release.tag_name)" }
 
-    @{ URL64 = $asset.browser_download_url; Checksum64 = $Matches[1]; Version = $version; ReleaseNotes = $release.html_url }
+    @{ URL64 = $asset.browser_download_url; Version = $version; ReleaseNotes = $release.html_url }
 }
+
+# GitHub has no checksums for older releases like 1.4.10
+function global:au_BeforeUpdate { $Latest.Checksum64 = Get-RemoteChecksum $Latest.URL64 }
 
 update -ChecksumFor none
