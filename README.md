@@ -15,6 +15,7 @@ Source for packages I maintain on the [Chocolatey Community Repository](https://
 | `screenshots/` | Each package's app after its last test install, cropped from the **Test package** workflow. Used in pull requests. Not every package has one. |
 | `setup/` | `au_setup.ps1`, for running AU on your own machine |
 | `.github/` | The GitHub Actions workflows and their scripts |
+| `.claude/` | Settings for Claude Code: a hook that checks packages while they're edited |
 
 ## Automatic packages
 
@@ -66,6 +67,24 @@ cd automatic\zoom; .\update.ps1   # or just one package
 
 To avoid pushing anything, leave `$Env:au_Push` unset (`update_all.ps1` only pushes when it's `true`).
 
+## Checking a package's files
+
+`.github/scripts/check_package.py` finds mistakes in the nuspec and scripts without installing anything. It needs only Python 3.9 or later:
+
+```
+python3 .github/scripts/check_package.py kimi            # one or more packages
+python3 .github/scripts/check_package.py --changed       # the packages that differ from origin/master
+python3 .github/scripts/check_package.py --links kimi    # also check that the nuspec's links load
+```
+
+What Chocolatey requires, or would break the package, is always an error. What it only recommends is an error in a new package and a warning in one that's on `master` already. Links that a server or the network refuses are listed as not checked.
+
+It runs in three places:
+
+- while Claude Code works on a package, through the hook in `.claude/settings.json`
+- on every pull request that changes a package (**Check package files** workflow), where it also checks that the title of a new package's pull request has `[PUSH <id>]`
+- at the start of the **Test package** workflow
+
 ## Testing a package
 
 The **Test package** workflow (Actions → Test package → Run workflow) installs a package from this repo on a fresh GitHub-hosted Windows machine, roughly the way the community repository's [package verifier](https://docs.chocolatey.org/en-us/community-repository/moderation/package-verifier) does:
@@ -75,8 +94,9 @@ The **Test package** workflow (Actions → Test package → Run workflow) instal
 - fails if an install or the uninstall doesn't finish within the timeout, which usually means an installer is waiting on a dialog, and saves a screenshot
 - reports any app window that opens after the install
 - launches the app and takes a screenshot
-- installs it again over the existing install, as an upgrade would run the installer (it doesn't test upgrading from an older version)
-- fails if the uninstall leaves an uninstall entry, a shortcut, the package folder or program files behind, and warns about other left-over folders
+- installs it again over the existing install, as an upgrade would run the installer
+- upgrades to copies of the package with a lower and then a higher version number, and reports whether each one installed the app again or left it alone. An app that updates itself should be left alone by the lower one. Both have the same download, so this doesn't test upgrading between two versions of the app. Turn it off with `upgrade_test` for very large downloads.
+- fails if the uninstall leaves an uninstall entry, a shortcut, a startup entry, the package folder or program files behind, and warns about other left-over folders, file types and other registrations, services and scheduled tasks. Windows adds some of those itself, so read the warnings.
 - uploads screenshots and `chocolatey.log` as an artifact
 
 GitHub's runners are Windows Server 2022/2025. The verifier uses Windows Server 2019 ([chocolatey-test-environment-box](https://github.com/chocolatey-community/chocolatey-test-environment-box)), so a pass here is strong evidence but not a guarantee.
@@ -86,7 +106,7 @@ GitHub's runners are Windows Server 2022/2025. The verifier uses Windows Server 
 1. Create `automatic/<id>/` with `<id>.nuspec` and `tools/chocolateyInstall.ps1`.
 2. Add an `update.ps1` that imports `Chocolatey-AU` and defines `au_GetLatest` and `au_SearchReplace` (see the existing packages and [AU's instructions](https://github.com/chocolatey-community/chocolatey-au#creating-the-package-updater-script)).
 3. Put the icon in `icons/` and reference it from the nuspec by a commit-pinned URL.
-4. Run the **Test package** workflow on it before merging.
+4. Run `check_package.py` on it, and the **Test package** workflow before merging.
 
 ## License
 
