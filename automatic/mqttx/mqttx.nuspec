@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>mqttx</id>
+    <version>1.14.1</version>
+    <title>MQTTX Client for MQTT</title>
+    <authors>EMQ Technologies</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/emqx/MQTTX/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/emqx/MQTTX</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@26eca4d9fbf98982b13200853d9275bf744f7f34/icons/mqttx.png</iconUrl>
+    <description><![CDATA[MQTTX connects to an MQTT server, and shows the messages like a chat. MQTT is a way for smart devices and other programs to exchange messages.
+
+* Works with MQTT 3.1, 3.1.1 and 5.0, also over TLS and WebSocket
+* Shows several connections side by side, and searches messages
+* Reads and writes JSON, Base64, Hex, CBOR, MsgPack, Protobuf and Avro
+* Can send messages on a timer, and change them with scripts
+* Shows all topics as a tree, and draws charts of values
+
+### Notes
+
+- It is only the client. You need an MQTT server, such as Mosquitto or EMQX. For a first try, there is the public server `broker.emqx.io`, where everyone can read your messages.
+- It is installed for all users, and tells you about new versions itself.
+- Its AI assistant is optional, and needs your own account or a local model.
+- Uninstalling it leaves your connections in `%APPDATA%\MQTTX`.
+]]></description>
+    <summary>Sends and receives MQTT messages for testing.</summary>
+    <releaseNotes>https://github.com/emqx/MQTTX/releases/tag/v1.14.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/mqttx</packageSourceUrl>
+    <copyright>Copyright (c) EMQ Technologies Inc.</copyright>
+    <docsUrl>https://github.com/emqx/MQTTX/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/emqx/MQTTX/issues</bugTrackerUrl>
+    <tags>mqttx mqtt client iot messaging broker testing emqx gui foss</tags>
+  </metadata>
+</package>
