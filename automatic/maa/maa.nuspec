@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>maa</id>
+    <version>6.23.5</version>
+    <title>MAA (MaaAssistantArknights)</title>
+    <authors>MaaAssistantArknights</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/MaaAssistantArknights/MaaAssistantArknights/blob/dev-v2/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/MaaAssistantArknights/MaaAssistantArknights</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c7a697062ea16728de0a86c4efc1be82a2ff92d8/icons/maa.png</iconUrl>
+    <description><![CDATA[MAA is an assistant for the game Arknights. It reads the screen of the game, which runs in an Android emulator or on a connected device, and does the daily tasks for you.
+
+* Fights stages again and again, and counts what drops
+* Manages the base and arranges the operators
+* Handles recruitment, the shop and daily rewards
+* Plays Integrated Strategies
+* Recognizes your operators and materials
+
+### Notes
+
+- You need Arknights in an Android emulator, or on a device that ADB can reach. This package doesn't install either.
+- MAA keeps its settings next to the program, so the package puts it in Chocolatey's tools folder, normally `C:\tools\MAA`.
+- An upgrade closes a running MAA, and keeps the `config` and `data` folders.
+- **Uninstalling it also removes your MAA settings.**
+- MAA can update itself. The package leaves a newer MAA as it is. Use `choco upgrade maa` to keep the version that Chocolatey reports correct.
+- Most of the program and its documentation are in Chinese. You can set its language to English.
+]]></description>
+    <summary>Does the daily tasks of the game Arknights for you.</summary>
+    <releaseNotes>https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/tag/v6.23.5</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/maa</packageSourceUrl>
+    <copyright>Copyright (c) MaaAssistantArknights contributors</copyright>
+    <docsUrl>https://docs.maa.plus/</docsUrl>
+    <bugTrackerUrl>https://github.com/MaaAssistantArknights/MaaAssistantArknights/issues</bugTrackerUrl>
+    <tags>maa maaassistantarknights arknights game automation assistant emulator foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.44.35211" />
+    </dependencies>
+  </metadata>
+</package>
