@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>batteryhub</id>
-    <version>1.3.0</version>
+    <version>1.3.1</version>
     <title>BatteryHub</title>
     <authors>BigTiger</authors>
     <owners>cole.mike</owners>

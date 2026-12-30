@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>multica</id>
-    <version>0.19.0</version>
+    <version>0.19.1</version>
     <title>Multica Agent Workspace</title>
     <authors>Multica</authors>
     <owners>cole.mike</owners>
@@ -29,7 +29,7 @@
 - Uninstalling it leaves your settings in `%USERPROFILE%\.multica` and `%APPDATA%\Multica`.
 ]]></description>
     <summary>A shared board for people and AI coding agents.</summary>
-    <releaseNotes>https://github.com/multica-ai/multica/releases/tag/v0.19.0</releaseNotes>
+    <releaseNotes>https://github.com/multica-ai/multica/releases/tag/v0.19.1</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/multica</packageSourceUrl>
     <copyright>Copyright 2025-2026 Index Labs (Hong Kong) Limited</copyright>
     <projectSourceUrl>https://github.com/multica-ai/multica</projectSourceUrl>

@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>mongrel</id>
-    <version>5.78.6</version>
+    <version>5.78.10</version>
     <title>Mongrel</title>
     <authors>VisorCraft, LLC</authors>
     <owners>cole.mike</owners>

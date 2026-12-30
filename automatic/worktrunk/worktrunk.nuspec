@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>worktrunk</id>
-    <version>0.85.1</version>
+    <version>0.86.0</version>
     <title>Worktrunk Git Worktree Manager</title>
     <authors>Maximilian Roos</authors>
     <owners>cole.mike</owners>
@@ -36,7 +36,7 @@ To let `git-wt switch` change the folder of your terminal, run `git-wt config sh
 - After `git-wt config shell install`, a few lines stay in your PowerShell profile when you uninstall the package. `git-wt config shell uninstall` removes them.
 ]]></description>
     <summary>Makes Git worktrees as easy to use as branches.</summary>
-    <releaseNotes>https://github.com/max-sixty/worktrunk/releases/tag/v0.85.1</releaseNotes>
+    <releaseNotes>https://github.com/max-sixty/worktrunk/releases/tag/v0.86.0</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/worktrunk</packageSourceUrl>
     <copyright>Copyright (c) 2025 Maximilian Roos</copyright>
     <projectSourceUrl>https://github.com/max-sixty/worktrunk</projectSourceUrl>

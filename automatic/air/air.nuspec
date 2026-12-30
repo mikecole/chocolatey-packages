@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>air</id>
-    <version>1.68.0</version>
+    <version>1.69.0</version>
     <title>Air Live Reload for Go</title>
     <authors>air-verse</authors>
     <owners>cole.mike</owners>
@@ -32,7 +32,7 @@
 - This is not the formatter for the language R that is also called Air.
 ]]></description>
     <summary>Rebuilds and restarts your Go app each time you change its code.</summary>
-    <releaseNotes>https://github.com/air-verse/air/releases/tag/v1.68.0</releaseNotes>
+    <releaseNotes>https://github.com/air-verse/air/releases/tag/v1.69.0</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/air</packageSourceUrl>
     <copyright>Copyright (c) The Air contributors</copyright>
     <docsUrl>https://github.com/air-verse/air/blob/master/README.md</docsUrl>

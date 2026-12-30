@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>strata</id>
-    <version>0.2.45</version>
+    <version>0.2.47</version>
     <title>Strata Local AI</title>
     <authors>Niko1221</authors>
     <owners>cole.mike</owners>
@@ -30,7 +30,7 @@ Open Strata from the Start menu. On the first start, it downloads the engine for
 - Uninstalling it leaves your chats, the engine and the models.
 ]]></description>
     <summary>Chat, code and work with images using AI models on your own computer.</summary>
-    <releaseNotes>https://github.com/Niko1221/Strata/releases/tag/v0.2.45</releaseNotes>
+    <releaseNotes>https://github.com/Niko1221/Strata/releases/tag/v0.2.47</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/strata</packageSourceUrl>
     <copyright>Copyright (c) 2026 Niko1221 and the Strata contributors</copyright>
     <docsUrl>https://github.com/Niko1221/Strata/tree/main/docs</docsUrl>

@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'Worktrunk is only available for 64-bit Windows.' }
 
@@ -6,8 +6,8 @@ $tools = Split-Path -Parent $MyInvocation.MyCommand.Definition
 
 $packageArgs = @{
   packageName    = 'worktrunk'
-  url64bit       = 'https://github.com/max-sixty/worktrunk/releases/download/v0.85.1/worktrunk-x86_64-pc-windows-msvc.zip'
-  checksum64     = 'eca646c420de77942c64680aeb66a361ef70304530bf853ae573f7ba5a46c893'
+  url64bit       = 'https://github.com/max-sixty/worktrunk/releases/download/v0.86.0/worktrunk-x86_64-pc-windows-msvc.zip'
+  checksum64     = '4bf8be329a6d61b73f2b35c90f13d0fee8628772293d9ffd64203d25e992799d'
   checksumType64 = 'sha256'
   unzipLocation  = $tools
 }

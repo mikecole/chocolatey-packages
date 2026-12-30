@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>atuin</id>
-    <version>18.29.0</version>
+    <version>18.30.0</version>
     <title>Atuin Shell History</title>
     <authors>Atuin, Inc.</authors>
     <owners>cole.mike</owners>
@@ -34,7 +34,7 @@ It asks what you want to use, and adds Atuin to your PowerShell profile. This pa
 - Uninstalling it leaves your history and the line in your PowerShell profile. Remove the line with `atuin init` from the profile yourself.
 ]]></description>
     <summary>Keeps your shell history in a database, with a better search and optional sync.</summary>
-    <releaseNotes>https://github.com/atuinsh/atuin/releases/tag/v18.29.0</releaseNotes>
+    <releaseNotes>https://github.com/atuinsh/atuin/releases/tag/v18.30.0</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/atuin</packageSourceUrl>
     <copyright>Copyright (c) 2026 Atuin, Inc.</copyright>
     <projectSourceUrl>https://github.com/atuinsh/atuin</projectSourceUrl>

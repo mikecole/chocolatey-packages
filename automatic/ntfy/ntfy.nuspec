@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>ntfy</id>
-    <version>2.40.0</version>
+    <version>2.41.0</version>
     <title>ntfy Push Notifications</title>
     <authors>Philipp C. Heckel</authors>
     <owners>cole.mike</owners>
@@ -35,7 +35,7 @@
 - An upgrade stops a running ntfy.
 ]]></description>
     <summary>Sends notifications to your phone or computer from scripts and the command line.</summary>
-    <releaseNotes>https://github.com/binwiederhier/ntfy/releases/tag/v2.40.0</releaseNotes>
+    <releaseNotes>https://github.com/binwiederhier/ntfy/releases/tag/v2.41.0</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/ntfy</packageSourceUrl>
     <copyright>Copyright 2021 Philipp C. Heckel</copyright>
     <projectSourceUrl>https://github.com/binwiederhier/ntfy</projectSourceUrl>
