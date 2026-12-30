@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/arsenetar/dupeguru/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://dupeguru.voltaicideas.net/</projectUrl>
-    <description><![CDATA[This package is deprecated because dupeGuru Picture Edition is no longer a separate program. dupeGuru 4.0.0 (2016) merged the Standard, Music and Picture editions into one, and the Picture Edition's own download is gone.
+    <description><![CDATA[This package is deprecated because dupeGuru Picture Edition is no longer a separate program. dupeGuru 4.0.0 (2016) merged the Standard, Music and Picture editions into one, and this package was still on a version from before that.
 
 Please use the **[dupeguru](https://community.chocolatey.org/packages/dupeguru)** package, which this one installs. To find duplicate pictures with it, set the application mode to Picture.
 
