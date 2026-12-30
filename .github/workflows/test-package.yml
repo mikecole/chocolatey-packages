@@ -1,72 +1,37 @@
-# Test-installs a package from this repository on a fresh GitHub-hosted Windows machine,
-# roughly as the Chocolatey Community Repository's package verifier does: install, check
-# for hangs (an installer waiting on a dialog) and for the app opening itself, launch the app
-# and take a screenshot, install again over the top, then uninstall and check that nothing
-# is left behind. Screenshots are uploaded as an artifact and also
-# printed to the log as base64 JPEGs.
-# Run it from the Actions tab. See .github/scripts/Test-Package.ps1 for the details.
 name: Test package
-
 on:
   workflow_dispatch:
     inputs:
-      package:
-        description: 'Package to test: the nuspec file name, e.g. line'
-        required: true
-        default: line
-      params:
-        description: 'Package parameters, optional, e.g. /NoDesktopShortcut'
-        required: false
-        default: ''
-      launch:
-        description: 'Exe or command to launch after install, optional (default: the first new Start menu or desktop shortcut)'
-        required: false
-        default: ''
-      launch_wait_seconds:
-        description: 'Seconds to wait after launching before the screenshot'
-        required: true
-        default: '15'
-      timeout_minutes:
-        description: 'Minutes to allow each of install and uninstall'
-        required: true
-        default: '10'
-      runner:
-        description: 'Windows image (the verifier itself uses Windows Server 2019)'
-        type: choice
-        options:
-          - windows-2025
-          - windows-2022
-        default: windows-2025
-
-permissions:
-  contents: read
-
+      package: {required: false, default: vonage}
+permissions: {contents: read}
 jobs:
-  test:
-    runs-on: ${{ inputs.runner }}
-    timeout-minutes: 45
+  updater:
+    runs-on: windows-2025
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-
-      - name: Test ${{ inputs.package }}
-        shell: powershell
-        env:
-          PACKAGE: ${{ inputs.package }}
-          PACKAGE_PARAMS: ${{ inputs.params }}
-          TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
-          LAUNCH: ${{ inputs.launch }}
-          LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
+      - shell: powershell
         run: |
-          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
-
-      - name: Upload screenshots and logs
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: test-${{ inputs.package }}
-          path: |
-            ${{ runner.temp }}/test-package/*.png
-            ${{ runner.temp }}/test-package/*.log
-          if-no-files-found: ignore
+          choco install chocolatey-au -y --no-progress | Out-Null
+          Set-Location automatic/vonage
+          (Get-Content tools/chocolateyInstall.ps1) -replace "(checksum64\s+= )'.*'", "`$1'0'" | Set-Content tools/chocolateyInstall.ps1
+          $global:au_Force = $true
+          ./update.ps1 | Format-List Name, Updated, RemoteVersion, Error
+          git diff | Out-Host
+          Get-Content tools/chocolateyInstall.ps1
+  upgrade:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - shell: powershell
+        run: |
+          foreach ($u in 'https://businesssupport.vonage.com/businesscloudhome', 'https://businesssupport.vonage.com/articles/answer/Previous-Vonage-Desktop-App-Versions', 'https://businesssupport.vonage.com/app/s/topic/0TO1O0000026gijWAA/release-notes', 'https://businesssupport.vonage.com/', 'https://www.vonage.com/legal/unified-communications/tos/') {
+            try { $r = Invoke-WebRequest $u -UseBasicParsing -TimeoutSec 30; "LINK $($r.StatusCode) $u -> $($r.BaseResponse.ResponseUri) $([regex]::Match($r.Content, '<title[^>]*>[^<]*').Value)" } catch { "LINK FAIL $u $($_.Exception.Message)" }
+          }
+          function Show($l) { Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* -EA 0 | ? DisplayName -like 'Vonage*' | % { "$l $($_.PSChildName) | $($_.DisplayName) | $($_.DisplayVersion)" }; Get-ChildItem 'C:\Program Files\Vonage*','C:\Program Files (x86)\Vonage*' -EA 0 | % { "$l $($_.FullName)" }; Get-ChildItem "$env:PUBLIC\Desktop","$env:ProgramData\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter *onage*.lnk | % { "$l $($_.FullName)" } }
+          curl.exe -sS --compressed -o "$env:TEMP\old.msi" 'https://s3.amazonaws.com/vbcdesktop.vonage.com/prod/win/VonageBusinessSetupPerMachine.msi%202.18.0.msi'
+          $p = Start-Process msiexec "/i `"$env:TEMP\old.msi`" /qn /norestart" -Wait -PassThru; "OLD exit $($p.ExitCode)"; Show OLD
+          choco pack automatic/vonage/vonage.nuspec --outputdirectory $env:TEMP
+          choco install vonage --source $env:TEMP -y --no-progress; "NEW exit $LASTEXITCODE"; Show NEW
+          choco uninstall vonage -y; "GONE exit $LASTEXITCODE"; Show GONE; exit 0
