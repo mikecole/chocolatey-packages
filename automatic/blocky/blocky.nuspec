@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>blocky</id>
+    <version>0.39.0</version>
+    <title>Blocky DNS Ad Blocker</title>
+    <authors>Dimitri Herzog</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/0xERR0R/blocky/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/0xERR0R/blocky</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@96736e951b9a6a2f9df484b5081b4220c1fa3a26/icons/blocky.png</iconUrl>
+    <description><![CDATA[Blocky is a DNS server for your own network. Devices that use it don't load ads and trackers, because it doesn't answer for the addresses on your block lists.
+
+* Uses block lists from the internet or your own, and can use other lists for some devices
+* Has your own names for devices in your network
+* Remembers answers, which makes the internet faster
+* Encrypts its questions with DNS over HTTPS, TLS or QUIC
+* Can write a log, and has data for Prometheus and Grafana
+
+### Usage
+
+Blocky needs a settings file. This is a small `config.yml`:
+
+`upstreams: {groups: {default: [1.1.1.1, 9.9.9.9]}}`
+
+`ports: {dns: 53}`
+
+`blocky --config config.yml` starts it. Then set the address of this computer as the DNS server of your router or devices. The documentation explains block lists and all other settings.
+
+### Notes
+
+- It runs in the terminal until you press Ctrl+C. The package doesn't start it with Windows.
+- **Security:** don't make it reachable from the internet, because others could misuse it.
+- An upgrade stops a running Blocky, and devices that depend on it have no internet names until you start it again.
+]]></description>
+    <summary>A DNS server that blocks ads for the whole network.</summary>
+    <releaseNotes>https://github.com/0xERR0R/blocky/releases/tag/v0.39.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/blocky</packageSourceUrl>
+    <copyright>Copyright (c) Dimitri Herzog</copyright>
+    <docsUrl>https://github.com/0xERR0R/blocky/tree/main/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/0xERR0R/blocky/issues</bugTrackerUrl>
+    <tags>blocky dns ad-blocker proxy privacy doh dot server self-hosted foss</tags>
+  </metadata>
+</package>
