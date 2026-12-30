@@ -21,7 +21,7 @@
 
 ### Usage
 
-Run `mailhog`, point your app's SMTP settings at `localhost` port `1025`, and open <http://localhost:8025>.
+Run `mailhog`, point your app's SMTP settings at `localhost` port `1025`, and open `localhost:8025` in your browser.
 
 `mailhog -help` lists the options.
 
