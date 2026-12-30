@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>vmaf</id>
+    <version>3.2.1</version>
+    <title>VMAF Video Quality Tool</title>
+    <authors>Netflix</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Netflix/vmaf/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/Netflix/vmaf</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@2bb4e80ec9ac3e593a260624e2aaee2c5151e66d/icons/vmaf.png</iconUrl>
+    <description><![CDATA[VMAF measures how good a compressed video looks next to the original, with a score from 0 to 100. Netflix made it, and tuned it to what people really see.
+
+* Compares two videos picture by picture
+* Also calculates PSNR, SSIM and others
+* Writes the results as XML, JSON or CSV
+
+### Usage
+
+`vmaf --reference original.y4m --distorted compressed.y4m --output result.xml` compares two videos.
+
+`vmaf --reference original.y4m --distorted compressed.y4m --feature psnr --json --output result.json` adds PSNR, and writes JSON.
+
+### Notes
+
+- Both videos must be Y4M or YUV files with the same size and number of pictures. FFmpeg can make them: `ffmpeg -i video.mp4 -pix_fmt yuv420p video.y4m`. Such files are very large.
+]]></description>
+    <summary>Measures how good a compressed video looks.</summary>
+    <releaseNotes>https://github.com/Netflix/vmaf/releases/tag/v3.2.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/vmaf</packageSourceUrl>
+    <copyright>Copyright (c) 2016-2026 Netflix, Inc.</copyright>
+    <docsUrl>https://github.com/Netflix/vmaf/blob/master/libvmaf/tools/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/Netflix/vmaf/issues</bugTrackerUrl>
+    <tags>vmaf video quality netflix psnr ssim encoding cli foss</tags>
+  </metadata>
+</package>
