@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>vhs</id>
+    <version>2.0.1</version>
+    <title>VHS Terminal Recorder</title>
+    <authors>Charm</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/charmbracelet/vhs/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/charmbracelet/vhs</projectUrl>
+    <description><![CDATA[VHS records what happens in a terminal. You write the commands down in a text file, and VHS types them and makes a GIF or a video of it. That is useful for documentation and demos, because you can record it again at any time.
+
+* Types text, presses keys and waits, as the file says
+* Has settings for the size, font, colors and speed
+* Makes GIF, MP4 and WebM files, and single pictures
+
+### Usage
+
+`vhs new demo.tape` makes an example file.
+
+`vhs demo.tape` records it.
+
+`vhs themes` lists the color themes.
+
+### Notes
+
+- It runs the commands of the file for real, so only use files that you trust.
+- FFmpeg is installed with it.
+]]></description>
+    <summary>Records the terminal from a script, as a GIF or a video.</summary>
+    <releaseNotes>https://github.com/charmbracelet/vhs/releases/tag/v2.0.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/vhs</packageSourceUrl>
+    <copyright>Copyright (c) Charmbracelet, Inc</copyright>
+    <docsUrl>https://github.com/charmbracelet/vhs/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/charmbracelet/vhs/issues</bugTrackerUrl>
+    <tags>vhs terminal recorder gif video demo tape charm cli foss</tags>
+    <dependencies>
+      <dependency id="ffmpeg" version="6.0" />
+    </dependencies>
+  </metadata>
+</package>
