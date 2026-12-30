@@ -28,7 +28,7 @@
 ### Notes
 
 - The package installs [FFmpeg](https://community.chocolatey.org/packages/ffmpeg), which the program needs.
-- The program writes its logs next to itself. Start it from an administrator prompt if it can't write them.
+- The program writes its logs next to itself, so the package lets all users write to that `Logs` folder.
 - The program's own update check is turned off. Use `choco upgrade n-m3u8dl-cli`.
 - The author now only maintains it, and develops its successor, [N_m3u8DL-RE](https://github.com/nilaoda/N_m3u8DL-RE).
 ]]></description>
