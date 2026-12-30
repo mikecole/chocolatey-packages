@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>kimi</id>
+    <version>3.2.35</version>
+    <title>Kimi Desktop</title>
+    <authors>Moonshot AI</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.kimi.com/user/agreement/modelUse?version=v2</licenseUrl>
+    <projectUrl>https://www.kimi.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@4c37786099a571a88cba1bddd3c6a4f4e17ab4c3/icons/kimi.png</iconUrl>
+    <description><![CDATA[Kimi is an AI assistant from Moonshot AI. This is its desktop app.
+
+* Answers questions, writes and translates texts
+* Reads and summarizes documents
+* Writes and explains code
+* Works with files on your computer
+
+### Notes
+
+- It needs an account with Kimi, and it sends your questions and files to Moonshot AI.
+- The app installs for the current user only.
+- The app updates itself. The package leaves a newer version alone.
+- Kimi Code is another app, which this package doesn't install.
+- Uninstalling it leaves your settings and data in `%APPDATA%\kimi-desktop`, `%USERPROFILE%\.kimi-work` and `%USERPROFILE%\.kimi-webbridge`.
+]]></description>
+    <summary>The desktop app of the AI assistant Kimi.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/kimi</packageSourceUrl>
+    <copyright>Copyright (c) Moonshot AI</copyright>
+    <tags>kimi moonshot ai assistant chatbot llm agent desktop freeware</tags>
+  </metadata>
+</package>
