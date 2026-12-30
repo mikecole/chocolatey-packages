@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>skim</id>
+    <version>5.9.0</version>
+    <title>Skim Fuzzy Finder</title>
+    <authors>Jinzhou Zhang, Loric Andre</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/skim-rs/skim/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/skim-rs/skim</projectUrl>
+    <description><![CDATA[skim helps you to pick something from a long list, such as a file or a line of text. The list gets shorter while you type a few of the letters. The command is `sk`.
+
+* Works with every list that another program prints
+* Can choose several entries
+* Can show a preview of each entry
+* Can run a search command again for every letter that you type
+* Has many settings for keys and colors
+
+### Usage
+
+`sk` lists the files in the current folder and below.
+
+`dir /b | sk` lets you pick from a list, and prints your choice.
+
+`sk --preview "type {}"` shows the contents of each file.
+
+Press Enter to choose, Tab to mark several entries and Esc to quit.
+
+### Notes
+
+- It is similar to fzf, and understands the same search signs: `'word` for an exact match, `^word` for the beginning, `word$` for the end and `!word` for entries without it.
+]]></description>
+    <summary>Finds files and lines while you type.</summary>
+    <releaseNotes>https://github.com/skim-rs/skim/releases/tag/v5.9.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/skim</packageSourceUrl>
+    <copyright>Copyright (c) 2016 Jinzhou Zhang</copyright>
+    <docsUrl>https://github.com/skim-rs/skim/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/skim-rs/skim/issues</bugTrackerUrl>
+    <tags>skim sk fuzzy-finder search filter interactive terminal rust cli foss</tags>
+  </metadata>
+</package>
