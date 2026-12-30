@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>jump-desktop</id>
-    <version>10.17.30.08</version>
+    <version>10.17.31.08</version>
     <title>Jump Desktop</title>
     <authors>Phase Five Systems</authors>
     <owners>cole.mike</owners>
