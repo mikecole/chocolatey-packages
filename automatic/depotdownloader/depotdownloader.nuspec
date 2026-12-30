@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>depotdownloader</id>
+    <version>3.4.0</version>
+    <title>DepotDownloader for Steam</title>
+    <authors>SteamRE Team</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/SteamRE/DepotDownloader/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/SteamRE/DepotDownloader</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@8882d5383f5924a1a551fdf27d5e7538c3118f99/icons/depotdownloader.png</iconUrl>
+    <description><![CDATA[DepotDownloader downloads games, dedicated servers and Workshop items from Steam in the command line, without the Steam app.
+
+* Can download an older version of a game, if you know its manifest number
+* Can download the files for another operating system or language
+* Downloads many dedicated servers without an account
+* Signs in with a password or with a QR code from the Steam mobile app
+* Can check files that you already have, and download only what differs
+
+### Usage
+
+`DepotDownloader -app 90 -dir server` downloads the app with the number 90 to the folder `server`.
+
+`DepotDownloader -app 730 -depot 731 -manifest 7617088375292372759 -username NAME` downloads one version of a part of a game.
+
+`DepotDownloader -app 730 -username NAME -qr` shows a QR code for signing in.
+
+### Notes
+
+- You can only download games that your Steam account owns. The numbers of apps, depots and manifests are on the website SteamDB.
+- Without `-dir`, it saves the files in a folder named `depots` in the current folder.
+- It isn't made by Valve.
+]]></description>
+    <summary>Downloads games and older versions of them from Steam.</summary>
+    <releaseNotes>https://github.com/SteamRE/DepotDownloader/releases/tag/DepotDownloader_3.4.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/depotdownloader</packageSourceUrl>
+    <copyright>Copyright (c) SteamRE Team</copyright>
+    <docsUrl>https://github.com/SteamRE/DepotDownloader/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/SteamRE/DepotDownloader/issues</bugTrackerUrl>
+    <tags>depotdownloader steam depot games download workshop cli foss</tags>
+  </metadata>
+</package>
