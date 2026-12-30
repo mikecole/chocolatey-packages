@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>snowshot</id>
-    <version>1.10.0</version>
+    <version>1.10.1</version>
     <title>Snow Shot Screenshot Tool</title>
     <authors>mg-chao</authors>
     <owners>cole.mike</owners>
@@ -28,7 +28,7 @@
 - An upgrade or uninstall closes the app, so save your work first.
 ]]></description>
     <summary>Takes screenshots and records the screen.</summary>
-    <releaseNotes>https://github.com/mg-chao/snow-shot/releases/tag/v1.10.0_snow-shot</releaseNotes>
+    <releaseNotes>https://github.com/mg-chao/snow-shot/releases/tag/v1.10.1_snow-shot</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/snowshot</packageSourceUrl>
     <copyright>Copyright (c) 2025-2026 mg-chao</copyright>
     <docsUrl>https://github.com/mg-chao/snow-shot/blob/main/README.md</docsUrl>

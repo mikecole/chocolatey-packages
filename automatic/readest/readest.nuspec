@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>readest</id>
-    <version>0.12.26</version>
+    <version>0.12.36</version>
     <title>Readest Ebook Reader</title>
     <authors>Readest</authors>
     <owners>cole.mike</owners>
@@ -30,7 +30,7 @@
 - Uninstalling it leaves your library and settings.
 ]]></description>
     <summary>An ebook reader with a library, notes and highlights, and sync between devices.</summary>
-    <releaseNotes>https://github.com/readest/readest/releases/tag/v0.12.26</releaseNotes>
+    <releaseNotes>https://github.com/readest/readest/releases/tag/v0.12.36</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/readest</packageSourceUrl>
     <copyright>Copyright (c) Readest</copyright>
     <projectSourceUrl>https://github.com/readest/readest</projectSourceUrl>

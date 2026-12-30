@@ -1,12 +1,12 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'Readest is only available for 64-bit Windows.' }
 
 $packageArgs = @{
   packageName    = 'readest'
   fileType       = 'exe'
-  url64bit       = 'https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_x64-setup.exe'
-  checksum64     = '589808032b97b8fac7107adbf69d02476d361df220baabd410d530b854aebdb8'
+  url64bit       = 'https://github.com/readest/readest/releases/download/v0.12.36/Readest_0.12.36_x64-setup.exe'
+  checksum64     = '5358fb7fe1d50de9c44ae4f1a3eacf4e60745abf2de1915bf02890608ed22de2'
   checksumType64 = 'sha256'
   silentArgs     = '/AllUsers /S'
   validExitCodes = @(0)
@@ -17,7 +17,7 @@ $packageArgs = @{
 [array] $keys = Get-UninstallRegistryKey -SoftwareName $packageArgs.softwareName
 $installed = $keys | Where-Object { $_.DisplayVersion -match '^\d+(\.\d+)+$' } | ForEach-Object { [version] $_.DisplayVersion } |
   Sort-Object -Descending | Select-Object -First 1
-if ($installed -and $installed -ge [version] '0.12.26' -and -not $env:ChocolateyForce) {
+if ($installed -and $installed -ge [version] '0.12.36' -and -not $env:ChocolateyForce) {
   Write-Host "Readest $installed is already installed."
   return
 }
