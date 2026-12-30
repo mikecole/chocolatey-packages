@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>rokit</id>
+    <version>1.2.0</version>
+    <title>Rokit Toolchain Manager</title>
+    <authors>Rojo contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/rojo-rbx/rokit/blob/main/LICENSE.txt</licenseUrl>
+    <projectUrl>https://github.com/rojo-rbx/rokit</projectUrl>
+    <description><![CDATA[Rokit installs the tools that a Roblox project needs, such as Rojo, Wally or Selene. The project has a list with the version of each tool, so that everyone who works on it uses the same ones.
+
+* Downloads tools from GitHub
+* Starts the right version of a tool in each project
+* Understands the lists of Foreman and Aftman
+* Updates tools with one command
+
+### Usage
+
+`rokit self-install` prepares Rokit. Do that once, and open a new terminal afterwards.
+
+`rokit init` makes a list for the project in the current folder.
+
+`rokit add rojo-rbx/rojo` adds a tool to it.
+
+`rokit install` installs all tools of a project.
+
+### Notes
+
+- `rokit self-install` adds the folder `%USERPROFILE%\.rokit\bin` to your PATH, where the commands of the tools are. Do it again after an upgrade of this package.
+- Use Chocolatey for updates, and not `rokit self-update`.
+- Uninstalling this package leaves the tools in `%USERPROFILE%\.rokit`.
+]]></description>
+    <summary>Installs the tools that a Roblox project needs, in the right versions.</summary>
+    <releaseNotes>https://github.com/rojo-rbx/rokit/releases/tag/v1.2.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/rokit</packageSourceUrl>
+    <copyright>Copyright (c) 2024 Rokit contributors</copyright>
+    <docsUrl>https://github.com/rojo-rbx/rokit/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/rojo-rbx/rokit/issues</bugTrackerUrl>
+    <tags>rokit roblox rojo toolchain-manager foreman aftman developer-tools cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
