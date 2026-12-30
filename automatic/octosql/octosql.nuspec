@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>octosql</id>
+    <version>0.13.0</version>
+    <title>OctoSQL Query Tool</title>
+    <authors>Jacob Martin</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/cube2222/octosql/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/cube2222/octosql</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@5d5d3fcec0813f328103f9a07aa3ca12966a710a/icons/octosql.png</iconUrl>
+    <description><![CDATA[OctoSQL lets you ask questions about files with SQL, without putting them into a database first. It can also combine files with databases, for example a JSON file with a PostgreSQL table.
+
+* Reads JSON, CSV, Parquet and text files
+* Reads PostgreSQL, MySQL and others with plugins
+* Shows results as a table or as CSV
+
+### Usage
+
+`octosql "SELECT * FROM ./invoices.csv"` shows a file.
+
+`octosql "SELECT customer, SUM(amount) FROM ./invoices.csv GROUP BY customer"` adds up amounts.
+
+`octosql "SELECT * FROM ./invoices.csv" --describe` shows the columns and their types.
+
+`octosql plugin install postgres` adds a plugin.
+
+### Notes
+
+- **It sends anonymous usage data** to its developer. Set the environment variable `OCTOSQL_NO_TELEMETRY` to `1` to turn that off.
+- Uninstalling it leaves plugins and settings in `%USERPROFILE%\.octosql`.
+]]></description>
+    <summary>Queries files and databases with SQL.</summary>
+    <releaseNotes>https://github.com/cube2222/octosql/releases/tag/v0.13.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/octosql</packageSourceUrl>
+    <copyright>Copyright (c) The OctoSQL contributors</copyright>
+    <docsUrl>https://github.com/cube2222/octosql/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/cube2222/octosql/issues</bugTrackerUrl>
+    <tags>octosql sql query csv json parquet database cli foss</tags>
+  </metadata>
+</package>
