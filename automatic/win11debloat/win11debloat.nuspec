@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>win11debloat</id>
+    <version>2026.12.28.2</version>
+    <title>Win11Debloat for Windows</title>
+    <authors>Raphire</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Raphire/Win11Debloat/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/Raphire/Win11Debloat</projectUrl>
+    <description><![CDATA[Win11Debloat is a PowerShell script that removes preinstalled apps and changes Windows 10 and 11 settings to your liking. Pick what you want in its window, or pass it parameters to run it unattended.
+
+* Removes preinstalled apps that you don't use
+* Turns off telemetry, tips, suggestions and ads
+* Turns off Copilot, Recall and other AI features
+* Changes the taskbar, Start menu and File Explorer
+* Saves a backup of the registry before it changes it
+
+### Usage
+
+Start **Win11Debloat** from the Start menu, or run `win11debloat`. It asks for administrator rights.
+
+Unattended, with the default settings: `win11debloat -RunDefaults -Silent`
+
+### Notes
+
+- Installing this package changes nothing in Windows. Changes are only made when you run Win11Debloat.
+- Your settings, logs and registry backups are in `%LOCALAPPDATA%\Win11Debloat`. Uninstalling the package keeps them, and doesn't undo the changes that you made with Win11Debloat.
+]]></description>
+    <summary>Removes preinstalled apps and unwanted features from Windows 10 and 11.</summary>
+    <releaseNotes>https://github.com/Raphire/Win11Debloat/releases/tag/2026.12.28-r2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/win11debloat</packageSourceUrl>
+    <copyright>Copyright (c) 2020 Raphire</copyright>
+    <docsUrl>https://github.com/Raphire/Win11Debloat/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/Raphire/Win11Debloat/issues</bugTrackerUrl>
+    <tags>win11debloat debloat windows-11 windows-10 privacy telemetry tweaks powershell foss</tags>
+  </metadata>
+</package>
