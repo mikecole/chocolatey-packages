@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>upsnap</id>
+    <version>5.7.7</version>
+    <title>UpSnap Wake on LAN</title>
+    <authors>seriousm4x</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/seriousm4x/UpSnap/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/seriousm4x/UpSnap</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9a11599f55246a8654c39e9523ebc27d9db53c72/icons/upsnap.png</iconUrl>
+    <description><![CDATA[UpSnap starts other computers in your network from a web page, with Wake on LAN.
+
+* Shows which devices are on
+* Starts devices with one click, or at set times
+* Shuts devices down with a command of your own
+* Finds devices in the network, if you also install Nmap
+* Has several users with their own rights
+
+### Usage
+
+`upsnap serve --http=127.0.0.1:8090` starts it for this computer only, and shows a link in the terminal for making the first account. Open that link first, and http://127.0.0.1:8090 after that.
+
+`upsnap serve --http=0.0.0.0:8090` lets other devices in the network open it too.
+
+### Notes
+
+- The other computers must have Wake on LAN turned on, mostly in the BIOS settings.
+- It runs in the terminal, and doesn't start with Windows.
+- Its data is in `%APPDATA%\upsnap`, or in the folder `pb_data` if the current folder has one. Uninstalling it leaves the data there.
+- An upgrade or uninstall stops a running UpSnap.
+]]></description>
+    <summary>Starts the computers in your network from a web page.</summary>
+    <releaseNotes>https://github.com/seriousm4x/UpSnap/releases/tag/5.7.7</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/upsnap</packageSourceUrl>
+    <copyright>Copyright (c) 2021 seriousm4x</copyright>
+    <docsUrl>https://github.com/seriousm4x/UpSnap/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/seriousm4x/UpSnap/issues</bugTrackerUrl>
+    <tags>upsnap wake-on-lan wol network dashboard self-hosted server foss</tags>
+  </metadata>
+</package>
