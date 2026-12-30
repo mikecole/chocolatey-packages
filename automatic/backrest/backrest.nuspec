@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>backrest</id>
+    <version>1.15.1</version>
+    <title>Backrest Backup Manager</title>
+    <authors>Gareth George</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/garethgeorge/backrest/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/garethgeorge/backrest</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@5f1f9b2e7e827a0a15fee998fa63f6f1689d8b66/icons/backrest.png</iconUrl>
+    <description><![CDATA[Backrest makes backups of your files with the program restic. You set them up, watch them and restore files on a web page, instead of in the command line.
+
+* Makes backups on a schedule, and removes old ones by your rules
+* Encrypts backups and stores only what changed
+* Saves to disks, SFTP servers, S3, Backblaze B2, Azure, Google Cloud and everything that rclone supports
+* Lets you look through old backups and restore single files
+* Can send notifications, for example to Discord, Slack or Gotify
+* Works with backups that you already made with restic
+
+### Usage
+
+Start Backrest from the Start menu. It shows an icon next to the clock, and its web page is at http://localhost:9898. On the first visit, it asks for a name for this computer, and you can set a user name and password.
+
+### Notes
+
+- Backups only run while Backrest is running. To start it with Windows, copy its shortcut to the folder that opens with `shell:startup` in the Run window.
+- The package contains the restic version that this Backrest needs. It doesn't replace a restic that you installed yourself.
+- Keep the password of a backup in a safe place. Without it, nobody can restore the files.
+- An upgrade closes Backrest, and stops a backup that is running. Your settings stay in `%APPDATA%\backrest`, also after an uninstall.
+]]></description>
+    <summary>Backs up files with restic, managed on a web page.</summary>
+    <releaseNotes>https://github.com/garethgeorge/backrest/releases/tag/v1.15.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/backrest</packageSourceUrl>
+    <copyright>Copyright (c) Gareth George</copyright>
+    <docsUrl>https://github.com/garethgeorge/backrest/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/garethgeorge/backrest/issues</bugTrackerUrl>
+    <tags>backrest backup restic restore snapshots scheduler web-ui self-hosted foss</tags>
+  </metadata>
+</package>
