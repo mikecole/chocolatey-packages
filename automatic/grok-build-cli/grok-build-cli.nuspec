@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>grok-build-cli</id>
+    <version>1.0.122</version>
+    <title>Grok Build (Command Line)</title>
+    <authors>xAI</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/xai-org/grok-build/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/xai-org/grok-build</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@8b60ba22fcc85c1bb0b64075c1f8329ec306744c/icons/grok-build-cli.png</iconUrl>
+    <description><![CDATA[Grok Build is a coding agent from xAI that runs in the terminal. You tell it what to do in a project, and it reads the code, edits files and runs commands.
+
+* Works in a full-screen view with mouse support
+* Runs commands and searches the web
+* Runs without a view for scripts
+* Works inside editors through the Agent Client Protocol
+
+### Usage
+
+`grok` starts it in the current folder. It opens your browser to sign in the first time.
+
+`grok --version` shows the version.
+
+### Notes
+
+- It needs an account with xAI, and it sends your prompts and the code that it reads to xAI.
+- Use Chocolatey for updates. To turn off Grok's own updates, put `auto_update = false` under `[cli]` in `%USERPROFILE%\.grok\config.toml`.
+- Uninstalling it leaves settings and sessions in `%USERPROFILE%\.grok`.
+]]></description>
+    <summary>A coding agent from xAI for the terminal.</summary>
+    <releaseNotes>https://x.ai/build/changelog</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/grok-build-cli</packageSourceUrl>
+    <copyright>Copyright 2023-2026 SpaceXAI</copyright>
+    <docsUrl>https://docs.x.ai/build/overview</docsUrl>
+    <bugTrackerUrl>https://github.com/xai-org/grok-build/issues</bugTrackerUrl>
+    <tags>grok-build-cli grok xai spacexai ai coding agent llm terminal tui cli</tags>
+  </metadata>
+</package>
