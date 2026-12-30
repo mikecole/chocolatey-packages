@@ -8,6 +8,7 @@
     <authors>Vonage</authors>
     <owners>bigdaveford, cole.mike</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.vonage.com/legal/unified-communications/tos/</licenseUrl>
     <projectUrl>https://www.vonage.com/</projectUrl>
     <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@6fd4f28f38ed70d8c6c5e4fc86bdb3fdaa21d90a/icons/vonage.png</iconUrl>
     <description><![CDATA[Vonage Business is the desktop app for the Vonage Business Communications phone service. Make and answer calls on your business number, send messages and hold meetings from your computer.
@@ -17,6 +18,7 @@ You need a Vonage Business Communications account to sign in.
 ## Package notes
 
 * Installs the official 64-bit program for all users, without prompts. Earlier versions of this package did the same.
+* The installer adds Start menu and desktop shortcuts.
 * Vonage usually releases the version for all users later than the one that people install for themselves, so this package can be a version behind that one.
 * If someone has already installed the app just for themselves, that copy stays next to this one.
 ]]></description>
