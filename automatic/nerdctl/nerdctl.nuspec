@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>nerdctl</id>
+    <version>2.4.5</version>
+    <title>nerdctl for containerd</title>
+    <authors>The containerd Authors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/containerd/nerdctl/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/containerd/nerdctl</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@cc52c643d46159d686ab3c3bdf4c92b9378b04cf/icons/nerdctl.png</iconUrl>
+    <description><![CDATA[nerdctl manages containers that run on containerd. Its commands are the same as those of Docker, so you don't have to learn new ones.
+
+* Runs, builds, stops and removes containers and images
+* Understands Docker Compose files
+* Can show the containers of Kubernetes
+
+### Usage
+
+`nerdctl run -it --rm mcr.microsoft.com/windows/nanoserver:ltsc2025` starts a container.
+
+`nerdctl ps -a` lists the containers.
+
+`nerdctl compose up` starts what is in a Compose file.
+
+### Notes
+
+- **It needs containerd**, which this package doesn't install. containerd must be running, and nerdctl needs a terminal with administrator rights.
+- Networks for containers need the CNI plugins for Windows.
+- On Windows, nerdctl runs Windows containers. Some functions only work on Linux.
+]]></description>
+    <summary>Manages containerd containers with commands like those of Docker.</summary>
+    <releaseNotes>https://github.com/containerd/nerdctl/releases/tag/v2.4.5</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/nerdctl</packageSourceUrl>
+    <copyright>Copyright (c) The containerd Authors</copyright>
+    <docsUrl>https://github.com/containerd/nerdctl/blob/main/docs/command-reference.md</docsUrl>
+    <bugTrackerUrl>https://github.com/containerd/nerdctl/issues</bugTrackerUrl>
+    <tags>nerdctl containerd docker containers compose kubernetes cli foss</tags>
+  </metadata>
+</package>
