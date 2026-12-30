@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>komga</id>
+    <version>1.30.3</version>
+    <title>Komga Comics Server</title>
+    <authors>Gauthier Roebroeck</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/gotson/komga/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://komga.org/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@5e03fdb1cebac669e33e51bb98bff7d672e90063/icons/komga.png</iconUrl>
+    <description><![CDATA[Komga is a server for your comics, manga, magazines and e-books. You read them in the browser, on the computer, tablet or phone.
+
+* Reads CBZ, CBR, PDF and EPUB files
+* Remembers how far you have read
+* Has collections, reading lists and several users
+* Works with reading apps through OPDS, and with Kobo and KOReader
+* Finds duplicate files and pages
+
+### Usage
+
+`komga` starts the server. Then open http://localhost:25600, make an account and add the folder with your books.
+
+### Notes
+
+- It runs in the terminal, and doesn't start with Windows. Press Ctrl+C to stop it.
+- Other devices in your network can reach it too, once you allow that in the Windows firewall.
+- It uses Java 21, which is installed with it.
+- Stop Komga before an upgrade. Uninstalling it leaves your library data in `%USERPROFILE%\.komga`.
+]]></description>
+    <summary>A server for reading your comics, manga and books in the browser.</summary>
+    <releaseNotes>https://github.com/gotson/komga/releases/tag/1.30.3</releaseNotes>
+    <projectSourceUrl>https://github.com/gotson/komga</projectSourceUrl>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/komga</packageSourceUrl>
+    <copyright>Copyright (c) 2019 Gauthier Roebroeck</copyright>
+    <docsUrl>https://komga.org/docs/introduction</docsUrl>
+    <bugTrackerUrl>https://github.com/gotson/komga/issues</bugTrackerUrl>
+    <tags>komga comics manga ebooks server opds reader self-hosted java foss</tags>
+    <dependencies>
+      <dependency id="temurin21jre" version="21.0" />
+    </dependencies>
+  </metadata>
+</package>
