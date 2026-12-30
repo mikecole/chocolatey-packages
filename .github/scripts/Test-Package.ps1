@@ -300,6 +300,17 @@ if ($null -eq $exitCode) {
         Write-Summary "- Install over the existing install: exit code $exitCode after $elapsed s"
     }
 
+    # --- TEMPORARY: older and newer package over the installed app ---
+    $f = 'C:\tools\MAA'; New-Item -ItemType Directory "$f\config" -Force | Out-Null
+    foreach ($v in '6.23.4', '6.23.6') {
+        Set-Content "$f\marker.txt" 'x'; Set-Content "$f\config\mine.txt" 'x'
+        (Get-Content $nuspec.FullName -Raw -Encoding UTF8) -replace '<version>[^<]+', "<version>$v" | Set-Content $nuspec.FullName -Encoding UTF8
+        choco pack $nuspec.FullName --outputdirectory $packDir --no-progress
+        $e = Invoke-ChocoWithTimeout "upgrade $id --version $v --allow-downgrade --source=`"$source`" --yes --no-progress" 'x'
+        $listed = (choco list $id -r) -join ' '
+        Write-Summary "- EXTRA package $v : exit $e, listed $listed, app kept: $(Test-Path "$f\marker.txt"), settings kept: $(Test-Path "$f\config\mine.txt"), MAA.exe: $(Test-Path "$f\MAA.exe"), folder.txt: $(Test-Path "$env:ChocolateyInstall\lib\maa\tools\folder.txt")"
+    }
+
     # --- Uninstall --------------------------------------------------------------------------------
     $started = Get-Date
     $exitCode = Invoke-ChocoWithTimeout "uninstall $id --yes --no-progress" 'uninstall'
