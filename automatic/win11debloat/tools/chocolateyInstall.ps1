@@ -25,7 +25,8 @@ Remove-Item -LiteralPath $unpacked -Recurse -Force
 
 Install-BinFile -Name 'win11debloat' -Path (Join-Path $tools 'win11debloat.cmd')
 
+# The shortcut must not start in the app's folder, which would keep it from being removed while Win11Debloat is open
 $script = Join-Path $folder 'Win11Debloat.ps1'
 Install-ChocolateyShortcut -ShortcutFilePath "$([Environment]::GetFolderPath('CommonPrograms'))\Win11Debloat.lnk" `
   -TargetPath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" `
-  -Arguments "-NoProfile -ExecutionPolicy Bypass -File `"$script`"" -WorkingDirectory $folder -RunAsAdmin
+  -Arguments "-NoProfile -ExecutionPolicy Bypass -File `"$script`"" -WorkingDirectory "$env:SystemRoot\System32" -RunAsAdmin
