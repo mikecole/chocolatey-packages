@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>nakama</id>
+    <version>3.43.1</version>
+    <title>Nakama Game Server</title>
+    <authors>Heroic Labs</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/heroiclabs/nakama/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://heroiclabs.com/nakama/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@2fd71932d5f1eb1e374a4912a2763490373ca3d1/icons/nakama.png</iconUrl>
+    <description><![CDATA[Nakama is a server for online games. It has the parts that most online games need, so that you don't have to build them yourself.
+
+* Player accounts, friends, groups and chat
+* Real-time and turn-based matches, with a matchmaker
+* Leaderboards and tournaments
+* Stores game data for each player
+* Can be extended with Lua, TypeScript or Go
+* Has a web page for managing it
+
+### Usage
+
+`nakama migrate up --database.address "postgres:PASSWORD@127.0.0.1:5432"` prepares the database.
+
+`nakama --database.address "postgres:PASSWORD@127.0.0.1:5432"` starts the server. Its web page is at http://127.0.0.1:7351.
+
+### Notes
+
+- It needs a PostgreSQL or CockroachDB database, which this package doesn't install.
+- **Change the standard passwords and keys** before others can reach the server.
+- It runs in the terminal, and doesn't start with Windows.
+- An upgrade or uninstall stops a running server.
+]]></description>
+    <summary>A server for online games, with players, chat and matches.</summary>
+    <releaseNotes>https://github.com/heroiclabs/nakama/releases/tag/v3.43.1</releaseNotes>
+    <projectSourceUrl>https://github.com/heroiclabs/nakama</projectSourceUrl>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/nakama</packageSourceUrl>
+    <copyright>Copyright (c) The Nakama Authors</copyright>
+    <docsUrl>https://heroiclabs.com/docs/nakama/</docsUrl>
+    <bugTrackerUrl>https://github.com/heroiclabs/nakama/issues</bugTrackerUrl>
+    <tags>nakama game server multiplayer matchmaking leaderboard chat backend cli foss</tags>
+  </metadata>
+</package>
