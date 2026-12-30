@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>c3</id>
+    <version>0.8.7</version>
+    <title>C3 Programming Language</title>
+    <authors>Christoffer Lernö</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/c3lang/c3c/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://c3-lang.org/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3f8c865d3059e24c9535f11abb798f9f8029cdc6/icons/c3.png</iconUrl>
+    <description><![CDATA[C3 is a programming language for small and quick programs. It looks like C, but leaves out many of its pitfalls. C3 programs can use C libraries without extra work. This package has the compiler and the standard library.
+
+* Has modules, generic types and error handling
+* Checks for typical memory mistakes in debug builds
+* `c3fmt` formats the code
+
+### Usage
+
+`c3c init hello` makes a new project. In its folder, `c3c run` builds and starts it.
+
+`c3c compile-run main.c3` builds and starts a single file.
+
+`c3fmt main.c3` formats a file.
+
+### Notes
+
+- **It needs the Windows SDK and the C++ libraries of Visual Studio.** If you have neither, `c3c fetch-sdk windows` downloads what it needs from Microsoft.
+]]></description>
+    <summary>The compiler of C3, a modern language close to C.</summary>
+    <releaseNotes>https://github.com/c3lang/c3c/releases/tag/v0.8.7</releaseNotes>
+    <projectSourceUrl>https://github.com/c3lang/c3c</projectSourceUrl>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/c3</packageSourceUrl>
+    <copyright>Copyright (c) 2022-2026 Christoffer Lernö and contributors</copyright>
+    <docsUrl>https://c3-lang.org/getting-started/introduction/</docsUrl>
+    <bugTrackerUrl>https://github.com/c3lang/c3c/issues</bugTrackerUrl>
+    <tags>c3 c3c compiler programming-language c systems-programming cli foss</tags>
+  </metadata>
+</package>
