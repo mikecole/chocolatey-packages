@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>mockery</id>
+    <version>3.10.0</version>
+    <title>Mockery for Go</title>
+    <authors>Vektra</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/vektra/mockery/blob/v3/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/vektra/mockery</projectUrl>
+    <description><![CDATA[mockery writes mocks for Go interfaces. A mock is a stand-in for a part of your program, so that a test can check another part alone.
+
+* Makes mocks for testify or in the style of matryer
+* Handles many interfaces in one run, which makes it fast
+* Can use your own templates
+* Has all settings in one file
+
+### Usage
+
+Run these in the folder of a Go module:
+
+`mockery init example.com/my/module` writes a settings file named `.mockery.yml`.
+
+`mockery` makes the mocks that the settings file names.
+
+`mockery showconfig` shows the settings in use.
+
+### Notes
+
+- It uses Go to load your code, so the package installs Go too.
+- Settings files of mockery 2 need changes. `mockery migrate` helps with that.
+]]></description>
+    <summary>Writes mock code for the tests of Go programs.</summary>
+    <releaseNotes>https://github.com/vektra/mockery/releases/tag/v3.10.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/mockery</packageSourceUrl>
+    <copyright>Copyright (c) 2014 Opinionated Architecture</copyright>
+    <docsUrl>https://github.com/vektra/mockery/tree/v3/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/vektra/mockery/issues</bugTrackerUrl>
+    <tags>mockery golang mock testing testify code-generator developer-tools cli foss</tags>
+    <dependencies>
+      <dependency id="golang" version="1.24.0" />
+    </dependencies>
+  </metadata>
+</package>
