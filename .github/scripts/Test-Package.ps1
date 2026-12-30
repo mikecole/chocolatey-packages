@@ -323,6 +323,20 @@ if ($null -eq $exitCode) {
     }
 }
 
+# TEMPORARY: list what is left in the registry and the user profile
+$pattern = 'kimi'
+Write-Host 'DUMP begin'
+foreach ($root in 'HKCU:\Software\Classes', 'HKLM:\Software\Classes') {
+    Get-ChildItem $root -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match $pattern } | ForEach-Object { Write-Host "DUMP class $($_.Name) values=[$($_.GetValueNames() -join ',')] sub=[$($_.GetSubKeyNames() -join ',')]"; Get-ChildItem $_.PSPath -Recurse | ForEach-Object { $k = $_; Write-Host "DUMP   $($k.Name) $(($k.GetValueNames() | ForEach-Object { "$_=$($k.GetValue($_))" }) -join '; ')" } }
+    Get-ChildItem "$root\Applications" -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match $pattern } | ForEach-Object { Write-Host "DUMP app $($_.Name)" }
+}
+foreach ($run in 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run') { $k = Get-Item $run -ErrorAction SilentlyContinue; if ($k) { $k.GetValueNames() | ForEach-Object { Write-Host "DUMP run $_=$($k.GetValue($_))" } } }
+Get-ChildItem 'HKCU:\Software' | Where-Object { $_.PSChildName -match $pattern } | ForEach-Object { Write-Host "DUMP software $($_.Name)" }
+Get-ChildItem $env:LOCALAPPDATA, $env:APPDATA, $env:USERPROFILE, "$env:LOCALAPPDATA\Programs", $env:ProgramData, "$env:USERPROFILE\.grok", "$env:USERPROFILE\.grok\bin" -Force -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match $pattern } | ForEach-Object { Write-Host "DUMP file $($_.FullName)" }
+Get-ScheduledTask | Where-Object { $_.TaskName -match $pattern } | ForEach-Object { Write-Host "DUMP task $($_.TaskName)" }
+Get-Process | Where-Object { $_.Path -match $pattern } | ForEach-Object { Write-Host "DUMP process $($_.Path)" }
+Write-Host 'DUMP end'
+
 $chocoLog = Join-Path $env:ChocolateyInstall 'logs\chocolatey.log'
 if (Test-Path $chocoLog) { Copy-Item $chocoLog $OutputDir }
 
