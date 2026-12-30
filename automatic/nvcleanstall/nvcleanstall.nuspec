@@ -14,6 +14,7 @@
 ## Package notes
 
 * Installs the official program for all users, without prompts. It doesn't install or change any NVIDIA driver by itself.
+* TechPowerUp's direct download link doesn't accept Chocolatey's own user agent, so this package downloads the installer with the user agent of winget, which uses the same link. The checksum makes sure that it is the expected file.
 ]]></description>
     <summary>Customizes the NVIDIA driver package by leaving out components you don't need</summary>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/nvcleanstall</packageSourceUrl>

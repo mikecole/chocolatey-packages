@@ -10,6 +10,9 @@ $packageArgs = @{
   silentArgs     = "/install /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /LOG=`"$env:TEMP\nvcleanstall.$env:ChocolateyPackageVersion.log`""
   validExitCodes = @(0)
   softwareName   = 'NVCleanstall*'
+  # TechPowerUp keeps this direct link for package managers. It serves winget, but answers Chocolatey's own
+  # user agent with a 404.
+  options        = @{ Headers = @{ 'User-Agent' = 'winget-cli WindowsPackageManager/1.12.350 DesktopAppInstaller/Microsoft.DesktopAppInstaller v1.27.350.0' } }
 }
 
 Install-ChocolateyPackage @packageArgs
