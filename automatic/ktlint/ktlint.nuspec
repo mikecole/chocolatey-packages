@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>ktlint</id>
+    <version>2.0.0</version>
+    <title>ktlint Kotlin Linter</title>
+    <authors>Ktlint</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/ktlint/ktlint/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/ktlint/ktlint</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@d3b604ca74855ee3780a75fe0b34029112c5bc62/icons/ktlint.png</iconUrl>
+    <description><![CDATA[ktlint checks whether Kotlin code follows the usual style, and can format it. It works without any settings.
+
+* Follows the official Kotlin style, and also has one for Android
+* Fixes most problems by itself
+* Reads settings from an `.editorconfig` file
+* Can accept the problems that a project already has, and report only new ones
+* Writes reports as text, JSON, HTML, SARIF and Checkstyle files
+
+### Usage
+
+`ktlint` checks all Kotlin files in the current folder and below.
+
+`ktlint --format` also fixes them.
+
+`ktlint "src/**/*.kt" --reporter=html,output=report.html` checks only some files and writes a report.
+
+### Notes
+
+- It ends with an error code if it finds problems, so that a build can stop.
+- It needs Java. The package installs Java 21.
+]]></description>
+    <summary>Checks and formats Kotlin code.</summary>
+    <releaseNotes>https://github.com/ktlint/ktlint/releases/tag/2.0.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/ktlint</packageSourceUrl>
+    <copyright>Copyright (c) 2026 Ktlint, 2019-2026 Pinterest, Inc., 2016-2019 Stanley Shyiko</copyright>
+    <docsUrl>https://github.com/ktlint/ktlint/tree/master/documentation</docsUrl>
+    <bugTrackerUrl>https://github.com/ktlint/ktlint/issues</bugTrackerUrl>
+    <tags>ktlint kotlin linter formatter code-style developer-tools cli foss</tags>
+    <dependencies>
+      <dependency id="temurin21jre" version="21.0" />
+    </dependencies>
+  </metadata>
+</package>
