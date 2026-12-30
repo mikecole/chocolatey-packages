@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>popeye</id>
+    <version>0.22.1</version>
+    <title>Popeye Kubernetes Linter</title>
+    <authors>Fernand Galiana</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/derailed/popeye/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://popeyecli.io/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@de7080764087a99618ef0395a8cde3643edcb085/icons/popeye.png</iconUrl>
+    <description><![CDATA[Popeye looks through a running Kubernetes cluster and reports possible problems, with a score from A to F. It only reads, and changes nothing in the cluster.
+
+* Finds wrong settings, unused resources and missing limits
+* Compares the limits with what is really used, if the cluster has a metrics server
+* Makes reports as text, JSON, YAML, HTML or JUnit
+* Can leave out what you don't want to see
+
+### Usage
+
+`popeye` checks the current cluster of kubectl.
+
+`popeye -A` checks all namespaces.
+
+`popeye --context my-cluster -n default` checks one namespace of another cluster.
+
+### Notes
+
+- It needs access to a cluster. It uses the same settings as kubectl, in `%USERPROFILE%\.kube\config`.
+]]></description>
+    <summary>Checks Kubernetes clusters for problems.</summary>
+    <releaseNotes>https://github.com/derailed/popeye/releases/tag/v0.22.1</releaseNotes>
+    <projectSourceUrl>https://github.com/derailed/popeye</projectSourceUrl>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/popeye</packageSourceUrl>
+    <copyright>Copyright (c) 2020 Imhotep Software LLC</copyright>
+    <docsUrl>https://github.com/derailed/popeye/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/derailed/popeye/issues</bugTrackerUrl>
+    <tags>popeye kubernetes k8s linter cluster sanitizer devops cli foss</tags>
+  </metadata>
+</package>
