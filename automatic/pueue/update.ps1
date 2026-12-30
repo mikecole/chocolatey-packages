@@ -4,10 +4,10 @@ Import-Module Chocolatey-AU
 function global:au_SearchReplace {
     @{
         'tools\ChocolateyInstall.ps1' = @{
-            "(?i)(^\s*url64bit\s*=\s*)('.*')"   = "`$1'$($Latest.URL64)'"
-            "(?i)(^\s*checksum64\s*=\s*)('.*')" = "`$1'$($Latest.Checksum64)'"
-            "(?i)(^\s*\`$daemonUrl\s*=\s*)('.*')"      = "`$1'$($Latest.URLDaemon)'"
-            "(?i)(^\s*\`$daemonChecksum\s*=\s*)('.*')" = "`$1'$($Latest.ChecksumDaemon)'"
+            "(?i)(^\s*url64bit\s*=\s*)'.*/pueue-[^/]*'"         = "`$1'$($Latest.URL64)'"
+            "(?i)(^\s*checksum64\s*=\s*)'.*'(\s*# command)" = "`$1'$($Latest.Checksum64)'`$2"
+            "(?i)(^\s*url64bit\s*=\s*)'.*/pueued-[^/]*'"        = "`$1'$($Latest.URLDaemon)'"
+            "(?i)(^\s*checksum64\s*=\s*)'.*'(\s*# daemon)"  = "`$1'$($Latest.ChecksumDaemon)'`$2"
         }
         'pueue.nuspec' = @{
             '(<releaseNotes>).*(</releaseNotes>)' = "`${1}$($Latest.ReleaseNotes)`$2"
