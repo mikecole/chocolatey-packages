@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>wealthfolio</id>
+    <version>3.14.1</version>
+    <title>Wealthfolio Portfolio Tracker</title>
+    <authors>Teymz Inc.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/wealthfolio/wealthfolio/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/wealthfolio/wealthfolio</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@d5a7ea1ccb4197ce101dc48ff2f3d82f18d2053f/icons/wealthfolio.png</iconUrl>
+    <description><![CDATA[Wealthfolio keeps track of your investments and savings. The data stays on your computer, and you don't need an account.
+
+* Shows the value and the profit of all your accounts in one place
+* Reads transactions from CSV files, or you enter them yourself
+* Compares your results with an index
+* Can include houses, vehicles, loans and other things that you own or owe
+* Has budgets, savings goals and a retirement plan
+* Works with several currencies
+
+### Notes
+
+- It gets prices from the internet, so it isn't fully offline.
+- Automatic connections to banks and brokers, and syncing between devices, are a paid extra. The app works without them.
+- It is installed only for the user who installs the package, and tells you about new versions itself.
+- Uninstalling it leaves your data in `%APPDATA%\com.teymz.wealthfolio`. Make a backup in the app before big changes.
+]]></description>
+    <summary>Keeps track of investments, on your own computer.</summary>
+    <releaseNotes>https://github.com/wealthfolio/wealthfolio/releases/tag/v3.14.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/wealthfolio</packageSourceUrl>
+    <copyright>Copyright (c) 2026 Teymz Inc.</copyright>
+    <docsUrl>https://github.com/wealthfolio/wealthfolio/tree/main/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/wealthfolio/wealthfolio/issues</bugTrackerUrl>
+    <tags>wealthfolio investments portfolio stocks finance net-worth budget tracker foss</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="100.0.1185.36" />
+    </dependencies>
+  </metadata>
+</package>
