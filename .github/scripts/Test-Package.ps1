@@ -262,6 +262,19 @@ function Start-InstalledApp([string[]] $ShortcutsBefore) {
     return $null
 }
 
+function Test-ConsoleProgram([string] $Path) {
+    # Whether an exe is a console program, from the subsystem in its header (3 is console, 2 is Windows)
+    try {
+        $stream = [IO.File]::Open($Path, 'Open', 'Read', 'ReadWrite, Delete')
+        try {
+            $reader = [IO.BinaryReader]::new($stream)
+            $stream.Position = 0x3C
+            $stream.Position = $reader.ReadInt32() + 0x5C
+            return $reader.ReadUInt16() -eq 3
+        } finally { $stream.Dispose() }
+    } catch { return $false }
+}
+
 function Remove-RunnerExtensions {
     # The preinstalled packages that depend on an extension have to go too, or Chocolatey can't
     # resolve their dependencies and refuses every install. choco uninstall would uninstall their
@@ -374,9 +387,19 @@ if ($null -eq $exitCode) {
         Save-Screenshot 'launched.png'
         $appProcesses = @(Get-Process | Where-Object { $_.Id -notin $beforeLaunch -and $_.Path -and $_.Path -notlike "$env:SystemRoot\*" })
         $appWindows = @($appProcesses | Where-Object { $_.MainWindowHandle -ne 0 })
+        if (-not $appWindows) {
+            # A script's window belongs to the program in the Windows folder that runs the script
+            $appWindows = @(Get-Process powershell, cmd, wscript, mshta -ErrorAction SilentlyContinue |
+                Where-Object { $_.Id -notin $beforeLaunch -and $_.MainWindowHandle -ne 0 -and $_.MainWindowTitle })
+        }
+        # A console app's window belongs to the terminal. An app with any other program in it should have its own
+        $programs = @($appProcesses | Where-Object { $_.ProcessName -notin 'OpenConsole', 'WindowsTerminal' })
+        $isConsoleApp = $programs -and -not ($programs | Where-Object { -not (Test-ConsoleProgram $_.Path) })
         if ($appWindows) {
             $titles = ($appWindows | ForEach-Object { "``$($_.ProcessName)`` ($($_.MainWindowTitle))" }) -join ', '
             Write-Summary "- Launched $launched; after $LaunchWaitSeconds s it shows: $titles. See launched.png."
+        } elseif ($isConsoleApp) {
+            Write-Summary "- Launched $launched; after $LaunchWaitSeconds s it is running as a console app: $((($programs | Select-Object -ExpandProperty ProcessName -Unique) | Sort-Object) -join ', '). See launched.png."
         } elseif ($appProcesses) {
             Write-Summary "- :warning: Launched $launched; after $LaunchWaitSeconds s it is running ($((($appProcesses | Select-Object -ExpandProperty ProcessName -Unique) | Sort-Object) -join ', ')) but shows no window. See launched.png."
         } else {
