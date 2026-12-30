@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>llama-swap</id>
+    <version>287.0</version>
+    <title>llama-swap Model Switcher</title>
+    <authors>Benson Wong</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/mostlygeek/llama-swap/blob/main/LICENSE.md</licenseUrl>
+    <projectUrl>https://llama-swap.ai/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@1ddad5247bdec958321ff2e1c0623b93e568786d/icons/llama-swap.png</iconUrl>
+    <description><![CDATA[llama-swap lets you use several local AI models with one address. When a program asks for a model, llama-swap starts the server for it, and stops the one before. So the models don't all have to fit into memory at the same time.
+
+* Works with llama.cpp, vLLM and other servers with an OpenAI or Anthropic API
+* Can keep several models running, or stop them after some time
+* Has a web page that shows the models, the activity and the logs
+
+### Usage
+
+Write down your models in a file, for example `config.yaml`:
+
+    models:
+      model1:
+        cmd: llama-server --port ${PORT} --model C:\models\model.gguf
+
+`llama-swap --config config.yaml --listen localhost:8080` starts it. The web page is at http://localhost:8080/ui.
+
+### Notes
+
+- It needs a server for the models, such as `llama-server` from the package `llama-cpp`. This package doesn't install one.
+- Without `--listen localhost:8080`, other computers in your network can reach it too.
+- It runs in the terminal, and doesn't start with Windows.
+- An upgrade or uninstall stops a running llama-swap.
+]]></description>
+    <summary>Switches between local AI models on demand.</summary>
+    <releaseNotes>https://github.com/mostlygeek/llama-swap/releases/tag/v287</releaseNotes>
+    <projectSourceUrl>https://github.com/mostlygeek/llama-swap</projectSourceUrl>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/llama-swap</packageSourceUrl>
+    <copyright>Copyright (c) 2024 Benson Wong</copyright>
+    <docsUrl>https://github.com/mostlygeek/llama-swap/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/mostlygeek/llama-swap/issues</bugTrackerUrl>
+    <tags>llama-swap llama.cpp llm ai proxy openai local-ai cli foss</tags>
+  </metadata>
+</package>
