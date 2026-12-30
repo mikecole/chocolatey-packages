@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>mcfly</id>
+    <version>0.9.4</version>
+    <title>McFly Shell History Search</title>
+    <authors>Andrew Cantino</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/cantino/mcfly/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/cantino/mcfly</projectUrl>
+    <description><![CDATA[McFly finds commands that you typed before. It replaces the history search of your shell on Ctrl+R, and puts the command that you probably want first.
+
+* Looks at the folder that you are in and at the commands that you typed before
+* Knows which commands failed, and shows them later in the list
+* Shows the results on the full screen while you type
+* Accepts `%` for any number of characters
+* Can delete a command from the history
+
+### Usage
+
+Add this line to your PowerShell 7 profile, which `notepad $PROFILE` opens, and then open a new terminal:
+
+`Invoke-Expression -Command $(mcfly init powershell | out-string)`
+
+After that, press Ctrl+R to search.
+
+### Notes
+
+- It needs PowerShell 7 or later, and not the Windows PowerShell that comes with Windows. The package `powershell-core` has it.
+- It keeps its own database next to the normal history, so you can stop using it at any time. Remove the line from your profile before you uninstall it.
+]]></description>
+    <summary>Finds earlier commands in your shell history.</summary>
+    <releaseNotes>https://github.com/cantino/mcfly/releases/tag/v0.9.4</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/mcfly</packageSourceUrl>
+    <copyright>Copyright (c) 2018 Andrew Cantino</copyright>
+    <docsUrl>https://github.com/cantino/mcfly/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/cantino/mcfly/issues</bugTrackerUrl>
+    <tags>mcfly shell history search powershell ctrl-r terminal cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
