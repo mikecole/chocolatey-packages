@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>detekt</id>
+    <version>1.23.8</version>
+    <title>detekt Kotlin Code Checker</title>
+    <authors>Artur Bosch, detekt contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/detekt/detekt/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/detekt/detekt</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@eb79fc660bcace4c1330d143760596b2a7bb46ae/icons/detekt.png</iconUrl>
+    <description><![CDATA[detekt checks Kotlin code, and points out code that is hard to read or probably wrong.
+
+* Has rules for complex code, naming, style, performance, coroutines and likely bugs
+* Lets you turn rules on and off, and change their limits
+* Can accept the problems that a project already has, and report only new ones
+* Writes reports as HTML, Markdown, XML and SARIF files
+* Can use extra rules from others
+
+### Usage
+
+`detekt --input src` checks the folder `src`.
+
+`detekt --input src --report html:report.html` also writes a report.
+
+`detekt --generate-config` writes a settings file with all rules. Use it with `--config`.
+
+### Notes
+
+- It ends with an error code if it finds problems, so that a build can stop.
+- It needs Java. The package installs Java 21.
+]]></description>
+    <summary>Finds problems in Kotlin code.</summary>
+    <releaseNotes>https://github.com/detekt/detekt/releases/tag/v1.23.8</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/detekt</packageSourceUrl>
+    <copyright>Copyright (c) detekt contributors</copyright>
+    <docsUrl>https://github.com/detekt/detekt/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/detekt/detekt/issues</bugTrackerUrl>
+    <tags>detekt kotlin static-analysis linter code-quality java developer-tools cli foss</tags>
+    <dependencies>
+      <dependency id="temurin21jre" version="21.0" />
+    </dependencies>
+  </metadata>
+</package>
