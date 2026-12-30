@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>openchamber</id>
+    <version>2.12.1</version>
+    <title>OpenChamber for Coding Agents</title>
+    <authors>Bohdan Triapitsyn</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/openchamber/openchamber/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/openchamber/openchamber</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9cc70dbf7acea00b7e4d2891637998805ffe9db6/icons/openchamber.png</iconUrl>
+    <description><![CDATA[OpenChamber is an app for working with AI agents that write code. It is built on OpenCode, and shows the work of several agents in one window.
+
+* Shows each change that an agent makes, and lets you review it line by line
+* Can give the same task to several AI models, and compare the results
+* Can work on a goal for longer without you
+* Works with GitHub issues and pull requests
+* Has a terminal and a preview for web pages
+* Can continue your work on another device
+
+### Notes
+
+- It needs an account or an API key of an AI provider, or a local model. The providers can charge for use.
+- **Security:** agents can change files and run commands on your computer. Check what they ask to do.
+- It is installed only for the user who installs the package, and updates itself.
+- OpenCode is included. The app also works with Claude Code, if you have that.
+- An upgrade or uninstall closes the app, and stops running agents.
+]]></description>
+    <summary>An app for working with AI coding agents.</summary>
+    <releaseNotes>https://github.com/openchamber/openchamber/releases/tag/v2.12.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/openchamber</packageSourceUrl>
+    <copyright>Copyright (c) 2025 Bohdan Triapitsyn</copyright>
+    <docsUrl>https://github.com/openchamber/openchamber/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/openchamber/openchamber/issues</bugTrackerUrl>
+    <tags>openchamber opencode ai agents coding assistant llm developer-tools gui foss</tags>
+  </metadata>
+</package>
