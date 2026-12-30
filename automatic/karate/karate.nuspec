@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>karate</id>
+    <version>2.1.5</version>
+    <title>Karate Test Automation</title>
+    <authors>Karate Labs</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/karatelabs/karate/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://karatelabs.io/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@461e371d1c94051d29254a82269144c93ecdddc6/icons/karate.png</iconUrl>
+    <description><![CDATA[Karate tests web APIs. You write tests in a language that is close to plain English, so you don't need to know Java.
+
+* Sends requests and compares the answers, with JSON and XML built in
+* Runs many tests at the same time
+* Makes a report as a web page
+* Can stand in for a server that isn't ready yet
+
+### Usage
+
+`karate run users.feature` runs the tests in a file, and puts the report in the folder `target`.
+
+`karate mock -m server.feature -p 8080` starts a stand-in for a server.
+
+`karate --help` shows all commands.
+
+### Notes
+
+- It uses Java 21, which is installed with it.
+]]></description>
+    <summary>Tests web APIs with files that are easy to read.</summary>
+    <releaseNotes>https://github.com/karatelabs/karate/releases/tag/v2.1.5</releaseNotes>
+    <projectSourceUrl>https://github.com/karatelabs/karate</projectSourceUrl>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/karate</packageSourceUrl>
+    <copyright>Copyright (c) 2025 Karate Labs</copyright>
+    <docsUrl>https://docs.karatelabs.io/</docsUrl>
+    <bugTrackerUrl>https://github.com/karatelabs/karate/issues</bugTrackerUrl>
+    <tags>karate api testing test-automation gherkin mock rest java cli foss</tags>
+    <dependencies>
+      <dependency id="temurin21jre" version="21.0" />
+    </dependencies>
+  </metadata>
+</package>
