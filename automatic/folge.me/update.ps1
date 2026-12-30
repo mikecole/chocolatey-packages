@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 Import-Module Chocolatey-AU
 
-$changelog = 'https://folge.me/changelog'
+$latestDownload = 'https://folge.me/get-windows-release'
 
 function global:au_SearchReplace {
     @{
@@ -13,12 +13,15 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $page = (Invoke-WebRequest $changelog -UseBasicParsing).Content
-    $versions = [regex]::Matches($page, '\bv(\d+\.\d+\.\d+)\b') | ForEach-Object { [version] $_.Groups[1].Value }
-    $version = $versions | Sort-Object -Descending | Select-Object -First 1
-    if (-not $version) { throw 'No version on the Folge changelog page' }
+    # The download link redirects to the setup. Its name can have a suffix after the version, as in Folge-2.0.0-52f23.exe
+    $request = [Net.WebRequest]::Create($latestDownload)
+    $request.AllowAutoRedirect = $false
+    $response = $request.GetResponse()
+    $url = $response.Headers['Location']
+    $response.Close()
+    if ($url -notmatch '/Folge-(\d+\.\d+\.\d+)(-[0-9a-z]+)?\.exe$') { throw "Unexpected download link: $url" }
 
-    @{ URL64 = "https://cdn.folge.me/Folge-$version.exe"; Version = "$version" }
+    @{ URL64 = $url; Version = $Matches[1] }
 }
 
 update -ChecksumFor 64

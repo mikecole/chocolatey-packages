@@ -3,8 +3,8 @@ $ErrorActionPreference = 'Stop'
 $packageArgs = @{
   packageName    = 'folge.me'
   fileType       = 'exe'
-  url64bit       = 'https://cdn.folge.me/Folge-1.42.0.exe'
-  checksum64     = 'b86a73b878bc5b702bc51d068ab63d1b3518905798c8bf33a3a2b5a8c6d5358b'
+  url64bit       = 'https://cdn.folge.me/Folge-2.0.0-52f23.exe'
+  checksum64     = '9420679b90ad7dd691b7069bd72fb559153f98b9f7cf0a3db2869f623ab3410c'
   checksumType64 = 'sha256'
   # /allusers: it would otherwise install for the current user only
   silentArgs     = '/allusers /S'
