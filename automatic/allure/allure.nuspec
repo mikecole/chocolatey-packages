@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>allure</id>
+    <version>2.46.2</version>
+    <title>Allure Report 2</title>
+    <authors>Qameta Software</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/allure-framework/allure2/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://allurereport.org/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@e1595c1b87ff633adeef43b9819578ad190b724a/icons/allure.png</iconUrl>
+    <description><![CDATA[Allure Report makes a web page out of the results of automatic tests. It shows what was tested, what failed and why.
+
+* Works with test tools for Java, JavaScript, Python, C#, PHP, Go and others
+* Shows charts, a timeline and the steps of each test
+* Shows screenshots and logs that the tests have saved
+* Compares results with those of earlier runs
+
+### Usage
+
+`allure serve allure-results` makes a report of the results in that folder, and opens it in the browser.
+
+`allure generate allure-results -o allure-report --clean` saves the report in a folder.
+
+`allure open allure-report` opens a saved report.
+
+### Notes
+
+- Your test tool needs an Allure adapter, which writes the results. The documentation lists them.
+- It uses Java 21, which is installed with it, or the Java in `JAVA_HOME` if that is set.
+]]></description>
+    <summary>Makes clear reports of test results.</summary>
+    <releaseNotes>https://github.com/allure-framework/allure2/releases/tag/2.46.2</releaseNotes>
+    <projectSourceUrl>https://github.com/allure-framework/allure2</projectSourceUrl>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/allure</packageSourceUrl>
+    <copyright>Copyright (c) Qameta Software Inc.</copyright>
+    <docsUrl>https://allurereport.org/docs/v2/</docsUrl>
+    <bugTrackerUrl>https://github.com/allure-framework/allure2/issues</bugTrackerUrl>
+    <tags>allure test-report testing junit pytest qa java cli foss</tags>
+    <dependencies>
+      <dependency id="temurin21jre" version="21.0" />
+    </dependencies>
+  </metadata>
+</package>
