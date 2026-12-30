@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>pueue</id>
+    <version>4.0.5</version>
+    <title>Pueue Task Manager</title>
+    <authors>Arne Beer</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Nukesor/pueue/blob/main/LICENSE.MIT</licenseUrl>
+    <projectUrl>https://github.com/Nukesor/pueue</projectUrl>
+    <description><![CDATA[Pueue runs commands in the background, one after the other or several at once. That is useful for commands that take a long time, such as copying or converting many files. They keep running when you close the terminal.
+
+* Adds commands to a queue at any time
+* Runs as many at once as you like
+* Pauses, continues, restarts and stops them
+* Starts a command at a set time, or after another one
+* Keeps the output of each command
+
+### Usage
+
+`pueued -d` starts the background program. Do that first.
+
+`pueue add -- ping -n 20 localhost` adds a command.
+
+`pueue status` shows the queue.
+
+`pueue log 0` shows the output of the first command.
+
+### Notes
+
+- Commands run in PowerShell.
+- The background program doesn't start with Windows.
+- An upgrade or uninstall stops the background program, and the commands that it is running.
+- Uninstalling it leaves the queue and settings in `%APPDATA%\pueue` and `%LOCALAPPDATA%\pueue`.
+]]></description>
+    <summary>Runs long commands one after the other, in the background.</summary>
+    <releaseNotes>https://github.com/Nukesor/pueue/releases/tag/v4.0.5</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/pueue</packageSourceUrl>
+    <copyright>Copyright (c) 2018 Arne Beer</copyright>
+    <docsUrl>https://github.com/Nukesor/pueue/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/Nukesor/pueue/issues</bugTrackerUrl>
+    <tags>pueue task queue background commands daemon rust terminal cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
