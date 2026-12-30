@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>pgroll</id>
+    <version>0.16.3</version>
+    <title>pgroll PostgreSQL Migrations</title>
+    <authors>Xata</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/xataio/pgroll/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/xataio/pgroll</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@26ffbd583c21a4646885aeab2ddfdd6eccc67a31/icons/pgroll.png</iconUrl>
+    <description><![CDATA[pgroll changes the structure of a PostgreSQL database while programs keep using it. The old and the new structure work at the same time until you finish the change.
+
+* Doesn't lock the database for long
+* Fills new columns with data by itself
+* Can undo a change at once while it isn't finished
+* Works with databases that already exist
+* Works with PostgreSQL 14 and later, also on Amazon RDS and Aurora
+
+### Usage
+
+Set the address of the database in `PGROLL_PG_URL`, or give it with `--postgres-url`.
+
+`pgroll init` prepares the database.
+
+`pgroll start 01_users.yaml` starts a change that a file describes.
+
+`pgroll complete` finishes it, and `pgroll rollback` undoes it.
+
+### Notes
+
+- Programs choose the old or the new structure with the setting `search_path`. The documentation explains this.
+- Test a change with a copy of your database first.
+]]></description>
+    <summary>Changes PostgreSQL databases without downtime.</summary>
+    <releaseNotes>https://github.com/xataio/pgroll/releases/tag/v0.16.3</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/pgroll</packageSourceUrl>
+    <copyright>Copyright (c) Xata</copyright>
+    <docsUrl>https://github.com/xataio/pgroll/tree/main/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/xataio/pgroll/issues</bugTrackerUrl>
+    <tags>pgroll postgresql postgres database migrations schema zero-downtime cli foss</tags>
+  </metadata>
+</package>
