@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>dbmate</id>
+    <version>2.39.0</version>
+    <title>Dbmate Database Migrations</title>
+    <authors>Adrian Macneil</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/amacneil/dbmate/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/amacneil/dbmate</projectUrl>
+    <description><![CDATA[dbmate changes the structure of a database step by step, so that all developers and servers of a project have the same one.
+
+* Works with PostgreSQL, MySQL, MariaDB, SQLite and ClickHouse
+* Uses plain SQL files for the changes, and works with any programming language
+* Can undo the last change
+* Can create and delete the database
+* Writes the current structure to a `schema.sql` file
+
+### Usage
+
+Set the address of the database first, for example in a file named `.env`: `DATABASE_URL="sqlite:db/app.sqlite3"`
+
+`dbmate new create_users` makes a new file for a change. Write the SQL commands into it.
+
+`dbmate up` creates the database if needed, and applies all new changes.
+
+`dbmate rollback` undoes the last change.
+
+`dbmate status` shows which changes are applied.
+
+### Notes
+
+- To write `schema.sql`, it needs the program of your database, such as `pg_dump`, `mysqldump` or `sqlite3`. `--no-dump-schema` skips that.
+- `dbmate drop` deletes the whole database.
+]]></description>
+    <summary>Keeps the structure of a database up to date.</summary>
+    <releaseNotes>https://github.com/amacneil/dbmate/releases/tag/v2.39.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/dbmate</packageSourceUrl>
+    <copyright>Copyright (c) Adrian Macneil</copyright>
+    <docsUrl>https://github.com/amacneil/dbmate/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/amacneil/dbmate/issues</bugTrackerUrl>
+    <tags>dbmate database migrations sql postgresql mysql sqlite clickhouse developer-tools cli foss</tags>
+  </metadata>
+</package>
