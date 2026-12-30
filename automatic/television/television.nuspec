@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>television</id>
+    <version>0.15.9</version>
+    <title>Television Fuzzy Finder</title>
+    <authors>Alexandre Pasmantier</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/alexpasmantier/television/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/alexpasmantier/television</projectUrl>
+    <description><![CDATA[Television finds things in the terminal while you type a part of the name. It searches files, but also the text in files, Git repositories, environment variables and others. Each of these is a "channel", and you can add your own.
+
+* Shows a preview of what is selected
+* Understands typing mistakes and parts of words
+* Has themes and your own keys
+* Gives the result to other programs
+
+### Usage
+
+`tv` searches the files in the current folder.
+
+`tv update-channels` downloads more channels, and `tv list-channels` shows them.
+
+`tv text` searches the text in files.
+
+Press Ctrl+H for the keys, and Esc to quit.
+
+### Notes
+
+- `fd` and `bat` are installed with it, because searching files needs them. Some channels need more, such as `ripgrep` for `tv text`, or `git`. Both are on Chocolatey.
+- Uninstalling it leaves your settings in `%LOCALAPPDATA%\television`.
+]]></description>
+    <summary>Finds files, text and more in the terminal while you type.</summary>
+    <releaseNotes>https://github.com/alexpasmantier/television/releases/tag/0.15.9</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/television</packageSourceUrl>
+    <copyright>Copyright (c) 2024 Alexandre Pasmantier</copyright>
+    <docsUrl>https://alexpasmantier.github.io/television/</docsUrl>
+    <bugTrackerUrl>https://github.com/alexpasmantier/television/issues</bugTrackerUrl>
+    <tags>television tv fuzzy-finder search files terminal rust cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+      <dependency id="fd" version="8.0" />
+      <dependency id="bat" version="0.20" />
+    </dependencies>
+  </metadata>
+</package>
