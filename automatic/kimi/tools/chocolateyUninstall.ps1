@@ -29,3 +29,6 @@ if ($running) {
 Uninstall-ChocolateyPackage -PackageName 'kimi' -FileType 'exe' -SilentArgs "$scope /S" -ValidExitCodes @(0) -File $uninstaller
 for ($i = 0; $i -lt 180 -and ((Test-Path -LiteralPath $uninstaller) -or (Test-Path -LiteralPath $key)); $i++) { Start-Sleep -Seconds 1 }
 if (Test-Path -LiteralPath $uninstaller) { throw "The Kimi uninstaller did not finish: $uninstaller is still there" }
+
+# The installer keeps a copy of itself there for updates, and the uninstaller leaves it behind
+Remove-Item "$env:LOCALAPPDATA\kimi-desktop-updater" -Recurse -Force -ErrorAction SilentlyContinue
