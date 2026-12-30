@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>logitech-onboard-memory-manager</id>
+    <version>2.7.4428</version>
+    <title>Logitech Onboard Memory Manager</title>
+    <authors>Logitech</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.logitech.com/en-us/legal/eula</licenseUrl>
+    <projectUrl>https://support.logi.com/hc/en-us/articles/360059641133-Onboard-Memory-Manager</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@01bdb15171c7147723b3075d7ee1647a95e70d52/icons/logitech-onboard-memory-manager.png</iconUrl>
+    <description><![CDATA[Logitech Onboard Memory Manager changes the settings that a Logitech G gaming mouse keeps in its own memory. The mouse then uses them on every computer, without Logitech G HUB running.
+
+* Shows and edits the profiles stored in the mouse
+* Sets sensitivity (DPI) and report rate
+* Assigns the buttons
+
+### Notes
+
+- It works only with mice that have onboard memory. Logitech's page lists them.
+- Close Logitech G HUB before you use it, so that only one of them changes the mouse.
+- It is a single program that needs no setup. This package adds a Start menu shortcut for it.
+]]></description>
+    <summary>Changes the settings stored in a Logitech G mouse, without G HUB.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/logitech-onboard-memory-manager</packageSourceUrl>
+    <copyright>Copyright (c) Logitech, Inc 2026</copyright>
+    <docsUrl>https://support.logi.com/hc/en-us/articles/360059641133-Onboard-Memory-Manager</docsUrl>
+    <tags>logitech-onboard-memory-manager logitech logitech-g mouse dpi gaming onboard-memory omm freeware</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
