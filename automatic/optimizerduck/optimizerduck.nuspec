@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <licenseUrl>https://github.com/itsfatduck/optimizerDuck/blob/master/LICENSE</licenseUrl>
     <projectUrl>https://github.com/itsfatduck/optimizerDuck</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@36041ee0e2c16e42a17f8ea7cbd425981e9cd786/icons/optimizerduck.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@fae835dc02f9b19b8c61d958025dea6be85c9145/icons/optimizerduck.png</iconUrl>
     <description><![CDATA[optimizerDuck collects Windows settings for performance and privacy in one app. For each change, it explains what it does and how risky it is before you apply it.
 
 * Turns off telemetry, advertising and AI features of Windows
