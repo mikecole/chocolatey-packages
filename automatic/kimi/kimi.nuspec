@@ -24,7 +24,7 @@
 - The app installs for the current user only.
 - The app updates itself. The package leaves a newer version alone.
 - Kimi Code is another app, which this package doesn't install.
-- Uninstalling it leaves your settings in your user profile.
+- Uninstalling it leaves your settings and data in `%APPDATA%\kimi-desktop`, `%USERPROFILE%\.kimi-work` and `%USERPROFILE%\.kimi-webbridge`.
 ]]></description>
     <summary>The desktop app of the AI assistant Kimi.</summary>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/kimi</packageSourceUrl>
