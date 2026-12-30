@@ -1,0 +1,2 @@
+# These have to stay byte for byte as published, to match the checksums in VERIFICATION.txt
+automatic/betterfox/tools/*.user.js -text
