@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>perfetto</id>
+    <version>60.0</version>
+    <title>Perfetto Trace Tools</title>
+    <authors>Google</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/google/perfetto/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://perfetto.dev/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f6d4cc720b54e788e542c8a4592049a63faf22df/icons/perfetto.png</iconUrl>
+    <description><![CDATA[Perfetto helps to find out why programs are slow. It works with traces, which are recordings of what programs and the system did at each moment. This package has its programs for the terminal.
+
+* `trace_processor_shell` answers questions about a trace, written in SQL
+* `traceconv` converts traces to other formats
+* `perfetto` and `traced` record traces of programs that use the Perfetto SDK
+
+### Usage
+
+`trace_processor_shell trace.pftrace` opens a trace. Type for example `select name, dur from slice order by dur desc limit 10;`.
+
+`trace_processor_shell -D trace.pftrace` makes the trace available to the website https://ui.perfetto.dev, which shows it as a timeline. That is quicker for large files.
+
+`traceconv json trace.pftrace trace.json` converts a trace.
+
+### Notes
+
+- It reads traces from Android, Linux, Chrome and others. On Windows, it only records programs that use the Perfetto SDK.
+- The package leaves out the debug files (.pdb) of the download, because they take up about 400 MB.
+]]></description>
+    <summary>Records and analyzes traces, to find out why programs are slow.</summary>
+    <releaseNotes>https://github.com/google/perfetto/releases/tag/v60.0</releaseNotes>
+    <projectSourceUrl>https://github.com/google/perfetto</projectSourceUrl>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/perfetto</packageSourceUrl>
+    <copyright>Copyright (c) The Android Open Source Project</copyright>
+    <docsUrl>https://perfetto.dev/docs/</docsUrl>
+    <bugTrackerUrl>https://github.com/google/perfetto/issues</bugTrackerUrl>
+    <tags>perfetto trace profiling performance android chrome sql cli foss</tags>
+  </metadata>
+</package>
