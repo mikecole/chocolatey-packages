@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>b3sum</id>
+    <version>1.8.9</version>
+    <title>BLAKE3 Checksum Tool</title>
+    <authors>Jack O'Connor, Samuel Neves, Jean-Philippe Aumasson, Zooko Wilcox-O'Hearn</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/BLAKE3-team/BLAKE3/blob/master/LICENSE_A2</licenseUrl>
+    <projectUrl>https://github.com/BLAKE3-team/BLAKE3</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@359ecc8946ac7f792fbff5000f7b0be9f798522e/icons/b3sum.png</iconUrl>
+    <description><![CDATA[b3sum calculates checksums of files with BLAKE3. With a checksum, you can find out whether a file was changed or damaged. BLAKE3 is much quicker than SHA-256 and MD5, above all with large files.
+
+* Uses all processor cores
+* Checks files against a list of checksums
+* Can make longer checksums, and checksums with a key
+
+### Usage
+
+`b3sum file.iso` shows the checksum of a file.
+
+`b3sum *.iso > checksums.txt` saves the checksums of several files. In PowerShell 5, use `b3sum *.iso | Out-File checksums.txt -Encoding ascii`.
+
+`b3sum --check checksums.txt` checks the files.
+]]></description>
+    <summary>Calculates and checks BLAKE3 checksums of files.</summary>
+    <releaseNotes>https://github.com/BLAKE3-team/BLAKE3/releases/tag/1.8.9</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/b3sum</packageSourceUrl>
+    <copyright>Copyright (c) The BLAKE3 team</copyright>
+    <docsUrl>https://github.com/BLAKE3-team/BLAKE3/blob/master/b3sum/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/BLAKE3-team/BLAKE3/issues</bugTrackerUrl>
+    <tags>b3sum blake3 checksum hash verify integrity rust cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
