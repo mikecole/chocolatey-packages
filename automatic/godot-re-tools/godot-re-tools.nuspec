@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>godot-re-tools</id>
+    <version>2.7.4</version>
+    <title>Godot RE Tools (GDRE)</title>
+    <authors>GDRE Tools contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/GDRETools/gdsdecomp/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/GDRETools/gdsdecomp</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@6bf99eb343257435597d595f0164fcd7a9335a92/icons/godot-re-tools.png</iconUrl>
+    <description><![CDATA[Godot RE Tools turns a finished Godot game back into a project that you can open in the Godot editor. That is useful when you have lost the project of your own game, or for making mods.
+
+* Reads PCK, EXE and APK files of Godot 2, 3 and 4
+* Turns compiled GDScript back into readable code
+* Turns pictures, sounds and scenes back into their original formats
+* Opens, makes and changes PCK files
+
+### Usage
+
+Open Godot RE Tools in the Start menu, and drop the game's EXE or PCK file onto the window.
+
+`gdre_tools --headless --recover=game.exe --output=project` does the same in the terminal.
+
+`gdre_tools --headless --help` shows all options.
+
+### Notes
+
+- **Respect the copyright of games that aren't yours.** Being able to open a game doesn't give you the right to publish its content.
+- It doesn't belong to the Godot project.
+]]></description>
+    <summary>Gets the project back out of games made with Godot.</summary>
+    <releaseNotes>https://github.com/GDRETools/gdsdecomp/releases/tag/v2.7.4</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/godot-re-tools</packageSourceUrl>
+    <copyright>Copyright (c) 2019 bruvzg and contributors</copyright>
+    <docsUrl>https://github.com/GDRETools/gdsdecomp/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/GDRETools/gdsdecomp/issues</bugTrackerUrl>
+    <tags>godot-re-tools gdre gdsdecomp godot decompiler gdscript pck modding foss</tags>
+  </metadata>
+</package>
