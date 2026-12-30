@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>ncspot</id>
+    <version>1.5.1</version>
+    <title>ncspot Terminal Client for Spotify</title>
+    <authors>Henrik Friedrichsen</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/hrkfdn/ncspot/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/hrkfdn/ncspot</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@bfbe2067091b6b542430eb8b6078a2f942f25c44/icons/ncspot.png</iconUrl>
+    <description><![CDATA[ncspot plays music from Spotify in the terminal. It needs far less memory than Spotify's own app.
+
+* Has your playlists, albums, artists, podcasts and saved songs
+* Searches for songs, albums, artists and playlists
+* Works with the keyboard, with keys like in Vim, and with the mouse
+* Has themes and a settings file
+
+### Usage
+
+`ncspot` starts it. On the first start, it opens a Spotify page in your browser for signing in.
+
+Press F1 for the queue, F2 for the search and F3 for your library. Enter plays a song, Shift+P pauses, `?` shows all keys and `q` quits.
+
+### Notes
+
+- **It needs Spotify Premium.** It doesn't work with a free account.
+- It isn't made by Spotify.
+- Uninstalling it leaves its settings and saved login in your user folder. Use `:logout` in ncspot first to remove the login.
+]]></description>
+    <summary>Plays music from Spotify in the terminal.</summary>
+    <releaseNotes>https://github.com/hrkfdn/ncspot/releases/tag/v1.5.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/ncspot</packageSourceUrl>
+    <copyright>Copyright (c) 2019 Henrik Friedrichsen</copyright>
+    <docsUrl>https://github.com/hrkfdn/ncspot/blob/main/doc/users.md</docsUrl>
+    <bugTrackerUrl>https://github.com/hrkfdn/ncspot/issues</bugTrackerUrl>
+    <tags>ncspot spotify music player terminal tui streaming vim foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
