@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>wikijs</id>
+    <version>3.14.0</version>
+    <title>Wiki.js</title>
+    <authors>Nicolas Giard, requarks.io</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/requarks/wiki/blob/scarlett/LICENSE</licenseUrl>
+    <projectUrl>https://js.wiki/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@83a187bf6c7f7d592d3589604f38d55d44b34118/icons/wikijs.png</iconUrl>
+    <description><![CDATA[Wiki.js is a wiki that you run yourself and use in the browser, for your own notes or together with a team.
+
+## Requirements
+
+**This package installs only Wiki.js itself. It doesn't work until you have set up a database.**
+
+* **PostgreSQL 17 or later**, on this computer or another one, with an empty database for the wiki and a user that can create tables in it. It needs the extensions `ltree` and `pg_trgm`, which normally come with PostgreSQL. This package doesn't install it. It is on Chocolatey too, for example as `postgresql17`.
+* **Node.js 26 or later.** It is installed as a dependency.
+* **Internet access during the installation.** The package downloads the Node.js libraries that Wiki.js needs from npm, which can take several minutes. They use about 200 MB.
+
+## Getting started
+
+1. Create a PostgreSQL database, for example with `createdb -U postgres wiki`.
+2. Enter the host, user, password and name of the database under `db:` in `C:\ProgramData\Wiki.js\config.yml`.
+3. Open a new command prompt and run `wikijs`. Wiki.js runs until you close that window.
+4. Open http://localhost:3000 and sign in as `admin@example.com` with the password `12345678`. Wiki.js asks you to change it. To use your own email address, run `set ADMIN_EMAIL=you@example.com` before the first `wikijs`.
+
+## Package notes
+
+* **Only this computer can open the wiki at first,** because a new wiki has a well-known password. Once you have changed it, set `bindIP: 0.0.0.0` in `config.yml` to let other computers in.
+* This package doesn't add a Windows service, so Wiki.js doesn't start with Windows.
+* Only administrators and the user who installs the package can read `config.yml`, because it has the database password in it. For the same reason, only they can run `wikijs`.
+* An upgrade stops Wiki.js if it is running, and keeps your configuration. Wiki.js then updates its database the next time it starts, so back up the database first.
+* Uninstalling keeps the database, and also your configuration if you have changed it.
+]]></description>
+    <summary>A wiki that you run yourself. Needs a PostgreSQL database.</summary>
+    <releaseNotes>https://github.com/requarks/wiki/releases/tag/3.14.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/wikijs</packageSourceUrl>
+    <projectSourceUrl>https://github.com/requarks/wiki</projectSourceUrl>
+    <docsUrl>https://docs.js.wiki/setup/installation</docsUrl>
+    <bugTrackerUrl>https://github.com/requarks/wiki/issues</bugTrackerUrl>
+    <tags>wikijs wiki.js wiki requarks documentation knowledge-base self-hosted server nodejs postgresql admin</tags>
+    <dependencies>
+      <dependency id="nodejs" version="26.0.0" />
+    </dependencies>
+  </metadata>
+</package>
