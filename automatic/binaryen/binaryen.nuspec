@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>binaryen</id>
+    <version>134.0.1</version>
+    <title>Binaryen WebAssembly Tools</title>
+    <authors>WebAssembly Community Group</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/WebAssembly/binaryen/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/WebAssembly/binaryen</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f3a391ca8196da4fe11e445ccc9a2e04be5611cb/icons/binaryen.png</iconUrl>
+    <description><![CDATA[Binaryen is a set of tools for WebAssembly files. The best known one is `wasm-opt`, which makes them smaller and faster.
+
+* `wasm-opt` optimizes a file, and can show statistics about it
+* `wasm-as` and `wasm-dis` convert between the text and the binary format
+* `wasm2js` turns WebAssembly into JavaScript
+* `wasm-merge` and `wasm-split` join files, or split one into two
+* `wasm-metadce`, `wasm-reduce` and others remove unused code or help to find bugs
+
+### Usage
+
+`wasm-opt -O3 input.wasm -o output.wasm` makes a file faster.
+
+`wasm-opt -Oz input.wasm -o output.wasm` makes it as small as possible.
+
+`wasm-dis input.wasm -o output.wat` shows a file as text.
+
+### Notes
+
+- Binaryen's version numbers can have a letter at the end. This package has version 134.0.1 for Binaryen 134.a, and 134.0.0 stands for 134.
+- The test programs of Binaryen are in the package folder, but they aren't available as commands.
+]]></description>
+    <summary>Makes WebAssembly files smaller and faster.</summary>
+    <releaseNotes>https://github.com/WebAssembly/binaryen/releases/tag/version_134.a</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/binaryen</packageSourceUrl>
+    <copyright>Copyright (c) WebAssembly Community Group participants</copyright>
+    <docsUrl>https://github.com/WebAssembly/binaryen/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/WebAssembly/binaryen/issues</bugTrackerUrl>
+    <tags>binaryen webassembly wasm wasm-opt optimizer compiler developer-tools cli foss</tags>
+  </metadata>
+</package>
