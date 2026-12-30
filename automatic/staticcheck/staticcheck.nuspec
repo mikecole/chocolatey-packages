@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>staticcheck</id>
+    <version>2026.2.2</version>
+    <title>Staticcheck Go Linter</title>
+    <authors>Dominik Honnef</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/dominikh/go-tools/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/dominikh/go-tools</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@83fc8e22e83fe183caff5fb4eee4b4a5af0db9bc/icons/staticcheck.png</iconUrl>
+    <description><![CDATA[Staticcheck checks Go code, and finds bugs that the compiler doesn't see.
+
+* Finds bugs, slow code and code that is never used
+* Suggests simpler ways to write something
+* Checks style rules, if you turn them on
+* Explains each check
+* Writes results as text, JSON or SARIF
+
+### Usage
+
+Run these in the folder of a Go module:
+
+`staticcheck ./...` checks the whole module.
+
+`staticcheck -explain SA5009` explains a check.
+
+`staticcheck -checks "all" ./...` turns on all checks.
+
+### Notes
+
+- It uses Go to load your code, so the package installs Go too.
+- To skip a line, write `//lint:ignore SA1019 reason` above it.
+]]></description>
+    <summary>Finds bugs and slow code in Go programs.</summary>
+    <releaseNotes>https://github.com/dominikh/go-tools/releases/tag/2026.2.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/staticcheck</packageSourceUrl>
+    <copyright>Copyright (c) 2016 Dominik Honnef</copyright>
+    <docsUrl>https://github.com/dominikh/go-tools/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/dominikh/go-tools/issues</bugTrackerUrl>
+    <tags>staticcheck golang linter static-analysis code-quality developer-tools cli foss</tags>
+    <dependencies>
+      <dependency id="golang" version="1.24.0" />
+    </dependencies>
+  </metadata>
+</package>
