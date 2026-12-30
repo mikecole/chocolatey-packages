@@ -25,12 +25,13 @@
 
 1. Create a PostgreSQL database, for example with `createdb -U postgres wiki`.
 2. Enter the host, user, password and name of the database under `db:` in `C:\ProgramData\Wiki.js\config.yml`.
-3. Open a new command prompt and run `wikijs`. Wiki.js runs until you close that window.
-4. Open http://localhost:3000 and sign in as `admin@example.com` with the password `12345678`. Wiki.js asks you to change it. To use your own email address, run `set ADMIN_EMAIL=you@example.com` before the first `wikijs`.
+3. Open a new command prompt. Choose the sign-in details of the administrator with `set ADMIN_EMAIL=<your email address>` and `set ADMIN_PASS=<a password>`. They only count the first time Wiki.js starts with an empty database. Without them, Wiki.js uses a well-known password, and shows it with the address to sign in with when it starts.
+4. Run `wikijs` in the same window. Wiki.js runs until you close that window.
+5. Open `localhost:3000` in your browser and sign in.
 
 ## Package notes
 
-* **Only this computer can open the wiki at first,** because a new wiki has a well-known password. Once you have changed it, set `bindIP: 0.0.0.0` in `config.yml` to let other computers in.
+* **Only this computer can open the wiki at first,** because a new wiki can have a well-known password. Once it has your own password, set `bindIP: 0.0.0.0` in `config.yml` to let other computers in.
 * This package doesn't add a Windows service, so Wiki.js doesn't start with Windows.
 * Only administrators and the user who installs the package can read `config.yml`, because it has the database password in it. For the same reason, only they can run `wikijs`.
 * An upgrade stops Wiki.js if it is running, and keeps your configuration. Wiki.js then updates its database the next time it starts, so back up the database first.
