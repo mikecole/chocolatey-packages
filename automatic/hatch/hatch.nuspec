@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>hatch</id>
+    <version>1.18.2</version>
+    <title>Hatch Python Project Manager</title>
+    <authors>Ofek Lev</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/pypa/hatch/blob/master/LICENSE.txt</licenseUrl>
+    <projectUrl>https://github.com/pypa/hatch</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@356963e12eefa867b27493fd486e2e4e019e491e/icons/hatch.png</iconUrl>
+    <description><![CDATA[Hatch helps with Python projects, from the first file to the release on PyPI.
+
+* Creates new projects with a sensible structure
+* Makes and updates virtual environments by itself
+* Installs different Python versions
+* Runs tests, also with several Python versions
+* Formats and checks code
+* Builds packages and publishes them
+
+### Usage
+
+`hatch new my-project` creates a project.
+
+`hatch run python` starts Python in the environment of the project.
+
+`hatch test` runs the tests, and `hatch fmt` formats and checks the code.
+
+`hatch build` builds the package, and `hatch publish` uploads it.
+
+### Notes
+
+- The first start downloads the main part of Hatch with its own Python, so it takes longer and needs the internet. You don't need to install Python yourself.
+- An uninstall leaves that part and your environments in `%LOCALAPPDATA%`. Run `hatch self remove` and `hatch env prune` before the uninstall to remove them.
+]]></description>
+    <summary>Creates, tests, builds and publishes Python projects.</summary>
+    <releaseNotes>https://github.com/pypa/hatch/releases/tag/hatch-v1.18.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/hatch</packageSourceUrl>
+    <copyright>Copyright (c) 2017-present Ofek Lev</copyright>
+    <docsUrl>https://github.com/pypa/hatch/tree/master/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/pypa/hatch/issues</bugTrackerUrl>
+    <tags>hatch python project-manager packaging build virtualenv pypi developer-tools cli foss</tags>
+  </metadata>
+</package>
