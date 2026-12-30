@@ -189,8 +189,10 @@ function Get-Leftovers($Before) {
         if ($programs) { $problems += "folder ``$folder`` with $($programs.Count) program file(s), e.g. $($programs[0].Name)" }
         else { $warnings += "folder ``$folder`` ($($files.Count) files, no programs)" }
     }
-    $warnings += @($now.Data | Where-Object { $_ -notin $Before.Data -and $_ -notin $now.Folders } | ForEach-Object { "data folder ``$_``" })
-    $added = @($now.Registrations | Where-Object { -not $Before.Registrations.Contains($_) } | Sort-Object)
+    # Windows' own apps register themselves on the runner during a test, and its Firefox adds its folders
+    $noise = '\\Classes\\(AppX|\.all(\\|$)|windowsdefender$)|RegisteredApplications : AppX|OpenWithProgids : AppX'
+    $warnings += @($now.Data | Where-Object { $_ -notin $Before.Data -and $_ -notin $now.Folders -and $_ -notmatch '\\AppData\\\w+\\Mozilla$' } | ForEach-Object { "data folder ``$_``" })
+    $added = @($now.Registrations | Where-Object { -not $Before.Registrations.Contains($_) -and $_ -notmatch $noise } | Sort-Object)
     $warnings += @($added | Select-Object -First 40 | ForEach-Object { "``$_``" })
     if ($added.Count -gt 40) { $warnings += "$($added.Count - 40) more registrations" }
     @{ Problems = $problems; Warnings = $warnings }
