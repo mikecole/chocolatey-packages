@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>impactor</id>
+    <version>2.7.3</version>
+    <title>Impactor (PlumeImpactor)</title>
+    <authors>claration</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/claration/Impactor/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/claration/Impactor</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@fe4e19c86fc64150effa29725f7bb833f7e792d8/icons/impactor.png</iconUrl>
+    <description><![CDATA[Impactor is an app for sideloading apps to iPhone, iPad and Apple TV. Give it an IPA file, and it signs the app with your Apple ID and installs it on your device.
+
+* Installs IPA files over USB
+* Signs apps with your Apple ID
+* Can change the name, version and bundle ID of an app before installing it
+* Can add tweaks and libraries to an app
+
+### Notes
+
+- To talk to your device, Windows needs Apple's device support, which comes with [iTunes](https://community.chocolatey.org/packages/itunes). This package doesn't install it.
+- You sign in with an Apple ID. Apps signed with a free Apple ID stop working after 7 days.
+- Uninstalling the package keeps your settings.
+]]></description>
+    <summary>Sideloads apps to iPhone, iPad and Apple TV.</summary>
+    <releaseNotes>https://github.com/claration/Impactor/releases/tag/v2.7.3</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/impactor</packageSourceUrl>
+    <copyright>Copyright 2025 Samara M</copyright>
+    <docsUrl>https://github.com/claration/Impactor#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/claration/Impactor/issues</bugTrackerUrl>
+    <tags>impactor plumeimpactor sideload sideloading ios ipa iphone ipad foss</tags>
+  </metadata>
+</package>
