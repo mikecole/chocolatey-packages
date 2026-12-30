@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>wasm-pack</id>
+    <version>0.15.2</version>
+    <title>wasm-pack for Rust</title>
+    <authors>Ashley Williams, Jesper Hakansson</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/wasm-bindgen/wasm-pack/blob/master/LICENSE-MIT</licenseUrl>
+    <projectUrl>https://github.com/wasm-bindgen/wasm-pack</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@fea9221f0120d5c971aaf2ca28eaf5fee3f518a4/icons/wasm-pack.png</iconUrl>
+    <description><![CDATA[wasm-pack turns Rust code into a WebAssembly package that JavaScript can use, in the browser or in Node.js.
+
+* Creates new projects from a template
+* Builds the package, with the files that JavaScript and TypeScript need
+* Runs tests in browsers and in Node.js
+* Publishes the package to npm
+* Downloads the other tools that it needs, in the matching version
+
+### Usage
+
+`wasm-pack new hello-wasm` creates a project.
+
+`wasm-pack build --target web` builds the project in the current folder, and puts the result in the folder `pkg`.
+
+`wasm-pack test --headless --firefox` runs the tests in Firefox.
+
+### Notes
+
+- It needs Rust with `cargo`, for example from the package `rustup.install`. This package doesn't install it.
+- `wasm-pack publish` needs npm.
+]]></description>
+    <summary>Builds WebAssembly packages from Rust code.</summary>
+    <releaseNotes>https://github.com/wasm-bindgen/wasm-pack/releases/tag/v0.15.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/wasm-pack</packageSourceUrl>
+    <copyright>Copyright (c) 2018 Ashley Williams</copyright>
+    <docsUrl>https://github.com/wasm-bindgen/wasm-pack/tree/master/docs/src</docsUrl>
+    <bugTrackerUrl>https://github.com/wasm-bindgen/wasm-pack/issues</bugTrackerUrl>
+    <tags>wasm-pack rust webassembly wasm npm javascript build developer-tools cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
