@@ -22,7 +22,7 @@
 
 Start **Win11Debloat** from the Start menu, or run `win11debloat`. It asks for administrator rights.
 
-Unattended, with the default settings: `win11debloat -RunDefaults -Silent`
+Unattended, with the default settings, from an administrator prompt: `win11debloat -RunDefaults -Silent`
 
 ### Notes
 
