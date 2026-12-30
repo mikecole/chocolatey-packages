@@ -25,7 +25,7 @@
 - MAA keeps its settings next to the program, so the package puts it in Chocolatey's tools folder, normally `C:\tools\MAA`.
 - An upgrade closes a running MAA, and keeps the `config` and `data` folders.
 - **Uninstalling it also removes your MAA settings.**
-- MAA can update itself. Use `choco upgrade maa` to keep the version that Chocolatey reports correct.
+- MAA can update itself. The package leaves a newer MAA as it is. Use `choco upgrade maa` to keep the version that Chocolatey reports correct.
 - Most of the program and its documentation are in Chinese. You can set its language to English.
 ]]></description>
     <summary>Does the daily tasks of the game Arknights for you.</summary>

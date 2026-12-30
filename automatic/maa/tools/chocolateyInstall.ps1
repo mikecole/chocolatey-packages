@@ -7,6 +7,18 @@ $tools = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $folder = Join-Path (Get-ToolsLocation) 'MAA'
 $unpacked = Join-Path $tools 'unpacked'
 
+# MAA updates itself, so it can be newer than this package
+$dll = Join-Path $folder 'MAA.dll'
+if ((Test-Path -LiteralPath $dll) -and -not $env:ChocolateyForce) {
+  $info = (Get-Item -LiteralPath $dll).VersionInfo
+  $installed = [version] "$($info.FileMajorPart).$($info.FileMinorPart).$($info.FileBuildPart)"
+  if ($installed -gt [version] $env:ChocolateyPackageVersion) {
+    Write-Host "MAA $installed is already installed, which is newer than this package. Leaving it as it is."
+    Set-Content -LiteralPath (Join-Path $tools 'folder.txt') -Value $folder -Encoding UTF8
+    return
+  }
+}
+
 $packageArgs = @{
   packageName    = 'maa'
   fileFullPath   = Join-Path $tools 'maa.zip'
