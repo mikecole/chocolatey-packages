@@ -14,10 +14,16 @@
          given, otherwise the first Start menu or desktop shortcut the install added.
       6. Installs it again over the existing install (choco install --force), as an upgrade would run
          the installer, with the same timeout. This doesn't test upgrading from an older version.
-      7. Uninstalls the package, with the same timeout.
-      8. Compares the machine with how it was before the install. Fails if an uninstall entry, a
-         shortcut, the package's lib folder or a folder with program files (.exe or .dll) is left.
-         Other left-over folders are only a warning, because some apps keep settings there on purpose.
+      7. Unless -SkipUpgrade is given, upgrades to copies of the package with other version numbers: a
+         lower one, as when the app has updated itself past the package, and then a higher one. It
+         reports for each whether the package installed the app again or left it alone. Both copies
+         have the same download, so this doesn't test upgrading between two versions of the app.
+      8. Uninstalls the package, with the same timeout.
+      9. Compares the machine with how it was before the install. Fails if an uninstall entry, a
+         shortcut, a startup entry, the package's lib folder or a folder with program files (.exe or
+         .dll) is left. Other left-overs are only a warning, because some apps keep settings on
+         purpose, and Windows adds some itself: folders, file types and other class registrations,
+         App Paths, services and scheduled tasks.
     Before all of that, it removes the Chocolatey extensions that come with GitHub's runners. The
     package verifier doesn't have them, so a package that uses one without depending on it has to
     fail here.
@@ -35,6 +41,7 @@ param(
     [int]    $TimeoutMinutes = 10,
     [string] $Launch = '',
     [int]    $LaunchWaitSeconds = 15,
+    [switch] $SkipUpgrade,
     [string] $OutputDir = (Join-Path ([IO.Path]::GetTempPath()) 'test-package')
 )
 
@@ -116,7 +123,53 @@ function Get-InstallState {
         Where-Object { $_.FullName -ne "$env:LOCALAPPDATA\Programs\Common" } |   # Windows creates this one itself
         Select-Object -ExpandProperty FullName })
 
-    @{ Entries = $entries; Folders = $folders; Shortcuts = @(Get-Shortcuts) }
+    # Settings folders, only one level deep
+    $dataParents = $env:APPDATA, $env:LOCALAPPDATA, "$env:USERPROFILE\AppData\LocalLow", $env:ProgramData, $env:USERPROFILE,
+        [Environment]::GetFolderPath('MyDocuments') | Where-Object { $_ -and (Test-Path $_) }
+    $data = @(Get-ChildItem -Path $dataParents -Directory -Force -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName)
+
+    $startup, $registrations = Get-RegistryState
+    @{ Entries = $entries; Folders = $folders; Shortcuts = @(Get-Shortcuts); Data = $data; Startup = $startup; Registrations = $registrations }
+}
+
+function Get-RegistryState {
+    # Two sets: what starts with Windows, and file types, protocols and other registrations.
+    # Uses .NET, because the registry provider takes minutes for all the classes.
+    $startup = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    $other = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($hive in 'LocalMachine', 'CurrentUser') {
+        $root = [Microsoft.Win32.Registry]::$hive
+        $short = if ($hive -eq 'LocalMachine') { 'HKLM' } else { 'HKCU' }
+        foreach ($path in 'Software\Microsoft\Windows\CurrentVersion\Run', 'Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run') {
+            $key = $root.OpenSubKey($path)
+            if ($key) { foreach ($name in $key.GetValueNames()) { [void] $startup.Add("$short\$path : $name") }; $key.Close() }
+        }
+        foreach ($path in 'Software\Classes', 'Software\Classes\Applications', 'Software\Microsoft\Windows\CurrentVersion\App Paths') {
+            $key = $root.OpenSubKey($path)
+            if (-not $key) { continue }
+            foreach ($name in $key.GetSubKeyNames()) {
+                [void] $other.Add("$short\$path\$name")
+                if ($path -ne 'Software\Classes' -or $name[0] -ne '.') { continue }
+                # File types that existed before can still get links to the app
+                $type = $key.OpenSubKey($name)
+                if (-not $type) { continue }
+                if ($type.GetValue('')) { [void] $other.Add("$short\$path\$name = $($type.GetValue(''))") }
+                $links = $type.OpenSubKey('OpenWithProgids')
+                if ($links) { foreach ($link in $links.GetValueNames()) { [void] $other.Add("$short\$path\$name\OpenWithProgids : $link") }; $links.Close() }
+                $type.Close()
+            }
+            $key.Close()
+        }
+        $key = $root.OpenSubKey('Software\RegisteredApplications')
+        if ($key) { foreach ($name in $key.GetValueNames()) { [void] $other.Add("$short\Software\RegisteredApplications : $name") }; $key.Close() }
+    }
+    foreach ($service in Get-Service -ErrorAction SilentlyContinue) {
+        # Windows makes services with a random ending for each sign-in
+        if ($service.Name -notmatch '_[0-9a-f]{4,}$') { [void] $other.Add("service $($service.Name)") }
+    }
+    foreach ($task in Get-ScheduledTask -ErrorAction SilentlyContinue) { [void] $other.Add("scheduled task $($task.TaskPath)$($task.TaskName)") }
+    , $startup
+    , $other
 }
 
 function Get-Leftovers($Before) {
@@ -125,6 +178,7 @@ function Get-Leftovers($Before) {
     $problems = @(
         $now.Entries.Keys | Where-Object { -not $Before.Entries.ContainsKey($_) } | ForEach-Object { "uninstall entry ``$($now.Entries[$_])``" }
         $now.Shortcuts | Where-Object { $_ -notin $Before.Shortcuts } | ForEach-Object { "shortcut ``$_``" }
+        $now.Startup | Where-Object { -not $Before.Startup.Contains($_) } | ForEach-Object { "startup entry ``$_``" }
         $libFolder = Join-Path $env:ChocolateyInstall "lib\$id"
         if (Test-Path $libFolder) { "package folder ``$libFolder``" }
     )
@@ -135,7 +189,52 @@ function Get-Leftovers($Before) {
         if ($programs) { $problems += "folder ``$folder`` with $($programs.Count) program file(s), e.g. $($programs[0].Name)" }
         else { $warnings += "folder ``$folder`` ($($files.Count) files, no programs)" }
     }
+    $warnings += @($now.Data | Where-Object { $_ -notin $Before.Data -and $_ -notin $now.Folders } | ForEach-Object { "data folder ``$_``" })
+    $added = @($now.Registrations | Where-Object { -not $Before.Registrations.Contains($_) } | Sort-Object)
+    $warnings += @($added | Select-Object -First 40 | ForEach-Object { "``$_``" })
+    if ($added.Count -gt 40) { $warnings += "$($added.Count - 40) more registrations" }
     @{ Problems = $problems; Warnings = $warnings }
+}
+
+function Get-NearbyVersions([string] $Version) {
+    # The versions just below and above, e.g. 2.29.9 and 2.30.1 for 2.30.0. No lower one for 0.0.0
+    $parts = @(($Version -replace '[-+].*').Split('.') | ForEach-Object { [long] $_ })
+    $higher = @($parts); $higher[-1]++
+    $lower = @($parts); $last = $parts.Count - 1
+    while ($last -ge 0 -and $parts[$last] -eq 0) { $last-- }
+    if ($last -ge 0) {
+        $lower[$last]--
+        for ($i = $last + 1; $i -lt $parts.Count; $i++) { $lower[$i] = 9 }
+    } else { $lower = @() }
+    @{ Lower = $lower -join '.'; Higher = $higher -join '.' }
+}
+
+function Test-Upgrade([string] $Version, [string] $Kind) {
+    # Upgrades to a copy of the package with another version number
+    $original = [IO.File]::ReadAllBytes($nuspec.FullName)
+    try {
+        $text = [Text.Encoding]::UTF8.GetString($original)
+        $text = ([regex] '(<version>)[^<]*(</version>)').Replace($text, "`${1}$Version`${2}", 1)
+        [IO.File]::WriteAllText($nuspec.FullName, $text, [Text.UTF8Encoding]::new($false))
+        choco pack $nuspec.FullName --outputdirectory $packDir --no-progress | Out-Host
+        if ($LASTEXITCODE -ne 0) { $failures.Add("Packing a copy with the $Kind version $Version failed."); return }
+    } finally { [IO.File]::WriteAllBytes($nuspec.FullName, $original) }
+
+    $logFile = Join-Path $env:ChocolateyInstall 'logs\chocolatey.log'
+    $logLines = @(Get-Content $logFile).Count
+    $started = Get-Date
+    $arguments = "upgrade $id --version $Version --allow-downgrade --source=`"$source`" --yes --no-progress"
+    if ($PackageParameters) { $arguments += " --params=`"$PackageParameters`"" }
+    $exitCode = Invoke-ChocoWithTimeout $arguments "upgrade-$Kind"
+    $elapsed = [int]((Get-Date) - $started).TotalSeconds
+    if ($null -eq $exitCode) { $failures.Add("Upgrading to a $Kind version number did not finish within $TimeoutMinutes minutes; see upgrade-$Kind-timeout.png in the artifact."); return }
+    if ($exitCode -notin $validExitCodes) { $failures.Add("Upgrading to a $Kind version number ($Version) failed with exit code $exitCode after $elapsed s."); return }
+
+    $ran = Get-Content $logFile | Select-Object -Skip $logLines |
+        Select-String 'Hashes match|Running (Install-Chocolatey(Install)?Package|Install-ChocolateyZipPackage|Get-ChocolateyWebFile|Get-ChocolateyUnzip)\b' -Quiet
+    $result = if ($ran) { 'installed the app again' } else { 'left the installed app alone' }
+    $note = if ($ran -and $Kind -eq 'lower') { '. If the app updates itself, the package should leave a newer version alone' } else { '' }
+    Write-Summary "- Upgrade to a package with a $Kind version number ($Version): exit code $exitCode after $elapsed s; it $result$note"
 }
 
 function Start-InstalledApp([string[]] $ShortcutsBefore) {
@@ -298,6 +397,13 @@ if ($null -eq $exitCode) {
         $failures.Add("Installing over the existing install failed with exit code $exitCode after $elapsed s, so upgrades may fail too.")
     } else {
         Write-Summary "- Install over the existing install: exit code $exitCode after $elapsed s"
+    }
+
+    # --- Upgrade ----------------------------------------------------------------------------------
+    if (-not $SkipUpgrade) {
+        $versions = Get-NearbyVersions $version
+        if ($versions.Lower) { Test-Upgrade $versions.Lower 'lower' }
+        Test-Upgrade $versions.Higher 'higher'
     }
 
     # --- Uninstall --------------------------------------------------------------------------------

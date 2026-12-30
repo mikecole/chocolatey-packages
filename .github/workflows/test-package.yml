@@ -1,8 +1,8 @@
 # Test-installs a package from this repository on a fresh GitHub-hosted Windows machine,
 # roughly as the Chocolatey Community Repository's package verifier does: install, check
 # for hangs (an installer waiting on a dialog) and for the app opening itself, launch the app
-# and take a screenshot, install again over the top, then uninstall and check that nothing
-# is left behind. Screenshots are uploaded as an artifact and also
+# and take a screenshot, install again over the top, upgrade to copies with a lower and a higher
+# version number, then uninstall and check that nothing is left behind. Screenshots are uploaded as an artifact and also
 # printed to the log as base64 JPEGs.
 # Run it from the Actions tab. See .github/scripts/Test-Package.ps1 for the details.
 name: Test package
@@ -37,6 +37,10 @@ on:
           - windows-2025
           - windows-2022
         default: windows-2025
+      upgrade_test:
+        description: 'Also upgrade to a lower and a higher version number (downloads the app up to twice more)'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -48,6 +52,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Takes a few seconds, so a mistake in the files doesn't have to wait for an install
+      - name: Check the package's files
+        shell: powershell
+        env:
+          PACKAGE: ${{ inputs.package }}
+        run: python .github/scripts/check_package.py --links $env:PACKAGE
+
       - name: Test ${{ inputs.package }}
         shell: powershell
         env:
@@ -56,10 +67,12 @@ jobs:
           TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
           LAUNCH: ${{ inputs.launch }}
           LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
+          UPGRADE_TEST: ${{ inputs.upgrade_test }}
         run: |
           ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
             -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package"
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package" `
+            -SkipUpgrade:($env:UPGRADE_TEST -eq 'false')
 
       - name: Upload screenshots and logs
         if: always()

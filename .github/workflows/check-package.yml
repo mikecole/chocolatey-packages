@@ -1,0 +1,36 @@
+# Checks the files of the packages that a pull request changes: the nuspec, the scripts, the links
+# and the [PUSH <id>] in the title. It installs nothing; the "Test package" workflow does that.
+# See .github/scripts/check_package.py for the details.
+name: Check package files
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]   # edited: the title is checked too
+    paths:
+      - 'automatic/**'
+      - 'manual/**'
+      - '.github/scripts/check_package.py'
+      - '.github/workflows/check-package.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-package-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Check changed packages
+        env:
+          BASE: origin/${{ github.base_ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: python3 .github/scripts/check_package.py --changed "$BASE" --links --pr-title "$PR_TITLE"
