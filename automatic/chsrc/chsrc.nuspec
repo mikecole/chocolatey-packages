@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>chsrc</id>
+    <version>0.2.8</version>
+    <title>chsrc Change Source</title>
+    <authors>Aoran Zeng, Heng Guo</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/RubyMetric/chsrc/blob/main/COPYING</licenseUrl>
+    <projectUrl>https://chsrc.run/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@a5e6a5ab867998251e2fed2a8d466ebdbc484597/icons/chsrc.png</iconUrl>
+    <description><![CDATA[chsrc changes where package managers and programming languages download their packages from. It measures which server is the quickest and sets that one. It is made for users in China, where the usual servers are often slow, so most of the servers that it knows are there.
+
+* Knows pip, npm, Cargo, Go, Ruby, Maven, Docker and many others
+* Tests the speed of all servers
+* Can go back to the usual server
+
+### Usage
+
+`chsrc list` shows what it can change.
+
+`chsrc measure pip` tests the servers for pip.
+
+`chsrc set pip` sets the quickest one.
+
+`chsrc reset pip` goes back to the usual server.
+
+### Notes
+
+- Add `-en` right after the command for messages in English, for example `chsrc list -en` or `chsrc set -en pip`. They are in Chinese otherwise.
+- It changes the settings of the other program, not of Windows. Uninstalling chsrc doesn't undo that, so use `chsrc reset` first.
+]]></description>
+    <summary>Changes where package managers download from.</summary>
+    <releaseNotes>https://github.com/RubyMetric/chsrc/releases/tag/v0.2.8</releaseNotes>
+    <projectSourceUrl>https://github.com/RubyMetric/chsrc</projectSourceUrl>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/chsrc</packageSourceUrl>
+    <copyright>Copyright (c) 2023-2026 Aoran Zeng, Heng Guo</copyright>
+    <docsUrl>https://github.com/RubyMetric/chsrc/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/RubyMetric/chsrc/issues</bugTrackerUrl>
+    <tags>chsrc mirror source registry pip npm china package-manager cli foss</tags>
+  </metadata>
+</package>
