@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>legcord</id>
+    <version>1.3.1</version>
+    <title>Legcord Client for Discord</title>
+    <authors>smartfrigde</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Legcord/Legcord/blob/dev/license.txt</licenseUrl>
+    <projectUrl>https://github.com/Legcord/Legcord</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@205269bdf3ecd4343305eac8ab0d90bb271d546d/icons/legcord.png</iconUrl>
+    <description><![CDATA[Legcord is another app for Discord. It shows Discord's website in its own window, and adds extras to it.
+
+* Blocks Discord's trackers
+* Has themes, also those made for BetterDiscord
+* Can load Vencord, Equicord or Shelter, which add plugins
+* Shows friends which game you are playing
+* Has shortcuts that work in all windows
+
+### Notes
+
+- **It isn't made by Discord.** Discord's terms don't allow changed apps, so using Legcord is at your own risk.
+- It is installed for all users, and tells you about new versions itself.
+- It opens `discord:` links. If you also use Discord's own app, the one that you started last opens them.
+- Uninstalling it leaves your settings and login in `%APPDATA%\legcord`.
+]]></description>
+    <summary>A lightweight app for Discord.</summary>
+    <releaseNotes>https://github.com/Legcord/Legcord/releases/tag/v1.3.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/legcord</packageSourceUrl>
+    <copyright>Copyright (c) Legcord contributors</copyright>
+    <docsUrl>https://github.com/Legcord/Legcord/blob/dev/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/Legcord/Legcord/issues</bugTrackerUrl>
+    <tags>legcord discord client chat voice vencord themes privacy foss</tags>
+  </metadata>
+</package>
