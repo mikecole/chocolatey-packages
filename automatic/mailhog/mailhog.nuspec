@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>mailhog</id>
+    <version>1.0.1</version>
+    <title>MailHog SMTP Testing</title>
+    <authors>Ian Kent</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/mailhog/MailHog/blob/master/LICENSE.md</licenseUrl>
+    <projectUrl>https://github.com/mailhog/MailHog</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@bad11564b764ebe43a53d626f6931e5d0c9632f0/icons/mailhog.png</iconUrl>
+    <description><![CDATA[MailHog is an email testing tool for developers. It runs a fake SMTP server that catches the mail your app sends, so you can read it in a web page without delivering it to anyone.
+
+* Catches mail on SMTP port 1025
+* Shows the messages in a web interface on port 8025
+* Has an HTTP API to list, read and delete messages
+* Can release a caught message to a real SMTP server
+* Can simulate failures, to test how your app handles them
+
+### Usage
+
+Run `mailhog`, point your app's SMTP settings at `localhost` port `1025`, and open <http://localhost:8025>.
+
+`mailhog -help` lists the options.
+
+### Notes
+
+- MailHog keeps messages in memory by default, so they are gone when it stops.
+- By default it listens on all network interfaces, without a password. To keep it to your own computer: `mailhog -smtp-bind-addr 127.0.0.1:1025 -ui-bind-addr 127.0.0.1:8025 -api-bind-addr 127.0.0.1:8025`
+- The last release is 1.0.1, from 2020. [Mailpit](https://community.chocolatey.org/packages/mailpit) is a similar tool that is still developed.
+]]></description>
+    <summary>Catches the mail that your app sends, and shows it in a web page.</summary>
+    <releaseNotes>https://github.com/mailhog/MailHog/releases/tag/v1.0.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/mailhog</packageSourceUrl>
+    <copyright>Copyright (c) 2014 - 2017 Ian Kent</copyright>
+    <docsUrl>https://github.com/mailhog/MailHog/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/mailhog/MailHog/issues</bugTrackerUrl>
+    <tags>mailhog smtp email testing mail-catcher web developer-tools cli foss</tags>
+  </metadata>
+</package>
