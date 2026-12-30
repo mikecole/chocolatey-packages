@@ -21,7 +21,7 @@
 
 ### Usage
 
-`N_m3u8DL-CLI "https://example.com/video.m3u8" --saveName video` saves the video in the `Downloads` folder of your current folder.
+`N_m3u8DL-CLI "<link to the m3u8 file>" --saveName video` saves the video in the `Downloads` folder of your current folder.
 
 `N_m3u8DL-CLI` without arguments asks you for the link and options. `N_m3u8DL-CLI --help` lists the options.
 
