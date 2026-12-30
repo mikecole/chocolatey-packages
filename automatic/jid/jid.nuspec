@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>jid</id>
+    <version>1.1.3</version>
+    <title>JSON Incremental Digger</title>
+    <authors>simeji</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/simeji/jid/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/simeji/jid</projectUrl>
+    <description><![CDATA[jid helps you to find something in JSON data. It shows the data in the terminal, and narrows it down while you type.
+
+* Suggests the names of fields, and completes them with Tab
+* Shows the matching part of the data at once
+* Understands JMESPath, with functions, filters and wildcards
+* Gives the result to other programs
+
+### Usage
+
+`jid < data.json` opens a file. Type for example `.users[0].name`, and press Enter to print the result.
+
+`curl -s https://api.github.com/users/octocat | jid` opens data from the internet.
+
+`jid -q < data.json` prints the query instead of the result.
+
+Press Ctrl+C to quit.
+
+### Notes
+
+- In PowerShell, use `Get-Content data.json -Raw | jid`, because it doesn't know `<`.
+]]></description>
+    <summary>Looks through JSON data while you type.</summary>
+    <releaseNotes>https://github.com/simeji/jid/releases/tag/v1.1.3</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/jid</packageSourceUrl>
+    <copyright>Copyright (c) 2016 simeji</copyright>
+    <docsUrl>https://github.com/simeji/jid/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/simeji/jid/issues</bugTrackerUrl>
+    <tags>jid json viewer query filter jmespath interactive terminal cli foss</tags>
+  </metadata>
+</package>
