@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>inngest</id>
+    <version>1.60.0</version>
+    <title>Inngest Dev Server</title>
+    <authors>Inngest</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/inngest/inngest/blob/main/LICENSE.md</licenseUrl>
+    <projectUrl>https://www.inngest.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@83e13427d60f1ed77a223087097e49a6ef4c3380/icons/inngest.png</iconUrl>
+    <description><![CDATA[Inngest runs functions in the background, step by step. When a step fails, it tries only that one again. This is the server for your own computer, for developing and testing such functions.
+
+* Starts functions at events or at set times
+* Shows each run and step on a web page
+* Works with apps in TypeScript, Python and Go
+* Needs no account
+
+### Usage
+
+`inngest dev` starts the server and looks for your app. The web page is at http://localhost:8288.
+
+`inngest dev -u http://localhost:3000/api/inngest` connects it to an app at that address.
+
+`inngest start --help` shows how to run your own server for real use.
+
+### Notes
+
+- It is under the Server Side Public License. Each version also gets the Apache 2.0 license after three years.
+- It runs in the terminal, and doesn't start with Windows. An upgrade or uninstall stops it.
+]]></description>
+    <summary>Runs and tests Inngest background functions on your computer.</summary>
+    <releaseNotes>https://github.com/inngest/inngest/releases/tag/v1.60.0</releaseNotes>
+    <projectSourceUrl>https://github.com/inngest/inngest</projectSourceUrl>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/inngest</packageSourceUrl>
+    <copyright>Copyright (c) 2022 Inngest, Inc.</copyright>
+    <docsUrl>https://www.inngest.com/docs/local-development</docsUrl>
+    <bugTrackerUrl>https://github.com/inngest/inngest/issues</bugTrackerUrl>
+    <tags>inngest workflow background-jobs queue events dev-server functions cli</tags>
+  </metadata>
+</package>
