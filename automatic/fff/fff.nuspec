@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>fff</id>
+    <version>0.12.1</version>
+    <title>fff MCP File Search</title>
+    <authors>Dmitriy Kovalenko</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/dmtrKovalenko/fff/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/dmtrKovalenko/fff</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@d59f65e3589177cf5ec2ce01e23cebb25ef21083/icons/fff.png</iconUrl>
+    <description><![CDATA[fff gives AI coding agents a quick way to search files. It is an MCP server: programs such as Claude Code, Codex, OpenCode and Cursor start it by themselves and use it in place of slower searches.
+
+* Finds files by name, also with typing mistakes
+* Searches the text in files
+* Puts files that you use often first
+* Keeps its index up to date while files change
+
+### Usage
+
+`claude mcp add -s user fff -- fff-mcp` adds it to Claude Code.
+
+`codex mcp add fff -- fff-mcp` adds it to Codex.
+
+For other programs, use `fff-mcp` as the command of a new MCP server.
+
+### Notes
+
+- This is the MCP server. The plugin for Neovim is installed from within Neovim.
+- An upgrade or uninstall stops running searches. Restart your agent after an upgrade.
+]]></description>
+    <summary>Quick file search for AI coding agents.</summary>
+    <releaseNotes>https://github.com/dmtrKovalenko/fff/releases/tag/v0.12.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/fff</packageSourceUrl>
+    <copyright>Copyright (c) 2025 Dmitriy Kovalenko</copyright>
+    <docsUrl>https://github.com/dmtrKovalenko/fff/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/dmtrKovalenko/fff/issues</bugTrackerUrl>
+    <tags>fff mcp file-search fuzzy ai agent claude codex cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
