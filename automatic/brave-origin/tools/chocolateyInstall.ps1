@@ -24,7 +24,7 @@ if ($installed -and $installed -ge [version] '1.101.68' -and -not $env:Chocolate
 }
 
 # The installer can't replace files that are in use
-$running = Get-Process | Where-Object { $_.Path -like "$env:ProgramFiles\BraveSoftware\Brave-Origin\*" }
+$running = Get-Process | Where-Object { $_.Path -like "$env:LOCALAPPDATA\BraveSoftware\Brave-Origin\*" }
 if ($running) {
   Write-Warning 'Closing Brave Origin.'
   $running | Stop-Process -Force -ErrorAction SilentlyContinue

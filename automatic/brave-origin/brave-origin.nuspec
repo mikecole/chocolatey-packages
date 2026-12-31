@@ -21,7 +21,7 @@
 ### Notes
 
 - **It isn't free on Windows.** You have to buy it once from Brave to use it. The normal Brave browser is free, and is the package `brave`.
-- It installs next to the normal Brave browser and has its own settings.
+- It installs for the current user only, next to the normal Brave browser, and has its own settings.
 - It updates itself. The package leaves a newer version alone.
 - An uninstall leaves your bookmarks and settings in place.
 ]]></description>
