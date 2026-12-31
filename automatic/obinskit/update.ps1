@@ -15,7 +15,9 @@ function global:au_SearchReplace {
     }
 }
 
-# The checksums on the page don't match the files, so download them and check their signature instead
+# The checksums on the page don't match the files, so download them and check their signature instead.
+# This can take longer than the daily run allows for one package. If it fails with a timeout, start the Update packages
+# workflow with only_packages set to obinskit, which allows more.
 function global:au_BeforeUpdate {
     . "$PSScriptRoot\tools\helpers.ps1"
     foreach ($bits in '32', '64') {
