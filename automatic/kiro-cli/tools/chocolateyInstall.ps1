@@ -17,7 +17,9 @@ $packageArgs = @{
 
 # It can update itself if it runs as administrator, and the installer refuses to replace a newer version
 $installed = "$((Get-ItemProperty 'HKLM:\SOFTWARE\Kiro\CLI' -ErrorAction SilentlyContinue).ProductVersion)"
-if ((Test-Path "$env:ProgramFiles\Kiro-Cli\kiro-cli.exe") -and $installed -match '^\d+(\.\d+){3}$' -and [version] $installed -gt [version] '3.14.0.0') {
+# 3.14.0.0 there is 3.14.0 here
+$newer = $installed -match '^(\d+\.\d+\.\d+)\.0$' -and [version] $Matches[1] -gt [version] ($env:ChocolateyPackageVersion -replace '-.*')
+if ($newer -and (Test-Path "$env:ProgramFiles\Kiro-Cli\kiro-cli.exe")) {
   Write-Host "Kiro CLI $installed is already installed."
 } else {
   Install-ChocolateyPackage @packageArgs
