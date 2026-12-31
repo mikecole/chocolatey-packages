@@ -18,3 +18,13 @@ foreach ($key in $keys) {
   Close-XnView
   Uninstall-ChocolateyPackage @packageArgs
 }
+
+# The uninstaller empties its file types, but leaves their keys behind. One that still opens a program has a
+# value in a subkey, so it stays.
+if ($keys.Count) {
+  $classes = 'HKLM:\Software\Classes'
+  foreach ($type in @(Get-Item -Path "$classes\XnView.*", "$classes\Applications\xnview.exe" -ErrorAction SilentlyContinue)) {
+    $used = Get-ChildItem -LiteralPath $type.PSPath -Recurse | Where-Object { $_.ValueCount -gt 0 }
+    if (-not $used) { Remove-Item -LiteralPath $type.PSPath -Recurse -Force }
+  }
+}
