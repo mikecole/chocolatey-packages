@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>moonfin</id>
+    <version>3.2.0</version>
+    <title>Moonfin Client for Jellyfin, Emby and Plex</title>
+    <authors>Moonfin-Client</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Moonfin-Client/Moonfin-Core/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/Moonfin-Client/Moonfin-Core</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@07f608b7bf526419b7ac6e942464f01093919674/icons/moonfin.png</iconUrl>
+    <description><![CDATA[Moonfin is an app for watching and listening to what is on your own media server. It works with Jellyfin, Emby, Plex and Silo.
+
+* Plays video with support for AV1, HEVC, Dolby Vision and HDR10+
+* Combines several servers in one library
+* Downloads videos to watch offline
+* Reads ebooks and plays audiobooks
+* Shows live TV, with a program guide and recordings
+* Has themes, and several styles for its pages
+
+### Notes
+
+- You need your own media server. Moonfin doesn't come with any media.
+- It is installed for all users.
+- The package has versions for x64 and ARM64.
+- The app can update itself. The package leaves a copy that is already the same version or newer alone.
+- Uninstalling it keeps your settings and logins.
+]]></description>
+    <summary>Plays the media on your Jellyfin, Emby or Plex server.</summary>
+    <releaseNotes>https://github.com/Moonfin-Client/Moonfin-Core/releases/tag/3.2.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/moonfin</packageSourceUrl>
+    <copyright>Copyright (c) Moonfin contributors</copyright>
+    <docsUrl>https://github.com/Moonfin-Client/Moonfin-Core/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/Moonfin-Client/Moonfin-Core/issues</bugTrackerUrl>
+    <tags>moonfin jellyfin emby plex media client player streaming video music foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
