@@ -25,6 +25,7 @@
 - You need your own media server. Moonfin doesn't come with any media.
 - It is installed for all users.
 - The package has versions for x64 and ARM64.
+- The app can update itself. The package leaves a copy that is already the same version or newer alone.
 - Uninstalling it keeps your settings and logins.
 ]]></description>
     <summary>Plays the media on your Jellyfin, Emby or Plex server.</summary>
