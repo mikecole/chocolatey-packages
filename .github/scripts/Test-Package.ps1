@@ -516,7 +516,9 @@ Remove-RunnerExtensions
 
 # Edge's welcome screen covers apps that open a page in the browser
 if ($env:GITHUB_ACTIONS) {
-    New-Item 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' -Force | Set-ItemProperty -Name HideFirstRunExperience -Value 1 -Type DWord
+    $edge = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'
+    if (-not (Test-Path $edge)) { New-Item $edge -Force | Out-Null }
+    Set-ItemProperty -Path $edge -Name HideFirstRunExperience -Value 1 -Type DWord
 }
 
 # Whether the package says that the app updates itself, or checks for a newer copy
