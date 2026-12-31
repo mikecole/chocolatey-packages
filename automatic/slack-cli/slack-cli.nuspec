@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>slack-cli</id>
+    <version>4.17.0</version>
+    <title>Slack CLI for developers</title>
+    <authors>Slack</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/slackapi/slack-cli/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://docs.slack.dev/tools/slack-cli/</projectUrl>
+    <projectSourceUrl>https://github.com/slackapi/slack-cli</projectSourceUrl>
+    <description><![CDATA[The Slack CLI is Slack's command line tool for making Slack apps. It is not the Slack app for chatting.
+
+* Creates an app from a template
+* Runs the app on your computer while you work on it
+* Installs the app in a workspace, and manages its settings
+* Shows the app's logs
+
+Sign in with `slack login`, and make a first app with `slack create`.
+
+### Notes
+
+- You need a Slack account, and permission to install apps in the workspace.
+- Making an app from a template needs Git.
+- It sends usage statistics to Slack, unless you turn that off.
+- `slack upgrade` updates the program outside Chocolatey. Use `choco upgrade slack-cli` instead.
+- An uninstall leaves your sign-in and settings in the `.slack` folder of your profile.
+]]></description>
+    <summary>Command line tool for making Slack apps.</summary>
+    <releaseNotes>https://github.com/slackapi/slack-cli/releases/tag/v4.17.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/slack-cli</packageSourceUrl>
+    <copyright>Copyright (c) Slack</copyright>
+    <docsUrl>https://docs.slack.dev/tools/slack-cli/guides/installing-the-slack-cli-for-windows/</docsUrl>
+    <bugTrackerUrl>https://github.com/slackapi/slack-cli/issues</bugTrackerUrl>
+    <tags>slack-cli slack cli bot developer api foss</tags>
+  </metadata>
+</package>
