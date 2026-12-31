@@ -93,7 +93,7 @@ The **Test package** workflow (Actions → Test package → Run workflow) instal
 - packs the package and installs that exact version, with dependencies from the community repository
 - fails if an install or the uninstall doesn't finish within the timeout, which usually means an installer is waiting on a dialog, and saves a screenshot
 - reports any app window that opens after the install
-- launches the app and takes a screenshot
+- launches the app and takes a screenshot, and warns if the app shows no window, unless it's a console app
 - installs it again over the existing install, as an upgrade would run the installer
 - upgrades to copies of the package with a lower and then a higher version number, and reports whether each one installed the app again or left it alone. An app that updates itself should be left alone by the lower one. Both have the same download, so this doesn't test upgrading between two versions of the app. Turn it off with `upgrade_test` for very large downloads.
 - fails if the uninstall leaves an uninstall entry, a shortcut, a startup entry, the package folder or program files behind, and warns about other left-over folders, file types and other registrations, services and scheduled tasks. Windows adds some of those itself, so read the warnings.
