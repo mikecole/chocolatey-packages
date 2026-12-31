@@ -28,3 +28,17 @@ if ($running) {
 Uninstall-ChocolateyPackage -PackageName 'rayburst' -FileType 'exe' -SilentArgs "/S $scope" -ValidExitCodes @(0) -File $uninstaller
 for ($i = 0; $i -lt 120 -and ((Test-Path -LiteralPath $uninstaller) -or (Test-Path -LiteralPath $key)); $i++) { Start-Sleep -Seconds 1 }
 if (Test-Path -LiteralPath $uninstaller) { throw "The Rayburst uninstaller did not finish: $uninstaller is still there" }
+
+# The uninstaller leaves an empty folder, and the link from .torrent files to a file type that is gone
+if ((Test-Path -LiteralPath $folder) -and -not (Get-ChildItem -LiteralPath $folder -Recurse -Force -File)) { Remove-Item -LiteralPath $folder -Recurse -Force -ErrorAction SilentlyContinue }
+$hive = if ($key -match 'HKEY_CURRENT_USER') { 'HKEY_CURRENT_USER' } else { 'HKEY_LOCAL_MACHINE' }
+$classes = "Registry::$hive\Software\Classes"
+$link = Get-Item -LiteralPath "$classes\.torrent" -ErrorAction SilentlyContinue
+if ($link -and -not (Test-Path -LiteralPath "$classes\BitTorrent")) {
+  $writable = $link.OpenSubKey('', $true)
+  if ("$($writable.GetValue(''))" -in '', 'BitTorrent') { $writable.DeleteValue('', $false) }
+  $writable.DeleteValue('BitTorrent_backup', $false)
+  $empty = $writable.ValueCount -eq 0 -and $writable.SubKeyCount -eq 0
+  $writable.Close()
+  if ($empty) { Remove-Item -LiteralPath "$classes\.torrent" -Force }
+}
