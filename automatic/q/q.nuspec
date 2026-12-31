@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>q</id>
+    <version>3.1.6</version>
+    <title>q - Text as Data</title>
+    <authors>Harel Ben-Attia</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/harelba/q/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/harelba/q</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9c42580a8c6c3f9de73eb0a7a5c8470cbbdee1fd/icons/q.png</iconUrl>
+    <description><![CDATA[q runs SQL queries on text files, such as CSV and TSV. It treats each file as a table, so there is no need to import it into a database first.
+
+* Supports `WHERE`, `GROUP BY`, `JOIN` and other SQL, as SQLite does
+* Finds the names and types of the columns itself
+* Reads from files or from another command
+* Can also query SQLite databases, and combine several of them
+* Can keep a cache, which makes the next queries on a large file much faster
+
+### Usage
+
+`q -H -d , "SELECT country, COUNT(*) FROM sales.csv GROUP BY country"` counts the rows of each country in a CSV file. `-H` means that the first line has the column names, and `-d ,` that a comma separates the columns.
+
+`q --help` lists the options.
+
+### Notes
+
+- Open a new terminal after the install, so that it finds the `q` command.
+- The last version with a Windows installer is 3.1.6, from 2021.
+]]></description>
+    <summary>Runs SQL queries on CSV and other text files.</summary>
+    <releaseNotes>https://github.com/harelba/q/releases/tag/v3.1.6</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/q</packageSourceUrl>
+    <copyright>Copyright (c) Harel Ben-Attia</copyright>
+    <docsUrl>https://harelba.github.io/q/</docsUrl>
+    <bugTrackerUrl>https://github.com/harelba/q/issues</bugTrackerUrl>
+    <tags>q text-as-data sql csv tsv sqlite query data cli foss admin</tags>
+  </metadata>
+</package>
