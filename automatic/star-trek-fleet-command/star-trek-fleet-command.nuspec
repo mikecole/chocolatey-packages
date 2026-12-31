@@ -20,7 +20,7 @@
 - It needs 64-bit Windows.
 - The installer puts the launcher in the user profile of the person who runs the install, in `%LOCALAPPDATA%\Star Trek Fleet Command`. Other users of the PC don't get it.
 - The launcher updates itself, so it can be newer than this package. The package leaves an installed launcher alone.
-- An uninstall closes the launcher and the game.
+- An uninstall closes the launcher and removes its whole folder, including the game if you installed it there.
 ]]></description>
     <summary>Online strategy game set in the Star Trek universe.</summary>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/star-trek-fleet-command</packageSourceUrl>
