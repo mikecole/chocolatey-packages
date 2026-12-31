@@ -24,7 +24,8 @@ If the package can't be completed, stop there and work out with the user what to
 
 ## 2. Icon
 
-Put it in `icons/<id>.png` and commit it on its own. The nuspec links to that commit:
+Put it in `icons/<id>.png`, commit it on its own, and push that commit before anything opens the link: jsDelivr remembers a
+404 for a while, and then the test fails too. The nuspec links to that commit:
 `https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@<full commit SHA>/icons/<id>.png`. Without an icon from the
 project, leave `iconUrl` out.
 
