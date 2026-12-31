@@ -19,15 +19,12 @@ foreach ($key in $keys) {
   Uninstall-ChocolateyPackage @packageArgs
 }
 
-# The uninstaller leaves its file types behind, pointing to the program that is gone. Another copy keeps its own.
-if ($keys.Count -and $keys[0].InstallLocation) {
-  $program = Join-Path $keys[0].InstallLocation 'xnview.exe'
+# The uninstaller empties its file types, but leaves their keys behind. One that still opens a program has a
+# value in a subkey, so it stays.
+if ($keys.Count) {
   $classes = 'HKLM:\Software\Classes'
-  $types = @(Get-Item -Path "$classes\XnView.*", "$classes\Applications\xnview.exe" -ErrorAction SilentlyContinue)
-  foreach ($type in $types) {
-    $commands = @(Get-ChildItem -LiteralPath "$($type.PSPath)\shell" -Recurse -ErrorAction SilentlyContinue |
-      Where-Object { $_.PSChildName -eq 'command' } | ForEach-Object { [string] $_.GetValue('') })
-    $others = @($commands | Where-Object { $_.IndexOf($program, [StringComparison]::OrdinalIgnoreCase) -lt 0 })
-    if ($commands -and -not $others -and -not (Test-Path -LiteralPath $program)) { Remove-Item -LiteralPath $type.PSPath -Recurse -Force }
+  foreach ($type in @(Get-Item -Path "$classes\XnView.*", "$classes\Applications\xnview.exe" -ErrorAction SilentlyContinue)) {
+    $used = Get-ChildItem -LiteralPath $type.PSPath -Recurse | Where-Object { $_.ValueCount -gt 0 }
+    if (-not $used) { Remove-Item -LiteralPath $type.PSPath -Recurse -Force }
   }
 }
