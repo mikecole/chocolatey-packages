@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>clash-nyanpasu</id>
+    <version>2.0.1</version>
+    <title>Clash Nyanpasu Proxy Manager</title>
+    <authors>libnyanpasu</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/libnyanpasu/clash-nyanpasu/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/libnyanpasu/clash-nyanpasu</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@5105c40032b94eb5037d9ad393dccc2ba06f0c7c/icons/clash-nyanpasu.png</iconUrl>
+    <description><![CDATA[Clash Nyanpasu is a desktop app for proxies that work with Clash settings. It manages proxy profiles, rules and connections, and can set the Windows system proxy or send all traffic through a virtual network adapter (TUN mode).
+
+* Runs the proxy with Mihomo, ClashRS or Meow
+* Imports profiles from a file or a subscription
+* Changes profiles with YAML, JavaScript or Lua
+* Shows connections and how much traffic each program uses
+
+### Notes
+
+- It doesn't come with a proxy server or subscription. You need your own.
+- **Turn off the system proxy and TUN mode in the app before you uninstall it.** Otherwise Windows can keep using a proxy that no longer runs, and you lose your internet connection.
+- An upgrade closes the app and starts it again if it was running. Your connection stops for a moment.
+- The app can update itself. The package leaves a copy that is already the same version or newer alone.
+- Uninstalling keeps your profiles and settings.
+]]></description>
+    <summary>Desktop app for the Mihomo and Clash proxies.</summary>
+    <releaseNotes>https://github.com/libnyanpasu/clash-nyanpasu/releases/tag/v2.0.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/clash-nyanpasu</packageSourceUrl>
+    <copyright>Copyright (c) Clash Nyanpasu contributors</copyright>
+    <docsUrl>https://nyanpasu.org/</docsUrl>
+    <bugTrackerUrl>https://github.com/libnyanpasu/clash-nyanpasu/issues</bugTrackerUrl>
+    <tags>clash-nyanpasu clash mihomo clash-rs proxy network vpn foss admin</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
