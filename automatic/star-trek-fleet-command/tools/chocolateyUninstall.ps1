@@ -37,4 +37,9 @@ while ((Test-Path -LiteralPath $key.PSPath) -or (Test-Path -LiteralPath $uninsta
   if ((Get-Date) -gt $deadline) { throw "Star Trek Fleet Command is still in $folder after 3 minutes" }
   Start-Sleep -Seconds 2
 }
+
+# The launcher adds a link type for the current user, which the uninstaller leaves behind
+$link = 'HKCU:\Software\Classes\xacf3f176-e008-4779-98ca-22e058098a43'
+if (Test-Path $link) { Remove-Item $link -Recurse -Force }
+
 Write-Host 'Star Trek Fleet Command has been uninstalled'
