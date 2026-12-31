@@ -1,9 +1,12 @@
 # Chocolatey Packages
 
-[![Update packages](https://github.com/mikecole/chocolatey-packages/actions/workflows/update.yml/badge.svg)](https://github.com/mikecole/chocolatey-packages/actions/workflows/update.yml)
-[Update report](https://gist.github.com/mikecole/fc383d2a7d15fa7825ca98990d04357a)
+[![Update packages](https://img.shields.io/github/actions/workflow/status/mikecole/chocolatey-packages/update.yml?branch=master&style=flat-square&logo=github&label=Update%20packages)](https://github.com/mikecole/chocolatey-packages/actions/workflows/update.yml)
+[![Update report](https://img.shields.io/badge/Report-blue?style=flat-square&label=Update)](https://gist.github.com/mikecole/fc383d2a7d15fa7825ca98990d04357a)
+[![Chocolatey: cole.mike](https://img.shields.io/badge/cole.mike-yellowgreen?style=flat-square&logo=chocolatey&label=Chocolatey)](https://community.chocolatey.org/profiles/cole.mike)
 
 Source for packages I maintain on the [Chocolatey Community Repository](https://community.chocolatey.org/profiles/cole.mike).
+
+If you have a problem with one of these packages, please [open an issue](https://github.com/mikecole/chocolatey-packages/issues) here instead of using **Contact Maintainers** on the Chocolatey site.
 
 ## Layout
 
