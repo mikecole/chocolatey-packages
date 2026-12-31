@@ -28,6 +28,7 @@ The settings are explained on [docs.pumpkinmc.org](https://docs.pumpkinmc.org/).
 
 - Pumpkin is under heavy development, and not all of the game works yet. Make backups of your worlds.
 - Players need a version of Minecraft that this version of Pumpkin supports. See the release notes.
+- It sends anonymous statistics about the server to the developers. To turn that off, set `enabled = false` under `[telemetry]` in `pumpkin.toml`.
 - Windows can ask to let it through the firewall when you start it.
 - Pumpkin is not made or approved by Mojang or Microsoft.
 ]]></description>

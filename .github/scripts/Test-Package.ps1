@@ -255,7 +255,8 @@ function Test-Upgrade([string] $Version, [string] $Kind) {
 
 function Get-TagVersion([string] $Tag, [int] $Parts = 0) {
     # The version number in a release's tag, e.g. 16.2 for Release_16.2. With Parts, it gets that many parts
-    if ($Tag -notmatch '(\d+(?:\.\d+){0,3})\D*$') { return $null }
+    # What comes after a + is only about the build, as in 0.3.1+26.4.1
+    if (($Tag -replace '\+.*$') -notmatch '(\d+(?:\.\d+){0,3})\D*$') { return $null }
     $numbers = [System.Collections.Generic.List[string]] $Matches[1].Split('.')
     if ($Parts) {
         while ($numbers.Count -lt $Parts) { $numbers.Add('0') }
