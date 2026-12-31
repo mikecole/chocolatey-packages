@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>openwhispr</id>
+    <version>1.12.8</version>
+    <title>OpenWhispr Voice Dictation</title>
+    <authors>OpenWhispr Team</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/OpenWhispr/openwhispr/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/OpenWhispr/openwhispr</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@b249c7c54b7e22719828107366913224498b0165/icons/openwhispr.png</iconUrl>
+    <description><![CDATA[OpenWhispr types what you say. Press a shortcut key, talk, and the text appears in the app that you are using.
+
+* Recognises speech on your own computer with Whisper or Parakeet, or through a cloud service
+* Can translate while you dictate
+* Transcribes meetings, and marks who says what
+* Transcribes audio and video files
+* Keeps notes that you can search
+* Has a voice assistant that works with local and online AI models
+
+### Notes
+
+- What runs on your computer is free and needs no account. Some cloud features need an account or a paid plan.
+- It downloads a speech model the first time you use one. **Uninstalling it deletes those models.** Your settings and notes stay.
+- It is installed for all users. The installer also adds a Windows Firewall rule that blocks other computers from reaching its local speech server.
+- The app can update itself. The package leaves a copy that is already the same version or newer alone.
+]]></description>
+    <summary>Turns speech into text in any app, on your own computer or in the cloud.</summary>
+    <releaseNotes>https://github.com/OpenWhispr/openwhispr/releases/tag/v1.12.8</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/openwhispr</packageSourceUrl>
+    <copyright>Copyright (c) 2024 OpenWhispr Team</copyright>
+    <docsUrl>https://docs.openwhispr.com/</docsUrl>
+    <bugTrackerUrl>https://github.com/OpenWhispr/openwhispr/issues</bugTrackerUrl>
+    <tags>openwhispr dictation speech-to-text voice transcription whisper parakeet meeting notes ai foss</tags>
+  </metadata>
+</package>
