@@ -22,7 +22,7 @@
 
 ### Notes
 
-- **It needs the vJoy driver, which this package doesn't install.** The manual says which version to get and how to set it up. Without vJoy, Joystick Gremlin shows an error when it starts.
+- **For a virtual controller it needs the vJoy driver, which this package doesn't install.** The manual says which version to get and how to set it up. Without vJoy, the program starts, but it can only send keyboard and mouse input.
 - Your profiles and settings are in `%USERPROFILE%\Joystick Gremlin`, and stay there after an uninstall.
 ]]></description>
     <summary>Configures joysticks, throttles and similar controllers.</summary>
