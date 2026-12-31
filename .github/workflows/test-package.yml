@@ -47,27 +47,40 @@ permissions:
 
 jobs:
   test:
-    runs-on: windows-2025
-    timeout-minutes: 6
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
-      - name: Uninstall while running
+
+      # Takes a few seconds, so a mistake in the files doesn't have to wait for an install
+      - name: Check the package's files
         shell: powershell
+        env:
+          PACKAGE: ${{ inputs.package }}
+        run: python .github/scripts/check_package.py --links $env:PACKAGE
+
+      - name: Test ${{ inputs.package }}
+        shell: powershell
+        env:
+          PACKAGE: ${{ inputs.package }}
+          PACKAGE_PARAMS: ${{ inputs.params }}
+          TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
+          LAUNCH: ${{ inputs.launch }}
+          LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
+          UPGRADE_TEST: ${{ inputs.upgrade_test }}
+          GITHUB_API_TOKEN: ${{ github.token }}   # to look up the previous release
         run: |
-          $ErrorActionPreference = 'Continue'
-          New-Item C:\pk -ItemType Directory | Out-Null
-          choco pack automatic\star-trek-fleet-command\star-trek-fleet-command.nuspec --out C:\pk -r
-          choco install star-trek-fleet-command -y -r --no-progress -s 'C:\pk;https://community.chocolatey.org/api/v2/' | Select-Object -Last 4
-          $dir = "$env:LOCALAPPDATA\Star Trek Fleet Command"
-          function Dumps($n) { "dumps $n : $((Get-ChildItem "$env:LOCALAPPDATA\CrashDumps" -ErrorAction SilentlyContinue).Name -join ', ')" }
-          Dumps 'after install'
-          Start-Process "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Star Trek Fleet Command\Star Trek Fleet Command.lnk"; Start-Sleep 25
-          "running: $((Get-Process | Where-Object { $_.Path -like "$dir*" }).Name -join ', '); launcher $((Get-Item "$dir\launcher.exe").VersionInfo.FileVersion)"
-          Dumps 'after start'
-          New-Item "$dir\game\sub" -ItemType Directory -Force | Out-Null; Set-Content "$dir\game\sub\x.txt" 'x'
-          choco uninstall star-trek-fleet-command -y -r; "exit $LASTEXITCODE"
-          Dumps 'after uninstall'
-          "folder left: $(Test-Path $dir)"; Get-ChildItem $dir -Recurse -Force -ErrorAction SilentlyContinue | Select-Object -First 25 -ExpandProperty FullName
-          foreach ($p in 'HKCU:\Software\XSOLLA','HKLM:\Software\WOW6432Node\XSOLLA','HKCU:\Software\Classes\stfc') { "$p $(Test-Path $p)" }
-          foreach ($d in 'cache','Crash') { "== $d"; Get-ChildItem "$env:LOCALAPPDATA\$d" -Recurse -Force -ErrorAction SilentlyContinue | Select-Object -First 8 -ExpandProperty FullName }
-          exit 0
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package" `
+            -SkipUpgrade:($env:UPGRADE_TEST -eq 'false')
+
+      - name: Upload screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-${{ inputs.package }}
+          path: |
+            ${{ runner.temp }}/test-package/*.png
+            ${{ runner.temp }}/test-package/*.log
+          if-no-files-found: ignore
