@@ -24,7 +24,7 @@
 - Start it from the Start menu.
 - It is free, also for games that you sell. Its license is not an open source license: you can't sell the engine or the editor itself.
 - Update it with Chocolatey, not from within the program.
-- The editor needs a graphics card with OpenGL 3.1 or later.
+- The editor needs a graphics card with OpenGL 3.3 or later.
 - An uninstall leaves your projects and settings in place.
 ]]></description>
     <summary>Game engine and editor for games on all platforms.</summary>
