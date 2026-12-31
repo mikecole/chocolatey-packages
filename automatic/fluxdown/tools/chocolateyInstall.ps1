@@ -31,3 +31,11 @@ if ($running) {
 }
 
 Install-ChocolateyPackage @packageArgs
+
+# The installer opens the app, also in a silent install. Close it again, unless it was open before
+if (-not $running) {
+  for ($i = 0; $i -lt 10; $i++) {
+    Start-Sleep -Seconds 1
+    Get-Process | Where-Object { $_.Path -like "$env:LOCALAPPDATA\Programs\FluxDown\*" } | Stop-Process -Force -ErrorAction SilentlyContinue
+  }
+}
