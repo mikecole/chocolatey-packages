@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>fluxdown</id>
+    <version>0.6.14</version>
+    <title>FluxDown Download Manager</title>
+    <authors>FluxDown</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/zerx-lab/FluxDown/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://fluxdown.com/</projectUrl>
+    <projectSourceUrl>https://github.com/zerx-lab/FluxDown</projectSourceUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@15977942b93404ec24ba8410eba84af2355b08b5/icons/fluxdown.png</iconUrl>
+    <description><![CDATA[FluxDown is a download manager for files, torrents and video streams. It splits a download into parts to make it faster.
+
+* Downloads over HTTP, FTP, BitTorrent, magnet links and ED2K
+* Saves HLS and DASH video streams
+* Browser extensions for Chrome, Edge and Firefox that hand downloads to the app
+* Queues, schedules and speed limits
+* Continues unfinished downloads after a restart
+
+### Notes
+
+- It installs for the current user only.
+- It sends anonymous statistics about installs and daily use, and shares the speed of download servers. You can turn both off.
+- It updates itself. The package leaves a newer version alone.
+- An uninstall leaves your settings and downloaded files in place.
+]]></description>
+    <summary>Download manager for files, torrents and streams.</summary>
+    <releaseNotes>https://github.com/zerx-lab/FluxDown/releases/tag/v0.6.14</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/fluxdown</packageSourceUrl>
+    <copyright>Copyright (c) FluxDown</copyright>
+    <bugTrackerUrl>https://github.com/zerx-lab/FluxDown/issues</bugTrackerUrl>
+    <tags>fluxdown download-manager torrent magnet ed2k hls idm downloader foss</tags>
+  </metadata>
+</package>
