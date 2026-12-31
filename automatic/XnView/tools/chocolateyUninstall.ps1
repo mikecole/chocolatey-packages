@@ -24,7 +24,10 @@ if ($keys.Count -and $keys[0].InstallLocation) {
   $program = Join-Path $keys[0].InstallLocation 'xnview.exe'
   $classes = 'HKLM:\Software\Classes'
   $types = @(Get-Item -Path "$classes\XnView.*", "$classes\Applications\xnview.exe" -ErrorAction SilentlyContinue)
+  Write-Host "DIAG program $program"
   foreach ($type in $types) {
+    Write-Host "DIAG $($type.Name)"
+    Get-ChildItem -LiteralPath $type.PSPath -Recurse | ForEach-Object { Write-Host "DIAG   $($_.Name) = $($_.GetValue(''))" }
     $commands = @(Get-ChildItem -LiteralPath "$($type.PSPath)\shell" -Recurse -ErrorAction SilentlyContinue |
       Where-Object { $_.PSChildName -eq 'command' } | ForEach-Object { [string] $_.GetValue('') })
     $others = @($commands | Where-Object { $_.IndexOf($program, [StringComparison]::OrdinalIgnoreCase) -lt 0 })
