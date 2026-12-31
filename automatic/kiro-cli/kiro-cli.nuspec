@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>kiro-cli</id>
+    <version>3.14.0</version>
+    <title>Kiro CLI Coding Agent</title>
+    <authors>Amazon Web Services</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://kiro.dev/license/</licenseUrl>
+    <projectUrl>https://kiro.dev/cli/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@777eb91b31895515364aef4058810592b1582784/icons/kiro-cli.png</iconUrl>
+    <description><![CDATA[Kiro CLI is Amazon's AI coding agent for the terminal. You describe a task, and it reads, writes and runs code in your project.
+
+* Chats about your code, with files and images as context
+* Runs several sessions next to each other in tabs and panes
+* Works without a person in scripts and build pipelines
+* Connects to other tools with MCP servers
+* Works as the agent in editors that support the Agent Client Protocol
+
+### Usage
+
+Open a new terminal, go to a project and run `kiro-cli`. The first time, it opens your browser to sign in.
+
+`kiro-cli --help` shows all commands.
+
+### Notes
+
+- It needs an account, and has free and paid plans.
+- Amazon supports it on Windows 11 only, in Windows Terminal or PowerShell.
+- It is installed for all users in `C:\Program Files\Kiro-Cli`.
+- An uninstall leaves your chats and settings.
+- This is not the desktop editor, which is the package `kiro`.
+]]></description>
+    <summary>Amazon's AI coding agent for the terminal.</summary>
+    <releaseNotes>https://kiro.dev/changelog/cli/3-14/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/kiro-cli</packageSourceUrl>
+    <copyright>Copyright (c) 2026 Amazon.com, Inc. or its affiliates</copyright>
+    <docsUrl>https://kiro.dev/docs/cli/</docsUrl>
+    <bugTrackerUrl>https://github.com/kirodotdev/Kiro/issues</bugTrackerUrl>
+    <tags>kiro-cli kiro aws amazon ai agent coding terminal cli mcp admin</tags>
+  </metadata>
+</package>
