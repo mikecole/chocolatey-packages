@@ -50,46 +50,37 @@ jobs:
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 45
     steps:
-      - name: Try the installer
+      - uses: actions/checkout@v7
+
+      # Takes a few seconds, so a mistake in the files doesn't have to wait for an install
+      - name: Check the package's files
         shell: powershell
+        env:
+          PACKAGE: ${{ inputs.package }}
+        run: python .github/scripts/check_package.py --links $env:PACKAGE
+
+      - name: Test ${{ inputs.package }}
+        shell: powershell
+        env:
+          PACKAGE: ${{ inputs.package }}
+          PACKAGE_PARAMS: ${{ inputs.params }}
+          TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
+          LAUNCH: ${{ inputs.launch }}
+          LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
+          UPGRADE_TEST: ${{ inputs.upgrade_test }}
+          GITHUB_API_TOKEN: ${{ github.token }}   # to look up the previous release
         run: |
-          $ErrorActionPreference = 'Continue'
-          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-          Add-Type @'
-          using System; using System.Text; using System.Collections.Generic; using System.Runtime.InteropServices;
-          public class W { delegate bool P(IntPtr h, IntPtr l);
-           [DllImport("user32.dll")] static extern bool EnumWindows(P p, IntPtr l);
-           [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr h, P p, IntPtr l);
-           [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
-           [DllImport("user32.dll")] static extern int GetWindowThreadProcessId(IntPtr h, out int p);
-           [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
-           static string T(IntPtr h){ var b=new StringBuilder(600); GetWindowText(h,b,600); return b.ToString(); }
-           public static string[] Of(int id){ var r=new List<string>(); EnumWindows((h,l)=>{ int p; GetWindowThreadProcessId(h,out p); if(p==id&&IsWindowVisible(h)){ r.Add("WINDOW "+T(h)); EnumChildWindows(h,(c,m)=>{ r.Add("   child "+T(c)); return true; },IntPtr.Zero);} return true; },IntPtr.Zero); return r.ToArray(); } }
-          '@
-          function Shot($name) {
-            $r = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object Drawing.Bitmap $r.Width, $r.Height
-            ([Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size); $m = New-Object IO.MemoryStream
-            $b.Save($m, [Drawing.Imaging.ImageFormat]::Jpeg); "SHOT $name $([Convert]::ToBase64String($m.ToArray()))" }
-          $dir = "$env:LOCALAPPDATA\Star Trek Fleet Command"
-          $key = 'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Star Trek Fleet Command'
-          $f = "$env:TEMP\stfc.exe"; [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
-          (New-Object Net.WebClient).DownloadFile('https://installer.launcher.xsolla.com/xlauncher-builds/launcher_builds/12715/7082/prod/installer.exe', $f)
-          "signature $((Get-AuthenticodeSignature $f).Status)"
-          function Install { $t = Get-Date; $p = Start-Process $f '/S' -PassThru; $null = $p.Handle
-            if ($p.WaitForExit(120000)) { "install: exit code $($p.ExitCode), $([int]((Get-Date) - $t).TotalSeconds) s" } else { 'install STILL RUNNING'; W; Shot install } }
-          function Wins { Get-Process | Where-Object { $_.Name -match '^(Un_|uninst|stfc|launcher|Star|QtWeb|STFC|Upd)' } | ForEach-Object { "$($_.Name) $($_.Id) $($_.Path)"; [W]::Of($_.Id) } }
-          function Uninstall($label) { $t = Get-Date; Start-Process "$dir\uninst.exe" '/S'
-            while (((Test-Path $key) -or (Get-Process Un_*, uninst -ErrorAction SilentlyContinue)) -and ((Get-Date) - $t).TotalSeconds -lt 40) { Start-Sleep 1 }
-            "uninstall ($label) after $([int]((Get-Date) - $t).TotalSeconds) s: entry $(Test-Path $key), folder $(Test-Path $dir), files $(@(Get-ChildItem $dir -Recurse -File -Force -ErrorAction SilentlyContinue).Count)"
-            Wins; Shot "uninstall-$label"; Get-Process Un_*, uninst -ErrorAction SilentlyContinue | Stop-Process -Force }
-          Install
-          Get-ItemProperty $key | Format-List *; Get-ChildItem 'HKCU:\Software\XSOLLA','HKLM:\Software\WOW6432Node\XSOLLA' -Recurse -ErrorAction SilentlyContinue | Out-String
-          '--- not started'; Uninstall 'fresh'
-          Install; 'reinstall over it:'; Install
-          Start-Process "$dir\launcher.exe" -WorkingDirectory $dir; Start-Sleep 30; Wins; Shot 'launcher'
-          Get-Content "$dir\Changelog.txt" -TotalCount 5; "launcher.exe $((Get-Item "$dir\launcher.exe").VersionInfo.FileVersion)"
-          '--- running'; Uninstall 'running'
-          Wins
-          Get-ChildItem $env:LOCALAPPDATA, $env:APPDATA, "$env:USERPROFILE" -Directory -Force | Where-Object { $_.CreationTime -gt (Get-Date).AddMinutes(-8) } | Select-Object -ExpandProperty FullName
-          Get-ChildItem $dir -Force -ErrorAction SilentlyContinue | Select-Object -First 15 -ExpandProperty Name
-          exit 0
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package" `
+            -SkipUpgrade:($env:UPGRADE_TEST -eq 'false')
+
+      - name: Upload screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-${{ inputs.package }}
+          path: |
+            ${{ runner.temp }}/test-package/*.png
+            ${{ runner.temp }}/test-package/*.log
+          if-no-files-found: ignore
