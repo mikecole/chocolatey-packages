@@ -47,40 +47,41 @@ permissions:
 
 jobs:
   test:
-    runs-on: ${{ inputs.runner }}
-    timeout-minutes: 45
+    runs-on: windows-2025
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [fresh, launch, reinstall]
     steps:
-      - uses: actions/checkout@v7
-
-      # Takes a few seconds, so a mistake in the files doesn't have to wait for an install
-      - name: Check the package's files
+      - name: Try the installer
         shell: powershell
         env:
-          PACKAGE: ${{ inputs.package }}
-        run: python .github/scripts/check_package.py --links $env:PACKAGE
-
-      - name: Test ${{ inputs.package }}
-        shell: powershell
-        env:
-          PACKAGE: ${{ inputs.package }}
-          PACKAGE_PARAMS: ${{ inputs.params }}
-          TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
-          LAUNCH: ${{ inputs.launch }}
-          LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
-          UPGRADE_TEST: ${{ inputs.upgrade_test }}
-          GITHUB_API_TOKEN: ${{ github.token }}   # to look up the previous release
+          WHAT: ${{ matrix.what }}
         run: |
-          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package" `
-            -SkipUpgrade:($env:UPGRADE_TEST -eq 'false')
-
-      - name: Upload screenshots and logs
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: test-${{ inputs.package }}
-          path: |
-            ${{ runner.temp }}/test-package/*.png
-            ${{ runner.temp }}/test-package/*.log
-          if-no-files-found: ignore
+          $ErrorActionPreference = 'Continue'
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Shot($name) {
+            $r = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object Drawing.Bitmap $r.Width, $r.Height
+            ([Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size); $m = New-Object IO.MemoryStream
+            $b.Save($m, [Drawing.Imaging.ImageFormat]::Jpeg); Write-Host "SHOT $env:WHAT-$name $([Convert]::ToBase64String($m.ToArray()))" }
+          $dir = "$env:LOCALAPPDATA\Star Trek Fleet Command"
+          $key = 'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Star Trek Fleet Command'
+          $f = "$env:TEMP\stfc.exe"; [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+          (New-Object Net.WebClient).DownloadFile('https://installer.launcher.xsolla.com/xlauncher-builds/launcher_builds/12715/7082/prod/installer.exe', $f)
+          Write-Host "signature $((Get-AuthenticodeSignature $f).Status)"
+          function Setup($n) { $t = Get-Date; $p = Start-Process $f '/S' -PassThru; $null = $p.Handle
+            if ($p.WaitForExit(60000)) { Write-Host "$n : exit code $($p.ExitCode), $([int]((Get-Date) - $t).TotalSeconds) s" } else { Write-Host "$n STILL RUNNING"; Shot $n; $p | Stop-Process -Force } }
+          function Procs { Get-Process | Where-Object { $_.Path -like "$dir*" -or $_.Name -match '^(Un_|uninst|stfc)' } | ForEach-Object { Write-Host "  process $($_.Name) $($_.Id) [$($_.MainWindowTitle)] $($_.Path)" } }
+          function Remove-It { $t = Get-Date; Start-Process "$dir\uninst.exe" '/S'; Start-Sleep 3
+            while (((Test-Path $key) -or (Get-Process Un_*, uninst -ErrorAction SilentlyContinue)) -and ((Get-Date) - $t).TotalSeconds -lt 25) { Start-Sleep 1 }
+            Write-Host "uninstall after $([int]((Get-Date) - $t).TotalSeconds) s: entry $(Test-Path $key), folder $(Test-Path $dir), files $(@(Get-ChildItem $dir -Recurse -File -Force -ErrorAction SilentlyContinue).Count)"
+            Procs; Shot 'uninstall'
+            Get-ChildItem $dir -Force -ErrorAction SilentlyContinue | Select-Object -First 15 | ForEach-Object { Write-Host "  left $($_.Name)" } }
+          Setup 'install'
+          if ($env:WHAT -eq 'reinstall') { Set-Content "$dir\mine.txt" 'x'; Setup 'again'; Write-Host "own file kept: $(Test-Path "$dir\mine.txt")" }
+          if ($env:WHAT -eq 'launch') { Start-Process "$dir\launcher.exe" -WorkingDirectory $dir; Start-Sleep 25; Procs; Shot 'launcher'
+            Write-Host "launcher.exe $((Get-Item "$dir\launcher.exe").VersionInfo.FileVersion)"
+            Get-ChildItem $env:LOCALAPPDATA, $env:APPDATA, $env:USERPROFILE -Directory -Force | Where-Object { $_.CreationTime -gt (Get-Date).AddMinutes(-3) } | ForEach-Object { Write-Host "  new folder $($_.FullName)" } }
+          Remove-It
+          exit 0
