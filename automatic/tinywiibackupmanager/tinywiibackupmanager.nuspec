@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>tinywiibackupmanager</id>
+    <version>6.3.0</version>
+    <title>Tiny Wii Backup Manager</title>
+    <authors>Manuel Quarneti</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/mq1/TinyWiiBackupManager/blob/main/COPYING</licenseUrl>
+    <projectUrl>https://github.com/mq1/TinyWiiBackupManager</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@eabb4a1836860831b81ddace02a8de14f793963c/icons/tinywiibackupmanager.png</iconUrl>
+    <description><![CDATA[TinyWiiBackupManager manages your backups of Wii and GameCube games on a drive for the Wii, and its homebrew apps.
+
+* Copies games to the drive, from ISO, RVZ, WBFS and other formats
+* Splits large files where that is needed, and can remove the update partition to save space
+* Archives games in the RVZ format, and checks them for damage
+* Downloads covers and cheat codes
+* Downloads homebrew apps from the Open Shop Channel, and sends apps to the Wii over the network
+
+### Notes
+
+- Start it from the Start menu.
+- It is for backups of games that you own, and isn't affiliated with Nintendo.
+- An uninstall leaves your settings in place.
+]]></description>
+    <summary>Manages Wii and GameCube game backups and Wii homebrew apps.</summary>
+    <releaseNotes>https://github.com/mq1/TinyWiiBackupManager/releases/tag/v6.3.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/tinywiibackupmanager</packageSourceUrl>
+    <copyright>Copyright (c) Manuel Quarneti</copyright>
+    <docsUrl>https://github.com/mq1/TinyWiiBackupManager/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/mq1/TinyWiiBackupManager/issues</bugTrackerUrl>
+    <tags>tinywiibackupmanager wii gamecube backup wbfs iso rvz homebrew usb-loader foss</tags>
+  </metadata>
+</package>
