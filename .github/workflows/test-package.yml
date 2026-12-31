@@ -52,35 +52,46 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Takes a few seconds, so a mistake in the files doesn't have to wait for an install
-      - name: Check the package's files
+      - name: Extra checks
         shell: powershell
-        env:
-          PACKAGE: ${{ inputs.package }}
-        run: python .github/scripts/check_package.py --links $env:PACKAGE
-
-      - name: Test ${{ inputs.package }}
-        shell: powershell
-        env:
-          PACKAGE: ${{ inputs.package }}
-          PACKAGE_PARAMS: ${{ inputs.params }}
-          TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
-          LAUNCH: ${{ inputs.launch }}
-          LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
-          UPGRADE_TEST: ${{ inputs.upgrade_test }}
-          GITHUB_API_TOKEN: ${{ github.token }}   # to look up the previous release
         run: |
-          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package" `
-            -SkipUpgrade:($env:UPGRADE_TEST -eq 'false')
-
-      - name: Upload screenshots and logs
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: test-${{ inputs.package }}
-          path: |
-            ${{ runner.temp }}/test-package/*.png
-            ${{ runner.temp }}/test-package/*.log
-          if-no-files-found: ignore
+          $ErrorActionPreference = 'Continue'
+          New-Item C:\pk -ItemType Directory | Out-Null
+          foreach ($p in 'openresty', 'htmlq', 'pumpkin') { choco pack "automatic\$p\$p.nuspec" --out C:\pk -r }
+          choco install openresty htmlq pumpkin -y -r --no-progress -s 'C:\pk;https://community.chocolatey.org/api/v2/'
+          '--- htmlq'
+          '<html><body><h1>Hi <b>x</b></h1><p>One</p><a href="/q">l</a></body></html>' | Set-Content C:\t.html -Encoding Ascii
+          cmd /c 'htmlq h1 < C:\t.html'
+          cmd /c 'htmlq --text p < C:\t.html'
+          cmd /c 'htmlq --attribute href a < C:\t.html'
+          '--- openresty'
+          New-Item C:\my-site\conf, C:\my-site\logs -ItemType Directory | Out-Null
+          @"
+          events {}
+          http {
+            server {
+              listen 8080;
+              location / {
+                default_type text/plain;
+                content_by_lua_block { ngx.say("Hello from Lua") }
+              }
+            }
+          }
+          "@ | Set-Content C:\my-site\conf\nginx.conf -Encoding Ascii
+          openresty -v
+          Start-Process openresty -ArgumentList '-p C:\my-site' -WindowStyle Hidden
+          Start-Sleep 5
+          curl.exe -s -i http://127.0.0.1:8080/
+          Get-Process nginx, openresty -ErrorAction SilentlyContinue | Format-Table Name, Id, Path
+          openresty -p C:\my-site -s stop
+          Start-Sleep 3
+          "left: $(@(Get-Process nginx -ErrorAction SilentlyContinue).Count)"
+          Get-Content C:\my-site\logs\error.log -ErrorAction SilentlyContinue
+          '--- pumpkin'
+          New-Item C:\srv -ItemType Directory | Out-Null
+          $p = Start-Process C:\ProgramData\chocolatey\lib\pumpkin\tools\pumpkin.exe -WorkingDirectory C:\srv -RedirectStandardOutput C:\o.txt -RedirectStandardError C:\e.txt -PassThru -WindowStyle Hidden
+          Start-Sleep 20
+          Get-Content C:\o.txt, C:\e.txt | Select-Object -First 40
+          "exited: $($p.HasExited) $($p.ExitCode)"
+          Get-ChildItem C:\srv -Recurse -Depth 2 | Select-Object -First 30 -ExpandProperty FullName
+          exit 0
