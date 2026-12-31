@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>nvtop</id>
+    <version>3.3.1</version>
+    <title>NVTOP GPU Monitor</title>
+    <authors>Nervosys</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/nervosys/nvtop/blob/master/COPYING</licenseUrl>
+    <projectUrl>https://github.com/nervosys/nvtop</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@b35e3c6f4b0a4b558bbe6302940feb409d02e638/icons/nvtop.png</iconUrl>
+    <description><![CDATA[NVTOP is a task monitor for graphics cards, like htop is for processors. It works in the terminal, and shows several graphics cards at once. This is the version by Nervosys, which adds Windows support.
+
+* Shows the load, memory use, temperature and power of each card
+* Draws graphs of the last minutes
+* Lists the processes that use a card
+* Supports NVIDIA, AMD and Intel cards on Windows
+
+### Usage
+
+`nvtop` starts it. Press `F2` for the settings and `q` to quit.
+
+`nvtop --snapshot` prints the current values as JSON, for scripts.
+
+### Notes
+
+- Open a new terminal after the install, so that it finds the `nvtop` command.
+- It needs a graphics card with its driver installed. Without one it has nothing to show.
+]]></description>
+    <summary>Shows how busy your graphics cards are, in the terminal.</summary>
+    <releaseNotes>https://github.com/nervosys/nvtop/releases/tag/v3.3.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/nvtop</packageSourceUrl>
+    <copyright>Copyright (c) NVTOP contributors</copyright>
+    <docsUrl>https://github.com/nervosys/nvtop/blob/v3.3.1/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/nervosys/nvtop/issues</bugTrackerUrl>
+    <tags>nvtop gpu monitor nvidia amd intel htop terminal cli foss admin</tags>
+  </metadata>
+</package>
