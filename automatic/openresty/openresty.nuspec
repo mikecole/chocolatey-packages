@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>openresty</id>
+    <version>1.31.9.1</version>
+    <title>OpenResty web platform</title>
+    <authors>Yichun Zhang and contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/openresty/openresty/blob/master/COPYRIGHT</licenseUrl>
+    <projectUrl>https://openresty.org/en/</projectUrl>
+    <description><![CDATA[OpenResty is the web server nginx with LuaJIT and many Lua libraries built in. You can write web apps, gateways and other services as Lua scripts that run inside the web server.
+
+* Everything that nginx does: web server, reverse proxy and load balancer
+* Lua scripts for every step of a request
+* Talks to Redis, MySQL, memcached and other servers without blocking
+
+### Usage
+
+The download has just the program, without example settings. Make a folder with the subfolders `conf` and `logs`, and put this in `conf\nginx.conf`:
+
+```
+events {}
+http {
+  server {
+    listen 8080;
+    location / {
+      default_type text/plain;
+      content_by_lua_block { ngx.say("Hello from Lua") }
+    }
+  }
+}
+```
+
+`openresty -p C:\my-site` starts it with that folder, and `openresty -p C:\my-site -s stop` ends it.
+
+### Notes
+
+- The command is `openresty`, so that it doesn't get in the way of an `nginx` command from another package.
+- It doesn't install a service.
+- Not every version of OpenResty comes with a Windows download, so this package can skip some.
+]]></description>
+    <summary>nginx with Lua scripting built in.</summary>
+    <releaseNotes>https://github.com/openresty/openresty/releases/tag/v1.31.9.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/openresty</packageSourceUrl>
+    <copyright>Copyright (c) Yichun Zhang and contributors</copyright>
+    <docsUrl>https://github.com/openresty/openresty#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/openresty/openresty/issues</bugTrackerUrl>
+    <tags>openresty nginx lua luajit web server reverse-proxy gateway cli foss</tags>
+  </metadata>
+</package>
