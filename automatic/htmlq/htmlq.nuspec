@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>htmlq</id>
+    <version>0.4.0</version>
+    <title>htmlq for HTML</title>
+    <authors>Michael Maclean</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/mgdm/htmlq/blob/master/LICENSE.md</licenseUrl>
+    <projectUrl>https://github.com/mgdm/htmlq</projectUrl>
+    <description><![CDATA[htmlq is like jq, but for HTML. It picks parts out of web pages in the terminal, with the same selectors that CSS uses.
+
+* Gets elements, only their text, or only one of their attributes
+* Removes elements that you don't want from the result
+* Makes HTML easier to read
+* Completes relative links
+
+### Usage
+
+`curl -s example.com | htmlq h1` gets the headings of a page.
+
+`curl -s example.com | htmlq --text p` gets only the text of the paragraphs.
+
+`curl -s example.com | htmlq --attribute href a` lists the links.
+
+`htmlq --help` shows all options.
+
+### Notes
+
+- In PowerShell, use `curl.exe` instead of `curl`.
+- This version is from January 2022 and is the newest one.
+]]></description>
+    <summary>Picks parts out of HTML with CSS selectors.</summary>
+    <releaseNotes>https://github.com/mgdm/htmlq/releases/tag/v0.4.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/htmlq</packageSourceUrl>
+    <copyright>Copyright (c) 2019 Michael Maclean</copyright>
+    <docsUrl>https://github.com/mgdm/htmlq/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/mgdm/htmlq/issues</bugTrackerUrl>
+    <tags>htmlq html css selector query filter scraping terminal cli foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
