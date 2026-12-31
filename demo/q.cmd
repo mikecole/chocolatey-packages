@@ -6,8 +6,7 @@ cd /d %TEMP%
 echo ^> type sales.csv
 type sales.csv
 echo.
-echo ^> q -H -d , "SELECT country, COUNT(*), SUM(amount) FROM sales.csv GROUP BY country"
-q -H -d , "SELECT country, COUNT(*), SUM(amount) FROM sales.csv GROUP BY country"
+echo ^> q -H -O -d , "SELECT country, COUNT(*) orders, SUM(amount) total FROM sales.csv GROUP BY country"
+q -H -O -d , "SELECT country, COUNT(*) orders, SUM(amount) total FROM sales.csv GROUP BY country"
 echo.
-q --version
 pause
