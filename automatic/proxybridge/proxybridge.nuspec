@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>proxybridge</id>
+    <version>4.4.0</version>
+    <title>ProxyBridge Proxy Client</title>
+    <authors>InterceptSuite</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/InterceptSuite/ProxyBridge/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/InterceptSuite/ProxyBridge</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@4061543c2a3b3a969698d5500251e50570ba958c/icons/proxybridge.png</iconUrl>
+    <description><![CDATA[ProxyBridge sends the network traffic of the programs that you choose through a SOCKS5 or HTTP proxy, also for programs without proxy settings of their own.
+
+* Rules by program, address, port, protocol and host name
+* Sends traffic through a proxy, directly, or blocks it
+* Works for TCP and UDP
+* Has a window, and the command `ProxyBridge_CLI`
+
+### Notes
+
+- It installs a Windows service that starts with Windows, and uses the network driver WinDivert. Virus scanners can take that driver for a threat.
+- You need a proxy server of your own.
+- An uninstall leaves your settings in place.
+]]></description>
+    <summary>Sends the traffic of chosen programs through a proxy.</summary>
+    <releaseNotes>https://github.com/InterceptSuite/ProxyBridge/releases/tag/v4.4.0_Windows</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/proxybridge</packageSourceUrl>
+    <copyright>Copyright (c) InterceptSuite</copyright>
+    <bugTrackerUrl>https://github.com/InterceptSuite/ProxyBridge/issues</bugTrackerUrl>
+    <tags>proxybridge proxy socks5 http-proxy proxifier network windivert cli foss</tags>
+  </metadata>
+</package>
