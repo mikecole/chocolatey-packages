@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>lunatranslator</id>
+    <version>12.1.4.12</version>
+    <title>Luna Translator</title>
+    <authors>HIllya51</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/HIllya51/LunaTranslator/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://lunatranslator.org/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@291e4b234a5a63dce0f67df2d49365da8555e0bc/icons/lunatranslator.png</iconUrl>
+    <description><![CDATA[LunaTranslator translates games while you play them, above all visual novels.
+
+* Reads the text straight from the game, or from the screen with text recognition
+* Can put the translation into the game itself
+* Works with many translation services, large language models and offline translators
+* Helps you learn Japanese, with readings, dictionaries and Anki cards
+* Reads text aloud
+
+### Notes
+
+- Start it from the Start menu. Some games need the shortcut "LunaTranslator (Admin)".
+- It is installed in `C:\tools\LunaTranslator`, because it saves its settings next to the program and doesn't work in protected folders. Set the environment variable `ChocolateyToolsLocation` before the install to use a folder other than `C:\tools`.
+- It opens its help page in your browser when you start it for the first time.
+- An uninstall leaves your settings and translations in the folders `userconfig`, `cache` and `translation_record` there.
+- LunaTranslator updates itself, so it can be newer than this package. The package leaves a newer version alone.
+- Some translation services need an account with that service.
+- Virus scanners can take it for a threat, because it reads text from other programs.
+]]></description>
+    <summary>Translates visual novels and other games while you play.</summary>
+    <releaseNotes>https://github.com/HIllya51/LunaTranslator/releases/tag/v12.1.4.12</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/lunatranslator</packageSourceUrl>
+    <copyright>Copyright (c) HIllya51</copyright>
+    <docsUrl>https://docs.lunatranslator.org/en/</docsUrl>
+    <bugTrackerUrl>https://github.com/HIllya51/LunaTranslator/issues</bugTrackerUrl>
+    <tags>lunatranslator luna translator visual-novel game galgame japanese ocr foss</tags>
+  </metadata>
+</package>
