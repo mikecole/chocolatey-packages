@@ -374,7 +374,8 @@ function Test-RealUpgrade([string] $Previous, [string] $From) {
         $opened = @(Get-Windows | Where-Object { $_.Handle -notin $windowsBefore.Handle -and $_.Id -notin $processesBefore })
         if ($opened) {
             Save-Screenshot 'after-upgrade.png'
-            Write-Summary "- :warning: New windows after the upgrade: $(($opened | ForEach-Object { "``$($_.Process)`` ($($_.Title))" }) -join ', '). See after-upgrade.png."
+            $names = ($opened | ForEach-Object { "``$($_.Process)`` ($($_.Title))" }) -join ', '
+            Write-Summary "- :warning: New windows after the upgrade: $names. See after-upgrade.png."
             Get-Process -Id $opened.Id -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
         }
     }
@@ -601,7 +602,8 @@ if ($null -eq $exitCode) {
         } elseif ($isConsoleApp) {
             Write-Summary "- Launched $launched; after $LaunchWaitSeconds s it is running as a console app: $((($programs | Select-Object -ExpandProperty ProcessName -Unique) | Sort-Object) -join ', '). See launched.png."
         } elseif ($consoleWindows -and -not $programs) {
-            Write-Summary "- Launched $launched; after $LaunchWaitSeconds s it shows a console window: $(($consoleWindows | ForEach-Object { "``$($_.Title)``" }) -join ', '). See launched.png."
+            $titles = ($consoleWindows | ForEach-Object { "``$($_.Title)``" }) -join ', '
+            Write-Summary "- Launched $launched; after $LaunchWaitSeconds s it shows a console window: $titles. See launched.png."
         } elseif ($appProcesses) {
             Write-Summary "- :warning: Launched $launched; after $LaunchWaitSeconds s it is running ($((($appProcesses | Select-Object -ExpandProperty ProcessName -Unique) | Sort-Object) -join ', ')) but shows no window. See launched.png."
         } else {
