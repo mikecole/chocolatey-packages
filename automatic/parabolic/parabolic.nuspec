@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>parabolic</id>
+    <version>2026.5.0</version>
+    <title>Nickvision Parabolic</title>
+    <authors>Nickvision</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/NickvisionApps/Parabolic/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/NickvisionApps/Parabolic</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@538b84600d252eb1066be13d2260da21adaaf334/icons/parabolic.png</iconUrl>
+    <description><![CDATA[Parabolic downloads video and audio from hundreds of websites. It is an app with windows and buttons for the command line tool yt-dlp.
+
+* Saves as MP4, WebM, MP3, Opus, FLAC or WAV
+* Runs several downloads at the same time
+* Adds the title and other details to the file
+* Downloads subtitles
+
+### Notes
+
+- Check that you are allowed to download a video before you do. Many are protected by copyright.
+- It comes with its own copies of yt-dlp, FFmpeg, aria2 and Deno.
+- The app can update itself. The package leaves a copy that is already the same version or newer alone.
+- Uninstalling it keeps your settings.
+]]></description>
+    <summary>Downloads video and audio from websites with yt-dlp.</summary>
+    <releaseNotes>https://github.com/NickvisionApps/Parabolic/releases/tag/2026.5.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/parabolic</packageSourceUrl>
+    <copyright>Copyright (c) 2026 Nickvision</copyright>
+    <docsUrl>https://github.com/NickvisionApps/Parabolic/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/NickvisionApps/Parabolic/issues</bugTrackerUrl>
+    <tags>parabolic nickvision yt-dlp video audio downloader youtube ffmpeg foss</tags>
+  </metadata>
+</package>
