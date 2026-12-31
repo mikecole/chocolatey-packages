@@ -5,7 +5,7 @@ Import-Module Chocolatey-AU
 # recommends. Change this (and the package notes) when the release notes recommend the next series.
 $series = '3.14'
 
-$latestRelease = 'https://api.github.com/repos/winpython/winpython/releases/latest'
+$releases = 'https://api.github.com/repos/winpython/winpython/releases?per_page=30'
 # WinPython reissues a release as "_post1" with updated add-on packages. The Python version stays the
 # same, so it counts as the same version here and isn't published again.
 $assetPattern = "^WinPython64-($([regex]::Escape($series))(\.\d+)+)dot(_post\d+)?\.zip$"
@@ -24,7 +24,10 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $release = Invoke-RestMethod $latestRelease
+    # The project also releases its package manager (wppm) by itself, so take the newest release that has WinPython in it
+    $release = Invoke-RestMethod $releases | ForEach-Object { $_ } |
+        Where-Object { -not $_.draft -and -not $_.prerelease -and ($_.assets.name -match '^WinPython64-.+\.zip$') } | Select-Object -First 1
+    if (-not $release) { throw "No release with WinPython in $releases" }
     $asset = @($release.assets) | Where-Object { $_.name -match $assetPattern } | Select-Object -First 1
     if (-not $asset) { throw "No WinPython64-$series.<x>dot.zip asset in WinPython release $($release.tag_name); has it moved to a newer Python series?" }
 
