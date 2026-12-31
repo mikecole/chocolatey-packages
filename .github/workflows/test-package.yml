@@ -50,35 +50,37 @@ jobs:
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 45
     steps:
-      - name: Try the installer
+      - uses: actions/checkout@v7
+
+      # Takes a few seconds, so a mistake in the files doesn't have to wait for an install
+      - name: Check the package's files
         shell: powershell
+        env:
+          PACKAGE: ${{ inputs.package }}
+        run: python .github/scripts/check_package.py --links $env:PACKAGE
+
+      - name: Test ${{ inputs.package }}
+        shell: powershell
+        env:
+          PACKAGE: ${{ inputs.package }}
+          PACKAGE_PARAMS: ${{ inputs.params }}
+          TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
+          LAUNCH: ${{ inputs.launch }}
+          LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
+          UPGRADE_TEST: ${{ inputs.upgrade_test }}
+          GITHUB_API_TOKEN: ${{ github.token }}   # to look up the previous release
         run: |
-          $ErrorActionPreference = 'Continue'
-          $keys = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*','HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
-          $links = "$env:APPDATA\Microsoft\Windows\Start Menu","$env:ProgramData\Microsoft\Windows\Start Menu","$env:USERPROFILE\Desktop","$env:PUBLIC\Desktop"
-          function State { (Get-ItemProperty $keys -ErrorAction SilentlyContinue).PSPath; (Get-ChildItem $links -Recurse -Filter *.lnk -ErrorAction SilentlyContinue).FullName }
-          $before = @(State); $procs = (Get-Process).Id
-          $f = "$env:TEMP\STFC_installer.exe"; [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
-          (New-Object Net.WebClient).DownloadFile('https://installer.launcher.xsolla.com/xlauncher-builds/launcher_builds/12715/7082/prod/STFC_installer.exe', $f)
-          Get-AuthenticodeSignature $f | Format-List Status, StatusMessage, @{n='Signer';e={$_.SignerCertificate.Subject}}
-          (Get-Item $f).VersionInfo | Format-List ProductName, FileVersion, CompanyName
-          $t = Get-Date; $p = Start-Process $f '/S' -PassThru; $null = $p.Handle
-          if ($p.WaitForExit(240000)) { "exit code $($p.ExitCode)" } else { 'STILL RUNNING after 240 s' }
-          "took $([int]((Get-Date) - $t).TotalSeconds) s"; Start-Sleep 15
-          '--- windows'; Get-Process | Where-Object MainWindowTitle | Format-Table Name, MainWindowTitle -AutoSize
-          '--- new processes'; Get-Process | Where-Object { $_.Id -notin $procs } | Format-Table Name, Path -AutoSize
-          '--- new entries'; $new = @(State | Where-Object { $_ -notin $before }); $new
-          $app = Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.PSPath -notin $before }
-          $app | Format-List DisplayName, DisplayVersion, Publisher, InstallLocation, UninstallString, QuietUninstallString
-          Get-ChildItem C:\, C:\Games, "$env:ProgramFiles", "${env:ProgramFiles(x86)}", $env:LOCALAPPDATA, $env:APPDATA -Directory -ErrorAction SilentlyContinue | Where-Object { $_.CreationTime -gt $t } | ForEach-Object {
-            $files = Get-ChildItem $_.FullName -Recurse -File -Force -ErrorAction SilentlyContinue
-            "$($_.FullName): $($files.Count) files, $([int](($files | Measure-Object Length -Sum).Sum / 1MB)) MB"
-            $files | Where-Object Extension -eq '.exe' | Select-Object -First 12 | ForEach-Object { "   $($_.FullName) $($_.VersionInfo.FileVersion) $((Get-AuthenticodeSignature $_.FullName).Status)" }
-          }
-          foreach ($a in @($app)) { if ($a.UninstallString) {
-            $u = $a.UninstallString.Trim('"'); '--- uninstall ' + $u
-            $p = Start-Process $u '/S' -PassThru; $null = $p.Handle
-            if ($p.WaitForExit(90000)) { "exit code $($p.ExitCode)" } else { 'uninstall STILL RUNNING after 90 s' }
-            Start-Sleep 10; "folder left: $(if ($a.InstallLocation) { Test-Path $a.InstallLocation })"; "entry left: $(Test-Path $a.PSPath)"
-          } }
-          exit 0
+          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
+            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
+            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package" `
+            -SkipUpgrade:($env:UPGRADE_TEST -eq 'false')
+
+      - name: Upload screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-${{ inputs.package }}
+          path: |
+            ${{ runner.temp }}/test-package/*.png
+            ${{ runner.temp }}/test-package/*.log
+          if-no-files-found: ignore
