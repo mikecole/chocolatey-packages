@@ -38,6 +38,8 @@ if ($link -and -not (Test-Path -LiteralPath "$classes\BitTorrent")) {
   $writable = $link.OpenSubKey('', $true)
   if ("$($writable.GetValue(''))" -in '', 'BitTorrent') { $writable.DeleteValue('', $false) }
   $writable.DeleteValue('BitTorrent_backup', $false)
+  $programs = Get-Item -LiteralPath "$classes\.torrent\OpenWithProgids" -ErrorAction SilentlyContinue
+  if ($programs -and $programs.ValueCount -eq 0 -and $programs.SubKeyCount -eq 0) { Remove-Item -LiteralPath $programs.PSPath -Force }
   $empty = $writable.ValueCount -eq 0 -and $writable.SubKeyCount -eq 0
   $writable.Close()
   if ($empty) { Remove-Item -LiteralPath "$classes\.torrent" -Force }
