@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>musicplayer2</id>
+    <version>2.78</version>
+    <title>MusicPlayer2 Audio Player</title>
+    <authors>zhongyang219</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/zhongyang219/MusicPlayer2/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/zhongyang219/MusicPlayer2</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@a5e0fec1871b491da589a8c6544a744e36d6649c/icons/musicplayer2.png</iconUrl>
+    <description><![CDATA[MusicPlayer2 plays the music on your computer.
+
+* Shows lyrics, also on the desktop, and downloads them
+* Reads and edits the tags of songs, and downloads album covers
+* Media library, playlists and CUE sheets
+* Equalizer, reverb and spectrum display
+* Converts between audio formats
+* Several window layouts, with light and dark themes
+
+### Notes
+
+- Start it from the Start menu.
+- The interface is in English, Chinese and other languages.
+- Settings and playlists are in `%APPDATA%\MusicPlayer2`, and an uninstall leaves them there.
+]]></description>
+    <summary>Music player with lyrics, a media library and many layouts.</summary>
+    <releaseNotes>https://github.com/zhongyang219/MusicPlayer2/releases/tag/V2.78</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/musicplayer2</packageSourceUrl>
+    <copyright>Copyright (c) zhongyang219</copyright>
+    <docsUrl>https://github.com/zhongyang219/MusicPlayer2/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/zhongyang219/MusicPlayer2/issues</bugTrackerUrl>
+    <tags>musicplayer2 music player audio lyrics media-library mp3 flac cue foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.40.33810" />
+    </dependencies>
+  </metadata>
+</package>
