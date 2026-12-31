@@ -12,7 +12,10 @@ function global:au_SearchReplace {
 }
 
 # The install script downloads to its own folder, so get the checksum here. The file is about 950 MB
-function global:au_BeforeUpdate { $Latest.Checksum64 = Get-RemoteChecksum $Latest.URL64 }
+function global:au_BeforeUpdate {
+    $ProgressPreference = 'SilentlyContinue' # Showing the progress makes the download many times slower
+    $Latest.Checksum64 = Get-RemoteChecksum $Latest.URL64
+}
 
 function global:au_GetLatest {
     # The file that the app itself uses to look for updates
