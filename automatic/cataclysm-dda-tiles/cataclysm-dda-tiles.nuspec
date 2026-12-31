@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>cataclysm-dda-tiles</id>
+    <version>0.9.1</version>
+    <title>Cataclysm: Dark Days Ahead (Tiles)</title>
+    <authors>Cataclysm: Dark Days Ahead contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/CleverRaven/Cataclysm-DDA/blob/master/LICENSE.txt</licenseUrl>
+    <projectUrl>https://cataclysmdda.org/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@21a35f0d2766f4a41ac3cb343d18525132e0a02a/icons/cataclysm-dda-tiles.png</iconUrl>
+    <description><![CDATA[Cataclysm: Dark Days Ahead is a turn-based survival game in a world after the end of civilization. Search the ruins for food, tools and vehicles, and fight or flee from zombies, giant insects, killer robots and worse. This is the version with graphics and sound.
+
+* A large world that is different in every game
+* Build bases and vehicles, craft gear, farm, and change your own body
+* Mods, tilesets and sound packs
+* In many languages
+
+### Notes
+
+- Start it from the Start menu.
+- Your saved games, settings and mods are in `%LOCALAPPDATA%\cataclysm-dda`. An uninstall leaves them.
+- This is the stable version 0.I-1. The project names its versions with letters, so this package counts them: 0.I is 0.9, and 0.I-1 is 0.9.1.
+- The download is about 340 MB, and takes about 660 MB when installed.
+- The developers recommend their own downloads over packages. Before you report a problem to them, see if it also happens with [their download](https://cataclysmdda.org/releases/).
+]]></description>
+    <summary>Turn-based survival game after the end of the world.</summary>
+    <releaseNotes>https://github.com/CleverRaven/Cataclysm-DDA/releases/tag/0.I-1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/cataclysm-dda-tiles</packageSourceUrl>
+    <copyright>Copyright (c) Cataclysm: Dark Days Ahead contributors</copyright>
+    <docsUrl>https://github.com/CleverRaven/Cataclysm-DDA/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/CleverRaven/Cataclysm-DDA/issues</bugTrackerUrl>
+    <tags>cataclysm-dda-tiles cataclysm cdda game roguelike survival zombies tiles foss</tags>
+  </metadata>
+</package>
