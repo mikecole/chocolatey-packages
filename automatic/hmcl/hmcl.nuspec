@@ -23,7 +23,7 @@
 
 - Start it from the Start menu.
 - You need an account that owns Minecraft to play.
-- It keeps its settings in the folder `.hmcl` in your user folder, and offers the `.minecraft` folder there for the game. An uninstall leaves both.
+- It keeps its settings in `%APPDATA%\.hmcl`. An uninstall leaves them, and the game.
 - HMCL tells you about new versions. Update it with `choco upgrade hmcl` instead of in the app, because it can't replace its own program file here without administrator rights.
 ]]></description>
     <summary>Launcher for Minecraft with mods and modpacks.</summary>
