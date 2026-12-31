@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>x-anylabeling</id>
+    <version>4.3.5</version>
+    <title>X-AnyLabeling (CPU)</title>
+    <authors>CVHub</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/CVHub520/X-AnyLabeling/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/CVHub520/X-AnyLabeling</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@d5b8ab5d07d784760453fd9ca0acf3a9d66ed3c9/icons/x-anylabeling.png</iconUrl>
+    <description><![CDATA[X-AnyLabeling labels data for training machine learning models. You draw the labels yourself, or let an AI model suggest them.
+
+* Works with images, video, text and 3D point clouds
+* Draws polygons, rectangles, rotated boxes, circles, lines, points and masks
+* Labels automatically with models such as YOLO and Segment Anything (SAM)
+* Can label a whole folder in one go
+* Imports and exports COCO, VOC, YOLO, DOTA, MOT and other formats
+
+### Notes
+
+- This is the version that runs models on the processor. For an NVIDIA graphics card there are other installers on the project's releases page.
+- It installs for the current user only.
+- It downloads a model the first time you use it.
+- The app can update itself. The package leaves a copy that is already the same version or newer alone.
+- Uninstalling it keeps your settings and downloaded models.
+]]></description>
+    <summary>Labels images, video and other data for machine learning, with help from AI models.</summary>
+    <releaseNotes>https://github.com/CVHub520/X-AnyLabeling/releases/tag/v4.3.5</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/x-anylabeling</packageSourceUrl>
+    <copyright>Copyright (c) CVHub</copyright>
+    <docsUrl>https://xanylabeling.com/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/CVHub520/X-AnyLabeling/issues</bugTrackerUrl>
+    <tags>x-anylabeling annotation labeling computer-vision machine-learning yolo sam ocr dataset foss</tags>
+  </metadata>
+</package>
