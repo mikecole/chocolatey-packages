@@ -1,0 +1,16 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+The zip file is an unmodified copy of the official download. To check it:
+
+1. Open https://winaero.com/download.php?view.21 in a browser and choose "Click here to download the file".
+   It links to https://winaero.com/downloads/WinXMenuEditorRelease.zip, which only works from that page.
+   The link always gives the newest version, so it only matches while this is it.
+2. Get its checksum with: Get-FileHash <file> -Algorithm SHA256
+3. Compare it with this:
+
+   Version: 3.0.0.0
+   checksum32: 9d98805a765d7dbbb80db70440ce94d3b91b87d019dba408917df9b5a7649d3b
+
+LICENSE.txt has the author's permission to include the program.
