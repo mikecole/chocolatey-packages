@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>everywhere</id>
+    <version>0.9.0</version>
+    <title>Everywhere AI Assistant</title>
+    <authors>Sylinko</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Sylinko/Everywhere/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://everywhere.sylinko.com/</projectUrl>
+    <projectSourceUrl>https://github.com/Sylinko/Everywhere</projectSourceUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@2d8def6ce79de7dd23370d910fed30eb8c31de7f/icons/everywhere.png</iconUrl>
+    <description><![CDATA[Everywhere is an AI assistant that you open with a shortcut in any program. It can read the window that you are in, so you don't have to copy text or make screenshots.
+
+* Explains, translates or rewrites selected text
+* Reads web pages, documents and local files
+* Makes and edits Word, Excel and PowerPoint files
+* Can run commands and operate programs, and asks first by default
+* Works with OpenAI, Anthropic, Google and other services, or with local models in Ollama
+
+### Notes
+
+- It needs Windows 10 version 2004 or later.
+- It needs an account with an AI service, an API key, or a local model. What you ask, and the parts of your screen that it reads, go to the service that you choose.
+- It updates itself. The package leaves a newer version alone.
+- An uninstall leaves your settings and chats in place.
+]]></description>
+    <summary>AI assistant that sees what is on your screen.</summary>
+    <releaseNotes>https://github.com/Sylinko/Everywhere/releases/tag/v0.9.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/everywhere</packageSourceUrl>
+    <copyright>Copyright (c) Sylinko</copyright>
+    <docsUrl>https://everywhere.sylinko.com/docs/quick-start</docsUrl>
+    <bugTrackerUrl>https://github.com/Sylinko/Everywhere/issues</bugTrackerUrl>
+    <tags>everywhere ai assistant llm agent chatgpt claude gemini ollama foss</tags>
+  </metadata>
+</package>
