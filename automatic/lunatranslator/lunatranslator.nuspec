@@ -21,13 +21,13 @@
 
 ### Notes
 
+- **Virus warnings:** some virus scanners flag files of LunaTranslator. To read the text of a game, it hooks into the game's process by injecting a DLL, which malware does too. The author [explains this in the documentation](https://github.com/HIllya51/LunaTranslator/blob/main/docs/en/README.md#missing-important-components--missing-embedded-python3). The package downloads the official file from GitHub and checks its checksum.
 - Start it from the Start menu. Some games need the shortcut "LunaTranslator (Admin)".
 - It is installed in `C:\tools\LunaTranslator`, because it saves its settings next to the program and doesn't work in protected folders. Set the environment variable `ChocolateyToolsLocation` before the install to use a folder other than `C:\tools`.
 - It opens its help page in your browser when you start it for the first time.
 - An uninstall leaves your settings and translations in the folders `userconfig`, `cache` and `translation_record` there.
 - LunaTranslator updates itself, so it can be newer than this package. The package leaves a newer version alone.
 - Some translation services need an account with that service.
-- Virus scanners can take it for a threat, because it reads text from other programs.
 ]]></description>
     <summary>Translates visual novels and other games while you play.</summary>
     <releaseNotes>https://github.com/HIllya51/LunaTranslator/releases/tag/v12.1.4.12</releaseNotes>
