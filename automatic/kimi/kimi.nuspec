@@ -20,7 +20,8 @@
 
 ### Notes
 
-- It needs an account with Kimi, and it sends your questions and files to Moonshot AI.
+- You need a Kimi account. The free plan has usage limits, and paid membership plans raise them.
+- The app sends your questions and files to Moonshot AI.
 - The app installs for the current user only.
 - The app updates itself. The package leaves a newer version alone.
 - Kimi Code is another app, which this package doesn't install.
