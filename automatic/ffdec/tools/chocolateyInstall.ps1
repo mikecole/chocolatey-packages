@@ -1,10 +1,10 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 $packageArgs = @{
   packageName    = 'ffdec'
   fileType       = 'msi'
-  url            = 'https://github.com/jindrapetrik/jpexs-decompiler/releases/download/version26.6.0/ffdec_26.6.0.msi'
-  checksum       = 'b5089f45c0ccc4676d85bab1dfda938803f8a4a9dc0c7618e78a5bca1deb2e5c'
+  url            = 'https://github.com/jindrapetrik/jpexs-decompiler/releases/download/version26.7.0/ffdec_26.7.0.msi'
+  checksum       = '9cd8936cb4cfa89cbe7eefa6cb075df10f4ad8e3fa529429a5bdaa1e58ae65b8'
   checksumType   = 'sha256'
   silentArgs     = "/qn /norestart /l*v `"$env:TEMP\ffdec.$env:ChocolateyPackageVersion.log`""
   validExitCodes = @(0, 1641, 3010)

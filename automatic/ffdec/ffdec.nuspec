@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>ffdec</id>
-    <version>26.6.0</version>
+    <version>26.7.0</version>
     <title>JPEXS Free Flash Decompiler</title>
     <authors>JPEXS</authors>
     <owners>cole.mike</owners>
@@ -29,7 +29,7 @@
 - Uninstalling it leaves your settings in `%APPDATA%\JPEXS\FFDec`.
 ]]></description>
     <summary>Opens, edits and extracts the contents of Flash (SWF) files.</summary>
-    <releaseNotes>https://github.com/jindrapetrik/jpexs-decompiler/releases/tag/version26.6.0</releaseNotes>
+    <releaseNotes>https://github.com/jindrapetrik/jpexs-decompiler/releases/tag/version26.7.0</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/ffdec</packageSourceUrl>
     <copyright>Copyright (c) 2010-2026 JPEXS</copyright>
     <docsUrl>https://github.com/jindrapetrik/jpexs-decompiler/wiki</docsUrl>

@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>zowe-cli</id>
-    <version>8.46.0</version>
+    <version>8.46.1</version>
     <title>Zowe CLI</title>
     <authors>Zowe Project Contributors</authors>
     <owners>cole.mike</owners>

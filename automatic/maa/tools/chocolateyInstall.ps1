@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'This package has MAA for 64-bit Windows only.' }
 
@@ -22,8 +22,8 @@ if ((Test-Path -LiteralPath $dll) -and -not $env:ChocolateyForce) {
 $packageArgs = @{
   packageName    = 'maa'
   fileFullPath   = Join-Path $tools 'maa.zip'
-  url64bit       = 'https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/download/v6.23.5/MAA-v6.23.5-win-x64.zip'
-  checksum64     = '2e23909b91a0aba7a1105727d06cd13cc208b0db74655a80834f0aa818df725b'
+  url64bit       = 'https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/download/v6.24.0/MAA-v6.24.0-win-x64.zip'
+  checksum64     = 'd0f0c9db8b49d0114547d759b2ca345962522aa465ffa701eb5fd14e871ff7b7'
   checksumType64 = 'sha256'
 }
 

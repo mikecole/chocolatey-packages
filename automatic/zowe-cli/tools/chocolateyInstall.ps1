@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $modulesDir = Join-Path $toolsDir 'node_modules'
@@ -9,8 +9,8 @@ $tar = Join-Path $toolsDir 'zowe-cli.tar'
 $packageArgs = @{
   packageName  = 'zowe-cli'
   fileFullPath = $tgz
-  url          = 'https://registry.npmjs.org/@zowe/cli/-/cli-8.46.0.tgz'
-  checksum     = '2c876c8254b1ad08db428c2eb3bdc9c0619ad19423aee8ff35fa5f38de1124b6'
+  url          = 'https://registry.npmjs.org/@zowe/cli/-/cli-8.46.1.tgz'
+  checksum     = '258b527ec7d5d5f24a320c6ecd9e72177806434cb1c8b7ede8e674abbe5cb5d1'
   checksumType = 'sha256'
 }
 

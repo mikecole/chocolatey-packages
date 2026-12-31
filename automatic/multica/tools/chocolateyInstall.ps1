@@ -5,8 +5,8 @@ if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'Multi
 $packageArgs = @{
   packageName    = 'multica'
   fileType       = 'exe'
-  url64bit       = 'https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-desktop-0.19.1-windows-x64.exe'
-  checksum64     = 'eb5169eb79cd2ff25f720f9044ac6f24f75b6c6d1868cf7216b4ad1017b40f4b'
+  url64bit       = 'https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-desktop-0.19.2-windows-x64.exe'
+  checksum64     = 'c54f07362e159bdfbcdb3af75df933eb397a4872990f3248535cb39be1728983'
   checksumType64 = 'sha256'
   silentArgs     = '/S'
   validExitCodes = @(0)
@@ -17,7 +17,7 @@ $packageArgs = @{
 [array] $keys = Get-UninstallRegistryKey -SoftwareName $packageArgs.softwareName
 $installed = $keys | Where-Object { $_.DisplayVersion -match '^\d+(\.\d+)+$' } | ForEach-Object { [version] $_.DisplayVersion } |
   Sort-Object -Descending | Select-Object -First 1
-if ($installed -and $installed -ge [version] '0.19.1' -and -not $env:ChocolateyForce) {
+if ($installed -and $installed -ge [version] '0.19.2' -and -not $env:ChocolateyForce) {
   Write-Host "Multica $installed is already installed."
   return
 }

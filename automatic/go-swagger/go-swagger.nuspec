@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>go-swagger</id>
-    <version>0.38.0</version>
+    <version>0.39.0</version>
     <title>Go Swagger Toolkit</title>
     <authors>go-swagger maintainers</authors>
     <owners>cole.mike</owners>
@@ -36,7 +36,7 @@
 - Check Swagger files from others before you make code from them.
 ]]></description>
     <summary>Makes Go code from Swagger files, and Swagger files from Go code.</summary>
-    <releaseNotes>https://github.com/go-swagger/go-swagger/releases/tag/v0.38.0</releaseNotes>
+    <releaseNotes>https://github.com/go-swagger/go-swagger/releases/tag/v0.39.0</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/go-swagger</packageSourceUrl>
     <copyright>Copyright (c) go-swagger maintainers</copyright>
     <projectSourceUrl>https://github.com/go-swagger/go-swagger</projectSourceUrl>
