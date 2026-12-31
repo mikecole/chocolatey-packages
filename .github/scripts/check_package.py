@@ -60,6 +60,12 @@ def package_folder(root, package):
     return None
 
 
+def folder_name(root, package):
+    """The package's name as its folder spells it, e.g. XnView for xnview"""
+    names = [p.name for f in FOLDERS if (root / f).is_dir() for p in (root / f).iterdir() if p.is_dir()]
+    return next((n for n in names if n.lower() == package.lower()), package)
+
+
 def link_targets(text):
     for url in URL.findall(text):
         url = url.rstrip('.,;:!?*')
@@ -298,7 +304,7 @@ def main():
         return run_hook()
 
     root = find_root(Path(__file__).resolve().parent)
-    packages = list(args.packages)
+    packages = [folder_name(root, p) for p in args.packages]
     if args.all:
         packages += sorted(p.name for f in FOLDERS for p in (root / f).iterdir() if p.is_dir())
     if args.changed:
