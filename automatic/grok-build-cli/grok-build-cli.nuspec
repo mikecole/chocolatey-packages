@@ -26,7 +26,8 @@
 
 ### Notes
 
-- It needs an account with xAI, and it sends your prompts and the code that it reads to xAI.
+- You need an xAI account. Any free access is limited, and use beyond it needs a paid subscription, such as SuperGrok, or xAI API credits.
+- It sends your prompts and the code that it reads to xAI.
 - Use Chocolatey for updates. To turn off Grok's own updates, put `auto_update = false` under `[cli]` in `%USERPROFILE%\.grok\config.toml`.
 - Uninstalling it leaves settings and sessions in `%USERPROFILE%\.grok`.
 ]]></description>
