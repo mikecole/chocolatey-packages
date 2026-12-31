@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>edgetx-companion</id>
+    <version>2.12.2</version>
+    <title>EdgeTX Companion App</title>
+    <authors>EdgeTX</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/EdgeTX/edgetx/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://edgetx.org/</projectUrl>
+    <projectSourceUrl>https://github.com/EdgeTX/edgetx</projectSourceUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@6385d06c5b698cae42813121f05632e68f64ac14/icons/edgetx-companion.png</iconUrl>
+    <description><![CDATA[EdgeTX Companion is the desktop program for EdgeTX, the firmware for radio transmitters that control model planes, drones and other models.
+
+* Edits models and radio settings on the computer
+* Makes backups of the settings of a radio
+* Downloads firmware and writes it to a radio
+* Simulates a radio, to try out settings without it
+
+### Notes
+
+- Use the Companion version that belongs to the firmware on your radio.
+- An upgrade to a new release series, such as from 2.12 to 2.13, removes the Companion of the earlier series that this package installed. Your settings stay.
+- An uninstall leaves your settings and models in place.
+]]></description>
+    <summary>Sets up model radios that run EdgeTX.</summary>
+    <releaseNotes>https://github.com/EdgeTX/edgetx/releases/tag/v2.12.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/edgetx-companion</packageSourceUrl>
+    <copyright>Copyright (c) EdgeTX</copyright>
+    <docsUrl>https://manual.edgetx.org/</docsUrl>
+    <bugTrackerUrl>https://github.com/EdgeTX/edgetx/issues</bugTrackerUrl>
+    <tags>edgetx-companion edgetx opentx companion rc radio transmitter drone simulator firmware foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.44.35211" />
+    </dependencies>
+  </metadata>
+</package>
