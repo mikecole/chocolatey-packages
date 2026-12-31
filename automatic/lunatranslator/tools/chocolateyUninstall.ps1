@@ -15,6 +15,11 @@ if ($running) {
 $programs = [Environment]::GetFolderPath('CommonPrograms')
 Remove-Item "$programs\LunaTranslator.lnk", "$programs\LunaTranslator (Admin).lnk" -Force -ErrorAction SilentlyContinue
 
+# It opens lunatranslator: links, and would leave them pointing to it
+$link = 'HKCU:\Software\Classes\lunatranslator'
+$command = Get-Item -LiteralPath "$link\shell\open\command" -ErrorAction SilentlyContinue
+if ($command -and $command.GetValue('') -like "*$folder\*") { Remove-Item -LiteralPath $link -Recurse -Force }
+
 # Remove the program, but not the user's settings and translations
 foreach ($name in 'LICENSES', 'LunaTranslator', 'files', 'LunaTranslator.exe', 'LunaTranslator_admin.exe', 'LunaTranslator_debug.bat') {
   $item = Join-Path $folder $name

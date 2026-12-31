@@ -23,6 +23,7 @@
 
 - Start it from the Start menu. Some games need the shortcut "LunaTranslator (Admin)".
 - It is installed in `C:\tools\LunaTranslator`, because it saves its settings next to the program and doesn't work in protected folders. Set the environment variable `ChocolateyToolsLocation` before the install to use a folder other than `C:\tools`.
+- It opens its help page in your browser when you start it for the first time.
 - An uninstall leaves your settings and translations in the folders `userconfig`, `cache` and `translation_record` there.
 - LunaTranslator updates itself, so it can be newer than this package. The package leaves a newer version alone.
 - Some translation services need an account with that service.
