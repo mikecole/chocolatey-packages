@@ -14,16 +14,21 @@
          given, otherwise the first Start menu or desktop shortcut the install added.
       6. Installs it again over the existing install (choco install --force), as an upgrade would run
          the installer, with the same timeout. This doesn't test upgrading from an older version.
-      7. Unless -SkipUpgrade is given, upgrades to copies of the package with other version numbers: a
-         lower one, as when the app has updated itself past the package, and then a higher one. It
-         reports for each whether the package installed the app again or left it alone. Both copies
-         have the same download, so this doesn't test upgrading between two versions of the app.
+      7. Unless -SkipUpgrade is given, upgrades to a copy of the package with a lower version number, as
+         when the app has updated itself past the package, and reports whether that installed the app
+         again or left it alone. If there is no previous version for step 10, it does the same with a
+         higher version number.
       8. Uninstalls the package, with the same timeout.
       9. Compares the machine with how it was before the install. Fails if an uninstall entry, a
          shortcut, a startup entry, the package's lib folder or a folder with program files (.exe or
          .dll) is left. Other left-overs are only a warning, because some apps keep settings on
          purpose, and Windows adds some itself: folders, file types and other class registrations,
          App Paths, services and scheduled tasks.
+     10. Unless -SkipUpgrade is given, installs the previous version of the app, upgrades it with the
+         package, and uninstalls it. The previous version is the last lower one on the community
+         repository. For a new package, it is a copy of the package with the download of the previous
+         release on GitHub. Fails if the upgrade fails or the old version is still there afterwards.
+         Without a previous version, or if that doesn't install, it says that this wasn't tested.
     Before all of that, it removes the Chocolatey extensions that come with GitHub's runners. The
     package verifier doesn't have them, so a package that uses one without depending on it has to
     fail here.
@@ -50,6 +55,10 @@ $repoRoot  = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 $summary   = $env:GITHUB_STEP_SUMMARY
 $failures  = [System.Collections.Generic.List[string]]::new()
 New-Item -ItemType Directory -Force $OutputDir | Out-Null
+
+# Only for looking up releases, so don't pass it on to the programs that are tested
+$githubToken = $env:GITHUB_API_TOKEN
+Remove-Item Env:GITHUB_API_TOKEN -ErrorAction SilentlyContinue
 
 function Write-Summary([string] $Text) {
     Write-Host $Text
@@ -211,16 +220,21 @@ function Get-NearbyVersions([string] $Version) {
     @{ Lower = $lower -join '.'; Higher = $higher -join '.' }
 }
 
-function Test-Upgrade([string] $Version, [string] $Kind) {
-    # Upgrades to a copy of the package with another version number
+function New-PackageCopy([string] $Version) {
+    # Packs the package with another version number. Returns whether that worked
     $original = [IO.File]::ReadAllBytes($nuspec.FullName)
     try {
         $text = [Text.Encoding]::UTF8.GetString($original)
         $text = ([regex] '(<version>)[^<]*(</version>)').Replace($text, "`${1}$Version`${2}", 1)
         [IO.File]::WriteAllText($nuspec.FullName, $text, [Text.UTF8Encoding]::new($false))
         choco pack $nuspec.FullName --outputdirectory $packDir --no-progress | Out-Host
-        if ($LASTEXITCODE -ne 0) { $failures.Add("Packing a copy with the $Kind version $Version failed."); return }
+        return $LASTEXITCODE -eq 0
     } finally { [IO.File]::WriteAllBytes($nuspec.FullName, $original) }
+}
+
+function Test-Upgrade([string] $Version, [string] $Kind) {
+    # Upgrades to a copy of the package with another version number
+    if (-not (New-PackageCopy $Version)) { $failures.Add("Packing a copy with the $Kind version $Version failed."); return }
 
     $logFile = Join-Path $env:ChocolateyInstall 'logs\chocolatey.log'
     $logLines = @(Get-Content $logFile).Count
@@ -235,8 +249,181 @@ function Test-Upgrade([string] $Version, [string] $Kind) {
     $ran = Get-Content $logFile | Select-Object -Skip $logLines |
         Select-String 'Hashes match|Running (Install-Chocolatey(Install)?Package|Install-ChocolateyZipPackage|Get-ChocolateyWebFile|Get-ChocolateyUnzip)\b' -Quiet
     $result = if ($ran) { 'installed the app again' } else { 'left the installed app alone' }
-    $note = if ($ran -and $Kind -eq 'lower') { '. If the app updates itself, the package should leave a newer version alone' } else { '' }
+    $note = if ($ran -and $Kind -eq 'lower' -and $updatesItself) { '. :warning: The app updates itself, so the package should leave a newer version alone' } else { '' }
     Write-Summary "- Upgrade to a package with a $Kind version number ($Version): exit code $exitCode after $elapsed s; it $result$note"
+}
+
+function Get-TagVersion([string] $Tag, [int] $Parts = 0) {
+    # The version number in a release's tag, e.g. 16.2 for Release_16.2. With Parts, it gets that many parts
+    if ($Tag -notmatch '(\d+(?:\.\d+){0,3})\D*$') { return $null }
+    $numbers = [System.Collections.Generic.List[string]] $Matches[1].Split('.')
+    if ($Parts) {
+        while ($numbers.Count -lt $Parts) { $numbers.Add('0') }
+        while ($numbers.Count -gt $Parts -and $numbers[-1] -eq '0') { $numbers.RemoveAt($numbers.Count - 1) }
+    }
+    $numbers -join '.'
+}
+
+function Get-GalleryPrevious {
+    # The highest lower version on the community repository, or $null
+    $current = [version] (Get-TagVersion $version 4)
+    $lines = @(choco search $id --exact --all-versions --limit-output --source='https://community.chocolatey.org/api/v2/')
+    $lines | ForEach-Object { $_.Split('|')[1] } | Where-Object { $_ -match '^\d+(\.\d+){1,3}$' -and [version] (Get-TagVersion $_ 4) -lt $current } |
+        Sort-Object { [version] (Get-TagVersion $_ 4) } -Descending | Select-Object -First 1
+}
+
+function New-GitHubPrevious {
+    # Packs a copy of the package with the downloads of the previous release on GitHub. Returns its version, or $null
+    $scriptFile = Get-Item (Join-Path $nuspec.DirectoryName 'tools\chocolateyInstall.ps1') -ErrorAction SilentlyContinue
+    if (-not $scriptFile) { return $null }
+    $original = [IO.File]::ReadAllBytes($scriptFile.FullName)
+    $text = [Text.Encoding]::UTF8.GetString($original)
+
+    # Each download, and the first checksum after it
+    $downloads = @([regex]::Matches($text, "'(https://github\.com/([^/']+/[^/']+)/releases/download/([^/']+)/([^/']+))'(?:(?!https://)[\s\S])*?'([0-9a-fA-F]{64})'"))
+    $links = [regex]::Matches($text, "'https?://[^']+'").Count
+    if (-not $downloads -or $downloads.Count -ne $links) { return $null }
+    $repository = $downloads[0].Groups[2].Value
+    $tag = [Uri]::UnescapeDataString($downloads[0].Groups[3].Value)
+    $current = Get-TagVersion $tag
+    if (-not $current) { return $null }
+
+    $headers = if ($githubToken) { @{ Authorization = "Bearer $githubToken" } } else { @{} }
+    $releases = Invoke-RestMethod "https://api.github.com/repos/$repository/releases?per_page=50" -Headers $headers -UseBasicParsing
+    # The tag has to look the same, because some projects release other programs too
+    $shape = { param($name) $name -replace '\d+(\.\d+)*', '#' }
+    $older = $releases | Where-Object { -not $_.draft -and -not $_.prerelease -and (& $shape $_.tag_name) -eq (& $shape $tag) -and
+        [version] (Get-TagVersion $_.tag_name 4) -lt [version] (Get-TagVersion $tag 4) } |
+        Sort-Object { [version] (Get-TagVersion $_.tag_name 4) } -Descending
+    foreach ($release in $older) {
+        $replacements = foreach ($download in $downloads) {
+            $asset = @($release.assets | Where-Object { (& $shape $_.name) -eq (& $shape ([Uri]::UnescapeDataString($download.Groups[4].Value))) })
+            if ($asset.Count -ne 1) { continue }
+            $checksum = if ($asset[0].digest -match '^sha256:([0-9a-f]{64})$') { $Matches[1] } else {
+                $file = Join-Path ([IO.Path]::GetTempPath()) 'previous-download'
+                (New-Object Net.WebClient).DownloadFile($asset[0].browser_download_url, $file)
+                (Get-FileHash $file -Algorithm SHA256).Hash
+                Remove-Item $file
+            }
+            @{ Url = $download.Groups[1].Value; NewUrl = $asset[0].browser_download_url; Checksum = $download.Groups[5].Value; NewChecksum = $checksum }
+        }
+        if (@($replacements).Count -eq $downloads.Count) { break }
+        $replacements = $null
+    }
+    if (-not $replacements) { return $null }
+
+    $previousTag = Get-TagVersion $release.tag_name
+    $previous = Get-TagVersion $release.tag_name $version.Split('.').Count
+    $number = 0
+    foreach ($item in $replacements) {
+        $text = $text.Replace($item.Url, "@URL$number@").Replace($item.Checksum, "@CHECKSUM$number@")
+        $number++
+    }
+    # The version can also be in the check for a newer copy, or in a file name
+    foreach ($pair in @($version, $previous), @((Get-TagVersion $tag $version.Split('.').Count), $previous), @($current, $previousTag)) {
+        $text = $text -replace "(?<![\d.])$([regex]::Escape($pair[0]))(?![\d]|\.\d)", $pair[1]
+    }
+    $number = 0
+    foreach ($item in $replacements) {
+        $text = $text.Replace("@URL$number@", $item.NewUrl).Replace("@CHECKSUM$number@", $item.NewChecksum)
+        $number++
+    }
+    try {
+        [IO.File]::WriteAllText($scriptFile.FullName, $text, [Text.UTF8Encoding]::new($false))
+        if (New-PackageCopy $previous) { return $previous }
+    } finally { [IO.File]::WriteAllBytes($scriptFile.FullName, $original) }
+    return $null
+}
+
+function Get-AppVersions {
+    # The versions in the uninstall entries that the package added, e.g. "Fishstrap 3.3.1"
+    $keys = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
+            'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
+            'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'
+    $found = Get-ItemProperty $keys -ErrorAction SilentlyContinue |
+        Where-Object { $_.PSObject.Properties['DisplayName'] -and $_.DisplayName -and -not $stateBefore.Entries.ContainsKey($_.PSPath) }
+    @($found | ForEach-Object { "$($_.DisplayName) $(if ($_.PSObject.Properties['DisplayVersion']) { $_.DisplayVersion })" } | Sort-Object) -join ', '
+}
+
+function Test-RealUpgrade([string] $Previous, [string] $From) {
+    # Installs the previous version of the app and upgrades it with the package
+    $exitCode = Invoke-ChocoWithTimeout "install $id --version $Previous --source=`"$source`" --yes --no-progress" 'previous'
+    if ($exitCode -notin $validExitCodes) {
+        Write-Summary "- :warning: Real upgrade not tested: the previous version $Previous ($From) didn't install (exit code $exitCode)"
+        Invoke-ChocoWithTimeout "uninstall $id --yes --no-progress" 'previous-uninstall' | Out-Null
+        return
+    }
+    $oldApp = Get-AppVersions
+    $processesBefore = (Get-Process).Id
+    $windowsBefore = Get-Windows
+    $started = Get-Date
+    $arguments = "upgrade $id --version $version --source=`"$source`" --yes --no-progress"
+    if ($PackageParameters) { $arguments += " --params=`"$PackageParameters`"" }
+    $exitCode = Invoke-ChocoWithTimeout $arguments 'real-upgrade'
+    $elapsed = [int]((Get-Date) - $started).TotalSeconds
+    if ($null -eq $exitCode) { $failures.Add("Upgrading from the previous version $Previous did not finish within $TimeoutMinutes minutes; see real-upgrade-timeout.png in the artifact.") }
+    elseif ($exitCode -notin $validExitCodes) { $failures.Add("Upgrading from the previous version $Previous failed with exit code $exitCode after $elapsed s.") }
+    else {
+        Start-Sleep -Seconds 10
+        $newApp = Get-AppVersions
+        $change = if ($oldApp -or $newApp) { "; the uninstall entry went from ``$oldApp`` to ``$newApp``" } else { '' }
+        Write-Summary "- Real upgrade from $Previous ($From): exit code $exitCode after $elapsed s$change"
+        if ($oldApp -and $newApp -eq $oldApp -and $newApp -ne $cleanApp) { $failures.Add("The upgrade from $Previous left the old version of the app: $newApp") }
+        elseif ($newApp -ne $cleanApp) { Write-Summary "- :warning: After a clean install the uninstall entry is ``$cleanApp``, so the upgrade ended differently" }
+
+        $opened = @(Get-Windows | Where-Object { $_.Handle -notin $windowsBefore.Handle -and $_.Id -notin $processesBefore })
+        if ($opened) {
+            Save-Screenshot 'after-upgrade.png'
+            $names = ($opened | ForEach-Object { "``$($_.Process)`` ($($_.Title))" }) -join ', '
+            Write-Summary "- :warning: New windows after the upgrade: $names. See after-upgrade.png."
+            Get-Process -Id $opened.Id -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+        }
+    }
+
+    $exitCode = Invoke-ChocoWithTimeout "uninstall $id --yes --no-progress" 'upgraded-uninstall'
+    if ($exitCode -notin $validExitCodes) { $failures.Add("Uninstalling after the upgrade from $Previous failed (exit code $exitCode)."); return }
+    $deadline = (Get-Date).AddSeconds(30)
+    do {
+        Start-Sleep -Seconds 3
+        $left = Get-Leftovers $stateBefore
+        $warnings = @($left.Warnings | Where-Object { $_ -notin $reported })
+    } while (($left.Problems -or $warnings) -and (Get-Date) -lt $deadline)
+    $left.Problems | ForEach-Object { $failures.Add("Left behind after upgrading from $Previous and uninstalling: $_") }
+    $warnings | ForEach-Object { Write-Summary "- :warning: Left behind after upgrading from $Previous and uninstalling: $_" }
+}
+
+function Get-Windows {
+    # The visible windows with a title. Get-Process only knows one window per process, but Windows Terminal
+    # has the windows of all console programs in one process.
+    if (-not ('TestPackage.Windows' -as [type])) {
+        Add-Type -TypeDefinition @'
+using System; using System.Collections.Generic; using System.Runtime.InteropServices; using System.Text;
+namespace TestPackage {
+    public static class Windows {
+        delegate bool Callback(IntPtr window, IntPtr data);
+        [DllImport("user32.dll")] static extern bool EnumWindows(Callback callback, IntPtr data);
+        [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr window);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr window, StringBuilder text, int size);
+        [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr window, out uint process);
+        public static List<object[]> List() {
+            var found = new List<object[]>();
+            EnumWindows((window, data) => {
+                var title = new StringBuilder(300);
+                if (IsWindowVisible(window) && GetWindowText(window, title, 300) > 0) {
+                    uint process; GetWindowThreadProcessId(window, out process);
+                    found.Add(new object[] { window.ToInt64(), (int) process, title.ToString() });
+                }
+                return true;
+            }, IntPtr.Zero);
+            return found;
+        }
+    }
+}
+'@
+    }
+    foreach ($window in [TestPackage.Windows]::List()) {
+        [pscustomobject]@{ Handle = $window[0]; Id = $window[1]; Title = $window[2]; Process = (Get-Process -Id $window[1] -ErrorAction SilentlyContinue).ProcessName }
+    }
 }
 
 function Start-InstalledApp([string[]] $ShortcutsBefore) {
@@ -328,6 +515,17 @@ Write-Summary "- Timeout: $TimeoutMinutes minutes for install and for uninstall"
 
 Remove-RunnerExtensions
 
+# Edge's welcome screen covers apps that open a page in the browser
+if ($env:GITHUB_ACTIONS) {
+    $edge = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'
+    if (-not (Test-Path $edge)) { New-Item $edge -Force | Out-Null }
+    Set-ItemProperty -Path $edge -Name HideFirstRunExperience -Value 1 -Type DWord
+}
+
+# Whether the package says that the app updates itself, or checks for a newer copy
+$installScript = Get-Content (Join-Path $nuspec.DirectoryName 'tools\chocolateyInstall.ps1') -Raw -ErrorAction SilentlyContinue
+$updatesItself = $installScript -match '-g[et] \[version\]' -or $xml.package.metadata.InnerText -match '\bupdates? itself\b'
+
 choco pack $nuspec.FullName --outputdirectory $packDir --no-progress
 if ($LASTEXITCODE -ne 0) { throw "choco pack failed with exit code $LASTEXITCODE" }
 
@@ -356,6 +554,7 @@ if ($null -eq $exitCode) {
     $failures.Add("Install failed with exit code $exitCode after $elapsed s.")
 } else {
     Write-Summary "- Install: exit code $exitCode after $elapsed s"
+    $cleanApp = Get-AppVersions
 
     # Give an app that opens itself a moment to show its window
     Start-Sleep -Seconds 20
@@ -374,6 +573,7 @@ if ($null -eq $exitCode) {
 
     # --- Launch -----------------------------------------------------------------------------------
     $beforeLaunch = (Get-Process).Id
+    $windowsBeforeLaunch = @(Get-Windows)
     $launchFailed = $false
     try {
         $launched = Start-InstalledApp $stateBefore.Shortcuts
@@ -395,11 +595,15 @@ if ($null -eq $exitCode) {
         # A console app's window belongs to the terminal. An app with any other program in it should have its own
         $programs = @($appProcesses | Where-Object { $_.ProcessName -notin 'OpenConsole', 'WindowsTerminal' })
         $isConsoleApp = $programs -and -not ($programs | Where-Object { -not (Test-ConsoleProgram $_.Path) })
+        $consoleWindows = @(Get-Windows | Where-Object { $_.Handle -notin $windowsBeforeLaunch.Handle -and $_.Process -in 'WindowsTerminal', 'OpenConsole', 'conhost' })
         if ($appWindows) {
             $titles = ($appWindows | ForEach-Object { "``$($_.ProcessName)`` ($($_.MainWindowTitle))" }) -join ', '
             Write-Summary "- Launched $launched; after $LaunchWaitSeconds s it shows: $titles. See launched.png."
         } elseif ($isConsoleApp) {
             Write-Summary "- Launched $launched; after $LaunchWaitSeconds s it is running as a console app: $((($programs | Select-Object -ExpandProperty ProcessName -Unique) | Sort-Object) -join ', '). See launched.png."
+        } elseif ($consoleWindows -and -not $programs) {
+            $titles = ($consoleWindows | ForEach-Object { "``$($_.Title)``" }) -join ', '
+            Write-Summary "- Launched $launched; after $LaunchWaitSeconds s it shows a console window: $titles. See launched.png."
         } elseif ($appProcesses) {
             Write-Summary "- :warning: Launched $launched; after $LaunchWaitSeconds s it is running ($((($appProcesses | Select-Object -ExpandProperty ProcessName -Unique) | Sort-Object) -join ', ')) but shows no window. See launched.png."
         } else {
@@ -425,10 +629,21 @@ if ($null -eq $exitCode) {
     }
 
     # --- Upgrade ----------------------------------------------------------------------------------
+    $previous = $null
     if (-not $SkipUpgrade) {
+        try {
+            $previousFrom = 'from the community repository'
+            $previous = Get-GalleryPrevious
+            if (-not $previous) {
+                $previousFrom = 'this package with the previous release on GitHub'
+                $previous = New-GitHubPrevious
+            }
+        } catch { Write-Summary "- :warning: Looking for the previous version failed: $($_.Exception.Message)" }
+
         $versions = Get-NearbyVersions $version
-        if ($versions.Lower) { Test-Upgrade $versions.Lower 'lower' }
-        Test-Upgrade $versions.Higher 'higher'
+        if ($versions.Lower -and $versions.Lower -ne $previous) { Test-Upgrade $versions.Lower 'lower' }
+        elseif ($versions.Lower -and $versions.Lower.Split('.').Count -lt 4) { Test-Upgrade "$($versions.Lower).1" 'lower' }   # The number itself is taken
+        if (-not $previous) { Test-Upgrade $versions.Higher 'higher' }
     }
 
     # --- Uninstall --------------------------------------------------------------------------------
@@ -451,6 +666,11 @@ if ($null -eq $exitCode) {
         $left.Problems | ForEach-Object { $failures.Add("Left behind after the uninstall: $_") }
         $left.Warnings | ForEach-Object { Write-Summary "- :warning: Left behind after the uninstall: $_" }
         if (-not $left.Problems -and -not $left.Warnings) { Write-Summary '- Nothing left behind after the uninstall' }
+
+        # --- Real upgrade -------------------------------------------------------------------------
+        $reported = @($left.Warnings)
+        if ($previous) { Test-RealUpgrade $previous $previousFrom }
+        elseif (-not $SkipUpgrade) { Write-Summary '- Real upgrade not tested: no previous version found' }
     }
 }
 
