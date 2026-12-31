@@ -20,9 +20,9 @@
 
 - The service is meant for people who live in France.
 - You need a Molotov account. The basic plan is free, and paid plans add more channels and features.
-- The app is in French.
 - It installs for the current user only, and updates itself. The package leaves a newer version alone.
 - It isn't available for 32-bit Windows.
+- Uninstalling it leaves your settings in `%APPDATA%\Molotov`.
 ]]></description>
     <summary>The desktop app of the French internet TV service Molotov.</summary>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/molotov</packageSourceUrl>

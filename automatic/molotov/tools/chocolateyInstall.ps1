@@ -22,3 +22,13 @@ $packageArgs = @{
 }
 
 Install-ChocolateyPackage @packageArgs
+
+# Version 4.4.4 had its Start menu shortcut in a folder of its own, and newer versions add another one without removing it
+$programs = [Environment]::GetFolderPath('Programs')
+$oldFolder = Join-Path $programs 'Molotov'
+$oldShortcut = Join-Path $oldFolder 'Molotov.lnk'
+$otherShortcuts = Get-ChildItem $programs -Filter 'Molotov.lnk' -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName -ne $oldShortcut }
+if ($otherShortcuts -and (Test-Path $oldShortcut)) {
+  Remove-Item $oldShortcut -Force
+  if (-not (Get-ChildItem $oldFolder -Force)) { Remove-Item $oldFolder -Force }
+}
