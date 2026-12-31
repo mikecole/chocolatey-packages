@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>stfc-community-mod</id>
+    <version>2.0.0</version>
+    <title>STFC Community Mod</title>
+    <authors>netniV and contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/STFC-Mod/mod/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/STFC-Mod/mod</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9d8a28545b97336f0d4880a7d9315ef6de91fb74/icons/stfc-community-mod.png</iconUrl>
+    <description><![CDATA[STFC Community Mod adds options to the Windows version of the game Star Trek Fleet Command. You can change the size of the interface, zoom out further, move the camera with the keyboard, set your own shortcuts, see cargo before an attack, and send your game data to sites such as STFC Data and Spock's Club.
+
+**You need the game first.** This package doesn't install it. If you don't have it, install `star-trek-fleet-command`, and then download the game with its launcher.
+
+### Package parameters
+
+- `/GameFolder:` - the folder with the game's `prime.exe`. You only need it if the game isn't in the usual folder, `C:\Games\Star Trek Fleet Command\Star Trek Fleet Command\default\game`. The package remembers it for upgrades.
+
+Example: `choco install stfc-community-mod --params "'/GameFolder:D:\Games\STFC\default\game'"`
+
+### Notes
+
+- This is an unofficial mod, not made by Scopely, the publisher of the game. Check the game's rules before you use it.
+- Close the game before you install, upgrade or uninstall the mod.
+- The mod is one file, `version.dll`, in the game folder. The package never replaces a `version.dll` from another program.
+- Settings are in `community_patch_settings.toml` in the same folder. The mod creates it when the game starts. An uninstall leaves it there, and the logs too.
+- An update of the game can break the mod until there is a new version. The project shares hotfixes on its [Discord server](https://discord.gg/PrpHgs7Vjs). The package leaves a newer version or a hotfix alone, unless you use `--force`.
+- If the game doesn't start after an update, uninstall the mod and try again.
+]]></description>
+    <summary>Interface, camera and shortcut options for the Windows version of Star Trek Fleet Command</summary>
+    <releaseNotes>https://github.com/STFC-Mod/mod/releases/tag/v2.0.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/stfc-community-mod</packageSourceUrl>
+    <copyright>Copyright (c) 2026 STFC Community Mod contributors</copyright>
+    <docsUrl>https://github.com/STFC-Mod/mod/blob/main/docs/INSTALL.md</docsUrl>
+    <bugTrackerUrl>https://github.com/STFC-Mod/mod/issues</bugTrackerUrl>
+    <tags>stfc-community-mod stfc star-trek-fleet-command star-trek mod game</tags>
+  </metadata>
+</package>
