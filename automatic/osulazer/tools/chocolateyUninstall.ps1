@@ -24,3 +24,8 @@ if (Test-Path -LiteralPath $key) { throw 'The osu!(lazer) uninstaller did not fi
 
 # The uninstaller can leave an empty folder, or one with only a marker file
 if ((Test-Path -LiteralPath $folder) -and -not (Get-ChildItem -LiteralPath $folder -Recurse -Force -Include *.exe, *.dll)) { Remove-Item -LiteralPath $folder -Recurse -Force -ErrorAction SilentlyContinue }
+
+# The game adds a link type for Discord when it starts, and the uninstaller leaves it behind
+$link = 'HKCU:\Software\Classes\discord-1216669957799018608'
+$command = "$((Get-ItemProperty -LiteralPath "$link\shell\open\command" -ErrorAction SilentlyContinue).'(default)')"
+if ($command -match '^"?(.+?\.exe)"?' -and -not (Test-Path -LiteralPath $Matches[1])) { Remove-Item -LiteralPath $link -Recurse -Force }
