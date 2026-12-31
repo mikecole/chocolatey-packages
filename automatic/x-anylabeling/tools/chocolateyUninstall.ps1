@@ -26,3 +26,6 @@ if ($running) {
 Uninstall-ChocolateyPackage -PackageName 'x-anylabeling' -FileType 'exe' -SilentArgs '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -ValidExitCodes @(0) -File $uninstaller
 for ($i = 0; $i -lt 120 -and ((Test-Path -LiteralPath $uninstaller) -or (Test-Path -LiteralPath $key)); $i++) { Start-Sleep -Seconds 1 }
 if (Test-Path -LiteralPath $uninstaller) { throw "The X-AnyLabeling uninstaller did not finish: $uninstaller is still there" }
+
+# The uninstaller leaves its folder behind, empty
+if ((Test-Path -LiteralPath $folder) -and -not (Get-ChildItem -LiteralPath $folder -Force)) { Remove-Item -LiteralPath $folder -Force }
