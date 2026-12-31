@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>duckduckgo</id>
+    <version>0.185.2.0</version>
+    <title>DuckDuckGo Browser</title>
+    <authors>DuckDuckGo</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://duckduckgo.com/terms</licenseUrl>
+    <projectUrl>https://duckduckgo.com/windows</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@1c141f7532ac0146b070f7f5139f137811adcdc3/icons/duckduckgo.png</iconUrl>
+    <description><![CDATA[DuckDuckGo is a web browser that protects your privacy, made by the search engine of the same name.
+
+* Blocks trackers, and ads that follow you
+* Closes most cookie pop-ups for you
+* Plays YouTube videos without targeted ads, in Duck Player
+* Clears browsing data with one button
+* Manages passwords and bookmarks, and synchronizes them between devices
+* Private chat with AI models, which you can turn off
+
+### Notes
+
+- It needs Windows 10 version 2004 or later, or Windows 11.
+- It installs for the current user only, as a Windows app package.
+- The download is large, about 950 MB, because it is for both x64 and ARM64.
+- The package leaves a newer version alone.
+- **An uninstall also deletes your bookmarks, passwords and settings**, because Windows removes the data of such apps. Export them first if you want to keep them.
+- The browser is free. The VPN and some other extras are a paid subscription.
+]]></description>
+    <summary>Web browser that blocks trackers.</summary>
+    <releaseNotes>https://duckduckgo.com/updates</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/duckduckgo</packageSourceUrl>
+    <copyright>Copyright (c) DuckDuckGo</copyright>
+    <docsUrl>https://duckduckgo.com/duckduckgo-help-pages/desktop</docsUrl>
+    <bugTrackerUrl>https://duckduckgo.com/duckduckgo-help-pages/company/contact-us</bugTrackerUrl>
+    <tags>duckduckgo browser web-browser privacy tracker-blocker adblock ai</tags>
+  </metadata>
+</package>
