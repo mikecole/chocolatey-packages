@@ -27,4 +27,11 @@ function Uninstall-Companion([string] $Name) {
   Uninstall-ChocolateyPackage -PackageName 'edgetx-companion' -FileType 'exe' -SilentArgs '/S' -ValidExitCodes @(0) -File $uninstaller
   for ($i = 0; $i -lt 120 -and ((Test-Path -LiteralPath $uninstaller) -or (Test-Path -LiteralPath $key)); $i++) { Start-Sleep -Seconds 1 }
   if (Test-Path -LiteralPath $uninstaller) { throw "The EdgeTX Companion uninstaller did not finish: $uninstaller is still there" }
+
+  # The uninstaller leaves an empty folder, and a file type that opens a program that is gone
+  $parent = "$env:ProgramFiles\EdgeTX"
+  if ((Test-Path -LiteralPath $parent) -and -not (Get-ChildItem -LiteralPath $parent -Recurse -Force -File)) { Remove-Item -LiteralPath $parent -Recurse -Force -ErrorAction SilentlyContinue }
+  $type = 'HKLM:\Software\Classes\EdgeTX Settings File'
+  $command = "$((Get-ItemProperty -LiteralPath "$type\shell\open\command" -ErrorAction SilentlyContinue).'(default)')"
+  if ((Test-Path -LiteralPath $type) -and -not ($command -match '^"?(.+?\.exe)"?' -and (Test-Path -LiteralPath $Matches[1]))) { Remove-Item -LiteralPath $type -Recurse -Force }
 }
