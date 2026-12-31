@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>win-x-menu-editor</id>
+    <version>3.0.0.0</version>
+    <title>Win+X Menu Editor</title>
+    <authors>Sergey Tkachenko</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://winaero.com/terms-of-use/</licenseUrl>
+    <projectUrl>https://winaero.com/winx-menu-editor-for-windows-10-and-windows-8/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@4b4bfd9dfc96b7eb6fd32fc40e30fcfc6aefbcb6/icons/win-x-menu-editor.png</iconUrl>
+    <description><![CDATA[Win+X Menu Editor changes the menu that opens when you press Win+X or right-click the Start button. You can add, remove, rename and reorder its items, and go back to the default menu. It doesn't change any system files.
+
+Win+X Menu Editor is freeware by Sergey Tkachenko of [Winaero](https://winaero.com/).
+
+## Package notes
+
+* Works on Windows 8, 8.1 and 10, and on Windows Server 2012 to 2022. The package doesn't install on Windows 11 or Windows Server 2025, because the program can't change the menu there.
+* Installs the program for all users, with a Start menu shortcut. Each user edits their own menu.
+* Changes show up after Explorer restarts. The program has a button for that.
+* Uninstalling the package doesn't undo your changes to the menu. To get the default menu back, choose "Restore defaults" in the program before you uninstall it.
+* Upgrading or uninstalling the package closes the program if it's running.
+* The program is included in this package, with its author's permission. `tools\VERIFICATION.txt` tells you how to compare it with the official download.
+]]></description>
+    <summary>Edits the menu that opens with Win+X or a right-click on the Start button</summary>
+    <releaseNotes>https://winaero.com/winx-menu-editor-v3-0/</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/win-x-menu-editor</packageSourceUrl>
+    <copyright>Winaero</copyright>
+    <tags>win-x-menu-editor winx start-menu context-menu customization windows10 winaero portable freeware embedded admin</tags>
+  </metadata>
+</package>

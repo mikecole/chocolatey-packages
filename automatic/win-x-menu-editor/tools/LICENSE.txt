@@ -1,0 +1,23 @@
+Win+X Menu Editor is freeware by Sergey Tkachenko, https://winaero.com
+It has no license file.
+
+The author allowed this package to include the program. This was asked and answered in public, in the
+comments of https://winaero.com/winx-menu-editor-v3-0/
+
+Mike Cole, December 31, 2026 (https://winaero.com/winx-menu-editor-v3-0/#comment-60247):
+
+  Hi Sergey, I maintain packages for Chocolatey, a package manager for Windows. Someone has requested one for
+  Win+X Menu Editor. Would you be okay with a package that downloads the zip directly from winaero.com, with a
+  link and credit to you? Your server only allows the download with a Winaero referrer, so the package would
+  have to send one. If you'd prefer that I include the zip in the package instead, that works too. It would only
+  install on Windows versions the app supports.
+
+Sergey Tkachenko, January 1, 2027 (https://winaero.com/winx-menu-editor-v3-0/#comment-60249):
+
+  Hi, it is OK in both variants. Thanks for your input.
+
+From the program's readme.txt:
+
+  This software uses the hashlnk tool source code
+  hashlnk was created by Rafael Rivera
+  http://www.withinwindows.com/
