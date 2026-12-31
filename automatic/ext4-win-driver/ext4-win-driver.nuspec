@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>ext4-win-driver</id>
+    <version>0.3.2</version>
+    <title>ext4 driver for Windows</title>
+    <authors>Chris Thomas</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/antimatter-studios/ext4-win-driver/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/antimatter-studios/ext4-win-driver</projectUrl>
+    <description><![CDATA[ext4-win-driver lets Windows open disks, SD cards and USB sticks with the Linux file system ext4.
+
+* Gives an ext4 disk a drive letter as soon as you plug it in
+* Mounts disk images from the right-click menu of `.img` files
+* Lists and reads files in the terminal, without a drive letter
+* Finds partitions on MBR and GPT disks
+
+### Usage
+
+Plug in a disk with ext4, and it appears in Explorer.
+
+`ext4 ls disk.img` lists the files in an image, and `ext4 parts disk.img` its partitions.
+
+`ext4 mount disk.img --drive X:` mounts an image as drive X. Add `--ro` to keep it from being changed. Press Ctrl+C to unmount it.
+
+### Notes
+
+- Disks that you plug in are read-only. Images that you mount yourself can be changed, so make a backup first if they matter.
+- It installs a service, ExtFsWatcher, that waits for new disks.
+- The files are reached through WinFsp, which Chocolatey installs with it.
+- Open a new terminal after the install to use the `ext4` command.
+]]></description>
+    <summary>Opens ext4 disks and images in Windows.</summary>
+    <releaseNotes>https://github.com/antimatter-studios/ext4-win-driver/releases/tag/v0.3.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/ext4-win-driver</packageSourceUrl>
+    <copyright>Copyright (c) Chris Thomas</copyright>
+    <docsUrl>https://github.com/antimatter-studios/ext4-win-driver/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/antimatter-studios/ext4-win-driver/issues</bugTrackerUrl>
+    <tags>ext4-win-driver ext4 linux filesystem driver mount disk image winfsp admin foss</tags>
+    <dependencies>
+      <dependency id="winfsp" version="2.1.25156" />
+    </dependencies>
+  </metadata>
+</package>
