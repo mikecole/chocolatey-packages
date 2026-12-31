@@ -98,7 +98,8 @@ The **Test package** workflow (Actions → Test package → Run workflow) instal
 - reports any app window that opens after the install
 - launches the app and takes a screenshot, and warns if the app shows no window, unless it's a console app
 - installs it again over the existing install, as an upgrade would run the installer
-- upgrades to copies of the package with a lower and then a higher version number, and reports whether each one installed the app again or left it alone. An app that updates itself should be left alone by the lower one. Both have the same download, so this doesn't test upgrading between two versions of the app. Turn it off with `upgrade_test` for very large downloads.
+- upgrades to a copy of the package with a lower version number, and reports whether that installed the app again or left it alone. An app that updates itself should be left alone.
+- after the uninstall, installs the previous version of the app, upgrades it with the package, and uninstalls it. The previous version comes from the community repository, or for a new package from the previous release on GitHub. It says so when there is none; then it upgrades to a copy with a higher version number instead. Turn the upgrades off with `upgrade_test` for very large downloads.
 - fails if the uninstall leaves an uninstall entry, a shortcut, a startup entry, the package folder or program files behind, and warns about other left-over folders, file types and other registrations, services and scheduled tasks. Windows adds some of those itself, so read the warnings.
 - uploads screenshots and `chocolatey.log` as an artifact
 
