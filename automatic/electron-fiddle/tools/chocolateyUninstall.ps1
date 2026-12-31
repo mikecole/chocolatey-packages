@@ -23,7 +23,13 @@ if ($running) {
   $running | Wait-Process -Timeout 15 -ErrorAction SilentlyContinue
 }
 
-# The uninstaller can carry on in the background, so wait until it has removed itself and its registry key
 Uninstall-ChocolateyPackage -PackageName 'electron-fiddle' -FileType 'exe' -SilentArgs '--uninstall -s' -ValidExitCodes @(0) -File $uninstaller
-for ($i = 0; $i -lt 120 -and ((Test-Path -LiteralPath $uninstaller) -or (Test-Path -LiteralPath $key)); $i++) { Start-Sleep -Seconds 1 }
-if (Test-Path -LiteralPath $uninstaller) { throw "The Electron Fiddle uninstaller did not finish: $uninstaller is still there" }
+for ($i = 0; $i -lt 60 -and (Test-Path -LiteralPath $key); $i++) { Start-Sleep -Seconds 1 }
+if (Test-Path -LiteralPath $key) { throw 'The Electron Fiddle uninstaller did not finish' }
+
+# The uninstaller leaves itself and a few files behind
+for ($i = 0; $i -lt 15 -and (Test-Path -LiteralPath $folder); $i++) {
+  Remove-Item -LiteralPath $folder -Recurse -Force -ErrorAction SilentlyContinue
+  if (Test-Path -LiteralPath $folder) { Start-Sleep -Seconds 1 }
+}
+if (Test-Path -LiteralPath $folder) { Write-Warning "Some files could not be removed: $folder" }
