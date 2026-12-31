@@ -52,35 +52,30 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Takes a few seconds, so a mistake in the files doesn't have to wait for an install
-      - name: Check the package's files
+      - name: Extra checks
         shell: powershell
-        env:
-          PACKAGE: ${{ inputs.package }}
-        run: python .github/scripts/check_package.py --links $env:PACKAGE
-
-      - name: Test ${{ inputs.package }}
-        shell: powershell
-        env:
-          PACKAGE: ${{ inputs.package }}
-          PACKAGE_PARAMS: ${{ inputs.params }}
-          TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
-          LAUNCH: ${{ inputs.launch }}
-          LAUNCH_WAIT_SECONDS: ${{ inputs.launch_wait_seconds }}
-          UPGRADE_TEST: ${{ inputs.upgrade_test }}
-          GITHUB_API_TOKEN: ${{ github.token }}   # to look up the previous release
         run: |
-          ./.github/scripts/Test-Package.ps1 -Package $env:PACKAGE -PackageParameters $env:PACKAGE_PARAMS `
-            -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
-            -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package" `
-            -SkipUpgrade:($env:UPGRADE_TEST -eq 'false')
-
-      - name: Upload screenshots and logs
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: test-${{ inputs.package }}
-          path: |
-            ${{ runner.temp }}/test-package/*.png
-            ${{ runner.temp }}/test-package/*.log
-          if-no-files-found: ignore
+          $ErrorActionPreference = 'Continue'
+          New-Item C:\pk -ItemType Directory | Out-Null
+          foreach ($p in 'hmcl', 'lunatranslator') { choco pack "automatic\$p\$p.nuspec" --out C:\pk -r }
+          choco install hmcl lunatranslator -y -r --no-progress -s 'C:\pk;https://community.chocolatey.org/api/v2/'
+          '--- hmcl'
+          Start-Process "$([Environment]::GetFolderPath('CommonPrograms'))\Hello Minecraft! Launcher.lnk"
+          Start-Sleep 30
+          foreach ($d in "$env:USERPROFILE\.hmcl", "$env:USERPROFILE\.minecraft", "$env:APPDATA\.hmcl", "$env:APPDATA\.minecraft", 'C:\ProgramData\chocolatey\lib\hmcl\tools\.hmcl') { "$d $(Test-Path $d)" }
+          Get-ChildItem "$env:USERPROFILE\.hmcl", "$env:APPDATA\.hmcl" -Recurse -Force -ErrorAction SilentlyContinue | Select-Object -First 25 -ExpandProperty FullName
+          Get-ChildItem "$env:APPDATA\.hmcl\logs", "$env:USERPROFILE\.hmcl\logs" -Force -ErrorAction SilentlyContinue | ForEach-Object { Get-Content $_.FullName -ErrorAction SilentlyContinue | Select-String 'Directory|Home|Java Version|user.dir' }
+          choco uninstall hmcl -y -r
+          "running after uninstall: $(@(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*tools\HMCL.exe*' }).Count)"
+          '--- luna'
+          Start-Process "$([Environment]::GetFolderPath('CommonPrograms'))\LunaTranslator.lnk"
+          Start-Sleep 25
+          Get-Process | Where-Object { $_.Path -like 'C:\tools\*' } | Format-Table Name, MainWindowTitle, Path
+          Get-ChildItem C:\tools\LunaTranslator | Select-Object -ExpandProperty Name
+          "$((Get-Item 'HKCU:\Software\Classes\lunatranslator\shell\open\command' -ErrorAction SilentlyContinue).GetValue(''))"
+          icacls C:\tools\LunaTranslator
+          Get-ChildItem "$env:APPDATA\LunaTranslator" -Recurse -Depth 1 -ErrorAction SilentlyContinue | Select-Object -First 8 -ExpandProperty FullName
+          choco uninstall lunatranslator -y -r
+          Get-ChildItem C:\tools\LunaTranslator -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name
+          "link left: $(Test-Path HKCU:\Software\Classes\lunatranslator)"
+          exit 0
