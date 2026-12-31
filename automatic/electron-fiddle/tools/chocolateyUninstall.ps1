@@ -33,3 +33,8 @@ for ($i = 0; $i -lt 15 -and (Test-Path -LiteralPath $folder); $i++) {
   if (Test-Path -LiteralPath $folder) { Start-Sleep -Seconds 1 }
 }
 if (Test-Path -LiteralPath $folder) { Write-Warning "Some files could not be removed: $folder" }
+
+# The app adds a link type for the current user when it starts, and the uninstaller leaves it behind
+$link = 'HKCU:\Software\Classes\electron-fiddle'
+$command = "$((Get-ItemProperty -LiteralPath "$link\shell\open\command" -ErrorAction SilentlyContinue).'(default)')"
+if ($command -match '^"?(.+?\.exe)"?' -and -not (Test-Path -LiteralPath $Matches[1])) { Remove-Item -LiteralPath $link -Recurse -Force }
