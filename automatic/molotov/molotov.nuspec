@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>molotov</id>
+    <version>8.2.0</version>
+    <title>Molotov TV</title>
+    <authors>Molotov</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.molotov.tv/legal/terms</licenseUrl>
+    <projectUrl>https://www.molotov.tv/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@fa977b08b2556f36fe93973b80f463c5260bb176/icons/molotov.png</iconUrl>
+    <description><![CDATA[Molotov is a French service for watching television over the internet. This is its desktop app.
+
+* Watch French TV channels live
+* Watch programs on demand
+
+### Notes
+
+- The service is meant for people who live in France.
+- You need a Molotov account. The basic plan is free, and paid plans add more channels and features.
+- The app is in French.
+- It installs for the current user only, and updates itself. The package leaves a newer version alone.
+- It isn't available for 32-bit Windows.
+]]></description>
+    <summary>The desktop app of the French internet TV service Molotov.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/molotov</packageSourceUrl>
+    <copyright>Copyright (c) Molotov</copyright>
+    <tags>molotov television tv streaming france french live-tv freeware</tags>
+  </metadata>
+</package>
