@@ -8,5 +8,6 @@ Invoke-WebRequest https://github.com/fishstrap/fishstrap/releases/download/v3.3.
 Start-Process "$env:TEMP\Fishstrap330.exe" '-quiet' -Wait
 Show 'old version'
 choco install fishstrap --force --yes --no-progress --source "$env:RUNNER_TEMP\test-package\packages;https://community.chocolatey.org/api/v2/" | Select-Object -Last 14
+Start-Sleep 5; 'browser opened: ' + [bool] (Get-Process msedge -ErrorAction SilentlyContinue); Stop-Process -Name msedge -Force -ErrorAction SilentlyContinue
 Show 'after the package'
 Get-Process | Where-Object MainWindowTitle | ForEach-Object { "window: $($_.ProcessName) $($_.MainWindowTitle)" }
