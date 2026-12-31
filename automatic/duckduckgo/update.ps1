@@ -11,10 +11,14 @@ function global:au_SearchReplace {
     }
 }
 
-# The install script downloads to its own folder, so get the checksum here. The file is about 950 MB
+# The install script downloads to its own folder, so get the checksum here. The file is about 950 MB, and
+# Get-RemoteChecksum takes more than ten minutes for it, because it shows its progress
 function global:au_BeforeUpdate {
-    $ProgressPreference = 'SilentlyContinue' # Showing the progress makes the download many times slower
-    $Latest.Checksum64 = Get-RemoteChecksum $Latest.URL64
+    $file = [IO.Path]::GetTempFileName()
+    try {
+        (New-Object Net.WebClient).DownloadFile($Latest.URL64, $file)
+        $Latest.Checksum64 = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+    } finally { Remove-Item $file -ErrorAction SilentlyContinue }
 }
 
 function global:au_GetLatest {
