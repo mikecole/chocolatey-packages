@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>wiliwili</id>
+    <version>1.6.0</version>
+    <title>wiliwili for Bilibili</title>
+    <authors>xfangfang</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/xfangfang/wiliwili/blob/yoga/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/xfangfang/wiliwili</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@eb7a2ea62bf29f66c984490d7fd26baec0d810be/icons/wiliwili.png</iconUrl>
+    <description><![CDATA[wiliwili is an unofficial client for the Chinese video site Bilibili, made for game controllers and large screens.
+
+* Works with a controller, keyboard, mouse or touch screen
+* Plays videos, series and live streams, with comments over the picture
+* Search, history, favorites and followed channels
+
+### Notes
+
+- Start it from the Start menu.
+- Some videos and features need a Bilibili account, and some videos can only be watched in some countries.
+- Settings are in `%LOCALAPPDATA%\xfangfang\wiliwili`, and an uninstall leaves them there.
+]]></description>
+    <summary>Bilibili client made for game controllers.</summary>
+    <releaseNotes>https://github.com/xfangfang/wiliwili/releases/tag/v1.6.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/wiliwili</packageSourceUrl>
+    <copyright>Copyright (c) xfangfang</copyright>
+    <docsUrl>https://github.com/xfangfang/wiliwili/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/xfangfang/wiliwili/issues</bugTrackerUrl>
+    <tags>wiliwili bilibili video player client controller gamepad foss</tags>
+  </metadata>
+</package>
