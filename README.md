@@ -82,6 +82,8 @@ python3 .github/scripts/check_package.py --links kimi    # also check that the n
 
 What Chocolatey requires, or would break the package, is always an error. What it only recommends is an error in a new package and a warning in one that's on `master` already. Links that a server or the network refuses are listed as not checked.
 
+It also warns when the description says that an account is needed, but not whether that is free or paid, because Chocolatey's moderators ask for it.
+
 It runs in three places:
 
 - while Claude Code works on a package, through the hook in `.claude/settings.json`

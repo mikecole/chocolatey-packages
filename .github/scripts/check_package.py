@@ -35,6 +35,10 @@ LOCAL_URL = re.compile(r'https?://(localhost|127\.|0\.0\.0\.0|\[?::1|([\w-]+\.)*
 # The commands of the chocolatey-core extension that Chocolatey itself doesn't have
 CORE_COMMANDS = re.compile(r'\b(Get-PackageCacheLocation|Get-AppInstallLocation|Get-AvailableDriveLetter|'
                            r'Get-EffectiveProxy|Get-WebContent|Register-Application|Remove-Process)\b', re.I)
+# An account that the software needs, and words that tell what it costs. "Free" counts only in the same line,
+# as it often describes the software instead
+ACCOUNT = re.compile(r'(?<!not )(?<!n\'t )(?<!never )\b(?:needs?|requires?)\s+(?:[^.;]*?\s)?(?:an?|your)\s+(?:[\w.&\'-]+\s+){0,5}?account\b', re.I)
+COST = re.compile(r'\b(?:paid|pay|pays|subscriptions?|memberships?|plans|prices?|pricing|costs?|charges?|credits|sold)\b', re.I)
 
 
 class Report:
@@ -121,6 +125,12 @@ def check_nuspec(root, folder, report):
         report.errors.append('the tags have commas; separate them with spaces')
     if len(get('description')) > 4000:
         report.errors.append(f'the description has {len(get("description"))} characters; the gallery allows 4000')
+    if not COST.search(get('description')):
+        for line in get('description').splitlines():
+            if ACCOUNT.search(line) and not re.search(r'\bfree\b', line, re.I):
+                report.warnings.append('the description says that an account is needed, but not whether it is free or paid; '
+                                       f'moderators ask for that: "{line.strip()}"')
+                break
 
     icon = get('iconUrl')
     if not icon:
