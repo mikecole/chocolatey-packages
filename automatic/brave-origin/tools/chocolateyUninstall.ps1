@@ -31,7 +31,7 @@ if (Test-Path -LiteralPath $key) { throw 'The Brave Origin uninstaller did not f
 
 # Remove Brave's updater too, unless another Brave program still uses it
 $update = 'HKCU:\Software\BraveSoftware\Update'
-$others = @(Get-ChildItem -LiteralPath "$update\Clients" -ErrorAction SilentlyContinue | Where-Object { "$($_.GetValue('name'))" -notin '', 'BraveSoftware Update' })
+$others = @(Get-ChildItem -LiteralPath "$update\Clients" -ErrorAction SilentlyContinue | ForEach-Object { "$($_.GetValue('name'))" } | Where-Object { $_ -and $_ -notmatch ' Update$|^Brave Origin$' })
 $command = "$((Get-ItemProperty -LiteralPath $update -ErrorAction SilentlyContinue).UninstallCmdLine)"
 if ($others.Count -eq 0 -and $command -match '^"?(.+?\.exe)"?\s+(/.+)$' -and (Test-Path -LiteralPath $Matches[1])) {
   $process = Start-Process -FilePath $Matches[1] -ArgumentList $Matches[2] -PassThru
@@ -40,7 +40,7 @@ if ($others.Count -eq 0 -and $command -match '^"?(.+?\.exe)"?\s+(/.+)$' -and (Te
   for ($i = 0; $i -lt 30 -and (Get-ItemProperty -LiteralPath $run -Name 'BraveSoftware Update' -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Seconds 1 }
   Write-Host "Brave's updater returned $($process.ExitCode)"
 } else {
-  Write-Host "Left Brave's updater in place. Other programs that use it: $($others.Count)"
+  Write-Host "Left Brave's updater in place. Programs that use it: $($others -join ', ')"
 }
 
 # The uninstaller leaves file types that open a program that is gone
