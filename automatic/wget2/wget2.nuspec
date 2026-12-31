@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>wget2</id>
+    <version>2.2.1</version>
+    <title>GNU Wget2</title>
+    <authors>Tim Ruehsen, GNU Wget2 contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/rockdaboot/wget2/blob/master/COPYING</licenseUrl>
+    <projectUrl>https://github.com/rockdaboot/wget2</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ceacfeb296cc0a20a4a4c8c523f3ec9dff5f6f1d/icons/wget2.png</iconUrl>
+    <description><![CDATA[Wget2 is the successor of GNU Wget. It downloads files and complete websites from the command line, and is often faster than Wget because it runs several downloads at once.
+
+* Supports HTTP/2 and compressed transfers
+* Downloads one file in several parts at the same time
+* Follows links to copy a whole website, and changes them so that they work offline
+* Reads links from sitemaps, RSS and Atom feeds
+* Skips files that haven't changed since the last download
+
+### Usage
+
+`wget2 <address>` downloads a file.
+
+`wget2 --mirror --convert-links <address>` copies a website for reading offline.
+
+`wget2 --help` lists the options.
+
+### Notes
+
+- The command is `wget2`, so it can be installed next to Wget.
+- It doesn't support FTP. Use Wget for that.
+]]></description>
+    <summary>Downloads files and whole websites from the command line.</summary>
+    <releaseNotes>https://github.com/rockdaboot/wget2/releases/tag/v2.2.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/wget2</packageSourceUrl>
+    <copyright>Copyright (c) Free Software Foundation, Inc.</copyright>
+    <docsUrl>https://gnuwget.gitlab.io/wget2/reference/</docsUrl>
+    <bugTrackerUrl>https://github.com/rockdaboot/wget2/issues</bugTrackerUrl>
+    <tags>wget2 wget gnu download http https crawler mirror cli foss</tags>
+  </metadata>
+</package>
