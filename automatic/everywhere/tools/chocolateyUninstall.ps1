@@ -27,3 +27,8 @@ if ($running) {
 Uninstall-ChocolateyPackage -PackageName 'everywhere' -FileType 'exe' -SilentArgs '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -ValidExitCodes @(0) -File $uninstaller
 for ($i = 0; $i -lt 120 -and ((Test-Path -LiteralPath $uninstaller) -or (Test-Path -LiteralPath $key)); $i++) { Start-Sleep -Seconds 1 }
 if (Test-Path -LiteralPath $uninstaller) { throw "The Everywhere uninstaller did not finish: $uninstaller is still there" }
+
+# The app adds a link type for the current user when it starts, and the uninstaller leaves it behind
+$link = 'HKCU:\Software\Classes\sylinko-everywhere'
+$command = "$((Get-ItemProperty -LiteralPath "$link\shell\open\command" -ErrorAction SilentlyContinue).'(default)')"
+if ($command -match '^"?(.+?\.exe)"?' -and -not (Test-Path -LiteralPath $Matches[1])) { Remove-Item -LiteralPath $link -Recurse -Force }
