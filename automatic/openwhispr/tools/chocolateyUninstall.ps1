@@ -22,3 +22,10 @@ if (Test-Path -LiteralPath $uninstaller) { throw "The OpenWhispr uninstaller did
 
 # The installer keeps a copy of itself there for updates, and the uninstaller leaves it behind
 Remove-Item -LiteralPath "$env:LOCALAPPDATA\open-whispr-updater" -Recurse -Force -ErrorAction SilentlyContinue
+
+# OpenWhispr opens openwhispr: links for signing in, and the uninstaller leaves them pointing to it
+$link = 'HKCU:\Software\Classes\openwhispr'
+$command = Get-Item -LiteralPath "$link\shell\open\command" -ErrorAction SilentlyContinue
+if ($command -and $command.GetValue('') -match '^"?(.+?\\OpenWhispr\.exe)' -and -not (Test-Path -LiteralPath $Matches[1])) {
+  Remove-Item -LiteralPath $link -Recurse -Force
+}
