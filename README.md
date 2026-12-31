@@ -18,7 +18,7 @@ If you have a problem with one of these packages, please [open an issue](https:/
 | `screenshots/` | Each package's app after its last test install, cropped from the **Test package** workflow. Used in pull requests. Not every package has one. |
 | `setup/` | `au_setup.ps1`, for running AU on your own machine |
 | `.github/` | The GitHub Actions workflows and their scripts |
-| `.claude/` | Settings for Claude Code: a hook that checks packages while they're edited |
+| `.claude/` | Settings for Claude Code: a hook that checks packages while they're edited, and skills: `/pending` (packages in moderation), `/next-package [quantity]` (what to package next) and `new-package`, which Claude follows by itself |
 
 ## Automatic packages
 
