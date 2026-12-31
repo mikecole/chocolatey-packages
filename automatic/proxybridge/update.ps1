@@ -14,7 +14,10 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $release = Invoke-RestMethod 'https://api.github.com/repos/InterceptSuite/ProxyBridge/releases/latest'
+    # Windows, macOS and Linux have releases of their own, so the latest one can be for another system
+    $releases = Invoke-RestMethod 'https://api.github.com/repos/InterceptSuite/ProxyBridge/releases?per_page=50'
+    $release = $releases | Where-Object { -not $_.draft -and -not $_.prerelease -and $_.tag_name -like '*Windows*' } | Select-Object -First 1
+    if (-not $release) { throw 'No Windows release found' }
     if ($release.tag_name -notmatch '^v(\d+\.\d+\.\d+)_Windows$') { throw "Unexpected tag: $($release.tag_name)" }
     $version = $Matches[1]
     $asset64 = @($release.assets | Where-Object { $_.name -eq "ProxyBridge-Setup-$version.exe" })
