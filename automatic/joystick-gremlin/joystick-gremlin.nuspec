@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>joystick-gremlin</id>
+    <version>16.2.0</version>
+    <title>Joystick Gremlin (Portable)</title>
+    <authors>Lionel Ott</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/WhiteMagic/JoystickGremlin/blob/develop/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/WhiteMagic/JoystickGremlin</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ee76a51c376b3303b301b9184bc5ce2615d90172/icons/joystick-gremlin.png</iconUrl>
+    <description><![CDATA[Joystick Gremlin configures joysticks, throttles, pedals and similar controllers from any maker. It changes what they send to your games.
+
+* Combines several controllers into one virtual controller
+* Sets response curves and dead zones for each axis
+* Turns buttons and axes into keyboard and mouse input
+* Records and plays macros
+* Has modes, so that one button can do different things
+* Can be extended with Python scripts
+
+### Notes
+
+- **For a virtual controller it needs the vJoy driver, which this package doesn't install.** The manual says which version to get and how to set it up. Without vJoy, the program starts, but it can only send keyboard and mouse input.
+- Your profiles and settings are in `%USERPROFILE%\Joystick Gremlin`, and stay there after an uninstall.
+]]></description>
+    <summary>Configures joysticks, throttles and similar controllers.</summary>
+    <releaseNotes>https://github.com/WhiteMagic/JoystickGremlin/releases/tag/Release_16.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/joystick-gremlin</packageSourceUrl>
+    <copyright>Copyright (c) 2015 Lionel Ott and contributors</copyright>
+    <docsUrl>https://whitemagic.github.io/JoystickGremlin/</docsUrl>
+    <bugTrackerUrl>https://github.com/WhiteMagic/JoystickGremlin/issues</bugTrackerUrl>
+    <tags>joystick-gremlin joystick hotas vjoy throttle controller remapping macros simulation gaming foss</tags>
+  </metadata>
+</package>
