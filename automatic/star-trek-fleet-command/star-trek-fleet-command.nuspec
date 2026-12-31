@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>star-trek-fleet-command</id>
+    <version>2.14.2</version>
+    <title>Star Trek Fleet Command</title>
+    <authors>Scopely, Xsolla</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.scopely.com/tos</licenseUrl>
+    <projectUrl>https://www.startrekfleetcommand.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@f59a9172d8df71dace49021e4a71dd6d7a6fc2d5/icons/star-trek-fleet-command.png</iconUrl>
+    <description><![CDATA[Star Trek Fleet Command (STFC) is an online strategy game set in the Star Trek universe. You command a starbase, build ships such as the USS Enterprise, recruit officers from the series and films, and join alliances with other players. It's free to play, with optional purchases.
+
+### Notes
+
+- This package installs the game's official launcher. Start it from the Start menu and choose **Install** to download the game itself. That download happens outside Chocolatey.
+- You need an internet connection to play. You can link the PC version to an existing mobile account.
+- It needs 64-bit Windows.
+- The installer puts the launcher in the user profile of the person who runs the install, in `%LOCALAPPDATA%\Star Trek Fleet Command`. Other users of the PC don't get it.
+- The launcher updates itself, so it can be newer than this package. The package leaves an installed launcher alone.
+- An uninstall closes the launcher and removes its whole folder, including the game if you installed it there.
+]]></description>
+    <summary>Online strategy game set in the Star Trek universe.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/star-trek-fleet-command</packageSourceUrl>
+    <copyright>Copyright (c) Scopely</copyright>
+    <docsUrl>https://scopely.helpshift.com/hc/en/19-star-trek-fleet-command/</docsUrl>
+    <tags>star-trek-fleet-command stfc star-trek scopely xsolla game mmo strategy launcher freeware</tags>
+    <dependencies>
+      <dependency id="autohotkey.portable" version="[2.0.19,3.0)" />
+    </dependencies>
+  </metadata>
+</package>
