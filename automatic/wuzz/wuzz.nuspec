@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>wuzz</id>
+    <version>0.5.0</version>
+    <title>wuzz HTTP inspector</title>
+    <authors>Adam Tauber</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/asciimoo/wuzz/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/asciimoo/wuzz</projectUrl>
+    <description><![CDATA[wuzz lets you build, send and inspect HTTP requests in the terminal. It takes the same options as cURL, so you can paste a request that you copied from your browser with "Copy as cURL".
+
+* Change the address, method, headers and data of a request, and send it again
+* Search the answer with regular expressions, or with queries for JSON and HTML
+* Keeps a history of your requests while it is open
+* Saves and loads requests and answers
+
+### Usage
+
+`wuzz example.com` opens a request. Press Ctrl+R to send it.
+
+`wuzz -H "Accept: application/json" https://api.github.com/users/octocat` opens one with a header.
+
+Press F1 for all keys, and Ctrl+C to quit.
+
+### Notes
+
+- Settings go in the file `.wuzz\config.toml` in your user folder.
+- This version is from January 2021 and is the newest one.
+]]></description>
+    <summary>Interactive terminal tool to inspect HTTP requests.</summary>
+    <releaseNotes>https://github.com/asciimoo/wuzz/releases/tag/v0.5.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/wuzz</packageSourceUrl>
+    <copyright>Copyright (c) Adam Tauber</copyright>
+    <docsUrl>https://github.com/asciimoo/wuzz/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/asciimoo/wuzz/issues</bugTrackerUrl>
+    <tags>wuzz http inspector curl request rest api terminal cli foss</tags>
+  </metadata>
+</package>
