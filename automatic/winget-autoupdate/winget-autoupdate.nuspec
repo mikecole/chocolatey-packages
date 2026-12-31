@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>winget-autoupdate</id>
+    <version>2.12.0</version>
+    <title>Winget-AutoUpdate (WAU)</title>
+    <authors>Romanitho</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Romanitho/Winget-AutoUpdate/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/Romanitho/Winget-AutoUpdate</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@2029f7aed533c2ba5368410b6ed05655b8033ff0/icons/winget-autoupdate.png</iconUrl>
+    <description><![CDATA[Winget-AutoUpdate (WAU) keeps the apps on your computer up to date with winget. It works in the background and shows a notification for each update.
+
+* Updates apps when you log on, or every day, week or month
+* Skips apps that you list, or updates only apps that you list
+* Runs your own scripts before or after the update of an app
+* Can be managed with Group Policy
+
+### Options
+
+Set options of the installer with `--install-arguments`, for example `choco install winget-autoupdate --install-arguments="UPDATESINTERVAL=Daily NOTIFICATIONLEVEL=None"`:
+
+- `UPDATESINTERVAL`: `Daily`, `BiDaily`, `Weekly`, `BiWeekly`, `Monthly` or `Never` (default)
+- `UPDATESATLOGON=0`: don't look for updates when someone logs on
+- `NOTIFICATIONLEVEL`: `Full` (default), `SuccessOnly`, `ErrorsOnly` or `None`
+- `USERCONTEXT=1`: also update apps that are installed for one user only
+- `STARTMENUSHORTCUT=1`: add a shortcut that starts the updates
+- `DISABLEWAUAUTOUPDATE=1`: keep WAU from updating itself
+
+The project page has the others.
+
+### Notes
+
+- **WAU updates all apps that winget knows, starting with the next logon. That can include apps that you installed with Chocolatey.** To keep some out, add their winget names to `excluded_apps.txt` in `C:\Program Files\Winget-AutoUpdate`.
+- It needs winget, which comes with Windows 10 and 11.
+- WAU updates itself too, so it can be newer than this package. The package leaves a newer version alone.
+]]></description>
+    <summary>Updates apps automatically with winget.</summary>
+    <releaseNotes>https://github.com/Romanitho/Winget-AutoUpdate/releases/tag/v2.12.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/winget-autoupdate</packageSourceUrl>
+    <copyright>Copyright (c) 2022 Romanitho</copyright>
+    <docsUrl>https://github.com/Romanitho/Winget-AutoUpdate/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/Romanitho/Winget-AutoUpdate/issues</bugTrackerUrl>
+    <tags>winget-autoupdate wau winget updates automatic patch management admin foss</tags>
+  </metadata>
+</package>
