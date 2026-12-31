@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>hmcl</id>
+    <version>3.17.3</version>
+    <title>Hello Minecraft! Launcher</title>
+    <authors>HMCL contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/HMCL-dev/HMCL/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://hmcl.huangyuhui.net/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@b6035076f170ccb1b96b1fe0c5da33c1d57fc2d0/icons/hmcl.png</iconUrl>
+    <description><![CDATA[Hello Minecraft! Launcher (HMCL) starts and manages Minecraft: Java Edition.
+
+* Installs any version of the game, with the mod loaders Forge, NeoForge, Fabric, Quilt, LiteLoader and OptiFine
+* Downloads and updates mods
+* Installs modpacks, and makes new ones
+* Keeps several accounts and game folders
+* In English, Chinese, Japanese, Spanish, Russian and more
+
+### Notes
+
+- Start it from the Start menu.
+- You need an account that owns Minecraft to play.
+- It is installed in `C:\tools\HMCL`, because it keeps its settings and games next to the program. Set the environment variable `ChocolateyToolsLocation` before the install to use a folder other than `C:\tools`.
+- An uninstall leaves your settings and games there, and your accounts in `%APPDATA%\.hmcl`.
+- It downloads some Java libraries when you start it for the first time.
+- HMCL can update itself, so it can be newer than this package. The package leaves a newer version alone.
+]]></description>
+    <summary>Launcher for Minecraft with mods and modpacks.</summary>
+    <releaseNotes>https://github.com/HMCL-dev/HMCL/releases/tag/v3.17.3</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/hmcl</packageSourceUrl>
+    <copyright>Copyright (c) HMCL contributors</copyright>
+    <docsUrl>https://docs.hmcl.net/</docsUrl>
+    <bugTrackerUrl>https://github.com/HMCL-dev/HMCL/issues</bugTrackerUrl>
+    <tags>hmcl minecraft launcher game mods modpack forge fabric java foss</tags>
+    <dependencies>
+      <dependency id="temurin21jre" version="21.0" />
+    </dependencies>
+  </metadata>
+</package>
