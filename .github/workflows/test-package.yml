@@ -52,33 +52,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Extra checks
-        shell: powershell
-        run: |
-          $ErrorActionPreference = 'Continue'
-          New-Item C:\pk -ItemType Directory | Out-Null
-          choco pack automatic\hmcl\hmcl.nuspec --out C:\pk -r
-          choco install hmcl -y -r --no-progress -s 'C:\pk;https://community.chocolatey.org/api/v2/'
-          '--- hmcl'
-          Start-Process "$([Environment]::GetFolderPath('CommonPrograms'))\Hello Minecraft! Launcher.lnk"
-          Start-Sleep 25
-          Get-ChildItem C:\tools\HMCL -Recurse -Force -Depth 2 | Select-Object -First 25 -ExpandProperty FullName
-          "lib: $(Test-Path C:\ProgramData\chocolatey\lib\hmcl\tools\.hmcl)"
-          '--- same version again, while running'
-          choco install hmcl -y -r --force --no-progress -s C:\pk
-          "java: $(@(Get-Process java, javaw -ErrorAction SilentlyContinue).Count)"
-          '--- newer version installed'
-          $f = 'automatic\hmcl\tools\chocolateyInstall.ps1'
-          (Get-Content $f -Raw).Replace("[version] '3.17.3'", "[version] '3.17.2'") | Set-Content $f
-          (Get-Content automatic\hmcl\hmcl.nuspec -Raw).Replace('<version>3.17.3<', '<version>3.17.4<') | Set-Content automatic\hmcl\hmcl.nuspec
-          choco pack automatic\hmcl\hmcl.nuspec --out C:\pk -r
-          choco upgrade hmcl -y -r --no-progress -s C:\pk
-          git checkout -q -- automatic
-          choco uninstall hmcl -y -r
-          Get-ChildItem C:\tools\HMCL -Recurse -Force -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
-          Remove-Item C:\tools\HMCL, "$env:APPDATA\.hmcl", "$env:USERPROFILE\.openjfx" -Recurse -Force -ErrorAction SilentlyContinue
-          exit 0
-
       # Takes a few seconds, so a mistake in the files doesn't have to wait for an install
       - name: Check the package's files
         shell: powershell
