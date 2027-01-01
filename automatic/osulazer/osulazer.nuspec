@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>osulazer</id>
+    <version>2026.1231.0</version>
+    <title>osu! (lazer)</title>
+    <authors>ppy Pty Ltd</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/ppy/osu/blob/master/LICENCE</licenseUrl>
+    <projectUrl>https://osu.ppy.sh/</projectUrl>
+    <projectSourceUrl>https://github.com/ppy/osu</projectSourceUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@b8b853f6fddf2edf1bcc404106b8f3fe0d42d5f0/icons/osulazer.png</iconUrl>
+    <description><![CDATA[osu! is a free rhythm game: click, tap or press keys to the beat of a song. Players make the levels, called beatmaps.
+
+* Four ways to play: osu!, taiko, catch and mania
+* Download beatmaps within the game
+* Scores and rankings online
+* Editor for making your own beatmaps
+
+### Notes
+
+- This is the new version of the game, called lazer. The older one is the package `osu`, and both can be installed at the same time.
+- It installs for the current user only.
+- It updates itself. The package leaves a newer version alone.
+- It needs a graphics card. Playing online needs a free account.
+- The program is open source, but its music, sounds and pictures may only be used in ways that don't make money.
+- An uninstall leaves your beatmaps, scores and settings in `%APPDATA%\osu`.
+]]></description>
+    <summary>Free rhythm game with songs made by players.</summary>
+    <releaseNotes>https://github.com/ppy/osu/releases/tag/2026.1231.0-lazer</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/osulazer</packageSourceUrl>
+    <copyright>Copyright (c) ppy Pty Ltd</copyright>
+    <bugTrackerUrl>https://github.com/ppy/osu/issues</bugTrackerUrl>
+    <tags>osulazer osu lazer rhythm music game</tags>
+  </metadata>
+</package>
