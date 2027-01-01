@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>nomeiryoui</id>
+    <version>3.5.2.1</version>
+    <title>No!! MeiryoUI</title>
+    <authors>Tatsuhiko Shoji</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Tatsu-syo/noMeiryoUI/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/Tatsu-syo/noMeiryoUI</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@d838010b9595506e1988a9b11fa38759cdf67bb7/icons/nomeiryoui.png</iconUrl>
+    <description><![CDATA[No!! MeiryoUI changes the fonts of the Windows user interface, a setting that Windows itself removed with Windows 8.
+
+* Sets the font for title bars, icons, menus, message boxes, tooltips and palette titles, one by one or all at once
+* Goes back to the default fonts of Windows 8, 10 and 11 with a preset
+* Saves font settings to a file and loads them again
+* In English, Japanese, Korean, Brazilian Portuguese and Chinese
+
+### Notes
+
+- Start it from the Start menu.
+- An uninstall doesn't change your fonts back. Choose the preset for your version of Windows first.
+- It doesn't change the taskbar or the apps that come with Windows, such as Settings. On Windows 11 it can't change the font of title bars.
+- Virus scanners can take it for a threat, because it changes system settings.
+]]></description>
+    <summary>Changes the font of the Windows user interface.</summary>
+    <releaseNotes>https://github.com/Tatsu-syo/noMeiryoUI/releases/tag/TAG-3.5.2.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/nomeiryoui</packageSourceUrl>
+    <copyright>Copyright (c) Tatsuhiko Shoji</copyright>
+    <docsUrl>https://github.com/Tatsu-syo/noMeiryoUI/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/Tatsu-syo/noMeiryoUI/issues</bugTrackerUrl>
+    <tags>nomeiryoui meiryo-ui font system-font user-interface customization windows foss</tags>
+  </metadata>
+</package>
