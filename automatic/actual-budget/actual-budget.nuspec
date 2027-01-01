@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>actual-budget</id>
-    <version>26.12.0</version>
+    <version>27.1.0</version>
     <title>Actual Budget Desktop App</title>
     <authors>The Actual Budget contributors</authors>
     <owners>cole.mike</owners>
@@ -28,7 +28,7 @@
 - Uninstalling it leaves your budgets, which are in `Documents\Actual` by default.
 ]]></description>
     <summary>A personal finance app that keeps your budget on your own computer.</summary>
-    <releaseNotes>https://github.com/actualbudget/actual/releases/tag/v26.12.0</releaseNotes>
+    <releaseNotes>https://github.com/actualbudget/actual/releases/tag/v27.1.0</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/actual-budget</packageSourceUrl>
     <copyright>Copyright James Long and contributors</copyright>
     <projectSourceUrl>https://github.com/actualbudget/actual</projectSourceUrl>

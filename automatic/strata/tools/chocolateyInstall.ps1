@@ -5,8 +5,8 @@ if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'Strat
 $packageArgs = @{
   packageName    = 'strata'
   fileType       = 'exe'
-  url64bit       = 'https://github.com/Niko1221/Strata/releases/download/v0.2.48/Strata-0.2.48-windows-x64-setup.exe'
-  checksum64     = '9ba8e7f79a79873f4234e11c6a356dc2ef95a64e64ca4ade9224818322c34d99'
+  url64bit       = 'https://github.com/Niko1221/Strata/releases/download/v0.2.49/Strata-0.2.49-windows-x64-setup.exe'
+  checksum64     = '19c8c3054ab28106575f43bf5feb0d624951af73b8910d5471b7668553c056d5'
   checksumType64 = 'sha256'
   silentArgs     = '/S'
   validExitCodes = @(0)
@@ -17,7 +17,7 @@ $packageArgs = @{
 [array] $keys = Get-UninstallRegistryKey -SoftwareName $packageArgs.softwareName
 $installed = $keys | Where-Object { $_.DisplayVersion -match '^\d+(\.\d+)+$' } | ForEach-Object { [version] $_.DisplayVersion } |
   Sort-Object -Descending | Select-Object -First 1
-if ($installed -and $installed -ge [version] '0.2.48' -and -not $env:ChocolateyForce) {
+if ($installed -and $installed -ge [version] '0.2.49' -and -not $env:ChocolateyForce) {
   Write-Host "Strata $installed is already installed."
   return
 }

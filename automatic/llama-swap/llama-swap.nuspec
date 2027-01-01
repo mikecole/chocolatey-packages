@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>llama-swap</id>
-    <version>287.0</version>
+    <version>288.0</version>
     <title>llama-swap Model Switcher</title>
     <authors>Benson Wong</authors>
     <owners>cole.mike</owners>
@@ -35,7 +35,7 @@ Write down your models in a file, for example `config.yaml`:
 - An upgrade or uninstall stops a running llama-swap.
 ]]></description>
     <summary>Switches between local AI models on demand.</summary>
-    <releaseNotes>https://github.com/mostlygeek/llama-swap/releases/tag/v287</releaseNotes>
+    <releaseNotes>https://github.com/mostlygeek/llama-swap/releases/tag/v288</releaseNotes>
     <projectSourceUrl>https://github.com/mostlygeek/llama-swap</projectSourceUrl>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/llama-swap</packageSourceUrl>
     <copyright>Copyright (c) 2024 Benson Wong</copyright>
