@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>shatteredpixeldungeon</id>
+    <version>4.0.4</version>
+    <title>Shattered Pixel Dungeon</title>
+    <authors>Evan Debenham</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/00-Evan/shattered-pixel-dungeon/blob/master/LICENSE.txt</licenseUrl>
+    <projectUrl>https://shatteredpixel.com/</projectUrl>
+    <projectSourceUrl>https://github.com/00-Evan/shattered-pixel-dungeon</projectSourceUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@99972f02df57b341eade17c032608b3a918afb20/icons/shatteredpixeldungeon.png</iconUrl>
+    <description><![CDATA[Shattered Pixel Dungeon is a traditional roguelike game with pixel art graphics. You explore a dungeon that is different in every game, one turn at a time, and start again when you die.
+
+* Several heroes, each with their own abilities and subclasses
+* Hundreds of items to find, combine and upgrade
+* Random levels, enemies, traps and bosses
+* Challenges, badges and daily runs
+* Plays with mouse, keyboard or controller
+
+### Notes
+
+- Start it from the Start menu.
+- It comes with the Java version that it needs.
+- An uninstall leaves your saved games in place, in `%APPDATA%\.shatteredpixel`.
+- This is the free version from GitHub. The game is also sold on Steam and GOG, which supports its developer.
+]]></description>
+    <summary>Roguelike dungeon crawler with pixel art graphics.</summary>
+    <releaseNotes>https://github.com/00-Evan/shattered-pixel-dungeon/releases/tag/v4.0.4</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/shatteredpixeldungeon</packageSourceUrl>
+    <copyright>Copyright (c) Evan Debenham</copyright>
+    <bugTrackerUrl>https://github.com/00-Evan/shattered-pixel-dungeon/issues</bugTrackerUrl>
+    <tags>shatteredpixeldungeon shattered-pixel-dungeon game roguelike rpg dungeon-crawler pixel-art foss</tags>
+  </metadata>
+</package>
