@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>audiveris</id>
+    <version>5.11.0</version>
+    <title>Audiveris Music Scanner</title>
+    <authors>Audiveris</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Audiveris/audiveris/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/Audiveris/audiveris</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3b5796d5f4f4902cfc6727fcae4b49594ae53737/icons/audiveris.png</iconUrl>
+    <description><![CDATA[Audiveris reads scanned or photographed sheet music and turns it into notes that a music program can edit and play.
+
+* Reads images and PDF files
+* Editor for correcting what it read wrong
+* Exports MusicXML, for programs such as MuseScore and Finale
+* Can process many files from the command line
+
+### Notes
+
+- It reads printed music, not handwritten music, and the result usually needs corrections.
+- To read lyrics and other text, download a language in the program first, under Tools > Languages.
+- It comes with the Java version that it needs.
+- audiveris.com and audiveris.net are fake sites that don't belong to the project. This package uses the project's own download on GitHub.
+- An uninstall leaves your settings in place.
+]]></description>
+    <summary>Reads scanned sheet music into MusicXML.</summary>
+    <releaseNotes>https://github.com/Audiveris/audiveris/releases/tag/5.11.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/audiveris</packageSourceUrl>
+    <copyright>Copyright (c) Audiveris</copyright>
+    <docsUrl>https://audiveris.github.io/audiveris/</docsUrl>
+    <bugTrackerUrl>https://github.com/Audiveris/audiveris/issues</bugTrackerUrl>
+    <tags>audiveris omr sheet-music music score musicxml musescore scanner foss</tags>
+  </metadata>
+</package>
