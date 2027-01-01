@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>winscript</id>
+    <version>3.2.0</version>
+    <title>WinScript Windows Customizer</title>
+    <authors>flick9000</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/flick9000/winscript/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://winscript.cc/</projectUrl>
+    <projectSourceUrl>https://github.com/flick9000/winscript</projectSourceUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@4b26477a37fa9c07c8575b3b9bc475beab61911a/icons/winscript.png</iconUrl>
+    <description><![CDATA[WinScript makes a script that sets up Windows the way you want it, and runs it for you.
+
+* Removes programs and parts of Windows that you don't need
+* Turns off telemetry and other data collection
+* Changes settings for speed
+* Installs a choice of popular programs
+* Makes a file for setting up Windows without questions
+
+### Notes
+
+- It changes deep settings of Windows, and some changes are hard to undo. Read what a choice does, and make a restore point first.
+- An uninstall doesn't undo the changes that you made with it.
+]]></description>
+    <summary>Makes a script that sets up Windows the way you want it.</summary>
+    <releaseNotes>https://github.com/flick9000/winscript/releases/tag/v3.2.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/winscript</packageSourceUrl>
+    <copyright>Copyright (c) flick9000</copyright>
+    <bugTrackerUrl>https://github.com/flick9000/winscript/issues</bugTrackerUrl>
+    <tags>winscript windows debloat privacy telemetry tweaks customization setup foss</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="109.0" />
+    </dependencies>
+  </metadata>
+</package>
