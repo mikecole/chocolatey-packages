@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>electron-fiddle</id>
+    <version>0.39.0</version>
+    <title>Electron Fiddle Playground</title>
+    <authors>Electron Community</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/electron/fiddle/blob/main/LICENSE.md</licenseUrl>
+    <projectUrl>https://www.electronjs.org/fiddle</projectUrl>
+    <projectSourceUrl>https://github.com/electron/fiddle</projectSourceUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ea95c94624582faef8047de0e6b6db32dfa1ce82/icons/electron-fiddle.png</iconUrl>
+    <description><![CDATA[Electron Fiddle is a playground for small experiments with Electron, the framework for making desktop apps with web technology.
+
+* Starts from a template that you can change and run at once
+* Runs your code with the Electron version that you choose
+* Saves your work as a GitHub Gist or in a folder
+* Makes installers of your experiment
+
+### Notes
+
+- It installs for the current user only.
+- It updates itself. The package leaves a newer version alone.
+- It downloads the Electron versions that you choose.
+- An uninstall leaves your settings in place.
+]]></description>
+    <summary>Playground for small Electron experiments.</summary>
+    <releaseNotes>https://github.com/electron/fiddle/releases/tag/v0.39.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/electron-fiddle</packageSourceUrl>
+    <copyright>Copyright (c) Electron Community</copyright>
+    <bugTrackerUrl>https://github.com/electron/fiddle/issues</bugTrackerUrl>
+    <tags>electron-fiddle electron javascript nodejs development playground gist foss</tags>
+  </metadata>
+</package>
