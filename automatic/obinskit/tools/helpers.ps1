@@ -1,3 +1,24 @@
+function New-DownloadRequest([string] $Url) {
+  $request = [Net.HttpWebRequest] [Net.WebRequest]::Create($Url)
+  $request.UserAgent = 'Chocolatey command line'
+  $request.Timeout = 60000
+  $request.ReadWriteTimeout = 60000
+  if ($env:chocolateyProxyLocation) {
+    $request.Proxy = New-Object Net.WebProxy $env:chocolateyProxyLocation, $true
+    if ($env:chocolateyProxyUser) {
+      $request.Proxy.Credentials = New-Object Net.NetworkCredential $env:chocolateyProxyUser, $env:chocolateyProxyPassword
+    }
+  }
+  $request
+}
+
+function Get-DownloadSize([string] $Url) {
+  $request = New-DownloadRequest $Url
+  $request.Method = 'HEAD'
+  $response = $request.GetResponse()
+  try { $response.ContentLength } finally { $response.Dispose() }
+}
+
 # Hexcore's server is slow and sometimes drops the connection. Get-ChocolateyWebFile would start again from the
 # beginning, so this downloads the file in as many pieces as it takes. Chocolatey's own checks follow afterwards.
 function Save-SlowDownload([string] $Url, [string] $Path) {
@@ -7,23 +28,13 @@ function Save-SlowDownload([string] $Url, [string] $Path) {
     $start = $have
     $response = $stream = $file = $null
     try {
-      $request = [Net.HttpWebRequest] [Net.WebRequest]::Create($Url)
-      $request.UserAgent = 'Chocolatey command line'
-      $request.Timeout = 60000
-      $request.ReadWriteTimeout = 60000
-      if ($env:chocolateyProxyLocation) {
-        $request.Proxy = New-Object Net.WebProxy $env:chocolateyProxyLocation, $true
-        if ($env:chocolateyProxyUser) {
-          $request.Proxy.Credentials = New-Object Net.NetworkCredential $env:chocolateyProxyUser, $env:chocolateyProxyPassword
-        }
-      }
+      $request = New-DownloadRequest $Url
       if ($have) { $request.AddRange([long] $have) }
 
       try { $response = $request.GetResponse() }
-      catch [Net.WebException] {
-        # 416: there is nothing after what we have, so the file is complete
-        $answer = $_.Exception.GetBaseException().Response
-        if ($have -and $answer -and [int] $answer.StatusCode -eq 416) { return }
+      catch {
+        # Hexcore's server answers with an error 500 when there is nothing after what we have, so compare the sizes
+        if ($have -and $have -ge (Get-DownloadSize $Url)) { return }
         throw
       }
 

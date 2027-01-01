@@ -22,3 +22,9 @@ if (Test-Path -LiteralPath $uninstaller) { throw "The ObinsKit uninstaller did n
 
 # The installer keeps a copy of itself there for updates, and the uninstaller leaves it behind
 Remove-Item "$env:LOCALAPPDATA\obinskit-updater" -Recurse -Force -ErrorAction SilentlyContinue
+
+# It can also leave its own folder behind, empty
+$folder = Split-Path -Parent $uninstaller
+if ((Test-Path -LiteralPath $folder) -and -not (Get-ChildItem -LiteralPath $folder -Force)) {
+  Remove-Item -LiteralPath $folder -Force -ErrorAction SilentlyContinue
+}
