@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>go-contact-sync-mod</id>
+    <version>4.3.0</version>
+    <title>GO Contact Sync Mod</title>
+    <authors>GO Contact Sync Mod contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.gnu.org/licenses/gpl-3.0.html</licenseUrl>
+    <projectUrl>https://sourceforge.net/projects/googlesyncmod/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@d27013185b0fc3b1dcafa8a85b598c6a191a1ac9/icons/go-contact-sync-mod.png</iconUrl>
+    <description><![CDATA[GO Contact Sync Mod keeps your Microsoft Outlook contacts and your Google contacts the same, including pictures, categories and notes. It can also sync Outlook appointments with Google Calendar.
+
+* Syncs in both directions, or only one
+* Can sync automatically in the background
+* Lets you choose the Outlook folder and the Google calendar
+* Works with more than one Google account
+* Signs in on Google's own page, so it doesn't need your password
+
+### Notes
+
+- It needs classic Outlook for Windows, version 2003 or newer. It doesn't work with the new Outlook app, because that has no support for add-on programs like this one.
+- Back up your contacts and appointments before the first sync.
+- An upgrade closes GO Contact Sync Mod. Start it again afterwards.
+]]></description>
+    <summary>Syncs Outlook contacts and appointments with Google.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/go-contact-sync-mod</packageSourceUrl>
+    <copyright>Copyright (c) GO Contact Sync Mod contributors</copyright>
+    <docsUrl>https://sourceforge.net/p/googlesyncmod/wiki/Home/</docsUrl>
+    <bugTrackerUrl>https://sourceforge.net/p/googlesyncmod/bugs/</bugTrackerUrl>
+    <tags>go-contact-sync-mod gcsm outlook google gmail contacts calendar sync foss</tags>
+    <dependencies>
+      <dependency id="dotnetfx" version="4.8.0.20190930" />
+    </dependencies>
+  </metadata>
+</package>
