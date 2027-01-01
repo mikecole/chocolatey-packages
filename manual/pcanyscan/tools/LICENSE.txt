@@ -1,0 +1,16 @@
+From https://www.nirsoft.net/utils/pcanyscan.html
+
+pcANYWHERE Hosts Scanner
+Copyright (c) 2002 Nir Sofer
+
+License
+This utility is released as freeware. You can freely use and distribute it.
+If you distribute this utility, you must include all files in the distribution
+package including the source code, without any modification !
+
+Disclaimer
+The software is provided "AS IS" without any warranty, either expressed or
+implied, including, but not limited to, the implied warranties of
+merchantability and fitness for a particular purpose. The author will not be
+liable for any special, incidental, consequential or indirect damages due to
+loss of data or any other reason.
