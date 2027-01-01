@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>proxybridge</id>
-    <version>4.4.0</version>
+    <version>4.4.1</version>
     <title>ProxyBridge Proxy Client</title>
     <authors>InterceptSuite</authors>
     <owners>cole.mike</owners>
@@ -25,7 +25,7 @@
 - An uninstall leaves your settings in place.
 ]]></description>
     <summary>Sends the traffic of chosen programs through a proxy.</summary>
-    <releaseNotes>https://github.com/InterceptSuite/ProxyBridge/releases/tag/v4.4.0_Windows</releaseNotes>
+    <releaseNotes>https://github.com/InterceptSuite/ProxyBridge/releases/tag/v4.4.1_Windows</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/proxybridge</packageSourceUrl>
     <copyright>Copyright (c) InterceptSuite</copyright>
     <bugTrackerUrl>https://github.com/InterceptSuite/ProxyBridge/issues</bugTrackerUrl>

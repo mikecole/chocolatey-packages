@@ -5,8 +5,8 @@ if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'Proxy
 $packageArgs = @{
   packageName    = 'proxybridge'
   fileType       = 'exe'
-  url64bit       = 'https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.4.0_Windows/ProxyBridge-Setup-4.4.0.exe'
-  checksum64     = '9215b580de4e98e8d28c88273137aa642cda05a23eab5ff9fa7c3cf500d24a5a'
+  url64bit       = 'https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.4.1_Windows/ProxyBridge-Setup-4.4.1.exe'
+  checksum64     = '513150e70ab8fd86b5ca07998e038c6e7683c60852ab2b016a4baba5802916b8'
   checksumType64 = 'sha256'
   silentArgs     = '/S'
   validExitCodes = @(0)
