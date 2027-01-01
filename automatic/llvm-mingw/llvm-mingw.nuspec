@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>llvm-mingw</id>
+    <version>20261215.0</version>
+    <title>LLVM MinGW Toolchain</title>
+    <authors>Martin Storsjö</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/mstorsjo/llvm-mingw/blob/master/LICENSE.txt</licenseUrl>
+    <projectUrl>https://github.com/mstorsjo/llvm-mingw</projectUrl>
+    <description><![CDATA[llvm-mingw is a compiler for C and C++ programs for Windows. It has Clang, the linker LLD and the debugger LLDB from LLVM, with the headers and libraries of mingw-w64.
+
+* Makes programs for x64, x86, ARM and ARM64 with one install
+* Makes debug information in the PDB format
+* Finds memory errors with Address Sanitizer
+* Doesn't need Visual Studio
+
+For example, `x86_64-w64-mingw32-clang hello.c -o hello.exe` makes a 64-bit program, and `aarch64-w64-mingw32-clang` one for ARM64.
+
+### Notes
+
+- The package adds the program folder to the end of the PATH of all users. Open a new terminal after the install.
+- It also has the names `clang`, `gcc` and `ar`. If you have another compiler, the one that comes first in the PATH is used.
+- The programs that it makes use the Universal C Runtime, which is part of Windows 10 and later.
+- The version is the date of the release.
+]]></description>
+    <summary>Clang and LLVM compiler for making Windows programs.</summary>
+    <releaseNotes>https://github.com/mstorsjo/llvm-mingw/releases/tag/20261215</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/llvm-mingw</packageSourceUrl>
+    <copyright>Copyright (c) Martin Storsjö</copyright>
+    <bugTrackerUrl>https://github.com/mstorsjo/llvm-mingw/issues</bugTrackerUrl>
+    <tags>llvm-mingw llvm clang lld mingw mingw-w64 compiler c cpp arm64 development foss</tags>
+  </metadata>
+</package>
