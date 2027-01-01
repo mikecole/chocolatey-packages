@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>pathofbuilding-community</id>
+    <version>2.69.1</version>
+    <title>Path of Building Community Fork</title>
+    <authors>Path of Building Community</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/dev/LICENSE.md</licenseUrl>
+    <projectUrl>https://pathofbuilding.community/</projectUrl>
+    <projectSourceUrl>https://github.com/PathOfBuildingCommunity/PathOfBuilding</projectSourceUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c4b5e2e6fdc11c493a565da8833195dab8e410c3/icons/pathofbuilding-community.png</iconUrl>
+    <description><![CDATA[Path of Building Community is a planner for builds in the game Path of Exile. It works without a connection to the game.
+
+* Calculates damage, defenses and other numbers of a build
+* Plans the passive skill tree, skills and items
+* Imports characters from pathofexile.com
+* Shares builds with others through a code or link
+
+### Notes
+
+- This is the version of the community, for the first Path of Exile. Path of Exile 2 has a program of its own.
+- It installs for the current user only.
+- It updates itself. The package leaves a newer version alone.
+- It isn't made by Grinding Gear Games, the maker of Path of Exile.
+- An uninstall leaves your saved builds in place.
+]]></description>
+    <summary>Build planner for the game Path of Exile.</summary>
+    <releaseNotes>https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/pathofbuilding-community</packageSourceUrl>
+    <copyright>Copyright (c) Path of Building Community</copyright>
+    <bugTrackerUrl>https://github.com/PathOfBuildingCommunity/PathOfBuilding/issues</bugTrackerUrl>
+    <tags>pathofbuilding path-of-building pob path-of-exile poe build planner calculator game foss</tags>
+  </metadata>
+</package>
