@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>sasm</id>
+    <version>3.16.0</version>
+    <title>SASM Assembly IDE</title>
+    <authors>Dmitriy Manushin</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Dman95/SASM/blob/master/COPYING</licenseUrl>
+    <projectUrl>https://dman95.github.io/SASM/english.html</projectUrl>
+    <projectSourceUrl>https://github.com/Dman95/SASM</projectSourceUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@5a017ee21af8389e11ad10d8894c856cbdfba7ed/icons/sasm.png</iconUrl>
+    <description><![CDATA[SASM is a simple development environment for assembly language, made for learning. You write a program, run it and debug it in one window.
+
+* Works with NASM, MASM, GAS and FASM
+* Syntax highlighting, and code templates
+* Runs programs with input and output in the same window
+* Debugger that shows registers and memory
+
+### Notes
+
+- Start it from the Start menu.
+- NASM, GAS, FASM, GCC and GDB come with it. MASM doesn't, because of its license.
+- An uninstall leaves your settings in place.
+]]></description>
+    <summary>Simple development environment for assembly language.</summary>
+    <releaseNotes>https://github.com/Dman95/SASM/releases/tag/v3.16.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/sasm</packageSourceUrl>
+    <copyright>Copyright (c) Dmitriy Manushin</copyright>
+    <bugTrackerUrl>https://github.com/Dman95/SASM/issues</bugTrackerUrl>
+    <tags>sasm assembly assembler ide nasm masm gas fasm debugger education foss</tags>
+  </metadata>
+</package>
