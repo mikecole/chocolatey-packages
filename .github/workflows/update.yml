@@ -112,6 +112,10 @@ jobs:
               Write-Host "::error::AU returned no package results"
               exit 1
           }
+          # AU's own lines above say "has no updates" for these
+          foreach ($ignored in $results | Where-Object { $_.Ignored }) {
+              Write-Host "::notice::Ignored $($ignored.Name): $($ignored.IgnoreMessage)"
+          }
           $failed = @($results | Where-Object { $_.Error })
           if ($failed) {
               $names = ($failed | ForEach-Object { $_.Name }) -join ', '
