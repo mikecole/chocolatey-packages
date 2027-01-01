@@ -1,11 +1,11 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 
 $packageArgs = @{
   packageName    = 'openvsp'
   unzipLocation  = $toolsDir
-  url64bit       = 'https://openvsp.org/zips/old/windows/OpenVSP-3.57.1-win64-Python3.13.zip'
-  checksum64     = '0deccfe9403dd0a003b73649c3d46d0036dc63e588f7b648a314e5db06ba652a'
+  url64bit       = 'https://openvsp.org/zips/old/windows/OpenVSP-3.58.0-win64-Python3.13.zip'
+  checksum64     = 'ce7ba75ac1edcab12e25d7457d2f864d861c2ceba58d27a6f209b9e2df5a3166'
   checksumType64 = 'sha256'
 }
 

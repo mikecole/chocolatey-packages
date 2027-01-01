@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>wikijs</id>
-    <version>3.14.0</version>
+    <version>3.15.0</version>
     <title>Wiki.js</title>
     <authors>Nicolas Giard, requarks.io</authors>
     <owners>cole.mike</owners>
@@ -38,7 +38,7 @@
 * Uninstalling keeps the database, and also your configuration if you have changed it.
 ]]></description>
     <summary>A wiki that you run yourself. Needs a PostgreSQL database.</summary>
-    <releaseNotes>https://github.com/requarks/wiki/releases/tag/3.14.0</releaseNotes>
+    <releaseNotes>https://github.com/requarks/wiki/releases/tag/3.15.0</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/wikijs</packageSourceUrl>
     <projectSourceUrl>https://github.com/requarks/wiki</projectSourceUrl>
     <docsUrl>https://docs.js.wiki/setup/installation</docsUrl>

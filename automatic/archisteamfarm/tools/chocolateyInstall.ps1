@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'ArchiSteamFarm is only available for 64-bit Windows.' }
 
@@ -11,8 +11,8 @@ if (Test-Path -LiteralPath $app) { Remove-Item -LiteralPath $app -Recurse -Force
 
 $packageArgs = @{
   packageName    = 'archisteamfarm'
-  url64bit       = 'https://github.com/JustArchiNET/ArchiSteamFarm/releases/download/7.0.0.12/ASF-win-x64.zip'
-  checksum64     = '2f029aefd3be1df1f5442ad8b8eae119915dce6d45f0cd5c57e3f76f56c96a8f'
+  url64bit       = 'https://github.com/JustArchiNET/ArchiSteamFarm/releases/download/7.0.1.10/ASF-win-x64.zip'
+  checksum64     = '5b2e134bc0c66232bf032d33b30d155b5f09ec77791fb188df7e116bf3135f70'
   checksumType64 = 'sha256'
   unzipLocation  = $app
 }

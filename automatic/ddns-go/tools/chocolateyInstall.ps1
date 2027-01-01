@@ -4,11 +4,11 @@ $tools = Split-Path -Parent $MyInvocation.MyCommand.Definition
 
 $packageArgs = @{
   packageName    = 'ddns-go'
-  url            = 'https://github.com/jeessy2/ddns-go/releases/download/v7.0.8/ddns-go_7.0.8_windows_i386.zip'
-  checksum       = '175e1a8c0f5972a66f5602ca72248452ec5aa6e64defa381ed02bc1c05f2c701'
+  url            = 'https://github.com/jeessy2/ddns-go/releases/download/v7.0.10/ddns-go_7.0.10_windows_i386.zip'
+  checksum       = '5a5a337015d12431325988e47bbc06b5ab23ba8e13989b738118a1dd1789b89e'
   checksumType   = 'sha256'
-  url64bit       = 'https://github.com/jeessy2/ddns-go/releases/download/v7.0.8/ddns-go_7.0.8_windows_x86_64.zip'
-  checksum64     = 'dc594768d074bf23a99b15fdf63dcbfeb79cb56e23fcbdc3e07c66809e0339ad'
+  url64bit       = 'https://github.com/jeessy2/ddns-go/releases/download/v7.0.10/ddns-go_7.0.10_windows_x86_64.zip'
+  checksum64     = 'bc381e1bb905dc4d28745f652e9d26426b6a5c792ed7e67712f1a0b79a41a637'
   checksumType64 = 'sha256'
   unzipLocation  = $tools
 }

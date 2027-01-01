@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'optimizerDuck is only available for 64-bit Windows.' }
 
@@ -7,8 +7,8 @@ $tools = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $packageArgs = @{
   packageName    = 'optimizerduck'
   fileFullPath   = Join-Path $tools 'optimizerDuck.exe'
-  url64bit       = 'https://github.com/itsfatduck/optimizerDuck/releases/download/v2.30.0/optimizerDuck-Windows-x64-2.30.0.exe'
-  checksum64     = '5051fcd9d0c96f9712726692ed3f2aead8f5366393cdf6e41164a537a5b08fc4'
+  url64bit       = 'https://github.com/itsfatduck/optimizerDuck/releases/download/v2.36.7/optimizerDuck-Windows-x64-2.36.7.exe'
+  checksum64     = 'bf0d7b8ce2293af387409b66f3791ef020a9acfef024a2b73c84c0cd7928cd8e'
   checksumType64 = 'sha256'
 }
 

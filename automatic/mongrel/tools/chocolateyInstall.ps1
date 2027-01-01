@@ -3,8 +3,8 @@
 $packageArgs = @{
   packageName    = 'mongrel'
   fileType       = 'msi'
-  url64bit       = 'https://www.visorcraft.com/api/downloads/mongrel/d090f194-84fd-46b8-bc06-b074055960e0'
-  checksum64     = '5ecbc9651f2eb6d716d72d288a27bf377186e34cf0c18e50f8c0831fd6e8a453'
+  url64bit       = 'https://www.visorcraft.com/api/downloads/mongrel/373c2613-6f76-4d88-ae7b-5e72d2702784'
+  checksum64     = '9e93168b6469b64a9e4b48b747ad7259c4171b3feceadf41b9dfcd1b06eaa862'
   checksumType64 = 'sha256'
   silentArgs     = "/qn /norestart /l*v `"$env:TEMP\mongrel.$env:ChocolateyPackageVersion.log`""
   validExitCodes = @(0, 3010, 1641)

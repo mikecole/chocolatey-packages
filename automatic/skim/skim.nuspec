@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>skim</id>
-    <version>6.0.1</version>
+    <version>6.1.0</version>
     <title>Skim Fuzzy Finder</title>
     <authors>Jinzhou Zhang, Loric Andre</authors>
     <owners>cole.mike</owners>
@@ -33,7 +33,7 @@ Press Enter to choose, Tab to mark several entries and Esc to quit.
 - It is similar to fzf, and understands the same search signs: `'word` for an exact match, `^word` for the beginning, `word$` for the end and `!word` for entries without it.
 ]]></description>
     <summary>Finds files and lines while you type.</summary>
-    <releaseNotes>https://github.com/skim-rs/skim/releases/tag/v6.0.1</releaseNotes>
+    <releaseNotes>https://github.com/skim-rs/skim/releases/tag/v6.1.0</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/skim</packageSourceUrl>
     <copyright>Copyright (c) 2016 Jinzhou Zhang</copyright>
     <docsUrl>https://github.com/skim-rs/skim/blob/master/README.md</docsUrl>

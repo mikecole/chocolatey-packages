@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>openvsp</id>
-    <version>3.57.1</version>
+    <version>3.58.0</version>
     <title>OpenVSP</title>
     <authors>OpenVSP contributors, NASA</authors>
     <owners>cole.mike</owners>

@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 . "$toolsDir\helpers.ps1"
 
@@ -9,8 +9,8 @@ $newDir  = "$appDir.new"
 $packageArgs = @{
   packageName  = 'wikijs'
   fileFullPath = $tgz
-  url          = 'https://github.com/requarks/wiki/releases/download/3.14.0/wiki-js.tar.gz'
-  checksum     = 'e53517491f533ab480e478b2a42d5820ff4704005e4d0eb76de28d20b21a12be'
+  url          = 'https://github.com/requarks/wiki/releases/download/3.15.0/wiki-js.tar.gz'
+  checksum     = '55599e238b3ad5c6a2bc5c792666d013d27271e3c81e3e21120e8b1ffef3bc45'
   checksumType = 'sha256'
 }
 

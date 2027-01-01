@@ -5,8 +5,8 @@ if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'Paseo
 $packageArgs = @{
   packageName    = 'paseo'
   fileType       = 'exe'
-  url64bit       = 'https://github.com/getpaseo/paseo/releases/download/v0.23.2/Paseo-Setup-0.23.2-x64.exe'
-  checksum64     = '5962260febf9708a974d7bb51e27deaf4af1241a9e966fb5b5fff43fc5773dbf'
+  url64bit       = 'https://github.com/getpaseo/paseo/releases/download/v0.23.3/Paseo-Setup-0.23.3-x64.exe'
+  checksum64     = '7d597ca31adcc80a251f6d4aea7741912228c5a50269c97390b762b0bb5e2688'
   checksumType64 = 'sha256'
   silentArgs     = '/currentuser /S'
   validExitCodes = @(0)
@@ -17,7 +17,7 @@ $packageArgs = @{
 [array] $keys = Get-UninstallRegistryKey -SoftwareName $packageArgs.softwareName
 $installed = $keys | Where-Object { $_.DisplayVersion -match '^\d+(\.\d+)+$' } | ForEach-Object { [version] $_.DisplayVersion } |
   Sort-Object -Descending | Select-Object -First 1
-if ($installed -and $installed -ge [version] '0.23.2' -and -not $env:ChocolateyForce) {
+if ($installed -and $installed -ge [version] '0.23.3' -and -not $env:ChocolateyForce) {
   Write-Host "Paseo $installed is already installed."
   return
 }

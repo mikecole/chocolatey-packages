@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>optimizerduck</id>
-    <version>2.30.0</version>
+    <version>2.36.7</version>
     <title>optimizerDuck (Portable)</title>
     <authors>itsfatduck</authors>
     <owners>cole.mike</owners>
@@ -28,7 +28,7 @@
 - Use Chocolatey for updates, and not the update link in the app.
 ]]></description>
     <summary>Changes Windows settings for performance and privacy, and can undo the changes.</summary>
-    <releaseNotes>https://github.com/itsfatduck/optimizerDuck/releases/tag/v2.30.0</releaseNotes>
+    <releaseNotes>https://github.com/itsfatduck/optimizerDuck/releases/tag/v2.36.7</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/optimizerduck</packageSourceUrl>
     <copyright>Copyright (c) 2026 fatDuck</copyright>
     <docsUrl>https://github.com/itsfatduck/optimizerDuck/blob/master/README.md</docsUrl>

@@ -1,12 +1,12 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'Kimi is only available for 64-bit Windows.' }
 
 $packageArgs = @{
   packageName    = 'kimi'
   fileType       = 'exe'
-  url64bit       = 'https://kimi-img.moonshot.cn/app/upgrade/Kimi-Setup-3.2.35.exe'
-  checksum64     = '5b5ec02935fcc34b5f76bc5c7eb1569a16ca2b680684ac0f6a477f5e18fc2082dacbd3095cbb1c9a2beb5f02825344dcb955f6a6d6c46853a8ff81496dca2050'
+  url64bit       = 'https://kimi-img.moonshot.cn/app/upgrade/Kimi-Setup-3.2.36.exe'
+  checksum64     = '416520bd226283e5b17debd10d6da87b1a3c2cec5ed7f0293ebb1f6dd45bea15a676e796208ca27ca8ed6e555ef020acd252598d59781bffa3a72d9072bed0fc'
   checksumType64 = 'sha512'
   silentArgs     = '/S'
   validExitCodes = @(0)
@@ -17,7 +17,7 @@ $packageArgs = @{
 [array] $keys = Get-UninstallRegistryKey -SoftwareName $packageArgs.softwareName | Where-Object { $_.DisplayName -match '^Kimi( \d[\d.]*)?$' }
 $installed = $keys | Where-Object { $_.DisplayVersion -match '^\d+(\.\d+)+$' } | ForEach-Object { [version] $_.DisplayVersion } |
   Sort-Object -Descending | Select-Object -First 1
-if ($installed -and $installed -ge [version] '3.2.35' -and -not $env:ChocolateyForce) {
+if ($installed -and $installed -ge [version] '3.2.36' -and -not $env:ChocolateyForce) {
   Write-Host "Kimi $installed is already installed."
   return
 }

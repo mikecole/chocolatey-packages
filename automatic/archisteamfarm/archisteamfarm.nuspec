@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>archisteamfarm</id>
-    <version>7.0.0.12</version>
+    <version>7.0.1.10</version>
     <title>ArchiSteamFarm (ASF)</title>
     <authors>JustArchi</authors>
     <owners>cole.mike</owners>
@@ -32,7 +32,7 @@ Start ArchiSteamFarm from the Start menu, or with `ArchiSteamFarm` on the comman
 - Uninstalling it leaves your settings.
 ]]></description>
     <summary>Collects Steam trading cards from your games by itself, for one or more accounts.</summary>
-    <releaseNotes>https://github.com/JustArchiNET/ArchiSteamFarm/releases/tag/7.0.0.12</releaseNotes>
+    <releaseNotes>https://github.com/JustArchiNET/ArchiSteamFarm/releases/tag/7.0.1.10</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/archisteamfarm</packageSourceUrl>
     <copyright>Copyright (c) 2015-2026 JustArchi</copyright>
     <docsUrl>https://github.com/JustArchiNET/ArchiSteamFarm/wiki</docsUrl>

@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>kimi</id>
-    <version>3.2.35</version>
+    <version>3.2.36</version>
     <title>Kimi Desktop</title>
     <authors>Moonshot AI</authors>
     <owners>cole.mike</owners>

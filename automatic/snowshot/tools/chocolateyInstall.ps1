@@ -5,8 +5,8 @@ if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'Snow 
 $packageArgs = @{
   packageName    = 'snowshot'
   fileType       = 'exe'
-  url64bit       = 'https://github.com/mg-chao/snow-shot/releases/download/v1.10.1_snow-shot/snow-shot-1.10.1-windows-x64-offline.exe'
-  checksum64     = '8ac31015ba46a001d0eb82f89db4e5703c28305f2097fac9b52eba64348bd3d4'
+  url64bit       = 'https://github.com/mg-chao/snow-shot/releases/download/v1.10.2_snow-shot/snow-shot-1.10.2-windows-x64-offline.exe'
+  checksum64     = 'bab302207cf9035833648ab700143be9f99c53d2e72c6a3914e07b3d63b80c7f'
   checksumType64 = 'sha256'
   silentArgs     = '/S'
   validExitCodes = @(0)
@@ -17,7 +17,7 @@ $packageArgs = @{
 [array] $keys = Get-UninstallRegistryKey -SoftwareName $packageArgs.softwareName
 $installed = $keys | Where-Object { $_.DisplayVersion -match '^\d+(\.\d+)+$' } | ForEach-Object { [version] $_.DisplayVersion } |
   Sort-Object -Descending | Select-Object -First 1
-if ($installed -and $installed -ge [version] '1.10.1' -and -not $env:ChocolateyForce) {
+if ($installed -and $installed -ge [version] '1.10.2' -and -not $env:ChocolateyForce) {
   Write-Host "Snow Shot $installed is already installed."
   return
 }

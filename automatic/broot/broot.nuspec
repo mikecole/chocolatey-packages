@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>broot</id>
-    <version>1.63.0</version>
+    <version>1.64.0</version>
     <title>broot File Navigator</title>
     <authors>Denys Seguret (Canop)</authors>
     <owners>cole.mike</owners>
@@ -31,7 +31,7 @@ Run `broot` once after the installation. It asks whether to add the function `br
 - Your settings are in `%APPDATA%\dystroy\broot`. Uninstalling broot leaves them, and the line in your PowerShell profile.
 ]]></description>
     <summary>Shows folders as a tree in the terminal, and finds files while you type.</summary>
-    <releaseNotes>https://github.com/Canop/broot/releases/tag/v1.63.0</releaseNotes>
+    <releaseNotes>https://github.com/Canop/broot/releases/tag/v1.64.0</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/broot</packageSourceUrl>
     <copyright>Copyright (c) 2018 Canop</copyright>
     <projectSourceUrl>https://github.com/Canop/broot</projectSourceUrl>

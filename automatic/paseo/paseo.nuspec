@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>paseo</id>
-    <version>0.23.2</version>
+    <version>0.23.3</version>
     <title>Paseo for Coding Agents</title>
     <authors>Mohamed Boudra</authors>
     <owners>cole.mike</owners>
@@ -28,7 +28,7 @@
 - Uninstalling it leaves your settings in `%USERPROFILE%\.paseo` and `%APPDATA%\Paseo`.
 ]]></description>
     <summary>Runs several AI coding agents at once, on your computer and from your phone.</summary>
-    <releaseNotes>https://github.com/getpaseo/paseo/releases/tag/v0.23.2</releaseNotes>
+    <releaseNotes>https://github.com/getpaseo/paseo/releases/tag/v0.23.3</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/paseo</packageSourceUrl>
     <copyright>Copyright (c) 2025-present Mohamed Boudra</copyright>
     <projectSourceUrl>https://github.com/getpaseo/paseo</projectSourceUrl>

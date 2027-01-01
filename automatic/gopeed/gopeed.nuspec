@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>gopeed</id>
-    <version>2.0.0</version>
+    <version>2.1.0</version>
     <title>Gopeed Download Manager</title>
     <authors>monkeyWie</authors>
     <owners>cole.mike</owners>
@@ -29,7 +29,7 @@
 - Uninstalling it also removes its settings and its list of downloads. The downloaded files stay.
 ]]></description>
     <summary>A fast download manager for HTTP, FTP, BitTorrent, magnet, ed2k and HLS links.</summary>
-    <releaseNotes>https://github.com/GopeedLab/gopeed/releases/tag/v2.0.0</releaseNotes>
+    <releaseNotes>https://github.com/GopeedLab/gopeed/releases/tag/v2.1.0</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/gopeed</packageSourceUrl>
     <copyright>Copyright (c) monkeyWie</copyright>
     <projectSourceUrl>https://github.com/GopeedLab/gopeed</projectSourceUrl>

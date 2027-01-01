@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'This package has LunaTranslator for 64-bit Windows only.' }
 
@@ -11,15 +11,15 @@ Set-Content -LiteralPath (Join-Path $tools 'folder.txt') -Value $folder -Encodin
 
 $packageArgs = @{
   packageName    = 'lunatranslator'
-  url64bit       = 'https://github.com/HIllya51/LunaTranslator/releases/download/v12.1.4.12/LunaTranslator_x64.zip'
-  checksum64     = '3141fd435e6418b040fef09297a170eb9814722550a3bbdacc2927d7a97e83ce'
+  url64bit       = 'https://github.com/HIllya51/LunaTranslator/releases/download/v12.1.4.14/LunaTranslator_x64.zip'
+  checksum64     = 'bfdf5d7475f5b71a788f3aa1b85fadb6794477366fbbbb346f4bccca1b327fc9'
   checksumType64 = 'sha256'
   unzipLocation  = $unpacked
 }
 
 # It updates itself, so it can be newer than this package
 $installed = if (Test-Path -LiteralPath $program) { (Get-Item -LiteralPath $program).VersionInfo.FileVersion }
-if ($installed -match '^\d+(\.\d+)+$' -and [version] $installed -gt [version] '12.1.4.12' -and -not $env:ChocolateyForce) {
+if ($installed -match '^\d+(\.\d+)+$' -and [version] $installed -gt [version] '12.1.4.14' -and -not $env:ChocolateyForce) {
   Write-Host "LunaTranslator $installed is already installed."
 } else {
   Install-ChocolateyZipPackage @packageArgs
