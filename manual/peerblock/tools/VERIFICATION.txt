@@ -1,0 +1,16 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+PeerBlock-Setup_v1.2_r693.exe is an unmodified copy of the official download,
+and is signed by PeerBlock, LLC. To check:
+
+1. Download from the project's page in the Google Code archive:
+   https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/peerblock/PeerBlock-Setup_v1.2_r693.exe
+2. Get the checksum with: Get-FileHash <file> -Algorithm SHA256
+3. Compare it with this:
+
+   PeerBlock-Setup_v1.2_r693.exe
+   checksum: 5f42d76212e6f0dc625e0e19dd532651daa1afb9f3a0ef428d3a6121eb97f16f
+
+LICENSE.txt was copied from https://github.com/PeerBlock/peerblock/blob/master/license.txt
