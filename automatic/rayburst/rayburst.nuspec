@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>rayburst</id>
+    <version>4.1.4</version>
+    <title>Rayburst Download Manager</title>
+    <authors>AnInsomniacy</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/AnInsomniacy/rayburst/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://rayburst.pages.dev/</projectUrl>
+    <projectSourceUrl>https://github.com/AnInsomniacy/rayburst</projectSourceUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@5598b33613e80136be964a2abaf87c3019996615/icons/rayburst.png</iconUrl>
+    <description><![CDATA[Rayburst is a download manager for files, torrents and video streams. It was called Motrix Next before.
+
+* Downloads over HTTP, SFTP, BitTorrent, magnet links and ED2K
+* Saves HLS and DASH video streams as MP4 or MKV
+* Browser extension that hands downloads to the app
+* Speed limits, also by day and time
+* Runs in the background, with a light or dark window
+
+### Notes
+
+- It updates itself. The package leaves a newer version alone.
+- Settings and downloads from Motrix or Motrix Next are not taken over.
+- An uninstall leaves your settings and downloaded files in place.
+]]></description>
+    <summary>Download manager for files, torrents and streams.</summary>
+    <releaseNotes>https://github.com/AnInsomniacy/rayburst/releases/tag/v4.1.4</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/rayburst</packageSourceUrl>
+    <copyright>Copyright (c) AnInsomniacy</copyright>
+    <bugTrackerUrl>https://github.com/AnInsomniacy/rayburst/issues</bugTrackerUrl>
+    <tags>rayburst motrix-next motrix download-manager aria2 torrent magnet ed2k hls foss</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="109.0" />
+    </dependencies>
+  </metadata>
+</package>
