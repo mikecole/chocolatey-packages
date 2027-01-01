@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>gitify</id>
+    <version>8.4.0</version>
+    <title>Gitify Notifications</title>
+    <authors>Gitify Team</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/gitify-app/gitify/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://gitify.io/</projectUrl>
+    <projectSourceUrl>https://github.com/gitify-app/gitify</projectSourceUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7ffd8a7189ff8c13c5bf4f8cf02b959f3425b537/icons/gitify.png</iconUrl>
+    <description><![CDATA[Gitify shows your notifications from GitHub and other Git services, next to the clock in the taskbar.
+
+* Works with GitHub, GitHub Enterprise, GitLab, Gitea, Forgejo, Codeberg and Bitbucket
+* Several accounts at once
+* Opens, marks as read or unsubscribes from a notification
+* Filters, themes and sounds
+
+### Notes
+
+- It has no window of its own. Click its icon next to the clock.
+- You need an account with one of these services.
+- It updates itself. The package leaves a newer version alone.
+- An uninstall leaves your settings in place.
+]]></description>
+    <summary>Shows your GitHub, GitLab and other Git notifications.</summary>
+    <releaseNotes>https://github.com/gitify-app/gitify/releases/tag/v8.4.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/gitify</packageSourceUrl>
+    <copyright>Copyright (c) Gitify Team</copyright>
+    <bugTrackerUrl>https://github.com/gitify-app/gitify/issues</bugTrackerUrl>
+    <tags>gitify github gitlab gitea forgejo bitbucket notifications tray foss</tags>
+  </metadata>
+</package>
