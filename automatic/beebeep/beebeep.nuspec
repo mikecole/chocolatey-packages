@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>beebeep</id>
+    <version>6.0.2</version>
+    <title>BeeBEEP Office Messenger</title>
+    <authors>Marco Mastroddi</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/mastroddi/beebeep/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://www.beebeep.net/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ee35f91b9242d5b4889050a653ea5b749d064acf/icons/beebeep.png</iconUrl>
+    <description><![CDATA[BeeBEEP lets people on the same network chat, share files and call each other. The computers find each other and talk directly, so you need no server, no account and no internet.
+
+* End-to-end encrypted chats and groups
+* Fast file transfers that you can pause and continue
+* Voice messages, voice calls and screen sharing
+* Works with BeeBEEP on macOS, Linux and Android
+
+### Package parameters
+
+- `/DesktopIcon`: add an icon to the desktop
+- `/Firewall:private`: let other computers connect only on private and work networks. `/Firewall:none` adds no firewall rule. The default allows it on all networks.
+
+For example: `choco install beebeep --params "/DesktopIcon /Firewall:private"`
+
+### Upgrading from BeeBEEP 5
+
+- BeeBEEP 6 is a completely new program. To bring your old chats, contacts and groups over, open Apps > Import from BeeBEEP 5.x.
+- It still talks to people who use BeeBEEP 5.8.6, so not everyone has to change at once. Shared folders and desktop sharing with version 5 are gone.
+- The older package was the portable version. This one installs BeeBEEP in Program Files for all users.
+
+### Notes
+
+- It needs 64-bit Windows 10 version 1809 or later.
+- If you installed BeeBEEP 6 yourself with its setup program, uninstall that first. Your data is kept.
+- An upgrade closes BeeBEEP. Start it again afterwards.
+- Uninstalling keeps your chats and settings in `%LOCALAPPDATA%\MarcoMastroddiSW\BeeBEEP`.
+]]></description>
+    <summary>A messenger for your own network that needs no server, account or internet.</summary>
+    <releaseNotes>https://github.com/mastroddi/beebeep/releases/tag/v6.0.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/beebeep</packageSourceUrl>
+    <copyright>Copyright (c) 2010-2026 Marco Mastroddi</copyright>
+    <projectSourceUrl>https://github.com/mastroddi/beebeep</projectSourceUrl>
+    <docsUrl>https://www.beebeep.net/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/mastroddi/beebeep/issues</bugTrackerUrl>
+    <tags>beebeep messenger chat lan office file-transfer peer-to-peer serverless encrypted foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.44.35211" />
+    </dependencies>
+  </metadata>
+</package>
