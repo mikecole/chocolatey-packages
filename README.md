@@ -32,7 +32,7 @@ The **Update packages** workflow (`.github/workflows/update.yml`) runs `update_a
 2. If the version is newer than the nuspec, updates the URLs and checksums, packs it and pushes it to the community repository.
 3. Commits the change back to `master` with an `AU: … [skip ci]` message.
 
-Each run publishes a report and the update history to the [update report gist](https://gist.github.com/mikecole/fc383d2a7d15fa7825ca98990d04357a), and uploads them with AU's working files as the `au-output` artifact. A run fails if any package has an error, and GitHub emails you about the failed run.
+Each run publishes a report and the update history to the [update report gist](https://gist.github.com/mikecole/fc383d2a7d15fa7825ca98990d04357a), and uploads them with AU's working files as the `au-output` artifact. A run fails if any package has an error, and GitHub emails you about the failed run. Updates of a package whose first version is still in moderation aren't pushed, because Chocolatey refuses them. The report lists those packages as ignored, and a later run pushes the newest version.
 
 The workflow uses these repository settings (Settings → Secrets and variables → Actions):
 

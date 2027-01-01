@@ -88,6 +88,37 @@ $Options = [ordered]@{
             }
         }
 
+        # Chocolatey refuses updates (403) of a package until its first version is approved, so don't push
+        # those: AU then lists the package as ignored, and a later run pushes the newest version.
+        # update.ps1 changes the nuspec, so get the version that was submitted now.
+        $global:au_SubmittedVersion = ([xml](Get-Content "$PackageName.nuspec" -Raw -Encoding UTF8)).package.metadata.version
+        function global:Push-UnlessInFirstModeration {
+            $id = Split-Path $PWD -Leaf
+            $waiting = $false
+            try {
+                $gallery = 'https://community.chocolatey.org/api/v2'
+                $web = @{ UseBasicParsing = $true; TimeoutSec = 60; ErrorAction = 'Stop' }
+                # This list only has approved versions
+                $approved = [xml](Invoke-WebRequest "$gallery/FindPackagesById()?id='$id'" @web).Content
+                if (!$approved.feed) { throw 'unexpected answer from the gallery' }
+                if (!$approved.feed.entry) {
+                    $submitted = [xml](Invoke-WebRequest "$gallery/Packages(Id='$id',Version='$au_SubmittedVersion')" @web).Content
+                    $waiting = $submitted.entry.properties.PackageStatus -eq 'Submitted'
+                }
+            } catch {
+                # Such as a 404 for a package that was never pushed. If it is in moderation after all, the push fails.
+                Write-Host "Couldn't check if $id is in moderation: $_"
+            }
+            if ($waiting) {
+                Write-Host "Waiting for moderation: the first version, $au_SubmittedVersion, isn't approved yet, so the update wasn't pushed"
+                $global:LASTEXITCODE = 0   # AU takes anything else as a failed push
+                return 'ignore'
+            }
+            Chocolatey-AU\Push-Package @args
+        }
+        # An alias, because importing Chocolatey-AU in update.ps1 would replace a function
+        Set-Alias Push-Package Push-UnlessInFirstModeration -Scope Global
+
         $p = $Options.ForcedPackages | ? { $_ -match "^${PackageName}(?:\:(.+))*$" }
         if (!$p) { return }
 
