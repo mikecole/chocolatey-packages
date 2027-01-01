@@ -1,0 +1,16 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+speex_win32_1.0.4_setup.exe is an unmodified copy of the official download. To check:
+
+1. Download from the publisher:
+   https://downloads.xiph.org/releases/speex/speex_win32_1.0.4_setup.exe
+2. Get the checksum with: Get-FileHash <file> -Algorithm SHA256
+3. Compare it with this:
+
+   speex_win32_1.0.4_setup.exe
+   checksum: 5b0d0b6a1cbaf26b0779d2b4c8ef7992c32912b108b52bf90b406b83299bb73e
+
+LICENSE.txt was copied from https://www.speex.org/docs/manual/speex-manual/node15.html
+The source code is at https://downloads.xiph.org/releases/speex/
