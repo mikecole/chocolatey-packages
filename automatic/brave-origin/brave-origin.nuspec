@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>brave-origin</id>
+    <version>1.101.68</version>
+    <title>Brave Origin Browser</title>
+    <authors>Brave Software</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/brave/brave-browser/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://brave.com/origin/</projectUrl>
+    <projectSourceUrl>https://github.com/brave/brave-browser</projectSourceUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@dbab0f60e2e9f05eafed1491f93c93ae113b7ec3/icons/brave-origin.png</iconUrl>
+    <description><![CDATA[Brave Origin is a version of the Brave web browser with only the browser and its blocking of ads and trackers. The other parts of Brave, such as Leo, Rewards, Wallet, News and VPN, are left out.
+
+* Blocks ads and trackers
+* Works with extensions from the Chrome Web Store
+* Synchronizes between devices without an account
+
+### Notes
+
+- **It isn't free on Windows.** You have to buy it once from Brave to use it. The normal Brave browser is free, and is the package `brave`.
+- It installs for the current user only, next to the normal Brave browser, and has its own settings.
+- It updates itself. The package leaves a newer version alone.
+- An uninstall leaves your bookmarks and settings in place.
+]]></description>
+    <summary>Paid version of the Brave browser without its extras.</summary>
+    <releaseNotes>https://github.com/brave/brave-browser/releases/tag/v1.101.68</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/brave-origin</packageSourceUrl>
+    <copyright>Copyright (c) Brave Software</copyright>
+    <docsUrl>https://support.brave.app/</docsUrl>
+    <bugTrackerUrl>https://github.com/brave/brave-browser/issues</bugTrackerUrl>
+    <tags>brave-origin brave browser web-browser chromium privacy adblock</tags>
+  </metadata>
+</package>
