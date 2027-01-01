@@ -1,0 +1,16 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+opencodecs_0.85.17777.exe is an unmodified copy of the official download. To check:
+
+1. Download from the publisher:
+   https://downloads.xiph.org/releases/oggdsf/opencodecs_0.85.17777.exe
+2. Get the checksum with: Get-FileHash <file> -Algorithm SHA256
+3. Compare it with this:
+
+   opencodecs_0.85.17777.exe
+   checksum: fcec3cea637e806501aff447d902de3b5bfef226b629e43ab67e46dbb23f13e7
+
+LICENSE.txt was copied from the file COPYRIGHTS in the installer
+The source code is at https://downloads.xiph.org/releases/oggdsf/
