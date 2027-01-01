@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>blur-autoclicker</id>
+    <version>3.10.3</version>
+    <title>Blur Auto Clicker</title>
+    <authors>Blur009</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Blur009/Blur-AutoClicker/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/Blur009/Blur-AutoClicker</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ca45c86629fb96f7e08732ae2aea8602753e5edf/icons/blur-autoclicker.png</iconUrl>
+    <description><![CDATA[Blur Auto Clicker clicks the mouse for you, at the speed that you set, up to 500 clicks a second.
+
+* Left, right or middle mouse button, or a key on the keyboard
+* Works while you hold a key, or turns on and off with it
+* Stops after a number of clicks, after a time, or near the edge of the screen
+* Clicks at a place that you pick
+* Random speed within a range
+
+### Notes
+
+- It installs for the current user only.
+- It updates itself. The package leaves a newer version alone.
+- Many online games don't allow auto clickers.
+- An uninstall leaves your settings in `%APPDATA%\BlurAutoClicker`.
+]]></description>
+    <summary>Auto clicker that keeps to the speed you set.</summary>
+    <releaseNotes>https://github.com/Blur009/Blur-AutoClicker/releases/tag/v3.10.3</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/blur-autoclicker</packageSourceUrl>
+    <copyright>Copyright (c) Blur009</copyright>
+    <bugTrackerUrl>https://github.com/Blur009/Blur-AutoClicker/issues</bugTrackerUrl>
+    <tags>blur-autoclicker autoclicker auto-clicker mouse keyboard clicker automation foss</tags>
+    <dependencies>
+      <dependency id="webview2-runtime" version="109.0" />
+    </dependencies>
+  </metadata>
+</package>
