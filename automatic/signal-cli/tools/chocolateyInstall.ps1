@@ -32,4 +32,4 @@ if ($content.Count -ne 1) { throw 'bin\signal-cli.bat not found in the archive' 
 Move-Item -LiteralPath $content[0].FullName -Destination $folder
 Remove-Item -LiteralPath $unpacked -Recurse -Force
 
-Install-BinFile -Name 'signal-cli' -Path (Join-Path $folder 'bin\signal-cli.bat')
+Install-BinFile -Name 'signal-cli' -Path (Join-Path $tools 'signal-cli.cmd')

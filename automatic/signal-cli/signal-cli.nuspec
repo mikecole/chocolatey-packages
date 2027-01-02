@@ -26,7 +26,7 @@
 
 ### Notes
 
-- Needs Java 25, which is installed with it. If `JAVA_HOME` is set to an older Java, signal-cli uses that one and doesn't start.
+- Needs Java 25, which is installed with it. It is used even if `JAVA_HOME` is set to another Java.
 - Keep it up to date. Versions older than three months may stop working, because Signal changes its servers.
 - Accounts and keys are in `.local\share\signal-cli` in your user folder. An uninstall leaves them there.
 ]]></description>
