@@ -23,6 +23,7 @@
 ### Notes
 
 - Run it as administrator to mount the EFI partition.
+- When it starts, it makes itself the program for `.plist` files.
 - It keeps its database and settings in the folder `.ocat` in your user folder. An uninstall leaves that folder.
 - A wrong setting can stop a computer from starting. Keep a copy of a working EFI folder.
 - It can download its own updates. Leave that to Chocolatey.
