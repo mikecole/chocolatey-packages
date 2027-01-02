@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>photofiltre-studio-x</id>
+    <version>10.14.2</version>
+    <title>PhotoFiltre Studio X</title>
+    <authors>Antonio Da Cruz</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.photofiltre-studio.com/reg.htm</licenseUrl>
+    <projectUrl>https://www.photofiltre-studio.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@d3bd099fc167ffb309539d11b2c37ee89b76f1b8/icons/photofiltre-studio-x.png</iconUrl>
+    <description><![CDATA[PhotoFiltre Studio X is an image editor for retouching photos.
+
+* Adjust colors, brightness and contrast, and apply many filters
+* Work with layers and transparency
+* Paint with brushes and nozzles, and correct red eyes
+* Change many images at once with the batch module
+
+### Notes
+
+- **It's shareware.** You can try it for 30 days, and then have to buy a license or remove it.
+- This is the French version. For another language, download its file from the [download page](https://www.photofiltre-studio.com/download.htm) and put it in the program's folder.
+- The newer PhotoFiltre 11 is a separate, 64-bit program. This package stays with Studio X, which works with 32-bit plugins.
+- Installing, upgrading or uninstalling the package closes the program if it's running, so save your work first.
+]]></description>
+    <summary>Shareware image editor with layers, filters and a batch module.</summary>
+    <releaseNotes>https://www.photofiltre-studio.com/evols.htm</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/photofiltre-studio-x</packageSourceUrl>
+    <copyright>Copyright Antonio Da Cruz</copyright>
+    <docsUrl>https://www.photofiltre-studio.com/doc/index.htm</docsUrl>
+    <tags>photofiltre studio image photo editor retouching filters layers shareware trial french admin</tags>
+  </metadata>
+</package>
