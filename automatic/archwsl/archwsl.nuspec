@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>archwsl</id>
+    <version>26.10.14.0</version>
+    <title>ArchWSL - Arch Linux for WSL</title>
+    <authors>yuk7</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/yuk7/ArchWSL/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/yuk7/ArchWSL</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9fd2ed1a2ec61db4793217c36231ad53bb77fb19/icons/archwsl.png</iconUrl>
+    <description><![CDATA[ArchWSL is Arch Linux for the Windows Subsystem for Linux (WSL). It runs Linux programs in Windows, without a virtual machine to set up.
+
+### Usage
+
+1. Make sure that WSL is installed. If not, run `wsl --install --no-distribution` as administrator and restart Windows.
+2. Start Arch Linux from the Start menu, or with the command `Arch`. The first time, it sets itself up for your user.
+3. Start it again to use it. The [documentation](https://wsldl-pg.github.io/ArchW-docs/How-to-Setup/) explains how to add a user and prepare the package manager.
+
+### Notes
+
+- This is an unofficial version. Arch Linux also has an official one, which `wsl --install archlinux` installs.
+- It is in `C:\tools\ArchWSL`, or the folder that the variable `ChocolateyToolsLocation` names. Your Linux files are in there too.
+- **An uninstall or upgrade of this package leaves your Linux system alone.** To delete it with all its files, run `Arch clean` before you uninstall the package.
+- Update Arch Linux itself with `pacman -Syu` in it. A new version of this package doesn't change a system that is set up already.
+]]></description>
+    <summary>Arch Linux for the Windows Subsystem for Linux (WSL).</summary>
+    <releaseNotes>https://github.com/yuk7/ArchWSL/releases/tag/26.10.14.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/archwsl</packageSourceUrl>
+    <copyright>Copyright (c) yuk7</copyright>
+    <docsUrl>https://wsldl-pg.github.io/ArchW-docs/</docsUrl>
+    <bugTrackerUrl>https://github.com/yuk7/ArchWSL/issues</bugTrackerUrl>
+    <tags>archwsl arch-linux wsl linux distribution pacman foss</tags>
+  </metadata>
+</package>
