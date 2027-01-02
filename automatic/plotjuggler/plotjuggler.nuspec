@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>plotjuggler</id>
+    <version>4.2.3</version>
+    <title>PlotJuggler Data Viewer</title>
+    <authors>Davide Faconti</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/PlotJuggler/PlotJuggler/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://plotjuggler.io/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ad60013482a12c1cb507ef098231b29d69aaa600/icons/plotjuggler.png</iconUrl>
+    <description><![CDATA[PlotJuggler shows data that changes over time, such as recordings from robots, vehicles and sensors. You drag signals from a list into graphs, and can zoom and compare.
+
+* Opens recordings, or connects to live data
+* Also shows video and 3D scenes, at the same moment as the graphs
+* Puts several recordings next to each other to compare them
+* Filters and calculations, also your own in Lua or Python
+* Plugins for more file types and sources, through File > Marketplace
+
+### Notes
+
+- This is version 4, which is a new program. Layouts from version 3 may not work in it.
+- Uses the portable version from the publisher, so there is no entry in the list of installed apps.
+- The command is `PlotJuggler4`.
+]]></description>
+    <summary>Shows recorded and live data, such as from robots and sensors, as graphs, video and 3D scenes.</summary>
+    <releaseNotes>https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/plotjuggler</packageSourceUrl>
+    <copyright>Copyright (c) Davide Faconti</copyright>
+    <docsUrl>https://github.com/PlotJuggler/PlotJuggler/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/PlotJuggler/PlotJuggler/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/PlotJuggler/PlotJuggler</projectSourceUrl>
+    <tags>plotjuggler plot graph time-series data visualization robotics ros sensors foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.44.35211" />
+    </dependencies>
+  </metadata>
+</package>
