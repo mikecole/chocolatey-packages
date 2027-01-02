@@ -23,6 +23,7 @@
 
 - Opens `.op` and `.pen` files. Files from OpenPencil still work.
 - The command line version is at `C:\Program Files\OP Studio\op.exe`. This package adds no command for it, because the command line program of 1Password is called `op` too.
+- The app can update itself. This package leaves a newer version alone.
 - The AI features need an AI program or account of your own.
 ]]></description>
     <summary>Design program for app and web pages, prototypes, slides and 3D models. Was called OpenPencil.</summary>

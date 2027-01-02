@@ -13,5 +13,14 @@ $packageArgs = @{
   softwareName   = 'OP Studio'
 }
 
+# The app can be newer than this package
+[array] $keys = Get-UninstallRegistryKey -SoftwareName $packageArgs.softwareName
+$installed = $keys | Where-Object { $_.DisplayVersion -match '^\d+(\.\d+)+' } | ForEach-Object { [version] $Matches[0] } |
+  Sort-Object -Descending | Select-Object -First 1
+if ($installed -and $installed -ge [version] '0.11.2' -and -not $env:ChocolateyForce) {
+  Write-Host "OP Studio $installed is already installed."
+  return
+}
+
 $packageArgs.validExitCodes = @(0, 3010)
 Install-ChocolateyPackage @packageArgs
