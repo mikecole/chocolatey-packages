@@ -21,8 +21,8 @@
 ### Notes
 
 - This is a beta version, as all versions of the app are so far.
-- At the first start, the app downloads the rest of what it needs, such as Python and PyTorch. That takes several gigabytes, and the models need more.
-- Training needs a strong graphics card with enough memory.
+- At the first start, the app downloads the rest of what it needs, such as Python.
+- Training needs about 5 GB more, which the app offers to download, and a strong graphics card. The models need space too.
 - Installs for the current user only. If you install it as another user, such as a separate administrator, only that user gets it.
 - The app updates itself. This package leaves a newer version alone.
 - An uninstall leaves the downloaded parts in `.unsloth` and the models in `.cache\huggingface` in your user folder.
