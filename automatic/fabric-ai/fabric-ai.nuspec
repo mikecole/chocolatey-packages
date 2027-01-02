@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>fabric-ai</id>
-    <version>1.4.695</version>
+    <version>1.4.699</version>
     <title>Fabric AI Prompts</title>
     <authors>Daniel Miessler</authors>
     <owners>cole.mike</owners>
@@ -37,7 +37,7 @@
 - Uninstalling it leaves your settings, API keys and patterns in `%USERPROFILE%\.config\fabric`.
 ]]></description>
     <summary>Ready-made AI prompts for everyday tasks, for the command line.</summary>
-    <releaseNotes>https://github.com/danielmiessler/Fabric/releases/tag/v1.4.695</releaseNotes>
+    <releaseNotes>https://github.com/danielmiessler/Fabric/releases/tag/v1.4.699</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/fabric-ai</packageSourceUrl>
     <copyright>Copyright (c) 2012-2024 Scott Chacon and others</copyright>
     <docsUrl>https://github.com/danielmiessler/Fabric/tree/main/docs</docsUrl>

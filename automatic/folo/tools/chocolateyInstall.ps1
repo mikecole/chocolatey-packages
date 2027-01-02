@@ -5,8 +5,8 @@ if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'Folo 
 $packageArgs = @{
   packageName    = 'folo'
   fileType       = 'exe'
-  url64bit       = 'https://github.com/RSSNext/Folo/releases/download/desktop/v1.20.0/Folo-1.20.0-windows-x64.exe'
-  checksum64     = '7f690e48fba03a00c23673b0c896168f33352e0bbf7b928cd0d2dcdd72458385'
+  url64bit       = 'https://github.com/RSSNext/Folo/releases/download/desktop/v1.21.0/Folo-1.21.0-windows-x64.exe'
+  checksum64     = '9f03d56934c40daf6a2f5330f5f14207e219b774dc20253e84a227cf307bf83c'
   checksumType64 = 'sha256'
   silentArgs     = '--silent'
   validExitCodes = @(0)
@@ -17,7 +17,7 @@ $packageArgs = @{
 [array] $keys = Get-UninstallRegistryKey -SoftwareName $packageArgs.softwareName
 $installed = $keys | Where-Object { $_.DisplayVersion -match '^\d+(\.\d+)+$' } | ForEach-Object { [version] $_.DisplayVersion } |
   Sort-Object -Descending | Select-Object -First 1
-if ($installed -and $installed -ge [version] '1.20.0' -and -not $env:ChocolateyForce) {
+if ($installed -and $installed -ge [version] '1.21.0' -and -not $env:ChocolateyForce) {
   Write-Host "Folo $installed is already installed."
   return
 }

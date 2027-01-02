@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>iexplorer</id>
-    <version>5.0.22</version>
+    <version>5.0.26</version>
     <title>iExplorer</title>
     <authors>Macroplant LLC</authors>
     <owners>cole.mike</owners>

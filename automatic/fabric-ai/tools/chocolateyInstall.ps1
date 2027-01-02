@@ -1,14 +1,14 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 $tools = Split-Path -Parent $MyInvocation.MyCommand.Definition
 
 $packageArgs = @{
   packageName    = 'fabric-ai'
-  url            = 'https://github.com/danielmiessler/Fabric/releases/download/v1.4.695/fabric_Windows_i386.zip'
-  checksum       = '49fb83a5907dce58cb11e5634dd81c84e8ecdb50afad86994e91d3589e82f2a7'
+  url            = 'https://github.com/danielmiessler/Fabric/releases/download/v1.4.699/fabric_Windows_i386.zip'
+  checksum       = '47d9f7326994623dff4f1638a9d6b8d375d89be1ba69d6c8d7994fd8331545a4'
   checksumType   = 'sha256'
-  url64bit       = 'https://github.com/danielmiessler/Fabric/releases/download/v1.4.695/fabric_Windows_x86_64.zip'
-  checksum64     = 'ef2d55c0e0a2ac0be0fda37034c7290aaab1da906cd56c3b50bb9095ae286a89'
+  url64bit       = 'https://github.com/danielmiessler/Fabric/releases/download/v1.4.699/fabric_Windows_x86_64.zip'
+  checksum64     = 'bdd235efbdadafb82eae15235c7cff79f6cb77d630ba41cea6bb5bb2149d4111'
   checksumType64 = 'sha256'
   unzipLocation  = $tools
 }

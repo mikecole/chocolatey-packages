@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>gitoxide</id>
-    <version>0.62.0</version>
+    <version>0.63.0</version>
     <title>Gitoxide Command Line Tools</title>
     <authors>Sebastian Thiel and contributors</authors>
     <owners>cole.mike</owners>
@@ -33,7 +33,7 @@
 - The developers mainly use `gix` to try out their library, and both commands may change at any time. Don't rely on them in scripts.
 ]]></description>
     <summary>A fast implementation of Git in Rust, with the commands gix and ein.</summary>
-    <releaseNotes>https://github.com/GitoxideLabs/gitoxide/releases/tag/v0.62.0</releaseNotes>
+    <releaseNotes>https://github.com/GitoxideLabs/gitoxide/releases/tag/v0.63.0</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/gitoxide</packageSourceUrl>
     <copyright>Copyright (c) Sebastian Thiel and contributors</copyright>
     <docsUrl>https://github.com/GitoxideLabs/gitoxide/blob/main/README.md</docsUrl>

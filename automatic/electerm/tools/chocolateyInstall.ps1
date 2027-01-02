@@ -5,8 +5,8 @@ if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'elect
 $packageArgs = @{
   packageName    = 'electerm'
   fileType       = 'exe'
-  url64bit       = 'https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-win-x64-installer.exe'
-  checksum64     = 'c3ee733069e67914ee4cff22777b76e4c7c4c8f823bb44d8839d1c70af6efce1'
+  url64bit       = 'https://github.com/electerm/electerm/releases/download/v8.0.6/electerm-8.0.6-win-x64-installer.exe'
+  checksum64     = 'f4b1d216f0037067e12fbf03947487fabdda662235d7fe2e2d7eca120207fdf3'
   checksumType64 = 'sha256'
   silentArgs     = '/S /allusers'
   validExitCodes = @(0)
@@ -17,7 +17,7 @@ $packageArgs = @{
 [array] $keys = Get-UninstallRegistryKey -SoftwareName $packageArgs.softwareName
 $installed = $keys | Where-Object { $_.DisplayVersion -match '^\d+(\.\d+)+$' } | ForEach-Object { [version] $_.DisplayVersion } |
   Sort-Object -Descending | Select-Object -First 1
-if ($installed -and $installed -ge [version] '7.0.6' -and -not $env:ChocolateyForce) {
+if ($installed -and $installed -ge [version] '8.0.6' -and -not $env:ChocolateyForce) {
   Write-Host "electerm $installed is already installed."
   return
 }
