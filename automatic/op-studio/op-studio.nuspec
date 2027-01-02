@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>op-studio</id>
+    <version>0.11.2</version>
+    <title>OP Studio Design Editor</title>
+    <authors>ZSeven-W</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/ZSeven-W/op-studio/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/ZSeven-W/op-studio</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@9cb742b5676465ebca1261596d924ef40765163c/icons/op-studio.png</iconUrl>
+    <description><![CDATA[OP Studio is a program to design things on a canvas: app and web pages, slides, drawings and simple 3D models. Until late 2026 it was called OpenPencil.
+
+* Layers, components and styles for app and web pages
+* Prototypes that you can click through
+* 3D models made of parts that you can move, turn and color
+* Saves as web page, code, PDF, PowerPoint or 3D file, among others
+* AI assistants can work in the same document, if you connect one
+
+### Notes
+
+- Opens `.op` and `.pen` files. Files from OpenPencil still work.
+- The command line version is at `C:\Program Files\OP Studio\op.exe`. This package adds no command for it, because the command line program of 1Password is called `op` too.
+- The app may start in Chinese. To change the language, click the globe in the bar at the top. English and 13 others are there too.
+- The app can update itself. This package leaves a newer version alone.
+- An uninstall leaves your settings in `.openpencil` in your user folder.
+- The AI features need an AI program or account of your own.
+]]></description>
+    <summary>Design program for app and web pages, prototypes, slides and 3D models. Was called OpenPencil.</summary>
+    <releaseNotes>https://github.com/ZSeven-W/op-studio/releases/tag/v0.11.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/op-studio</packageSourceUrl>
+    <copyright>Copyright (c) 2026 ZSeven-W</copyright>
+    <docsUrl>https://github.com/ZSeven-W/op-studio/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/ZSeven-W/op-studio/issues</bugTrackerUrl>
+    <tags>op-studio openpencil design ui prototype 3d vector ai mcp foss admin</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.40.33810" />
+    </dependencies>
+  </metadata>
+</package>
