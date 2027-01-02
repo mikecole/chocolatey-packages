@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>unsloth</id>
+    <version>0.1.945-beta</version>
+    <title>Unsloth Desktop</title>
+    <authors>Unsloth AI</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/unslothai/unsloth/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://unsloth.ai/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@4f5b3eeba2fbc5f226498e3f0db06909247e11a7/icons/unsloth.png</iconUrl>
+    <description><![CDATA[Unsloth runs AI models on your own computer, and can train them with your own data.
+
+* Chat with language models that you download in the app
+* Train a model further with your own texts, pictures or documents
+* Also works with models for images, video and sound
+* Uses NVIDIA, AMD and Intel graphics cards, or only the processor
+
+### Notes
+
+- This is a beta version, as all versions of the app are so far.
+- At the first start, the app downloads the rest of what it needs, such as Python and PyTorch. That takes several gigabytes, and the models need more.
+- Training needs a strong graphics card with enough memory.
+- Installs for the current user only. If you install it as another user, such as a separate administrator, only that user gets it.
+- The app updates itself. This package leaves a newer version alone.
+- An uninstall leaves the downloaded parts in `.unsloth` and the models in `.cache\huggingface` in your user folder.
+]]></description>
+    <summary>App to run and train AI models on your own computer.</summary>
+    <releaseNotes>https://github.com/unslothai/unsloth/releases/tag/v0.1.945-beta</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/unsloth</packageSourceUrl>
+    <copyright>Copyright (c) Unsloth AI</copyright>
+    <docsUrl>https://unsloth.ai/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/unslothai/unsloth/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/unslothai/unsloth</projectSourceUrl>
+    <tags>unsloth ai llm training fine-tuning local-ai machine-learning gguf foss</tags>
+  </metadata>
+</package>
