@@ -28,7 +28,7 @@ function global:au_GetLatest {
     $response = $request.GetResponse()
     $url = $response.ResponseUri.AbsoluteUri
     $response.Close()
-    if ($url -notmatch '^https://download\.microsoft\.com/download/[\w/-]+/CopilotStableEnterpriseX64\.msi$') { throw "Unexpected download: $url" }
+    if ($url -notmatch '^https://(download\.microsoft\.com/download|msedge\.sf\.dl\.delivery\.mp\.microsoft\.com/filestreamingservice/files)/[\w-]+/CopilotStableEnterpriseX64\.msi$') { throw "Unexpected download: $url" }
 
     # Every version has its own link, so a known link needs no download
     $script = Get-Content 'tools\chocolateyInstall.ps1' -Raw
