@@ -21,4 +21,5 @@ function global:au_GetLatest {
     @{ Version = $version; URL32 = "${name}_Win32.zip"; URL64 = "${name}_x64.zip" }
 }
 
-update
+# The site refuses requests that follow each other quickly, so skip the extra check of the links
+update -NoCheckUrl
