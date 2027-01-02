@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>lyricsfinder</id>
+    <version>1.8.2</version>
+    <title>MediaHuman Lyrics Finder</title>
+    <authors>MediaHuman</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.mediahuman.com/tos.html</licenseUrl>
+    <projectUrl>https://www.mediahuman.com/lyrics-finder/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7869c9ca41c75f6d62c488292fba5231faa3c32e/icons/lyricsfinder.png</iconUrl>
+    <description><![CDATA[MediaHuman Lyrics Finder finds the lyrics of the songs in your music library and saves them in the music files.
+
+* Add songs by dragging them into the window, for example from iTunes
+* Searches several lyrics sites
+* Leaves lyrics that are already in a file alone
+
+### Notes
+
+- The app is free. Some extras need the paid Premium version.
+- It installs for all users, as the 64-bit program on 64-bit Windows and the 32-bit one otherwise. Up to 1.5.2, this package was a portable copy.
+- Installing, upgrading or uninstalling the package closes the app if it's running.
+- The app updates itself. The package leaves a newer version alone.
+- Uninstalling it leaves your data in `%LOCALAPPDATA%\MediaHuman`.
+]]></description>
+    <summary>Finds missing song lyrics and adds them to your music files.</summary>
+    <releaseNotes>https://www.mediahuman.com/lyrics-finder/changelog.html</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/lyricsfinder</packageSourceUrl>
+    <copyright>MediaHuman</copyright>
+    <docsUrl>https://www.mediahuman.com/howto/find-lyrics-for-any-song.html</docsUrl>
+    <tags>lyricsfinder mediahuman lyrics music tags mp3 itunes freeware admin</tags>
+  </metadata>
+</package>
