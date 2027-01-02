@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>dshidmini</id>
+    <version>3.28.0</version>
+    <title>DsHidMini Driver for PS3 Controllers</title>
+    <authors>Nefarius Software Solutions e.U.</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/nefarius/DsHidMini/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://docs.nefarius.at/projects/DsHidMini/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@361c2f7d0b185035a23a730936db3daed16077fc/icons/dshidmini.png</iconUrl>
+    <description><![CDATA[DsHidMini is a driver for PlayStation 3 controllers (DualShock 3 and SIXAXIS) and the Navigation controller. With it, Windows and games can use them.
+
+* Shows the controller to games as an Xbox, a DualShock 4 or a general game controller
+* Pressure-sensitive buttons, motion sensor, rumble and lights
+* Also for some adapters for PS1 and PS2 controllers
+* An app to change the settings of each controller
+
+### Notes
+
+- For Windows 10 and 11, on 64-bit and ARM64 computers.
+- Connects the controller with a USB cable. For Bluetooth, install the separate driver [BthPS3](https://github.com/nefarius/BthPS3) too.
+- Disconnect the controllers before you install or upgrade. Windows may need a restart after it.
+- The installer adds an updater that tells you about new versions.
+- An uninstall leaves the settings of your controllers in `C:\ProgramData\DsHidMini`.
+]]></description>
+    <summary>Driver that makes the PlayStation 3 controller work in Windows games.</summary>
+    <releaseNotes>https://github.com/nefarius/DsHidMini/releases/tag/setup-v3.28.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/dshidmini</packageSourceUrl>
+    <copyright>Copyright (c) Nefarius Software Solutions e.U.</copyright>
+    <docsUrl>https://docs.nefarius.at/projects/DsHidMini/</docsUrl>
+    <bugTrackerUrl>https://github.com/nefarius/DsHidMini/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/nefarius/DsHidMini</projectSourceUrl>
+    <tags>dshidmini driver ps3 dualshock3 sixaxis controller gamepad playstation foss admin</tags>
+    <dependencies>
+      <dependency id="dotnet-10.0-desktopruntime" version="10.0.0" />
+    </dependencies>
+  </metadata>
+</package>
