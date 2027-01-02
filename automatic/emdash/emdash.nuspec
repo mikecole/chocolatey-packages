@@ -26,6 +26,7 @@
 - It sends usage data, which you can turn off in the settings.
 - The app updates itself. The package leaves a newer version alone.
 - Its makers call this version Emdash Classic.
+- An uninstall leaves the settings in `%APPDATA%\emdash`.
 ]]></description>
     <summary>Desktop app that runs several AI coding agents next to each other.</summary>
     <releaseNotes>https://github.com/generalaction/emdash/releases/tag/v1.2.35</releaseNotes>
