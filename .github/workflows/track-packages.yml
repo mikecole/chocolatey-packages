@@ -1,0 +1,36 @@
+# Keeps one issue for each package in progress, with its status as a label: asked, granted, pr-open,
+# in-moderation or needs-you. An issue closes when its package is approved.
+name: Track packages
+
+on:
+  schedule:
+    - cron: '17 */2 * * *'   # GitHub can start scheduled runs late or skip them
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Change the issues (off = only show what would change)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: track-packages
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update the issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
+        run: |
+          if [ "$APPLY" = true ]; then set -- --apply; fi
+          python3 .github/scripts/track_packages.py "$@"

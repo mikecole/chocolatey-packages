@@ -109,8 +109,8 @@ def recently_changed():
     return sorted({PurePosixPath(f).stem for f in files if f})
 
 
-def parse_versions(package_id, page):
-    """Every version in the Version History of a package's page that is still in moderation."""
+def version_rows(package_id, page):
+    """(version, title, date, status) of every version in the Version History of a package's page, newest first."""
     start = page.rfind('Version History')
     table = page[start:page.find('</table>', start)] if start >= 0 else ''
     if '>Status</th>' not in table:
@@ -124,11 +124,18 @@ def parse_versions(package_id, page):
         if not version:
             raise ValueError(f'a row in the version history of {package_id} can\'t be read')
         title = text(cells[1][:version.start()])
-        rows.append((version[1].strip(), title, text(cells[3]), text(cells[4])))
+        date = datetime.strptime(text(cells[3]), '%A, %B %d, %Y')
+        rows.append((version[1].strip(), title, date, text(cells[4])))
+    return rows
+
+
+def parse_versions(package_id, page):
+    """Every version of a package that is still in moderation."""
+    rows = version_rows(package_id, page)
     kind = 'update' if any(status in RELEASED for *_, status in rows) else 'new'
     return [{
         'id': package_id, 'version': version, 'title': title, 'status': status,
-        'submitted': datetime.strptime(date, '%A, %B %d, %Y').strftime('%d %b %Y'),
+        'submitted': date.strftime('%d %b %Y'),
         'kind': kind, 'failed': [], 'url': f'{GALLERY}/packages/{package_id}/{version}',
     } for version, title, date, status in rows if status not in DONE]
 
@@ -144,6 +151,18 @@ def pending_versions(package_id):
     return parse_versions(package_id, page)
 
 
+def still_pending(package):
+    """Asks the gallery's API, because its pages can be cached copies from before an approval."""
+    try:
+        entry = download(f"{GALLERY}/api/v2/Packages(Id='{package['id']}',Version='{package['version']}')")
+    except urllib.error.HTTPError as problem:
+        if problem.code != 404:
+            raise
+        return True   # Not in the API, so the page is all there is
+    status = re.search(r'<d:PackageStatus>([^<]*)', entry)
+    return not (status and status[1] in DONE)
+
+
 def find_packages():
     with ThreadPoolExecutor(8) as pool:
         recent = pool.map(pending_versions, recently_changed())
@@ -151,7 +170,8 @@ def find_packages():
     # Read the profile last, so that a version whose checks end meanwhile is on it
     queue = parse(download(PROFILE))
     listed = {(p['id'].lower(), p['version'].lower()) for p in queue}
-    return queue + [p for p in packages if (p['id'].lower(), p['version'].lower()) not in listed]
+    hidden = [p for p in packages if (p['id'].lower(), p['version'].lower()) not in listed]
+    return queue + [p for p in hidden if still_pending(p)]
 
 
 def needs_look(package):
