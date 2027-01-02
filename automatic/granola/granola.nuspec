@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>granola</id>
+    <version>7.971.6</version>
+    <title>Granola AI Notepad</title>
+    <authors>Granola</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://docs.granola.ai/help-center/policies/terms-of-service/user-terms-of-service</licenseUrl>
+    <projectUrl>https://www.granola.ai/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@fb32a40890659b16b713a2e902debb64f9f37131/icons/granola.png</iconUrl>
+    <description><![CDATA[Granola is a notepad for meetings. It listens to the sound of your computer, writes down what is said, and turns that and your own notes into a clear summary.
+
+* Works with Zoom, Google Meet, Microsoft Teams and others, without a bot that joins the meeting
+* Answers questions about your earlier meetings
+* Shares notes with others
+
+### Notes
+
+- Needs an account. The Basic plan is free and limits how far back you can see your meetings. Paid plans start at $14 per user and month.
+- Tell the others that you record what they say. In many places the law requires it.
+- Installs for the current user only. If you install it as another user, such as a separate administrator, only that user gets it. Granola doesn't support installs for all users.
+- The app updates itself about twice a week. This package leaves a newer version alone.
+]]></description>
+    <summary>Notepad that writes down your meetings and turns them into notes with AI.</summary>
+    <releaseNotes>https://www.granola.ai/updates</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/granola</packageSourceUrl>
+    <copyright>Copyright (c) Granola</copyright>
+    <docsUrl>https://docs.granola.ai/</docsUrl>
+    <tags>granola meetings notes transcription ai notepad</tags>
+  </metadata>
+</package>
