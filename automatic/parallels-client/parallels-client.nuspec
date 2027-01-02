@@ -21,6 +21,7 @@
 
 - The client is free. The server that it connects to needs a Parallels RAS license.
 - The single sign-on component isn't installed, as in Parallels' own default setup.
+- An uninstall leaves the connections and settings in `%APPDATA%\2XClient`, and the folder `%ProgramData%\Parallels`.
 - Only for 64-bit Windows 10 and 11, and Windows Server 2016 or later, on an Intel or AMD processor.
 ]]></description>
     <summary>Opens the apps and desktops that a company provides through Parallels RAS.</summary>
