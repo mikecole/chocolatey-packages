@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>spice-webdavd</id>
+    <version>2.4</version>
+    <title>SPICE WebDAV Daemon</title>
+    <authors>The Spice Project</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://gitlab.gnome.org/GNOME/phodav/-/blob/master/COPYING</licenseUrl>
+    <projectUrl>https://www.spice-space.org/</projectUrl>
+    <description><![CDATA[The SPICE WebDAV daemon is for Windows virtual machines that you use through SPICE, for example with virt-viewer or GNOME Boxes. It lets Windows open a folder that you share from the computer in front of you.
+
+### Usage
+
+1. Install this package in the virtual machine, not on the host.
+2. In the SPICE viewer, choose the folder to share.
+3. In the virtual machine, run `map-drive.bat` in the folder `C:\Program Files\SPICE webdavd` to open the shared folder as a drive.
+
+### Notes
+
+- The virtual machine needs a SPICE channel named `org.spice-space.webdav.0`. Virtual Machine Manager can add it.
+- Installs a Windows service named `spice-webdavd`.
+- This version is from March 2020 and is the newest one for Windows.
+- The package spice-agent has the other SPICE tools for the virtual machine, such as a shared clipboard.
+]]></description>
+    <summary>Lets a Windows virtual machine open folders that its host shares through SPICE.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/spice-webdavd</packageSourceUrl>
+    <copyright>Copyright (c) Red Hat, Inc.</copyright>
+    <docsUrl>https://www.spice-space.org/spice-user-manual.html</docsUrl>
+    <projectSourceUrl>https://gitlab.gnome.org/GNOME/phodav</projectSourceUrl>
+    <tags>spice-webdavd spice webdav virtual-machine guest kvm qemu file-sharing foss</tags>
+  </metadata>
+</package>
