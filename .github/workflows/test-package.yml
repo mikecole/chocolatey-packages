@@ -36,7 +36,6 @@ on:
         options:
           - windows-2025
           - windows-2022
-          - windows-11-arm
         default: windows-2025
       upgrade_test:
         description: 'Also test upgrades, from the previous version too (downloads the app up to three times more)'
@@ -75,10 +74,6 @@ jobs:
             -TimeoutMinutes ([int]$env:TIMEOUT_MINUTES) -Launch $env:LAUNCH `
             -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package" `
             -SkipUpgrade:($env:UPGRADE_TEST -eq 'false')
-
-      - name: Temporary upgrade test
-        shell: powershell
-        run: ./.github/scripts/temp-upgrade.ps1
 
       - name: Upload screenshots and logs
         if: always()
