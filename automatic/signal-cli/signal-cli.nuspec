@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>signal-cli</id>
+    <version>0.14.11</version>
+    <title>Signal Command Line Client</title>
+    <authors>AsamK</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/AsamK/signal-cli/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/AsamK/signal-cli</projectUrl>
+    <description><![CDATA[signal-cli is an unofficial command line program for the Signal messenger. It is mainly meant for servers and scripts that send notifications.
+
+* Registers a phone number, or links to your Signal account as another device
+* Sends and receives messages, files and reactions, also in groups
+* Can keep running in the background, and take commands from other programs as JSON-RPC
+
+### Usage
+
+`signal-cli link` links it to your account. Turn the address that it shows into a QR code, and scan that in the Signal app on your phone.
+
+`signal-cli -a +12025550123 send -m "Backup finished" +12025550124` sends a message.
+
+`signal-cli -a +12025550123 receive` gets new messages.
+
+### Notes
+
+- Needs Java 25, which is installed with it. It is used even if `JAVA_HOME` is set to another Java.
+- Keep it up to date. Versions older than three months may stop working, because Signal changes its servers.
+- Accounts and keys are in `.local\share\signal-cli` in your user folder. An uninstall leaves them there.
+]]></description>
+    <summary>Sends and receives Signal messages from the command line.</summary>
+    <releaseNotes>https://github.com/AsamK/signal-cli/releases/tag/v0.14.11</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/signal-cli</packageSourceUrl>
+    <copyright>Copyright (c) AsamK and contributors</copyright>
+    <docsUrl>https://github.com/AsamK/signal-cli/wiki</docsUrl>
+    <bugTrackerUrl>https://github.com/AsamK/signal-cli/issues</bugTrackerUrl>
+    <tags>signal-cli signal messenger chat notifications cli foss</tags>
+    <dependencies>
+      <dependency id="temurin25jre" version="25.0" />
+    </dependencies>
+  </metadata>
+</package>
