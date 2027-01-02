@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>qmk-toolbox</id>
+    <version>0.5.0</version>
+    <title>QMK Toolbox for Keyboard Firmware</title>
+    <authors>QMK</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/qmk/qmk_toolbox/blob/master/LICENSE.md</licenseUrl>
+    <projectUrl>https://github.com/qmk/qmk_toolbox</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@3d990833dfb6d06a0619973f00c47114375fc03a/icons/qmk-toolbox.png</iconUrl>
+    <description><![CDATA[QMK Toolbox writes firmware to keyboards that use QMK, such as many custom mechanical keyboards. That is how a keyboard gets new keys, layers and lights.
+
+* Notices when a keyboard is ready to get new firmware, and can then write it right away
+* Has the tools for many kinds of chips built in, such as Atmel, STM32 and RP2040
+* Shows messages from the keyboard, to find mistakes in your own firmware
+
+### Notes
+
+- Needs 64-bit Windows 10 (22H2) or later.
+- **Wrong firmware can make a keyboard stop working.** Only use a file that was made for your keyboard.
+- At the first start, the app offers to install the drivers that it needs to write firmware. This package doesn't install them.
+- An uninstall leaves the settings and tools in `%LOCALAPPDATA%\QMK`.
+]]></description>
+    <summary>Puts new firmware on keyboards that use QMK.</summary>
+    <releaseNotes>https://github.com/qmk/qmk_toolbox/releases/tag/0.5.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/qmk-toolbox</packageSourceUrl>
+    <copyright>Copyright (c) 2017-2026 QMK</copyright>
+    <docsUrl>https://docs.qmk.fm/newbs_flashing</docsUrl>
+    <bugTrackerUrl>https://github.com/qmk/qmk_toolbox/issues</bugTrackerUrl>
+    <tags>qmk-toolbox qmk keyboard firmware flashing bootloader mechanical-keyboard foss admin</tags>
+  </metadata>
+</package>
