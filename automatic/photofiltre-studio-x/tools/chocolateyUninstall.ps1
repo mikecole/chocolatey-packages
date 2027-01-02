@@ -19,3 +19,18 @@ Stop-PhotoFiltre
 Uninstall-ChocolateyPackage -PackageName 'photofiltre-studio-x' -FileType 'exe' -SilentArgs '/S' -ValidExitCodes @(0) -File $uninstaller
 for ($i = 0; $i -lt 60 -and (Test-Path -LiteralPath $uninstaller); $i++) { Start-Sleep -Seconds 1 }
 if (Test-Path -LiteralPath $uninstaller) { throw "The PhotoFiltre Studio X uninstaller did not finish: $uninstaller is still there" }
+
+# The program registers its own file types when it starts, and the uninstaller leaves them behind.
+# Other PhotoFiltre versions can use the same names, so only remove those that open this program.
+$classes = 'HKLM:\SOFTWARE\Classes'
+foreach ($name in 'Pfi', 'Pfs', 'Pfv') {
+  $type = "$classes\PhotoFiltre.$name"
+  $command = (Get-ItemProperty "$type\shell\open\command" -ErrorAction SilentlyContinue).'(default)'
+  if ($command -notlike '*\pfstudiox.exe*') { continue }
+  Remove-Item $type -Recurse -Force
+
+  $extension = "$classes\.$($name.ToLower())"
+  if ((Get-ItemProperty $extension -ErrorAction SilentlyContinue).'(default)' -ne "PhotoFiltre.$name") { continue }
+  $key = Get-Item $extension
+  if ($key.SubKeyCount -eq 0 -and $key.ValueCount -eq 1) { Remove-Item $extension -Force } else { Set-ItemProperty $extension -Name '(default)' -Value '' }
+}
