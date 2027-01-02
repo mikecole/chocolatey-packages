@@ -14,7 +14,10 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $release = Invoke-RestMethod 'https://api.github.com/repos/OpenHantek/OpenHantek6022/releases/latest'
+    # The release that GitHub calls the latest can be a test version
+    $release = (Invoke-RestMethod 'https://api.github.com/repos/OpenHantek/OpenHantek6022/releases?per_page=50') |
+      Where-Object { -not $_.draft -and -not $_.prerelease -and $_.tag_name -match '^v?\d+(\.\d+)+$' } |
+      Sort-Object { [version] $_.tag_name.TrimStart('v') } -Descending | Select-Object -First 1
     $tag = $release.tag_name
     if ($tag -notmatch '^v?(\d+\.\d+(?:\.\d+)*)$') { throw "Unexpected tag: $tag" }
     $version = $Matches[1]
