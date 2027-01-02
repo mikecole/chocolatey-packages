@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>microsoft-copilot</id>
+    <version>159.0.4402.78</version>
+    <title>Microsoft Copilot for Windows</title>
+    <authors>Microsoft</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.microsoft.com/en-us/servicesagreement</licenseUrl>
+    <projectUrl>https://www.microsoft.com/en-us/copilot</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@bce9821beb541203e204eb01ec9311c663eeda25/icons/microsoft-copilot.png</iconUrl>
+    <description><![CDATA[Microsoft Copilot is the desktop app of Microsoft's AI assistant. It needs a personal account (Microsoft, Apple or Google) or a work or school account.
+
+* Answers questions, and writes and summarizes texts
+* Creates images
+* Opens from the taskbar or the Start menu, without a browser
+
+### Notes
+
+- This is the app that replaces both the earlier Microsoft Copilot app and the Microsoft 365 Copilot app. If one of those is on the PC, the installer updates it to this one.
+- Keeps itself up to date through Microsoft Edge Update, so the installed version can be newer than the package.
+- Installs for all users. Settings and chats stay when it is uninstalled.
+- Microsoft supports it on Windows 11 version 22H2 or later.
+- Only for 64-bit Windows on an Intel or AMD processor.
+]]></description>
+    <summary>Microsoft's AI assistant as a desktop app.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/microsoft-copilot</packageSourceUrl>
+    <copyright>Copyright (c) Microsoft Corporation</copyright>
+    <docsUrl>https://learn.microsoft.com/en-us/windows/client-management/deploy-unified-copilot-app</docsUrl>
+    <tags>microsoft-copilot copilot microsoft ai assistant chatbot chat</tags>
+  </metadata>
+</package>
