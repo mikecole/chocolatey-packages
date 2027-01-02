@@ -19,6 +19,7 @@
 
 ### Notes
 
+- It opens a console window with messages next to its own window.
 - Start Weylus, set an access code, press Start, and open the address that it shows on the tablet.
 - **Use it only in networks that you trust**, because the connection isn't encrypted.
 - It needs TCP ports 1701 and 9001. Windows may ask whether to allow it through the firewall. This package doesn't change the firewall.
