@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>emdash</id>
+    <version>1.2.35</version>
+    <title>Emdash Agent Workspace</title>
+    <authors>General Action</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/generalaction/emdash/blob/main/LICENSE.md</licenseUrl>
+    <projectUrl>https://emdash.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@01b3ee29e890801461726ce940bcc9d5967980e4/icons/emdash.png</iconUrl>
+    <description><![CDATA[Emdash runs several AI coding agents at the same time, such as Claude Code, Codex and OpenCode, and keeps their work apart.
+
+* Gives each agent its own Git worktree and branch
+* Hands issues to an agent from GitHub, GitLab, Jira, Linear and others
+* Shows changes, and creates and merges pull requests
+* Works on this computer or on other machines over SSH
+
+### Notes
+
+- Installs for the current user only.
+- It doesn't come with agents. Install the ones that you want to use, and Git. Most agents need an account with their provider.
+- It adds its own entries to the settings of some agents, to follow what they do.
+- It sends usage data, which you can turn off in the settings.
+- The app updates itself. The package leaves a newer version alone.
+- Its makers call this version Emdash Classic.
+- An uninstall leaves the settings in `%APPDATA%\emdash`.
+]]></description>
+    <summary>Desktop app that runs several AI coding agents next to each other.</summary>
+    <releaseNotes>https://github.com/generalaction/emdash/releases/tag/v1.2.35</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/emdash</packageSourceUrl>
+    <copyright>Copyright (c) General Action, Inc.</copyright>
+    <docsUrl>https://emdash.com/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/generalaction/emdash/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/generalaction/emdash</projectSourceUrl>
+    <tags>emdash ai agents coding claude-code codex git worktree foss</tags>
+  </metadata>
+</package>
