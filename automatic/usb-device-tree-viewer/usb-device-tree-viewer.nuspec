@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>usb-device-tree-viewer</id>
+    <version>4.8.0</version>
+    <title>USB Device Tree Viewer (UsbTreeView)</title>
+    <authors>Uwe Sieber</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.uwe-sieber.de/usbtreeview_e.html#license</licenseUrl>
+    <projectUrl>https://www.uwe-sieber.de/usbtreeview_e.html</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@82173262843dab373d68b456702f714b5e51b9f0/icons/usb-device-tree-viewer.png</iconUrl>
+    <description><![CDATA[USB Device Tree Viewer, or UsbTreeView for short, shows which USB devices are connected to which port and hub. It is based on Microsoft's USBView sample program.
+
+* Shows the details and descriptors of each port and device
+* Shows the speed at which a device is connected, and what it could do
+* Updates the list when a device is connected or removed
+* Saves reports as text or XML
+* Can restart a port or device
+
+### Notes
+
+- Free for private and commercial use.
+- Restarting a port or device needs administrator rights.
+]]></description>
+    <summary>Shows all USB ports and devices of a PC, with every detail.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/usb-device-tree-viewer</packageSourceUrl>
+    <copyright>Copyright (c) Uwe Sieber</copyright>
+    <tags>usb-device-tree-viewer usbtreeview usb devices ports hub diagnostics freeware</tags>
+  </metadata>
+</package>
