@@ -26,6 +26,7 @@
 - It installs a background service for all users.
 - An upgrade closes the app and ends its VPN connection.
 - Amazon collects data about how the app runs and is used.
+- An uninstall leaves your settings in `%APPDATA%\AWS VPN Client` and `%APPDATA%\AWSVPNClient`, and files of the service in `C:\ProgramData\Amazon`.
 ]]></description>
     <summary>Amazon's app for connecting to AWS Client VPN.</summary>
     <releaseNotes>https://docs.aws.amazon.com/vpn/latest/clientvpn-user/client-vpn-connect-windows-release-notes.html</releaseNotes>
