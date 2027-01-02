@@ -14,4 +14,6 @@ $packageArgs = @{
   softwareName   = 'BrowserOS'
 }
 
+# 4 means that a newer version is installed already, because the browser can update itself
+$packageArgs.validExitCodes = @(0, 4)
 Install-ChocolateyPackage @packageArgs

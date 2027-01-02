@@ -28,3 +28,11 @@ if ($running) {
 Uninstall-ChocolateyPackage -PackageName 'browseros' -FileType 'exe' -SilentArgs $arguments -ValidExitCodes @(0, 19) -File $uninstaller
 for ($i = 0; $i -lt 60 -and (Test-Path -LiteralPath $key); $i++) { Start-Sleep -Seconds 1 }
 if (Test-Path -LiteralPath $key) { throw 'The BrowserOS uninstaller did not finish' }
+
+# The uninstaller leaves the file type for PDF files behind
+foreach ($classes in 'HKLM:\Software\Classes', 'HKCU:\Software\Classes') {
+  Get-ChildItem -Path "$classes\BOSPDF*", "$classes\BOSHTML*" -ErrorAction SilentlyContinue | ForEach-Object {
+    $command = Get-Item -LiteralPath "$($_.PSPath)\shell\open\command" -ErrorAction SilentlyContinue
+    if (-not $command -or "$($command.GetValue(''))" -like "*$folder\*") { Remove-Item -LiteralPath $_.PSPath -Recurse -Force }
+  }
+}

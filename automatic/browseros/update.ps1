@@ -14,7 +14,12 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
-    $release = Invoke-RestMethod 'https://api.github.com/repos/browseros-ai/BrowserOS/releases/latest'
+    # Releases of other programs and extensions are in the same list, so take the newest one with the browser's installer
+    $release = 1..5 | ForEach-Object { Invoke-RestMethod "https://api.github.com/repos/browseros-ai/BrowserOS/releases?per_page=100&page=$_" } |
+      ForEach-Object { $_ } |
+      Where-Object { -not $_.draft -and -not $_.prerelease -and $_.tag_name -match '^v\d+\.\d+\.\d+$' -and $_.assets.name -match '^BrowserOS_v[\d.]+_x64_installer\.exe$' } |
+      Sort-Object { [version] $_.tag_name.TrimStart('v') } -Descending | Select-Object -First 1
+    if (-not $release) { throw 'No release with the installer of BrowserOS found' }
     $tag = $release.tag_name
     if ($tag -notmatch '^v(\d+\.\d+\.\d+)$') { throw "Unexpected tag: $tag" }
     $version = $Matches[1]
