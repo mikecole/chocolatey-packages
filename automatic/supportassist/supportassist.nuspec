@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>supportassist</id>
+    <version>5.3.0.3997</version>
+    <title>Dell SupportAssist for home PCs</title>
+    <authors>Dell</authors>
+    <owners>aa.malta, cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.dell.com/learn/us/en/uscorp1/terms-conditions/art-software-license-agreements</licenseUrl>
+    <projectUrl>https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/software-and-downloads/SupportAssist</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@d62a226e5eb5ab80cdbdc7c2bdeea60719d6c66f/icons/supportassist.png</iconUrl>
+    <description><![CDATA[Dell SupportAssist keeps a Dell PC up to date and running well. It checks the hardware and the software, and suggests driver and software updates.
+
+* Finds and installs driver, BIOS and software updates
+* Tests the hardware and finds common problems
+* Cleans up files and tunes the system
+* Sends the details of a problem to Dell support
+
+### Notes
+
+- SupportAssist is made for Dell and Alienware PCs.
+- This is the version for home PCs. If SupportAssist for Business PCs is installed, uninstall it first.
+- This package is for PCs with an Intel or AMD processor, and needs Windows 10 or later.
+- The package downloads about 330 MB. The installation takes a few minutes.
+- SupportAssist can update itself. The package keeps an installed version that is newer than its own.
+- SupportAssist collects data about the PC and sends it to Dell. You can change this in its settings.
+]]></description>
+    <summary>Keeps Dell PCs up to date and finds problems.</summary>
+    <releaseNotes>https://www.dell.com/support/manuals/en-us/dell-supportassist-pcs-tablets/sahome_rn/release-summary</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/supportassist</packageSourceUrl>
+    <copyright>Copyright (c) Dell Inc.</copyright>
+    <docsUrl>https://www.dell.com/support/home/en-us/product-support/product/dell-supportassist-pcs-tablets/docs</docsUrl>
+    <tags>dell alienware support device driver update diagnostics admin</tags>
+    <dependencies>
+      <dependency id="dotnet-10.0-desktopruntime" version="10.0.10" />
+    </dependencies>
+  </metadata>
+</package>
