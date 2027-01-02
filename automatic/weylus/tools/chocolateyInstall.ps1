@@ -16,5 +16,4 @@ Install-ChocolateyZipPackage @packageArgs
 
 $program = Join-Path $tools 'weylus.exe'
 $shortcut = Join-Path ([Environment]::GetFolderPath('CommonPrograms')) 'Weylus.lnk'
-# It also opens a console window, which would cover the app, so start that one minimized
-Install-ChocolateyShortcut -ShortcutFilePath $shortcut -TargetPath $program -WorkingDirectory '%USERPROFILE%' -Description 'Uses a tablet or phone as a touch screen' -WindowStyle 7
+Install-ChocolateyShortcut -ShortcutFilePath $shortcut -TargetPath $program -WorkingDirectory '%USERPROFILE%' -Description 'Uses a tablet or phone as a touch screen'
