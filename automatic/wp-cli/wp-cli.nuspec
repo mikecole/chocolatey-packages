@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>wp-cli</id>
+    <version>3.0.1</version>
+    <title>WP-CLI for WordPress</title>
+    <authors>WP-CLI Development Group</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/wp-cli/wp-cli/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://wp-cli.org/</projectUrl>
+    <description><![CDATA[WP-CLI manages WordPress sites from the command line, without a web browser.
+
+* Installs and updates WordPress, plugins and themes
+* Creates and changes users, posts and settings
+* Exports, imports and searches the database, and replaces text in it
+* Useful in scripts, and for many sites at once
+
+### Usage
+
+Run it in the folder of a WordPress site:
+
+`wp plugin install user-switching --activate` installs a plugin and turns it on.
+
+`wp core update` updates WordPress.
+
+`wp help` lists all commands.
+
+### Notes
+
+- Uses the first PHP in the PATH. The php package is installed with it.
+- To work with a site, PHP needs the same extensions as WordPress, such as `mysqli`. Turn them on in `php.ini`.
+- The database commands also need the MySQL or MariaDB command line tools.
+- WP-CLI's support for Windows is limited, so some commands may not work.
+]]></description>
+    <summary>Manages WordPress sites from the command line.</summary>
+    <releaseNotes>https://github.com/wp-cli/wp-cli/releases/tag/v3.0.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/wp-cli</packageSourceUrl>
+    <copyright>Copyright (c) 2011-2026 WP-CLI Development Group</copyright>
+    <docsUrl>https://make.wordpress.org/cli/handbook/</docsUrl>
+    <bugTrackerUrl>https://github.com/wp-cli/wp-cli/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/wp-cli/wp-cli</projectSourceUrl>
+    <tags>wp-cli wordpress php cms administration cli foss</tags>
+    <dependencies>
+      <dependency id="php" version="7.2.24" />
+    </dependencies>
+  </metadata>
+</package>
