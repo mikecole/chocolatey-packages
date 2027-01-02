@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>final2x</id>
+    <version>4.1.0</version>
+    <title>Final2x Image Upscaler</title>
+    <authors>EutropicAI</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/EutropicAI/Final2x/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/EutropicAI/Final2x</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@ffd9e2cd96fe03f24070a1327b98cd04fc266e15/icons/final2x.png</iconUrl>
+    <description><![CDATA[Final2x makes pictures larger without making them blurry. AI models on your own computer add the missing details.
+
+* Several models to choose from, for drawings and for photos, or your own
+* Enlarges to any size
+* Does many pictures in one go
+
+### Notes
+
+- **Large:** the download is about 2 GB, and the program takes about 5.5 GB.
+- Much faster with an NVIDIA graphics card. It also works with only the processor.
+]]></description>
+    <summary>Makes pictures larger and sharper with AI models.</summary>
+    <releaseNotes>https://github.com/EutropicAI/Final2x/releases/tag/v4.1.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/final2x</packageSourceUrl>
+    <copyright>Copyright (c) EutropicAI</copyright>
+    <docsUrl>https://github.com/EutropicAI/Final2x/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/EutropicAI/Final2x/issues</bugTrackerUrl>
+    <tags>final2x image upscaler super-resolution ai pictures anime foss</tags>
+  </metadata>
+</package>
