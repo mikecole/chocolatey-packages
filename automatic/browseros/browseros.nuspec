@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>browseros</id>
+    <version>0.51.0</version>
+    <title>BrowserOS Web Browser</title>
+    <authors>BrowserOS</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/browseros-ai/BrowserOS/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://www.browseros.com/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@89d468b1e0aed67c90e757d57fba0e0cd3d3b284/icons/browseros.png</iconUrl>
+    <description><![CDATA[BrowserOS is a web browser with an AI assistant in it. You tell the assistant what to do, and it clicks and types on the websites for you. It is based on Chromium, like Google Chrome.
+
+* Works with your own account or key at an AI provider, such as OpenAI, Anthropic or Google
+* Or with a model on your own computer, through programs such as Ollama
+* Extensions for Google Chrome work in it, and it can take over your bookmarks and passwords from Chrome
+
+### Notes
+
+- The assistant needs a key from an AI provider, which usually costs money, or a model on your own computer. The browser works without it.
+- The assistant acts with your logged-in accounts. Check what it does before you trust it with important ones.
+- This isn't BrowserOS neo, a separate browser from the same publisher for AI programs such as Claude Code.
+- An uninstall leaves your bookmarks, passwords and other data in `%LOCALAPPDATA%\BrowserOS` and `.browseros` in your user folder.
+- The browser can update itself. This package leaves a newer version alone.
+]]></description>
+    <summary>Web browser with a built-in AI assistant that can do tasks on websites.</summary>
+    <releaseNotes>https://github.com/browseros-ai/BrowserOS/releases/tag/v0.51.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/browseros</packageSourceUrl>
+    <copyright>Copyright (c) BrowserOS</copyright>
+    <docsUrl>https://docs.browseros.com/browseros</docsUrl>
+    <bugTrackerUrl>https://github.com/browseros-ai/BrowserOS/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/browseros-ai/BrowserOS</projectSourceUrl>
+    <tags>browseros browser web-browser chromium ai agent foss</tags>
+  </metadata>
+</package>
