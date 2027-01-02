@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>readwise-reader</id>
+    <version>0.1.3269</version>
+    <title>Reader by Readwise</title>
+    <authors>Readwise</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://readwise.io/tos</licenseUrl>
+    <projectUrl>https://readwise.io/read</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@40e6817edf0e9593198e2bf457281b441156b817/icons/readwise-reader.png</iconUrl>
+    <description><![CDATA[Readwise Reader keeps everything that you want to read in one place, and syncs it between your computers, phones and browsers.
+
+* Saves web pages to read later without distractions
+* Follows RSS feeds and newsletters
+* Opens PDF files and EPUB books
+* Shows YouTube videos next to their text
+* Highlights text and adds notes and tags
+* Sends highlights to Readwise, and from there to note-taking apps
+
+### Notes
+
+- It needs a Readwise account. After a trial, that costs money.
+- Installs for the current user only.
+- The app updates itself. The package leaves a newer version alone.
+]]></description>
+    <summary>Read-it-later app for articles, newsletters, RSS feeds, PDF files and e-books.</summary>
+    <releaseNotes>https://github.com/readwiseio/reader-desktop-releases/releases/tag/reader-desktop-v0.1.3269</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/readwise-reader</packageSourceUrl>
+    <copyright>Copyright (c) Readwise, Inc.</copyright>
+    <docsUrl>https://docs.readwise.io/reader/docs</docsUrl>
+    <tags>readwise reader read-later rss pdf epub newsletters highlights</tags>
+  </metadata>
+</package>
