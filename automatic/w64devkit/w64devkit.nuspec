@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>w64devkit</id>
+    <version>2.12.1</version>
+    <title>w64devkit C and C++ Development Kit</title>
+    <authors>Chris Wellons</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/skeeto/w64devkit/blob/master/UNLICENSE</licenseUrl>
+    <projectUrl>https://github.com/skeeto/w64devkit</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@c4c17529d11833fa807295666ed842e01939eaae/icons/w64devkit.png</iconUrl>
+    <description><![CDATA[w64devkit has what you need to write, build and debug C, C++ and Fortran programs for Windows, in one folder and without any setup.
+
+* GCC from Mingw-w64, with assembler and linker
+* GDB debugger
+* GNU Make, CMake and Ninja
+* Vim editor, and the usual Unix commands such as `grep` and `sed`
+
+### Usage
+
+Start w64devkit from the Start menu, or with `w64devkit` in a terminal. It opens a window in which all the tools work, such as `gcc hello.c -o hello.exe`.
+
+### Notes
+
+- The tools only work in that window. They aren't added to the PATH, because some have the same names as Windows commands.
+- To use them elsewhere, add `C:\ProgramData\chocolatey\lib\w64devkit\tools\w64devkit\bin` to the PATH yourself.
+- On 64-bit Windows, it can build 32-bit programs too.
+- Some virus scanners flag compilers like this one.
+]]></description>
+    <summary>Small, portable kit to write and build C, C++ and Fortran programs for Windows.</summary>
+    <releaseNotes>https://github.com/skeeto/w64devkit/releases/tag/v2.12.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/w64devkit</packageSourceUrl>
+    <docsUrl>https://github.com/skeeto/w64devkit/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/skeeto/w64devkit/issues</bugTrackerUrl>
+    <tags>w64devkit gcc mingw-w64 compiler gdb make c cpp fortran portable development foss</tags>
+  </metadata>
+</package>
