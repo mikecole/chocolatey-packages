@@ -23,7 +23,18 @@ if ($running) {
   $running | Wait-Process -Timeout 15 -ErrorAction SilentlyContinue
 }
 
-Uninstall-ChocolateyPackage -PackageName 'vcmi' -FileType 'exe' -SilentArgs '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-' -ValidExitCodes @(0) -File $uninstaller
+# The uninstaller shows a window with a button also in silent mode, so AutoHotkey presses it
+$autoHotkey = Join-Path $env:ChocolateyInstall 'lib\autohotkey.portable\tools\AutoHotkey.exe'
+if (-not (Test-Path -LiteralPath $autoHotkey)) { throw "AutoHotkey is not at $autoHotkey" }
+$script = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Definition) 'uninstall.ahk'
+Write-Host 'Pressing the button of the VCMI uninstaller with AutoHotkey'
+$process = Start-Process $autoHotkey "/ErrorStdOut `"$script`" `"$uninstaller`"" -PassThru
+$null = $process.Handle
+if (-not $process.WaitForExit(120000)) {
+  $process | Stop-Process -Force
+  throw 'The VCMI uninstaller did not show its window within 2 minutes'
+}
+if ($process.ExitCode -ne 0) { throw "The button of the VCMI uninstaller could not be pressed (AutoHotkey exit code $($process.ExitCode))" }
 # It can carry on in the background, so wait until it has removed itself and its registry key
 for ($i = 0; $i -lt 180 -and ((Test-Path -LiteralPath $uninstaller) -or (Test-Path -LiteralPath $key)); $i++) { Start-Sleep -Seconds 1 }
 if (Test-Path -LiteralPath $uninstaller) { throw "The VCMI uninstaller did not finish: $uninstaller is still there" }

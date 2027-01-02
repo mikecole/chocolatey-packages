@@ -23,7 +23,7 @@
 - **You need the original game.** VCMI doesn't include its files. Use the GOG version, or an existing installation of Shadow of Death or Complete. The HD Edition from 2015 isn't enough.
 - At the first start, the VCMI launcher helps to import the game's files.
 - The installer adds rules to the Windows firewall that let VCMI receive connections, for games with others. An uninstall removes them.
-- Your saved games and mods are in `Documents\My Games\vcmi`. An uninstall leaves them there.
+- Your saved games and mods are in `%LOCALAPPDATA%\vcmi`. An uninstall leaves them there.
 ]]></description>
     <summary>Open-source engine for Heroes of Might and Magic III, with higher resolutions and mods.</summary>
     <releaseNotes>https://github.com/vcmi/vcmi/releases/tag/1.8.1</releaseNotes>
@@ -33,5 +33,8 @@
     <bugTrackerUrl>https://github.com/vcmi/vcmi/issues</bugTrackerUrl>
     <projectSourceUrl>https://github.com/vcmi/vcmi</projectSourceUrl>
     <tags>vcmi heroes-of-might-and-magic homm3 game strategy engine mods foss</tags>
+    <dependencies>
+      <dependency id="autohotkey.portable" version="[2.0.19,3.0)" />
+    </dependencies>
   </metadata>
 </package>
