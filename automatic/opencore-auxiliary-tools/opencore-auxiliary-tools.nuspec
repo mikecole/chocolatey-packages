@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>opencore-auxiliary-tools</id>
+    <version>20250001.0</version>
+    <title>OCAT - OpenCore Auxiliary Tools</title>
+    <authors>ic005k</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/ic005k/OCAuxiliaryTools/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/ic005k/OCAuxiliaryTools</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@5c6fda8cf9c1b4cadb0cd54fe413996968643a7b/icons/opencore-auxiliary-tools.png</iconUrl>
+    <description><![CDATA[OpenCore Auxiliary Tools (OCAT) edits the settings of OpenCore, a boot loader that starts macOS on PCs and on older Macs.
+
+* Edits `config.plist` in windows with lists and checkboxes
+* Checks the settings with OpenCore's own checker and shows what is wrong
+* Brings old settings up to date with a newer OpenCore version
+* Downloads updates for OpenCore and its kernel extensions
+* Has ready-made settings for many Intel and AMD processors
+* Mounts the EFI partition
+
+### Notes
+
+- Run it as administrator to mount the EFI partition.
+- When it starts, it makes itself the program for `.plist` files.
+- It keeps its database and settings in the folder `.ocat` in your user folder. An uninstall leaves that folder.
+- A wrong setting can stop a computer from starting. Keep a copy of a working EFI folder.
+- It can download its own updates. Leave that to Chocolatey.
+]]></description>
+    <summary>Editor for the settings of the OpenCore boot loader.</summary>
+    <releaseNotes>https://github.com/ic005k/OCAuxiliaryTools/releases/tag/20250001</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/opencore-auxiliary-tools</packageSourceUrl>
+    <copyright>Copyright (c) 2020-2022 ic005k</copyright>
+    <docsUrl>https://chriswayg.gitbook.io/opencore-visual-beginners-guide/oc_auxiliary_tools</docsUrl>
+    <bugTrackerUrl>https://github.com/ic005k/OCAuxiliaryTools/issues</bugTrackerUrl>
+    <tags>ocat opencore hackintosh config plist editor bootloader efi foss</tags>
+  </metadata>
+</package>
