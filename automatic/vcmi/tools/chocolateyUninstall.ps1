@@ -38,3 +38,13 @@ if ($process.ExitCode -ne 0) { throw "The button of the VCMI uninstaller could n
 # It can carry on in the background, so wait until it has removed itself and its registry key
 for ($i = 0; $i -lt 180 -and ((Test-Path -LiteralPath $uninstaller) -or (Test-Path -LiteralPath $key)); $i++) { Start-Sleep -Seconds 1 }
 if (Test-Path -LiteralPath $uninstaller) { throw "The VCMI uninstaller did not finish: $uninstaller is still there" }
+
+# The uninstaller leaves empty entries for its file types behind
+foreach ($classes in 'HKCU:\Software\Classes', 'HKLM:\Software\Classes') {
+  foreach ($extension in '.vcmp', '.vmap') {
+    foreach ($path in "$classes\$extension\OpenWithProgids", "$classes\$extension") {
+      $item = Get-Item -LiteralPath $path -ErrorAction SilentlyContinue
+      if ($item -and $item.ValueCount -eq 0 -and $item.SubKeyCount -eq 0) { Remove-Item -LiteralPath $path -Force }
+    }
+  }
+}
