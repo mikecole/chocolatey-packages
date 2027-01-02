@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>raindrop-io</id>
+    <version>5.8.7</version>
+    <title>Raindrop.io Bookmark Manager</title>
+    <authors>Rustem Mussabekov</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://help.raindrop.io/terms</licenseUrl>
+    <projectUrl>https://raindrop.io/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@152a4837cfd8167de3c590f8c3e72fc2cf030403/icons/raindrop-io.png</iconUrl>
+    <description><![CDATA[Raindrop.io keeps bookmarks of web pages, articles, pictures, videos and files in one place, and syncs them between your computers, phones and browsers.
+
+* Sorts bookmarks into collections, with tags and notes
+* Shows them as a list, cards or a board with pictures
+* Highlights text on web pages
+* Searches through everything that you saved
+* Shares collections with other people
+* Imports bookmarks from browsers and other services
+
+### Notes
+
+- It needs an account. The basic version is free, and some features cost money.
+- Installs for the current user only.
+- The app updates itself. The package leaves a newer version alone.
+- An uninstall leaves the settings in `%APPDATA%\Raindrop.io`.
+]]></description>
+    <summary>Bookmark manager for web pages, articles, pictures and videos.</summary>
+    <releaseNotes>https://github.com/raindropio/desktop/releases/tag/v5.8.7</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/raindrop-io</packageSourceUrl>
+    <copyright>Copyright (c) Rustem Mussabekov</copyright>
+    <docsUrl>https://help.raindrop.io/</docsUrl>
+    <bugTrackerUrl>https://github.com/raindropio/desktop/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/raindropio/desktop</projectSourceUrl>
+    <tags>raindrop raindrop-io bookmarks bookmark-manager read-later organize</tags>
+  </metadata>
+</package>
