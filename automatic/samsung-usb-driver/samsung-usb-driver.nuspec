@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>samsung-usb-driver</id>
+    <version>1.9.9.0</version>
+    <title>Samsung Android USB Driver for Windows</title>
+    <authors>Samsung Electronics</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://developer.samsung.com/terms</licenseUrl>
+    <projectUrl>https://developer.samsung.com/android-usb-driver</projectUrl>
+    <description><![CDATA[Samsung's USB drivers for its Android phones and tablets. Developers need them to connect a Samsung device to a Windows computer over USB, for example to install and debug apps with `adb`.
+
+### Notes
+
+- To use `adb`, also turn on USB debugging in the developer options of the phone or tablet.
+- If a device is connected during the install, unplug it and plug it in again afterwards.
+- There is no program to open. The package installs the drivers and a Samsung service that runs in the background.
+- It includes drivers for Windows on ARM.
+- Uninstalling it leaves the folder `C:\ProgramData\Samsung`.
+]]></description>
+    <summary>USB drivers for connecting Samsung Android devices to Windows, for app development.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/samsung-usb-driver</packageSourceUrl>
+    <copyright>Copyright Samsung Electronics Co., Ltd.</copyright>
+    <tags>samsung android usb driver adb galaxy development admin</tags>
+  </metadata>
+</package>
