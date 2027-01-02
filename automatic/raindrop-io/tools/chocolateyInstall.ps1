@@ -23,7 +23,7 @@ if ($installed -and $installed -ge [version] '5.8.7' -and -not $env:ChocolateyFo
 }
 
 # The installer can't replace files that are in use
-$running = Get-Process | Where-Object { $_.Path -like "$env:LOCALAPPDATA\Raindrop.io\*" }
+$running = Get-Process | Where-Object { $_.Path -like "$env:LOCALAPPDATA\Raindrop\*" }
 if ($running) {
   Write-Warning 'Closing Raindrop.io.'
   $running | Stop-Process -Force -ErrorAction SilentlyContinue
