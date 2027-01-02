@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>windows-pc-health-check</id>
+    <version>4.0.2410.23001</version>
+    <title>PC Health Check App</title>
+    <authors>Microsoft</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.microsoft.com/en-us/legal/terms-of-use</licenseUrl>
+    <projectUrl>https://support.microsoft.com/en-us/windows/how-to-use-the-pc-health-check-app-9c8abd9b-03ba-4e67-81ef-36f37caa7844</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@6b23e3bb07b73b87abc31b85c9ab326de204a57b/icons/windows-pc-health-check.png</iconUrl>
+    <description><![CDATA[PC Health Check is Microsoft's app that checks whether a PC meets the requirements of Windows 11.
+
+* Says what is missing, such as TPM 2.0, Secure Boot or a supported processor
+* Shows the battery's capacity, the storage space and the time that the PC takes to start
+* Links to the Windows settings for backup, updates and startup apps
+
+### Notes
+
+- Windows Update puts this app on some PCs by itself. The package leaves a newer version alone.
+- Only for 64-bit Windows 10 and 11.
+- Microsoft's license terms for the app are in its installer.
+]]></description>
+    <summary>Microsoft's app that checks whether a PC can run Windows 11.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/windows-pc-health-check</packageSourceUrl>
+    <copyright>Copyright (c) Microsoft Corporation</copyright>
+    <docsUrl>https://support.microsoft.com/en-us/windows/windows-11-system-requirements-86c11283-ea52-4782-9efd-7674389a7ba3</docsUrl>
+    <tags>pc-health-check windows-11 upgrade compatibility tpm microsoft</tags>
+  </metadata>
+</package>

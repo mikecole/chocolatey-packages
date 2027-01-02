@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>vulkan-runtime</id>
+    <version>1.4.370.0</version>
+    <title>Vulkan Runtime (VulkanRT)</title>
+    <authors>LunarG, The Khronos Group</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://vulkan.lunarg.com/license/</licenseUrl>
+    <projectUrl>https://vulkan.lunarg.com/sdk/home</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@46673e7a642a17d4fe9ea18f4abea7b994e74d86/icons/vulkan-runtime.png</iconUrl>
+    <description><![CDATA[The Vulkan Runtime has the system files that games and other programs need to draw with Vulkan, a programming interface for graphics cards.
+
+* `vulkan-1.dll`, the loader that connects programs to the graphics driver, for 64-bit and 32-bit programs
+* `vulkaninfo`, a command that shows what the graphics driver supports
+
+### Notes
+
+- Most graphics drivers bring these files too. This package helps where they are missing or old, such as on servers, virtual machines and build machines.
+- It is not a driver. Programs still need a graphics card with a Vulkan driver, or a software one.
+- To develop with Vulkan, install [vulkan-sdk](https://community.chocolatey.org/packages/vulkan-sdk) instead.
+- The files are shared with the graphics driver, and the runtime has no uninstaller. Uninstalling this package leaves them in place.
+]]></description>
+    <summary>System files that programs need to draw with Vulkan.</summary>
+    <releaseNotes>https://vulkan.lunarg.com/doc/sdk/1.4.370.0/windows/release_notes.html</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/vulkan-runtime</packageSourceUrl>
+    <copyright>Copyright (c) 2015-2026 The Khronos Group Inc., LunarG, Inc. and Valve Corporation</copyright>
+    <docsUrl>https://vulkan.lunarg.com/doc/sdk/latest/windows/runtime_installer.html</docsUrl>
+    <bugTrackerUrl>https://github.com/KhronosGroup/Vulkan-Loader/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/KhronosGroup/Vulkan-Loader</projectSourceUrl>
+    <tags>vulkan vulkanrt runtime graphics gpu games khronos lunarg foss</tags>
+  </metadata>
+</package>
