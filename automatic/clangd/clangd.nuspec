@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>clangd</id>
+    <version>23.1.0</version>
+    <title>clangd Language Server</title>
+    <authors>LLVM Project</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/clangd/clangd/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://clangd.llvm.org/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7f86b0ac9ec43d86c7c78fb2cab34b0627f770e8/icons/clangd.png</iconUrl>
+    <description><![CDATA[clangd gives code editors an understanding of C and C++ code. Editors such as Visual Studio Code, Neovim, Emacs and Sublime Text use it through the Language Server Protocol.
+
+* Completes code while you type
+* Shows errors and warnings, and can fix some of them
+* Jumps to definitions and finds references
+* Renames symbols in the whole project
+* Formats code with clang-format's rules
+
+### Usage
+
+Your editor starts `clangd` itself, once it is set up for it.
+
+`clangd --check=main.cpp` tries it on one file and shows what it finds.
+
+### Notes
+
+- For most projects, clangd needs a file named `compile_commands.json`, which says how the code is built. CMake can make it.
+- This is clangd only. The package [llvm](https://community.chocolatey.org/packages/llvm) has it too, together with the compiler and other tools, so you don't need both.
+- An upgrade or uninstall ends a running clangd. Restart it in your editor after an upgrade.
+]]></description>
+    <summary>Language server that gives code editors an understanding of C and C++.</summary>
+    <releaseNotes>https://github.com/clangd/clangd/releases/tag/23.1.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/clangd</packageSourceUrl>
+    <copyright>Copyright (c) the LLVM Project contributors</copyright>
+    <docsUrl>https://clangd.llvm.org/installation</docsUrl>
+    <bugTrackerUrl>https://github.com/clangd/clangd/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/llvm/llvm-project/tree/main/clang-tools-extra/clangd</projectSourceUrl>
+    <tags>clangd lsp language-server cpp c llvm clang code-completion cli foss</tags>
+  </metadata>
+</package>
