@@ -24,6 +24,7 @@
 
 - It needs a graphics card with OpenGL support.
 - The makers call it unfinished, and its file format may still change.
+- An uninstall leaves its settings in `%APPDATA%\Godot\app_userdata\Lorien`.
 ]]></description>
     <summary>Drawing and note-taking app with an endless canvas.</summary>
     <releaseNotes>https://github.com/mbrlabs/Lorien/releases/tag/v0.6.0</releaseNotes>
