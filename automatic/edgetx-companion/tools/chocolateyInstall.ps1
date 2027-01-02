@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 if ((Get-OSArchitectureWidth) -ne 64 -or $env:ChocolateyForceX86) { throw 'EdgeTX Companion is only available for 64-bit Windows.' }
 
@@ -7,8 +7,8 @@ $tools = Split-Path -Parent $MyInvocation.MyCommand.Definition
 
 $packageArgs = @{
   packageName    = 'edgetx-companion'
-  url64bit       = 'https://github.com/EdgeTX/edgetx/releases/download/v2.12.2/edgetx-cpn-win64-v2.12.2.zip'
-  checksum64     = '7466f63f2c9e7a0cd280d1ce61a1be4eacd776ab2ccc148be13aba7b31289224'
+  url64bit       = 'https://github.com/EdgeTX/edgetx/releases/download/v2.12.6/edgetx-cpn-win64-v2.12.6.zip'
+  checksum64     = 'b01a22273fb091083904f25724f937c88a26a1066e683ff80f4b7755381e0366'
   checksumType64 = 'sha256'
   unzipLocation  = Join-Path $tools 'unpacked'
 }

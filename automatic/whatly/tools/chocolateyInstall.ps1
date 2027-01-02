@@ -3,8 +3,8 @@
 $packageArgs = @{
   packageName    = 'whatly'
   fileType       = 'msi'
-  url64bit       = 'https://github.com/shakaran/whatly/releases/download/v7.9.3/whatly-7.9.3-x64.msi'
-  checksum64     = 'f30b0c38b87c4524209231aa802b64a0d03198e219561b334e3bae8f8e19b683'
+  url64bit       = 'https://github.com/shakaran/whatly/releases/download/v7.9.4/whatly-7.9.4-x64.msi'
+  checksum64     = 'd928a0fd9953773cf0dc7a14136adf795336df34874e0508b2ea2858cf02916e'
   checksumType64 = 'sha256'
   silentArgs     = "/qn /norestart /l*v `"$($env:TEMP)\$($env:chocolateyPackageName).$($env:chocolateyPackageVersion).MsiInstall.log`""
   validExitCodes = @(0, 3010, 1641)

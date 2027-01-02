@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>edgetx-companion</id>
-    <version>2.12.2</version>
+    <version>2.12.6</version>
     <title>EdgeTX Companion App</title>
     <authors>EdgeTX</authors>
     <owners>cole.mike</owners>
@@ -26,7 +26,7 @@
 - An uninstall leaves your settings and models in place.
 ]]></description>
     <summary>Sets up model radios that run EdgeTX.</summary>
-    <releaseNotes>https://github.com/EdgeTX/edgetx/releases/tag/v2.12.2</releaseNotes>
+    <releaseNotes>https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/edgetx-companion</packageSourceUrl>
     <copyright>Copyright (c) EdgeTX</copyright>
     <docsUrl>https://manual.edgetx.org/</docsUrl>

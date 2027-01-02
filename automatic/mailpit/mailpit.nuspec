@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>mailpit</id>
-    <version>1.35.1</version>
+    <version>1.35.2</version>
     <title>Mailpit Email Testing</title>
     <authors>Ralph Slooten</authors>
     <owners>cole.mike</owners>
@@ -32,7 +32,7 @@ Run `mailpit`, and open <http://localhost:8025> in a browser. Set your app to se
 - An upgrade or uninstall stops a running Mailpit. Start it again afterwards.
 ]]></description>
     <summary>Catches the emails that your app sends, and shows them in a web page.</summary>
-    <releaseNotes>https://github.com/axllent/mailpit/releases/tag/v1.35.1</releaseNotes>
+    <releaseNotes>https://github.com/axllent/mailpit/releases/tag/v1.35.2</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/mailpit</packageSourceUrl>
     <copyright>Copyright (c) 2022 Ralph Slooten</copyright>
     <projectSourceUrl>https://github.com/axllent/mailpit</projectSourceUrl>

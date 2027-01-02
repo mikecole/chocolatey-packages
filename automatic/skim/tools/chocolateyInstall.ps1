@@ -6,8 +6,8 @@ $tools = Split-Path -Parent $MyInvocation.MyCommand.Definition
 
 $packageArgs = @{
   packageName    = 'skim'
-  url64bit       = 'https://github.com/skim-rs/skim/releases/download/v6.1.0/skim-x86_64-pc-windows-msvc.zip'
-  checksum64     = 'edc4db735637cc1e832e9eb088d485451cd3406297a9a144e00b1dd038e201da'
+  url64bit       = 'https://github.com/skim-rs/skim/releases/download/v6.1.1/skim-x86_64-pc-windows-msvc.zip'
+  checksum64     = 'f0e435728e29895dabd68be63395cd9bff9dd53c42b2a7245216939b0ce7c7be'
   checksumType64 = 'sha256'
   unzipLocation  = $tools
 }
