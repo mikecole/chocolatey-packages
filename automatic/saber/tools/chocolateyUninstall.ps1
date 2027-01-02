@@ -27,3 +27,14 @@ Uninstall-ChocolateyPackage -PackageName 'saber' -FileType 'exe' -SilentArgs '/V
 # It can carry on in the background, so wait until it has removed itself and its registry key
 for ($i = 0; $i -lt 180 -and ((Test-Path -LiteralPath $uninstaller) -or (Test-Path -LiteralPath $key)); $i++) { Start-Sleep -Seconds 1 }
 if (Test-Path -LiteralPath $uninstaller) { throw "The Saber uninstaller did not finish: $uninstaller is still there" }
+
+# The uninstaller leaves these entries for its file types behind
+$classes = if ($key -match 'HKEY_CURRENT_USER') { 'HKCU:\Software\Classes' } else { 'HKLM:\Software\Classes' }
+Remove-Item -LiteralPath "$classes\Applications\saber.exe" -Recurse -Force -ErrorAction SilentlyContinue
+foreach ($extension in '.sba', '.sbn', '.sbn2') {
+  # Only if nothing else uses them
+  foreach ($path in "$classes\$extension\OpenWithProgids", "$classes\$extension") {
+    $item = Get-Item -LiteralPath $path -ErrorAction SilentlyContinue
+    if ($item -and $item.ValueCount -eq 0 -and $item.SubKeyCount -eq 0) { Remove-Item -LiteralPath $path -Force }
+  }
+}
