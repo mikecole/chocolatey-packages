@@ -32,6 +32,7 @@ Sign in with `devtunnel user login`, or with `devtunnel user login -g` for a Git
 - Microsoft's license allows it only for developing and testing your applications with Visual Studio and other Microsoft products and services.
 - With `--allow-anonymous`, anyone who has the address can open the service.
 - The traffic goes through Microsoft's servers, and the program can send usage data to Microsoft.
+- An uninstall leaves the folder `%LOCALAPPDATA%\DevTunnels`. To sign out first, use `devtunnel user logout`.
 ]]></description>
     <summary>Shares web services on your computer over the internet, for development and testing.</summary>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/devtunnel</packageSourceUrl>
