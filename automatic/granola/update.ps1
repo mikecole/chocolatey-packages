@@ -4,6 +4,7 @@ Import-Module Chocolatey-AU
 function global:au_SearchReplace {
     @{
         'tools\chocolateyInstall.ps1' = @{
+            "(-ge \[version\] )('[\d.]+')" = "`$1'$($Latest.Version -replace '-.*')'"
             "(?i)(^\s*url64bit\s*=\s*)('.*')" = "`$1'$($Latest.URL64)'"
             "(?i)(^\s*checksum64\s*=\s*)('.*')" = "`$1'$($Latest.Checksum64)'"
         }

@@ -23,6 +23,7 @@
 - Tell the others that you record what they say. In many places the law requires it.
 - Installs for the current user only. If you install it as another user, such as a separate administrator, only that user gets it. Granola doesn't support installs for all users.
 - The app updates itself about twice a week. This package leaves a newer version alone.
+- An uninstall leaves your settings in `%APPDATA%\Granola`.
 ]]></description>
     <summary>Notepad that writes down your meetings and turns them into notes with AI.</summary>
     <releaseNotes>https://www.granola.ai/updates</releaseNotes>

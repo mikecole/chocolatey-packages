@@ -30,4 +30,11 @@ if (Test-Path -LiteralPath $uninstaller) { throw "The Granola uninstaller did no
 Start-Sleep -Seconds 2
 
 # The installer keeps a copy of itself there for updates, and the uninstaller leaves it behind
-Remove-Item "$env:LOCALAPPDATA\granola-updater", "$env:LOCALAPPDATA\@granolaelectron-updater" -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item "$env:LOCALAPPDATA\@granoladesktop-updater" -Recurse -Force -ErrorAction SilentlyContinue
+
+# It also leaves the startup entry and the link type of the app that is gone
+$run = Get-Item -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -ErrorAction SilentlyContinue
+if ($run -and "$($run.GetValue('com.granola.app'))" -like "*$folder\*") { Remove-ItemProperty -LiteralPath $run.PSPath -Name 'com.granola.app' -Force }
+$link = 'HKCU:\Software\Classes\granola'
+$command = Get-Item -LiteralPath "$link\shell\open\command" -ErrorAction SilentlyContinue
+if ($command -and "$($command.GetValue(''))" -like "*$folder\*") { Remove-Item -LiteralPath $link -Recurse -Force }
