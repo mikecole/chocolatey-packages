@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>chroma</id>
+    <version>3.1.1</version>
+    <title>Chroma Syntax Highlighter</title>
+    <authors>Alec Thomas</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/alecthomas/chroma/blob/master/COPYING</licenseUrl>
+    <projectUrl>https://github.com/alecthomas/chroma</projectUrl>
+    <description><![CDATA[Chroma colors source code. It shows the result in the terminal, or saves it as HTML or SVG.
+
+* Knows more than 250 languages and file formats
+* Finds the language from the file name or the contents
+* Has many color styles, for light and dark backgrounds
+* Based on the Python highlighter Pygments
+
+### Usage
+
+`chroma main.go` shows a file with colors in the terminal.
+
+`chroma --list` lists the languages, styles and output formats.
+
+`chroma --formatter html --style github main.go > main.html` makes a web page.
+]]></description>
+    <summary>Command line tool that colors source code for the terminal or for web pages.</summary>
+    <releaseNotes>https://github.com/alecthomas/chroma/releases/tag/v3.1.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/chroma</packageSourceUrl>
+    <copyright>Copyright (c) Alec Thomas</copyright>
+    <docsUrl>https://github.com/alecthomas/chroma/blob/master/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/alecthomas/chroma/issues</bugTrackerUrl>
+    <tags>chroma syntax highlighter source code html terminal cli foss</tags>
+  </metadata>
+</package>
