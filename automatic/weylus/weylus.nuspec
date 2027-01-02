@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>weylus</id>
+    <version>0.11.4</version>
+    <title>Weylus Tablet Input</title>
+    <authors>H-M-H</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/H-M-H/Weylus/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/H-M-H/Weylus</projectUrl>
+    <description><![CDATA[Weylus shows your screen on a tablet or phone, and lets you control the computer from there. The tablet needs only a web browser, and no app.
+
+* Moves the mouse with touch or a pen
+* Mirrors the screen in the browser
+* Passes on the keys of a keyboard that is connected to the tablet
+* Can use the graphics card to encode the video
+
+### Notes
+
+- Start Weylus, set an access code, press Start, and open the address that it shows on the tablet.
+- **Use it only in networks that you trust**, because the connection isn't encrypted.
+- It needs TCP ports 1701 and 9001. Windows may ask whether to allow it through the firewall. This package doesn't change the firewall.
+- Pen pressure, several fingers at once and showing single windows work only on Linux.
+]]></description>
+    <summary>Uses a tablet or phone as a touch screen for the computer.</summary>
+    <releaseNotes>https://github.com/H-M-H/Weylus/releases/tag/v0.11.4</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/weylus</packageSourceUrl>
+    <copyright>Copyright (c) H-M-H and contributors</copyright>
+    <docsUrl>https://github.com/H-M-H/Weylus/blob/master/Readme.md</docsUrl>
+    <bugTrackerUrl>https://github.com/H-M-H/Weylus/issues</bugTrackerUrl>
+    <tags>weylus tablet ipad touchscreen remote-control screen-mirroring drawing foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
