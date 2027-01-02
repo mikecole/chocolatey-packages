@@ -23,6 +23,7 @@
 
 - It needs WSL2 (Windows Subsystem for Linux), which this package doesn't install. `wsl --install --no-distribution` sets it up, and needs a restart. Virtualization must be turned on in the computer's firmware.
 - The download is large, about 1 GB, because it has everything for the sandbox in it.
+- An uninstall leaves the program's settings and the sandbox's files in your user folder (`%LOCALAPPDATA%\dangerzone`, `.config` and `.local`).
 ]]></description>
     <summary>Turns documents that may be dangerous into safe PDF files.</summary>
     <releaseNotes>https://github.com/freedomofpress/dangerzone/releases/tag/v0.11.2</releaseNotes>
