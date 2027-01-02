@@ -26,10 +26,11 @@ function global:au_GetLatest {
     $name = "Lorien_${tag}_Windows.zip"
     $asset = $release.assets | Where-Object { $_.name -eq $name }
     if (-not $asset) { throw "No $name in $tag, only: $($release.assets.name -join ', ')" }
+    $checksum = if ($asset.digest -match '^sha256:([0-9a-f]{64})$') { $Matches[1] }
     @{
         Version      = $version
         URL64        = $asset.browser_download_url
-        Checksum64   = if ($asset.digest -match '^sha256:([0-9a-f]{64})$') { $Matches[1] }
+        Checksum64   = $checksum
         ReleaseNotes = $release.html_url
     }
 }
