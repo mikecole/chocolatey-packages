@@ -1,7 +1,3 @@
 $ErrorActionPreference = 'Stop'
-# The test machine has no graphics card, so use Mesa's software Vulkan driver
-$mesa = "$env:TEMP\mesa"
-curl.exe -sSL -o "$env:TEMP\mesa.7z" https://github.com/pal1000/mesa-dist-win/releases/download/26.3.3/mesa3d-26.3.3-release-msvc.7z
-7z x "$env:TEMP\mesa.7z" "-o$mesa" -y | Out-Null
-$env:VK_DRIVER_FILES = "$mesa\x64\lvp_icd.x86_64.json"
-Start-Process cmd.exe '/k title vulkaninfo & vulkaninfo --summary'
+# It prints its help and closes, so keep the window open for the picture
+Start-Process cmd.exe '/k title quickbms & mode con cols=100 lines=45 & quickbms'

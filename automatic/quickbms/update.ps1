@@ -20,4 +20,5 @@ function global:au_GetLatest {
     }
 }
 
-update -ChecksumFor 32
+# The server refuses AU's link check, because that doesn't name a program. The download for the checksum works.
+update -ChecksumFor 32 -NoCheckUrl
