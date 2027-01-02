@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>devtunnel</id>
+    <version>1.0.2214</version>
+    <title>Microsoft Dev Tunnels (Command Line)</title>
+    <authors>Microsoft</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://aka.ms/devtunnels/tos</licenseUrl>
+    <projectUrl>https://learn.microsoft.com/azure/developer/dev-tunnels/</projectUrl>
+    <description><![CDATA[Dev Tunnels gives a web service that runs on your computer an address on the internet, so that you can test it from another device or show it to someone else.
+
+* Shares one or more local ports
+* Keeps a tunnel private by default, or opens it to anyone or to an organization
+* Lets another computer connect to a tunnel's ports as if they were its own
+* Helps with testing webhooks
+
+### Usage
+
+Sign in with `devtunnel user login`, or with `devtunnel user login -g` for a GitHub account.
+
+`devtunnel host -p 3000` shares port 3000 and shows its address.
+
+`devtunnel --help` lists the other commands.
+
+### Notes
+
+- This is a preview version.
+- You need a Microsoft, Microsoft Entra ID or GitHub account to share a port.
+- Microsoft's license allows it only for developing and testing your applications with Visual Studio and other Microsoft products and services.
+- With `--allow-anonymous`, anyone who has the address can open the service.
+- The traffic goes through Microsoft's servers, and the program can send usage data to Microsoft.
+]]></description>
+    <summary>Shares web services on your computer over the internet, for development and testing.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/devtunnel</packageSourceUrl>
+    <copyright>Copyright (c) Microsoft Corporation</copyright>
+    <docsUrl>https://learn.microsoft.com/azure/developer/dev-tunnels/get-started</docsUrl>
+    <bugTrackerUrl>https://github.com/microsoft/dev-tunnels/issues</bugTrackerUrl>
+    <tags>devtunnel dev-tunnels microsoft tunnel localhost port-forwarding webhook developer cli</tags>
+  </metadata>
+</package>
