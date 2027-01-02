@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>stoplight-prism</id>
+    <version>5.15.11</version>
+    <title>Prism API Mock Server</title>
+    <authors>Stoplight</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/stoplightio/prism/blob/master/LICENSE</licenseUrl>
+    <projectUrl>https://stoplight.io/open-source/prism</projectUrl>
+    <description><![CDATA[Prism is a command line tool that acts as a web API before the real one exists. It reads the API's description, and answers requests the way the finished API should.
+
+* Reads OpenAPI 3.1, 3.0 and 2.0 (Swagger) files and Postman collections
+* Answers with the examples in the description, or with made-up data that fits it
+* Reports requests that don't match the description
+* Can sit in front of a real API, and report where that differs from its description
+
+### Usage
+
+`prism mock openapi.yaml` starts a mock server on port 4010.
+
+`prism proxy openapi.yaml <address>` checks the requests to a real API and its answers.
+
+### Notes
+
+- Includes its own Node.js, so that doesn't have to be installed.
+- The command is `prism`, although the package is called stoplight-prism.
+]]></description>
+    <summary>Simulates a web API from its OpenAPI description, and checks real ones against it.</summary>
+    <releaseNotes>https://github.com/stoplightio/prism/releases/tag/v5.15.11</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/stoplight-prism</packageSourceUrl>
+    <copyright>Copyright (c) Stoplight, Inc.</copyright>
+    <docsUrl>https://github.com/stoplightio/prism/tree/master/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/stoplightio/prism/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/stoplightio/prism</projectSourceUrl>
+    <tags>prism openapi swagger api mock server testing validation cli foss</tags>
+  </metadata>
+</package>
