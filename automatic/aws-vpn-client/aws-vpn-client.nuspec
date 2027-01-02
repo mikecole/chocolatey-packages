@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>aws-vpn-client</id>
+    <version>6.4.1</version>
+    <title>AWS Client VPN for Desktop</title>
+    <authors>Amazon</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://aws.amazon.com/agreement/</licenseUrl>
+    <projectUrl>https://aws.amazon.com/vpn/client-vpn-download/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@5b083b0b5934f1cc94fca7c28555acefd934ebe1/icons/aws-vpn-client.png</iconUrl>
+    <description><![CDATA[AWS Client VPN for Desktop is Amazon's app for connecting your computer to a company network through the AWS Client VPN service.
+
+* Connects with the configuration file that your administrator gives you
+* Keeps a profile for each network
+* Supports single sign-on through your browser
+
+### Notes
+
+- It only works with AWS Client VPN. It isn't a VPN for private browsing.
+- You need a configuration file from whoever runs the VPN.
+- Amazon supports it on Windows 11 only.
+- There are versions for x64 and ARM64, and the package installs the right one.
+- It installs a background service for all users.
+- An upgrade closes the app and ends its VPN connection.
+- Amazon collects data about how the app runs and is used.
+- An uninstall leaves your settings in `%APPDATA%\AWS VPN Client` and `%APPDATA%\AWSVPNClient`, and files of the service in `C:\ProgramData\Amazon`.
+]]></description>
+    <summary>Amazon's app for connecting to AWS Client VPN.</summary>
+    <releaseNotes>https://docs.aws.amazon.com/vpn/latest/clientvpn-user/client-vpn-connect-windows-release-notes.html</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/aws-vpn-client</packageSourceUrl>
+    <copyright>Copyright (c) Amazon.com, Inc. or its affiliates</copyright>
+    <docsUrl>https://docs.aws.amazon.com/vpn/latest/clientvpn-user/client-vpn-connect-windows.html</docsUrl>
+    <tags>aws-vpn-client aws amazon vpn client-vpn openvpn network remote-access admin</tags>
+  </metadata>
+</package>
