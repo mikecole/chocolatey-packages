@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>halloy</id>
+    <version>2026.10.1</version>
+    <title>Halloy IRC Client</title>
+    <authors>Squidowl</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/squidowl/halloy/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://halloy.chat/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@bfcce393cd4529e0a9e0aa70a66e455d2898a8f5/icons/halloy.png</iconUrl>
+    <description><![CDATA[Halloy is a program for chatting on IRC (Internet Relay Chat) networks.
+
+* Several channels next to each other, in panes that you can arrange
+* Supports the newer features of IRC, such as reactions and chat history
+* Sends and receives files
+* Commands, keyboard shortcuts and themes that you can change
+
+### Notes
+
+- Installs for the current user only. If you install it as another user, such as a separate administrator, only that user gets it.
+- Halloy is set up with a text file, `config.toml`, in `%APPDATA%\halloy`. An uninstall leaves that folder there.
+- Opens `irc`, `ircs` and `halloy` links.
+]]></description>
+    <summary>Simple and fast program for IRC chat.</summary>
+    <releaseNotes>https://github.com/squidowl/halloy/releases/tag/2026.10.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/halloy</packageSourceUrl>
+    <copyright>Copyright (c) Squidowl and contributors</copyright>
+    <docsUrl>https://halloy.chat/</docsUrl>
+    <bugTrackerUrl>https://github.com/squidowl/halloy/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/squidowl/halloy</projectSourceUrl>
+    <tags>halloy irc chat client messaging foss</tags>
+  </metadata>
+</package>
