@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>lorien</id>
+    <version>0.6.0</version>
+    <title>Lorien Infinite Canvas</title>
+    <authors>mbrlabs</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/mbrlabs/Lorien/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/mbrlabs/Lorien</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@d97723daff8f2b34c4e9e73f72cfce94aabb9018/icons/lorien.png</iconUrl>
+    <description><![CDATA[Lorien is an app for drawing and taking notes on a canvas that has no edges.
+
+* Brush, eraser, lines, rectangles and circles
+* Made for drawing tablets, with support for pen pressure
+* Keeps brush strokes instead of pixels, so files stay small and you can zoom in far
+* Undo without a limit
+* Several drawings open at the same time
+* Saves drawings as SVG files too
+
+### Notes
+
+- It needs a graphics card with OpenGL support.
+- The makers call it unfinished, and its file format may still change.
+]]></description>
+    <summary>Drawing and note-taking app with an endless canvas.</summary>
+    <releaseNotes>https://github.com/mbrlabs/Lorien/releases/tag/v0.6.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/lorien</packageSourceUrl>
+    <copyright>Copyright (c) mbrlabs and contributors</copyright>
+    <docsUrl>https://github.com/mbrlabs/Lorien/tree/main/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/mbrlabs/Lorien/issues</bugTrackerUrl>
+    <tags>lorien drawing notes whiteboard canvas sketch tablet foss</tags>
+  </metadata>
+</package>

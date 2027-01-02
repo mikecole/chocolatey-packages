@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>dangerzone</id>
+    <version>0.11.2</version>
+    <title>Dangerzone Document Cleaner</title>
+    <authors>Freedom of the Press Foundation</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/freedomofpress/dangerzone/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://dangerzone.rocks/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@1ed47f3637a690840d75bfe57cdd273b0c532169/icons/dangerzone.png</iconUrl>
+    <description><![CDATA[Dangerzone turns PDF files, office documents and pictures that you don't trust into safe PDF files. It is made for people who get files from strangers, such as journalists.
+
+* Opens the document in a sandbox that has no access to the network
+* Turns each page into plain pixels, and makes a new PDF from them
+* Can recognize the text again, so that you can search the new PDF
+* Converts many documents at once
+* Also has a command line version, `dangerzone-cli`
+
+### Notes
+
+- It needs WSL2 (Windows Subsystem for Linux), which this package doesn't install. `wsl --install --no-distribution` sets it up, and needs a restart. Virtualization must be turned on in the computer's firmware.
+- The download is large, about 1 GB, because it has everything for the sandbox in it.
+]]></description>
+    <summary>Turns documents that may be dangerous into safe PDF files.</summary>
+    <releaseNotes>https://github.com/freedomofpress/dangerzone/releases/tag/v0.11.2</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/dangerzone</packageSourceUrl>
+    <copyright>Copyright (c) Freedom of the Press Foundation and Dangerzone contributors</copyright>
+    <docsUrl>https://docs.dangerzone.rocks/</docsUrl>
+    <bugTrackerUrl>https://github.com/freedomofpress/dangerzone/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/freedomofpress/dangerzone</projectSourceUrl>
+    <tags>dangerzone pdf security sandbox documents sanitize privacy foss</tags>
+  </metadata>
+</package>
