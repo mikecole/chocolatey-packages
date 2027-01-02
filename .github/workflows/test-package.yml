@@ -76,6 +76,10 @@ jobs:
             -LaunchWaitSeconds ([int]$env:LAUNCH_WAIT_SECONDS) -OutputDir "$env:RUNNER_TEMP\test-package" `
             -SkipUpgrade:($env:UPGRADE_TEST -eq 'false')
 
+      - name: Temporary upgrade test
+        shell: powershell
+        run: ./.github/scripts/temp-upgrade.ps1
+
       - name: Upload screenshots and logs
         if: always()
         uses: actions/upload-artifact@v7
