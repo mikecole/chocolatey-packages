@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>obinskit</id>
+    <version>1.2.11.20261231</version>
+    <title>ObinsKit (Anne Pro)</title>
+    <authors>Hexcore</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectUrl>https://www.hexcore.xyz/obinskit</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@2c4daab154b7f3b2ca13cda7fe35954ca02c9b16/icons/obinskit.png</iconUrl>
+    <description><![CDATA[ObinsKit sets up the Anne Pro, Anne Pro 2 and other keyboards by Hexcore (formerly Obinslab). You can change the key layout, the lighting and the macros, and update the keyboard's firmware.
+
+## Package notes
+
+* **The download is slow.** Hexcore's server often sends the 64 MB installer at 30 to 60 KB per second, so an install can take 30 minutes or more. If the connection drops, the package continues where it stopped. If the install fails or Chocolatey's time limit of 45 minutes ends it, run the same command again to continue. You can also allow more time with `--execution-timeout 7200`.
+* Installs ObinsKit for all users. You get the 64-bit version on 64-bit Windows.
+* If the same or a newer version of ObinsKit is already installed, the package leaves it alone.
+* Upgrading or uninstalling the package closes ObinsKit if it's running.
+* The package keeps your settings when you uninstall it.
+]]></description>
+    <summary>Sets up Anne Pro and other Hexcore keyboards</summary>
+    <releaseNotes>https://www.hexcore.xyz/obinskit/releases</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/obinskit</packageSourceUrl>
+    <copyright>Hexcore</copyright>
+    <docsUrl>https://service.hexcore.xyz/manual/obinskit</docsUrl>
+    <tags>obinskit anne-pro keyboard hexcore obinslab rgb macro firmware admin</tags>
+  </metadata>
+</package>
