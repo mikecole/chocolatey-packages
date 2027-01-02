@@ -32,7 +32,7 @@
     <releaseNotes>https://github.com/stoplightio/prism/releases/tag/v5.15.11</releaseNotes>
     <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/stoplight-prism</packageSourceUrl>
     <copyright>Copyright (c) Stoplight, Inc.</copyright>
-    <docsUrl>https://docs.stoplight.io/docs/prism/</docsUrl>
+    <docsUrl>https://github.com/stoplightio/prism/tree/master/docs</docsUrl>
     <bugTrackerUrl>https://github.com/stoplightio/prism/issues</bugTrackerUrl>
     <projectSourceUrl>https://github.com/stoplightio/prism</projectSourceUrl>
     <tags>prism openapi swagger api mock server testing validation cli foss</tags>
