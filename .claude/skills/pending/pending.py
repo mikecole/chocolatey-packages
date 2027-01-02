@@ -1,23 +1,33 @@
 #!/usr/bin/env python3
 """Lists the packages waiting for Chocolatey's moderation, from the maintainer's public profile page.
 
+The profile leaves out versions that are still in the automated checks. So this also opens the gallery page of every
+package whose version changed on origin/master in the last days, and adds the versions that are still pending there.
+
   pending.py            a summary by status, and every package
   pending.py --count    one line: the number pending and the free slots
   pending.py --json     the same data for other scripts
 
-It needs only Python 3.9 or later, and no login. A package counts as an update if it is also in the
-profile's list of published packages. If the page changes so that it can't be read, this fails instead of
-reporting a wrong number.
+It needs only Python 3.9 or later and git, and no login. A package counts as an update if it is also in the
+profile's list of published packages, or has an approved version on its own page. If a page changes so that it can't be
+read, or git can't fetch, this fails instead of reporting a wrong number.
 """
 import argparse
 import html
 import json
 import re
+import subprocess
 import sys
+import urllib.error
 import urllib.request
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from pathlib import Path, PurePosixPath
 
-PROFILE = 'https://community.chocolatey.org/profiles/cole.mike'
+GALLERY = 'https://community.chocolatey.org'
+PROFILE = f'{GALLERY}/profiles/cole.mike'
+RECENT_DAYS = 3   # How far back to look for pushed versions that the profile may leave out
 LIMIT = 25   # A soft limit on packages in moderation at once
 CHECKS = ('validation', 'verification', 'scan')   # The three badges on each package, in order
 # What each status means, in the order they are shown
@@ -28,6 +38,8 @@ STATUSES = {
     'Ready': 'passed the automated checks, waits for a moderator',
     'Pending Automated Review': 'automated checks are still running',
 }
+RELEASED = {'Approved', 'Exempted'}
+DONE = RELEASED | {'Rejected', 'Unknown'}   # No longer in moderation
 
 
 def text(fragment):
@@ -58,11 +70,88 @@ def parse(page):
             'status': fields['Package Status'], 'submitted': fields.get('Submitted Date', ''),
             'kind': 'update' if link[1].lower() in published else 'new',
             'failed': [name for name, badge in zip(CHECKS, badges) if 'fail' in badge],
-            'url': f'https://community.chocolatey.org/packages/{link[1]}/{link[2]}',
+            'url': f'{GALLERY}/packages/{link[1]}/{link[2]}',
         })
     if len(packages) != total:
         raise ValueError(f'the profile page says {total} are in the queue, but lists {len(packages)}')
     return packages
+
+
+def download(url):
+    request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return response.read().decode('utf-8')
+
+
+def git(*args):
+    done = subprocess.run(['git', *args], cwd=Path(__file__).parent, capture_output=True, encoding='utf-8')
+    if done.returncode:
+        raise ValueError(f'git {args[0]} failed: {done.stderr.strip()}')
+    return done.stdout.strip()
+
+
+def recently_changed():
+    """The ids of the packages whose version changed on origin/master in the last RECENT_DAYS days."""
+    since = datetime.now(timezone.utc) - timedelta(days=RECENT_DAYS)
+    git('fetch', '--quiet', 'origin', '+refs/heads/master:refs/remotes/origin/master')
+    # A shallow clone may not go back far enough. Its oldest commits seem to add every file, so skip those without a parent
+    for _ in range(10):
+        if git('rev-parse', '--is-shallow-repository') != 'true':
+            break
+        oldest = git('log', '--max-parents=0', '--format=%ct', 'origin/master').split()
+        if max(map(int, oldest)) < since.timestamp():
+            break
+        git('fetch', '--quiet', '--deepen=100', 'origin', 'master')
+    else:
+        raise ValueError(f'the git history doesn\'t go back {RECENT_DAYS} days')
+    files = git('log', 'origin/master', '--min-parents=1', f'--since={since.isoformat()}', '-G<version>',
+                '--name-only', '--format=', '--', ':(top)*.nuspec').splitlines()
+    return sorted({PurePosixPath(f).stem for f in files if f})
+
+
+def parse_versions(package_id, page):
+    """Every version in the Version History of a package's page that is still in moderation."""
+    start = page.rfind('Version History')
+    table = page[start:page.find('</table>', start)] if start >= 0 else ''
+    if '>Status</th>' not in table:
+        raise ValueError(f'the page of {package_id} has no version history')
+    rows = []   # Stays empty for a package with every version unlisted
+    for row in re.split(r'<tr\b', table)[1:]:
+        cells = re.findall(r'<td\b[^>]*>(.*?)</td>', row, re.S)
+        if not cells:
+            continue   # The heading
+        version = re.search(r'<span>([^<]+)</span>', cells[1]) if len(cells) == 5 else None
+        if not version:
+            raise ValueError(f'a row in the version history of {package_id} can\'t be read')
+        title = text(cells[1][:version.start()])
+        rows.append((version[1].strip(), title, text(cells[3]), text(cells[4])))
+    kind = 'update' if any(status in RELEASED for *_, status in rows) else 'new'
+    return [{
+        'id': package_id, 'version': version, 'title': title, 'status': status,
+        'submitted': datetime.strptime(date, '%A, %B %d, %Y').strftime('%d %b %Y'),
+        'kind': kind, 'failed': [], 'url': f'{GALLERY}/packages/{package_id}/{version}',
+    } for version, title, date, status in rows if status not in DONE]
+
+
+def pending_versions(package_id):
+    try:
+        page = download(f'{GALLERY}/packages/{package_id}')
+    except urllib.error.HTTPError as problem:
+        if problem.code != 404:
+            raise
+        print(f'Not counted: {package_id} has no page on the gallery (not pushed yet, or rejected)', file=sys.stderr)
+        return []
+    return parse_versions(package_id, page)
+
+
+def find_packages():
+    with ThreadPoolExecutor(8) as pool:
+        recent = pool.map(pending_versions, recently_changed())
+        packages = [package for versions in recent for package in versions]
+    # Read the profile last, so that a version whose checks end meanwhile is on it
+    queue = parse(download(PROFILE))
+    listed = {(p['id'].lower(), p['version'].lower()) for p in queue}
+    return queue + [p for p in packages if (p['id'].lower(), p['version'].lower()) not in listed]
 
 
 def needs_look(package):
@@ -76,9 +165,7 @@ def main():
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding='utf-8')
     try:
-        request = urllib.request.Request(PROFILE, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(request, timeout=60) as response:
-            packages = parse(response.read().decode('utf-8'))
+        packages = find_packages()
     except (OSError, ValueError) as problem:
         print(f'Can\'t tell how many are pending: {problem}', file=sys.stderr)
         return 1

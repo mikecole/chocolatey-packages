@@ -22,5 +22,7 @@ Answer with:
 
 - All pending packages count toward the 25, updates too. The limit is soft, so going over it is the user's choice.
 - The page doesn't show moderators' comments, so don't say that nobody is waiting for an answer.
+- The maintainer's profile page leaves out versions that are still in the automated checks. The script finds those on the
+  gallery pages of packages changed on `master` in the last 3 days, so it misses one that is in the checks for longer.
 - If the script fails, say so. Never estimate the number, or give one from earlier.
 - When only the number is needed, such as in a question to merge a pull request, use `--count`.
