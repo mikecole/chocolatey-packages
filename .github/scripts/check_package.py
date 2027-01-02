@@ -36,6 +36,11 @@ LOCAL_URL = re.compile(r'https?://(localhost|127\.|0\.0\.0\.0|\[?::1|([\w-]+\.)*
 CORE_COMMANDS = re.compile(r'\b(Get-PackageCacheLocation|Get-AppInstallLocation|Get-AvailableDriveLetter|'
                            r'Get-EffectiveProxy|Get-WebContent|Register-Application|Remove-Process)\b', re.I)
 
+# A version number that is written out in a script, such as [version] '1.2.3'
+WRITTEN_VERSION = re.compile(r'''\[version\]\s*(['"])(\d+(?:\.\d+)+)\1''', re.I)
+# The keys of au_SearchReplace: "pattern" = "replacement"
+REPLACED = re.compile(r'''(?m)^\s*(?:"((?:[^"`]|`.|"")+)"|'((?:[^']|'')+)')\s*=\s*["'(]''')
+
 
 class Report:
     def __init__(self, package, new=False):
@@ -174,6 +179,34 @@ def check_scripts(folder, dependencies, report):
         if packed and (not checksum_for or checksum_for[1].lower() != 'none') and 'Get-ChocolateyWebFile' in install:
             report.errors.append('update.ps1 lets AU get the checksum by running the install script, which leaves the '
                                  'download in the package; use -ChecksumFor none and Get-RemoteChecksum')
+
+        check_installed_version(install, code, package_version(folder), report)
+
+
+def package_version(folder):
+    nuspec = next(iter(folder.glob('*.nuspec')), None)
+    found = nuspec and re.search(r'<version>\s*(\d+(?:\.\d+)*)', nuspec.read_text(encoding='utf-8', errors='replace'))
+    return found[1] if found else ''
+
+
+def check_installed_version(install, update, version, report):
+    """An install script that compares the installed app with the package's version needs a new version at each update.
+    Otherwise it takes the old app for the new one, and the package skips its own upgrade."""
+    patterns = []
+    for double, single in REPLACED.findall(update):
+        pattern = re.sub(r'`(.)', r'\1', double).replace('""', '"') if double else single.replace("''", "'")
+        try:
+            patterns.append(re.compile(pattern.replace('(?<', '(?P<').replace('(?P<=', '(?<=').replace('(?P<!', '(?<!'), re.I))
+        except re.error:
+            return  # a pattern that only .NET understands, so what it replaces isn't known
+    for line in install.splitlines():
+        for written in WRITTEN_VERSION.finditer(line):
+            compared = re.search(r'\$installed\s+-g[et]\s*$', line[:written.start()], re.I)
+            if not compared and written[2] != version:
+                continue
+            if not any(m.start() < written.end(2) and m.end() > written.start(2) for p in patterns for m in p.finditer(line)):
+                report.errors.append(f'chocolateyInstall.ps1 compares with version {written[2]}, but update.ps1 doesn\'t '
+                                     'change that, so the package would skip its own upgrade')
 
 
 def check_links(root, text, report):
