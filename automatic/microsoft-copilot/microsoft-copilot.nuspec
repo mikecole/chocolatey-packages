@@ -11,7 +11,7 @@
     <licenseUrl>https://www.microsoft.com/en-us/servicesagreement</licenseUrl>
     <projectUrl>https://www.microsoft.com/en-us/copilot</projectUrl>
     <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@bce9821beb541203e204eb01ec9311c663eeda25/icons/microsoft-copilot.png</iconUrl>
-    <description><![CDATA[Microsoft Copilot is the desktop app of Microsoft's AI assistant, for a personal Microsoft account or a work or school account.
+    <description><![CDATA[Microsoft Copilot is the desktop app of Microsoft's AI assistant. It needs a personal account (Microsoft, Apple or Google) or a work or school account.
 
 * Answers questions, and writes and summarizes texts
 * Creates images
