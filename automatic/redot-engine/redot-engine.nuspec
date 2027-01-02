@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>redot-engine</id>
+    <version>26.3</version>
+    <title>Redot Game Engine</title>
+    <authors>Redot Engine contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Redot-Engine/redot-engine/blob/master/LICENSE.txt</licenseUrl>
+    <projectUrl>https://www.redotengine.org/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@efefdd20233ffb12384226c970be761a5bbaea4c/icons/redot-engine.png</iconUrl>
+    <description><![CDATA[Redot is a free program for making 2D and 3D games. It started in 2024 as a separate version of the Godot engine.
+
+* An editor with everything in one window: scenes, scripts, animations and testing
+* Programming in GDScript, which is easy to learn
+* Exports games for Windows, Linux, macOS, Android, iOS and the web
+* No fees, and your games are entirely yours
+
+### Notes
+
+- Start it from the Start menu, or with the command `redot`. The command `redot-console` also shows messages in the terminal.
+- This is the version without C#.
+- To export games, download the export templates in the editor.
+- An uninstall leaves your settings in `%APPDATA%\Redot` and `%LOCALAPPDATA%\Redot`.
+- Needs a graphics card with Vulkan, Direct3D 12 or OpenGL 3.3.
+]]></description>
+    <summary>Free engine and editor for making 2D and 3D games, based on Godot.</summary>
+    <releaseNotes>https://github.com/Redot-Engine/redot-engine/releases/tag/redot-26.3-stable</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/redot-engine</packageSourceUrl>
+    <copyright>Copyright (c) 2024-present Redot Engine contributors, 2014-present Godot Engine contributors</copyright>
+    <docsUrl>https://docs.redotengine.org/</docsUrl>
+    <bugTrackerUrl>https://github.com/Redot-Engine/redot-engine/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/Redot-Engine/redot-engine</projectSourceUrl>
+    <tags>redot game-engine godot gamedev 2d 3d editor foss</tags>
+  </metadata>
+</package>
