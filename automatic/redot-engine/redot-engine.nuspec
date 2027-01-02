@@ -23,6 +23,7 @@
 - Start it from the Start menu, or with the command `redot`. The command `redot-console` also shows messages in the terminal.
 - This is the version without C#.
 - To export games, download the export templates in the editor.
+- An uninstall leaves your settings in `%APPDATA%\Redot` and `%LOCALAPPDATA%\Redot`.
 - Needs a graphics card with Vulkan, Direct3D 12 or OpenGL 3.3.
 ]]></description>
     <summary>Free engine and editor for making 2D and 3D games, based on Godot.</summary>
