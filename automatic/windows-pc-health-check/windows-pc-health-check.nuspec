@@ -19,6 +19,7 @@
 
 ### Notes
 
+- Installs for the current user only.
 - Windows Update puts this app on some PCs by itself. The package leaves a newer version alone.
 - Only for 64-bit Windows 10 and 11.
 - Microsoft's license terms for the app are in its installer.
