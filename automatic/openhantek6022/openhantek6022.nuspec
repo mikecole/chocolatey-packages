@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>openhantek6022</id>
+    <version>3.4.0</version>
+    <title>OpenHantek6022 Oscilloscope</title>
+    <authors>OpenHantek contributors</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/OpenHantek/OpenHantek6022/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/OpenHantek/OpenHantek6022</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@7a1bafab8f44270f9fbdfd71e1d82f52805d416e/icons/openhantek6022.png</iconUrl>
+    <description><![CDATA[OpenHantek6022 shows the signals of low-cost USB oscilloscopes, as a replacement for the manufacturer's program. It works with the Hantek 6022BE and 6022BL, and with compatible ones such as the Voltcraft DSO-2020.
+
+* Shows both channels over time, as a spectrum, or against each other
+* Measures voltage, frequency and more
+* Calculates with the channels, such as their sum or difference
+* Exports to CSV files, images and PDF
+
+### Notes
+
+- **The oscilloscope needs a driver, which this package doesn't install.** It is in the folder `C:\ProgramData\chocolatey\lib\openhantek6022\tools\openhantek\driver`. Right-click `OpenHantek.inf` there and choose Install. The user manual in the folder `documents` next to it has more about it.
+- Without an oscilloscope, `OpenHantek --demoMode` shows example signals.
+- This version is from March 2025. The project says that it is mostly untested on Windows.
+]]></description>
+    <summary>Oscilloscope program for the Hantek 6022BE and 6022BL and compatible USB oscilloscopes.</summary>
+    <releaseNotes>https://github.com/OpenHantek/OpenHantek6022/releases/tag/3.4.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/openhantek6022</packageSourceUrl>
+    <copyright>Copyright (c) OpenHantek contributors</copyright>
+    <docsUrl>https://github.com/OpenHantek/OpenHantek6022/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/OpenHantek/OpenHantek6022/issues</bugTrackerUrl>
+    <tags>openhantek6022 openhantek hantek oscilloscope 6022be 6022bl usb electronics measurement foss</tags>
+    <dependencies>
+      <dependency id="vcredist140" version="14.29.30139" />
+    </dependencies>
+  </metadata>
+</package>
