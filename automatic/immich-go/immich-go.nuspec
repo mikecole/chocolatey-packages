@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>immich-go</id>
+    <version>0.32.0</version>
+    <title>Immich-Go Photo Uploader</title>
+    <authors>simulot</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/simulot/immich-go/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/simulot/immich-go</projectUrl>
+    <description><![CDATA[Immich-Go uploads large collections of photos and videos to Immich, a photo server that you run yourself.
+
+* From folders, ZIP files, Google Photos (Takeout), iCloud, Picasa or another Immich server
+* Keeps albums, dates, places and descriptions
+* Leaves out photos that are on the server already
+* Puts related pictures together, such as a RAW and a JPEG file or a burst
+* Can also download photos from the server into folders
+
+### Usage
+
+`immich-go upload from-folder --server=ADDRESS --api-key=KEY C:\Photos`
+
+`immich-go upload from-google-photos --server=ADDRESS --api-key=KEY C:\Takeout\takeout-*.zip`
+
+`ADDRESS` is the address of your server, with its port. Add `--dry-run` to see what it would do, without uploading anything.
+
+### Notes
+
+- Needs an Immich server and an API key from it.
+- The publisher calls it an early version and advises to keep a copy of your photos.
+]]></description>
+    <summary>Command line program that uploads large photo collections to an Immich server.</summary>
+    <releaseNotes>https://github.com/simulot/immich-go/releases/tag/v0.32.0</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/immich-go</packageSourceUrl>
+    <copyright>Copyright (c) simulot and contributors</copyright>
+    <docsUrl>https://github.com/simulot/immich-go/tree/main/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/simulot/immich-go/issues</bugTrackerUrl>
+    <tags>immich-go immich photos upload google-photos takeout backup cli foss</tags>
+  </metadata>
+</package>
