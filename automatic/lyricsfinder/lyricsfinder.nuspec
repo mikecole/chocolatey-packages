@@ -23,6 +23,7 @@
 - It installs for all users, as the 64-bit program on 64-bit Windows and the 32-bit one otherwise. Up to 1.5.2, this package was a portable copy.
 - Installing, upgrading or uninstalling the package closes the app if it's running.
 - The app updates itself. The package leaves a newer version alone.
+- Uninstalling it leaves your data in `%LOCALAPPDATA%\MediaHuman`.
 ]]></description>
     <summary>Finds missing song lyrics and adds them to your music files.</summary>
     <releaseNotes>https://www.mediahuman.com/lyrics-finder/changelog.html</releaseNotes>
