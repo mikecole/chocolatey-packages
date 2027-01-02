@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>vcmi</id>
+    <version>1.8.1</version>
+    <title>VCMI for Heroes of Might and Magic III</title>
+    <authors>VCMI Team</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/vcmi/vcmi/blob/develop/license.txt</licenseUrl>
+    <projectUrl>https://vcmi.eu/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/mikecole/chocolatey-packages@4326227e86f81ae8372f5ffb35f5b5392ba0c329/icons/vcmi.png</iconUrl>
+    <description><![CDATA[VCMI lets you play Heroes of Might and Magic III with a new, open-source game engine.
+
+* High resolutions, on current versions of Windows
+* Mods, including new towns, which its launcher can install
+* A map editor, and other computer players
+* Games with others over the internet
+
+### Notes
+
+- **You need the original game.** VCMI doesn't include its files. Use the GOG version, or an existing installation of Shadow of Death or Complete. The HD Edition from 2015 isn't enough.
+- At the first start, the VCMI launcher helps to import the game's files.
+- The installer adds rules to the Windows firewall that let VCMI receive connections, for games with others. An uninstall removes them.
+- Your saved games and mods are in `Documents\My Games\vcmi`. An uninstall leaves them there.
+]]></description>
+    <summary>Open-source engine for Heroes of Might and Magic III, with higher resolutions and mods.</summary>
+    <releaseNotes>https://github.com/vcmi/vcmi/releases/tag/1.8.1</releaseNotes>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/vcmi</packageSourceUrl>
+    <copyright>Copyright (c) VCMI Team</copyright>
+    <docsUrl>https://github.com/vcmi/vcmi/blob/develop/docs/players/Installation_Windows.md</docsUrl>
+    <bugTrackerUrl>https://github.com/vcmi/vcmi/issues</bugTrackerUrl>
+    <projectSourceUrl>https://github.com/vcmi/vcmi</projectSourceUrl>
+    <tags>vcmi heroes-of-might-and-magic homm3 game strategy engine mods foss</tags>
+  </metadata>
+</package>
