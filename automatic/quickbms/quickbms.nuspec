@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>quickbms</id>
+    <version>0.12.0</version>
+    <title>QuickBMS File Extractor</title>
+    <authors>Luigi Auriemma</authors>
+    <owners>cole.mike</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</licenseUrl>
+    <projectUrl>https://aluigi.altervista.org/quickbms.htm</projectUrl>
+    <description><![CDATA[QuickBMS takes files out of the archives of games and other programs, and can put changed files back. Small scripts tell it how each archive format works.
+
+* Works with a large collection of scripts for games and file formats
+* Supports hundreds of compression methods and many kinds of encryption
+* Puts changed files back into the original archive
+* Lets you write scripts for new formats in a simple language
+
+### Usage
+
+`quickbms script.bms archive.dat output_folder` takes the files out of an archive.
+
+`quickbms -l script.bms archive.dat` only lists them.
+
+`quickbms_4gb_files` does the same for archives that are larger than 4 GB.
+
+### Notes
+
+- It comes without scripts. The project's page has many of them.
+- The manual is `quickbms.txt` in the package's `tools` folder.
+]]></description>
+    <summary>Takes files out of the archives of games and other programs with small scripts.</summary>
+    <packageSourceUrl>https://github.com/mikecole/chocolatey-packages/tree/master/automatic/quickbms</packageSourceUrl>
+    <copyright>Copyright (c) 2009-2022 Luigi Auriemma</copyright>
+    <docsUrl>https://aluigi.altervista.org/papers/quickbms.txt</docsUrl>
+    <tags>quickbms extractor unpacker archives games modding reverse-engineering cli foss</tags>
+  </metadata>
+</package>
