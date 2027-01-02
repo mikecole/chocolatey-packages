@@ -24,6 +24,7 @@
 - Connects the controller with a USB cable. For Bluetooth, install the separate driver [BthPS3](https://github.com/nefarius/BthPS3) too.
 - Disconnect the controllers before you install or upgrade. Windows may need a restart after it.
 - The installer adds an updater that tells you about new versions.
+- An uninstall leaves the settings of your controllers in `C:\ProgramData\DsHidMini`.
 ]]></description>
     <summary>Driver that makes the PlayStation 3 controller work in Windows games.</summary>
     <releaseNotes>https://github.com/nefarius/DsHidMini/releases/tag/setup-v3.28.0</releaseNotes>
